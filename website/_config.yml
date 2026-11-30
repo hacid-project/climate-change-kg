@@ -8,3 +8,10 @@ just_the_docs:
 
 # aux_links:
 #   Template Repository: https://github.com/just-the-docs/just-the-docs-template
+
+# Scripts that generate files of _data/, not to be published
+exclude:
+  - collect-cq-terms.py
+  - collect-ontology-metrics.py
+  - ontology_modules.py
+  - __pycache__

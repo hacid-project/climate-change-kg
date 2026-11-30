@@ -34,3 +34,28 @@ Currently, {{ num_validated }} of {{ cqs.size }} CQs are validated.
 {% endif -%}
 {% endfor %}
 {% endfor %}
+
+## Competency questions by ontology module
+{: #modules }
+
+The table below lists, for each module of the [ontology network](data-model), the CQs whose SPARQL queries use its terms, and which terms they use.
+A CQ often involves several modules: for instance, a query on simulations uses the CCSO terms for simulations and models and the data terms for their outputs, variables, and resolutions.
+The table is generated from the queries themselves (see [`collect-cq-terms.py`](https://github.com/hacid-project/climate-change-kg/blob/main/website/collect-cq-terms.py)).
+{% for module in site.data.cq_terms.modules %}
+
+### {{ module.title }}
+{: #module-{{ module.id }} }
+
+Namespace: `{{ module.namespace }}` (prefix `{{ module.prefix }}:`).
+
+| CQ | Terms used by its queries |
+|:---|:--------------------------|
+{% for cq_terms in site.data.cq_terms.competency_questions -%}
+{% for m in cq_terms.modules -%}
+{% if m.id == module.id -%}
+{% assign cq = site.data.cqs.competency_questions | where: "id", cq_terms.id | first -%}
+| [{{ cq.id }}](#{{ cq.id | downcase }}) {{ cq.title }} | {% for term in m.terms %}`{{ term }}`{% unless forloop.last %}, {% endunless %}{% endfor %} |
+{% endif -%}
+{% endfor -%}
+{% endfor %}
+{% endfor %}

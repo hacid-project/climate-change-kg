@@ -1,0 +1,437 @@
+{
+ "modules": [
+  {
+   "id": "top-level",
+   "title": "Top-level",
+   "namespace": "https://w3id.org/hacid/onto/top-level/",
+   "prefix": "top"
+  },
+  {
+   "id": "data",
+   "title": "Data: variables, dimensional spaces, and datasets",
+   "namespace": "https://w3id.org/hacid/onto/data/",
+   "prefix": "data"
+  },
+  {
+   "id": "ccso",
+   "title": "CCSO: Core Climate Services Ontology",
+   "namespace": "https://w3id.org/hacid/onto/ccso/",
+   "prefix": "ccso"
+  }
+ ],
+ "competency_questions": [
+  {
+   "id": "CQ1",
+   "modules": [
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:ClimateModel",
+      "ccso:isMaintainedBy",
+      "ccso:usesModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ2",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:hasComponent"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:ClimateModelIntercomparisonExperiment",
+      "ccso:SingleSimulation",
+      "ccso:refersToScenario",
+      "ccso:usesModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ3",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:hasComponent"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:SingleSimulation",
+      "ccso:isMaintainedBy",
+      "ccso:usesModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ4",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:isMemberOf"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:Variable",
+      "data:holdsSpecializationOfVariable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ5",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:isMemberOf"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:Variable",
+      "data:holdsSpecializationOfVariable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ6",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:definition",
+      "top:isClassifiedBy",
+      "top:isMemberOf"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:Variable",
+      "data:derivedFromVariable",
+      "data:hasValuesOn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ7",
+   "modules": [
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:HazardType",
+      "ccso:hasIndicator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ8",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:isMemberOf"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:hasIndicator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ9",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:isMemberOf"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:isEquivalentTo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ10",
+   "modules": [
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:EmissionScenario",
+      "ccso:SingleSimulation",
+      "ccso:refersToScenario"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ11",
+   "modules": [
+    {
+     "id": "data",
+     "terms": [
+      "data:adoptsQuantization",
+      "data:dependsOnVariable",
+      "data:hasOutput",
+      "data:hasResolutionValue",
+      "data:holdsSpecializationOfVariable"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:SingleSimulation",
+      "ccso:refersToScenario",
+      "ccso:usesModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ12",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:hasPart"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:adoptsQuantization",
+      "data:dependsOnVariable",
+      "data:hasOutput",
+      "data:hasResolutionValue",
+      "data:holdsSpecializationOfVariable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ13",
+   "modules": [
+    {
+     "id": "data",
+     "terms": [
+      "data:hasOutput",
+      "data:hasSelectedRegion",
+      "data:holdsSpecializationOfVariable",
+      "data:isSpecializationOn",
+      "data:isSpecializedAccordingTo"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:isDownscalingOf",
+      "ccso:isMaintainedBy",
+      "ccso:usesModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ14",
+   "modules": [
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:isDownscalingOf",
+      "ccso:usesModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ15",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:hasConstituent"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:adoptsQuantization",
+      "data:dependsOnVariable",
+      "data:hasOutput",
+      "data:hasResolutionValue"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:SingleSimulation",
+      "ccso:isDownscalingOf",
+      "ccso:usesModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ16",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:Operation",
+      "top:definesRole",
+      "top:hasExpectedType",
+      "top:specializes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ17",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:Method",
+      "top:altLabel",
+      "top:specializes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ18",
+   "modules": [
+    {
+     "id": "data",
+     "terms": [
+      "data:AbsoluteAnomaly",
+      "data:RelativeAnomaly",
+      "data:hasBaselineRegion",
+      "data:hasEndDateTime",
+      "data:hasStartDateTime",
+      "data:holdsSpecializationOfVariable",
+      "data:isAnomalyOf",
+      "data:isProbabilisticRepresentationOf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ19",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:hasUnitOfMeasure"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:hasOppositeValueOf",
+      "data:isLinearTransformationOf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ20",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:hasComponent"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:ProbabilityDensityFunction",
+      "data:QuantileFunction",
+      "data:Sample",
+      "data:hasRescaledVersion",
+      "data:isProbabilisticRepresentationOf",
+      "data:isSpecializationOfVariable"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:ProbabilisticProjection",
+      "ccso:refersToScenario"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ21",
+   "modules": [
+    {
+     "id": "top-level",
+     "terms": [
+      "top:hasComponent"
+     ]
+    },
+    {
+     "id": "data",
+     "terms": [
+      "data:hasInput"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:refersToGlobalWarmingLevel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CQ22",
+   "modules": [
+    {
+     "id": "data",
+     "terms": [
+      "data:hasInput",
+      "data:hasOutput",
+      "data:hasRescaledVersion",
+      "data:isEquivalentTo",
+      "data:isLinearTransformationOf"
+     ]
+    },
+    {
+     "id": "ccso",
+     "terms": [
+      "ccso:Aggregation",
+      "ccso:Rescaling",
+      "ccso:StatisticalProjectionTransformation"
+     ]
+    }
+   ]
+  }
+ ]
+}

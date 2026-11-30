@@ -1,0 +1,97 @@
+{
+ "generated": "2026-11-30",
+ "ontologies_repository": "https://github.com/hacid-project/knowledge-graph.git",
+ "ontologies_version": "48d5aaf958a2148f5fe90e45626c2894b3de2a13",
+ "robot_version": "ROBOT version 1.9.7",
+ "modules": [
+  {
+   "id": "top-level",
+   "title": "Top-level",
+   "namespace": "https://w3id.org/hacid/onto/top-level/",
+   "prefix": "top",
+   "version": "1.0",
+   "version_iri": "https://w3id.org/hacid/onto/top-level/1.0/",
+   "imports": [],
+   "own_entities": {
+    "classes": 48,
+    "object_properties": 111,
+    "datatype_properties": 15,
+    "annotation_properties": 0,
+    "individuals": 0
+   },
+   "own_terms": 174,
+   "axioms": 1604,
+   "logical_axioms": 539,
+   "closure": {
+    "axioms": 1604,
+    "logical_axioms": 539,
+    "classes": 49,
+    "object_properties": 111,
+    "datatype_properties": 15,
+    "owl2_dl": true
+   },
+   "aligned_terms": 88
+  },
+  {
+   "id": "data",
+   "title": "Data: variables, dimensional spaces, and datasets",
+   "namespace": "https://w3id.org/hacid/onto/data/",
+   "prefix": "data",
+   "version": "1.0",
+   "version_iri": "https://w3id.org/hacid/onto/data/1.0/",
+   "imports": [
+    "https://w3id.org/hacid/onto/top-level"
+   ],
+   "own_entities": {
+    "classes": 50,
+    "object_properties": 81,
+    "datatype_properties": 9,
+    "annotation_properties": 0,
+    "individuals": 0
+   },
+   "own_terms": 140,
+   "axioms": 953,
+   "logical_axioms": 381,
+   "closure": {
+    "axioms": 2550,
+    "logical_axioms": 920,
+    "classes": 100,
+    "object_properties": 192,
+    "datatype_properties": 24,
+    "owl2_dl": true
+   },
+   "aligned_terms": 0
+  },
+  {
+   "id": "ccso",
+   "title": "CCSO: Core Climate Services Ontology",
+   "namespace": "https://w3id.org/hacid/onto/ccso/",
+   "prefix": "ccso",
+   "version": "2.1",
+   "version_iri": "https://w3id.org/hacid/onto/ccso/2.1/",
+   "imports": [
+    "https://w3id.org/hacid/onto/data",
+    "https://w3id.org/hacid/onto/top-level"
+   ],
+   "own_entities": {
+    "classes": 46,
+    "object_properties": 32,
+    "datatype_properties": 1,
+    "annotation_properties": 0,
+    "individuals": 0
+   },
+   "own_terms": 79,
+   "axioms": 501,
+   "logical_axioms": 178,
+   "closure": {
+    "axioms": 3046,
+    "logical_axioms": 1098,
+    "classes": 146,
+    "object_properties": 224,
+    "datatype_properties": 25,
+    "owl2_dl": true
+   },
+   "aligned_terms": 0
+  }
+ ]
+}
