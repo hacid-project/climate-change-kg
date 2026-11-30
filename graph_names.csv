@@ -7,7 +7,6 @@ data-sources/collections.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/common-spacetime.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/mips.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/scenarios.ttl,https://w3id.org/climate-change-kg/data,n
-data-sources/people.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/gwls/rdf/gwls.jsonld,https://w3id.org/climate-change-kg/data,n
 data-sources/cmor-tables/rdf/current/*/*.jsonld,https://w3id.org/climate-change-kg/data/cmor-tables,n
 data-sources/cmor-tables/rdf/previous/*/*.jsonld,https://w3id.org/climate-change-kg/data/cmor-tables,n

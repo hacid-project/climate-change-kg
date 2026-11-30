@@ -32,7 +32,6 @@ language (`shape:Resource-acronym`), a comment and a definition are in English (
 | UKCP18 processings of other sources | `processing of <ids> for <id>` | `en` | `ukcp18/mapping/simulations.jq` |
 | Models | their name (e.g. `HadGEM2-ES`) | none | `cmip5-datasets.jq`, `cordex-datasets.jq`, `cordex-cmip5-cvs/mapping/models.jq`, `ukcp18/mapping/models.jq` |
 | Organizations | their name | `en` | `cmip5-cvs/mapping/institutions.jq`, `cordex-cmip5-cvs/mapping/models.jq` |
-| People | their name | none | `data-sources/people.ttl` |
 | CF variables | the standard name | none | `cf-standard-names/mapping/standard-names.jq` |
 | MIP variables, local variables of CMIP5, CORDEX and UKCP18 | `<long name> (<name>[, <qualifier>])` | `en` | `cmor-tables/mapping/variables-jsonld.jq`, `ukcp18/mapping/ukcp18-variables.jq` |
 | Climdex and MOHC indices, parameters of the indices | their name | `en` | `climdex/mapping/climdex.jq`, `mohc-cvs/mapping/indices.jq` |
@@ -119,7 +118,6 @@ Open cases:
   | `skos:definition` | the definitions of the Climdex and MOHC indices (text) | `en` | `shape:Resource-definition` |
   | `skos:altLabel` | the aliases of the CF standard names (standard names) | none | `shape:Resource-altLabel` |
   | `skos:altLabel` | the alternative names of the methods and the other long names of the MIP variables (text) | `en` | `shape:Resource-altLabel` |
-  | `foaf:name` | the names of the people | none | |
   | `cliso:componentIdentifier`, `cliso:productId` | ids of experiments, ensemble members, products | none | |
   | `dcterms:title` | the titles of the shared socioeconomic pathways (text) | `en` | |
 
@@ -170,7 +168,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | UKCP18 processings of other sources | `ukcp18/<collection>/processing/<id>` | `ukcp18/land-gcm/processing/rcp26.18` |
 | **Models, agents, scenarios** | | |
 | Models | `models/<name>` | `models/HadGEM2-ES` |
-| Organizations, people | `organizations/<id>`, `person/<name>` | `organizations/MOHC` |
+| Organizations, people (the creators of the KG, only in its metadata) | `organizations/<id>`, `person/<given>-<family>` | `organizations/MOHC`, `person/miguel-ceriani` |
 | Scenarios | `scenarios/<family>/<id>` | `scenarios/RCP/RCP8.5` |
 | Global warming levels | `GWLs/GWL<level>` | `GWLs/GWL1.5` |
 | **Space and time** | | |

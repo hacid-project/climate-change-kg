@@ -31,9 +31,13 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   `top:hasComponent` becomes `dul:hasComponent`, `top:Organization` becomes `dul:Organization`), and the others:
   `top:altLabel`, `top:definition`, `top:ConceptScheme` and `top:inScheme` become the SKOS terms
   (`skos:altLabel`, ...); `top:acronym` and `top:componentIdentifier` become `cliso:acronym` and
-  `cliso:componentIdentifier`; `top:name` becomes `foaf:name`; `top:hasUnitOfMeasure` and `top:Interval` (with its
+  `cliso:componentIdentifier`; `top:hasUnitOfMeasure` and `top:Interval` (with its
   boundaries) become `vds:` terms; `top:Operation`, `top:InformationRole` and `top:hasExpectedType` become
   `dnswf:` terms. The full table is `legacy/renamed-terms.tsv` in each ontology repository.
+- **`data-sources/people.ttl` is dropped**, with its 6 triples in the graph of the common entities: it typed two of
+  the creators of the KG (`top:Person`) and gave their names (`rdfs:label`, `top:name`). The creators are described
+  only in the metadata of the KG (graph `https://w3id.org/climate-change-kg/data/kg`), as before: all nine as
+  `foaf:Person` with `foaf:name` and their ORCID; the two no longer have an `rdfs:label` there, as the other seven.
 - **The old IRIs keep resolving**: `https://w3id.org/hacid/onto/data` and `.../ccso` serve bridges that declare each
   old term deprecated and equivalent to its new term, and the HACID top-level stays published with its alignment to
   DUL. The bridges are not loaded in the KG.
@@ -57,7 +61,7 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
   (`requires`).
 - To check after the first build: the hand-written number of triples of the ontology graphs in `website/sources.md`
-  (3,797 from the files; it was 3,197).
+  (3,796 from the files; it was 3,197).
 
 ## 1.2.1 - 2026-11-27
 
