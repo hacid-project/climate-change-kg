@@ -25,7 +25,7 @@ def cv_to_owl:
         (strings, (objects | @uri "schemes:\(.id)")) as $scheme_uri |
         {
             "@type": "owl:Restriction",
-            onProperty: "top:inScheme",
+            onProperty: "skos:inScheme",
             hasValue: $scheme_uri
         }
     elif .collection then
@@ -33,7 +33,7 @@ def cv_to_owl:
         (strings, (objects | @uri "collections:\(.id)")) as $collection_uri |
         {
             "@type": "owl:Restriction",
-            onProperty: "top:isMemberOf",
+            onProperty: "dul:isMemberOf",
             hasValue:  $collection_uri
         }
     elif .union then
@@ -53,28 +53,28 @@ def type_to_owl:
         }
     elif .type == "geodetic-region" then
         {
-            "@id": "data:GeodeticRegion",
+            "@id": "vds:GeodeticRegion",
             "@type": "owl:Class"
         }
     elif .type == "annually-recurring-interval" then
         {
-            "@id": "data:AnnuallyRecurringInterval",
+            "@id": "vds:AnnuallyRecurringInterval",
             "@type": "owl:Class"
         }
     elif .type == "set" then
         if .items.type == "uri" then
             {
                 "@type": "owl:Restriction",
-                onProperty: "top:hasMember",
+                onProperty: "dul:hasMember",
                 allValuesFrom: (.items | type_to_owl)
             }
         else
             {
                 "@type": "owl:Restriction",
-                onProperty: "top:hasMember",
+                onProperty: "dul:hasMember",
                 allValuesFrom: {
                     "@type": "owl:Restriction",
-                    onProperty: "top:hasRegionDataValue",
+                    onProperty: "dul:hasRegionDataValue",
                     allValuesFrom: (.items | type_to_owl)
                 }
             }
@@ -84,15 +84,15 @@ def type_to_owl:
             {
                 "@type": "owl:Class",
                 intersectionOf:  [
-                    "top:Interval",
+                    "vds:Interval",
                     {
                         "@type": "owl:Restriction",
-                        onProperty: "top:hasUpperBoundary",
+                        onProperty: "vds:hasUpperBoundary",
                         allValuesFrom: (.items | type_to_owl)
                     },
                     {
                         "@type": "owl:Restriction",
-                        onProperty: "top:hasLowerBoundary",
+                        onProperty: "vds:hasLowerBoundary",
                         allValuesFrom: (.items | type_to_owl)
                     }
                 ]
@@ -137,13 +137,13 @@ def type_to_owl:
 walk((
     select(.Name?) |
     (.Name | to_camel_case) as $op_id |
-    ."@type" = "top:Operation" |
+    ."@type" = "dnswf:Operation" |
     .Label = .Name |
     ."@id" = @uri "ops:\($op_id)" |
     del(.Name) |
     if .AssociatedData then
         .InformationRoles = [{
-            "@type": "top:InformationRole",
+            "@type": "dnswf:InformationRole",
             "@id": @uri "ops:\($op_id)/associated-data",
             ExpectedType: .AssociatedData | type_to_owl
         }] |
@@ -157,9 +157,10 @@ walk((
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         owl: "http://www.w3.org/2002/07/owl#",
         xsd: "http://www.w3.org/2001/XMLSchema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
+        dnswf: "https://w3id.org/dnswf/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
         index: "https://w3id.org/climate-change-kg/data/metoffice/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",
@@ -174,9 +175,9 @@ walk((
         Id: "@id",
         Label: {"@id": "rdfs:label", "@language": "en"},
         Description: {"@id": "rdfs:comment", "@language": "en"},
-        Specializations: "top:isSpecializedBy",
-        ExpectedType: "top:hasExpectedType",
-        InformationRoles: "top:definesRole",
+        Specializations: "dul:isSpecializedBy",
+        ExpectedType: "dnswf:hasExpectedType",
+        InformationRoles: "dul:definesRole",
         unionOf: {
             "@id": "owl:unionOf",
             "@type": "@id",
@@ -201,7 +202,7 @@ walk((
         }
     },
     "@id": "ops:CaseOperation",
-    "@type": "top:Operation",
+    "@type": "dnswf:Operation",
     Label: "Case operation",
     Description: "Any operation on a case of a climate service.",
     Specializations: [
@@ -209,7 +210,7 @@ walk((
         (.[] | select(."@id" == "ops:CreateCase") | .Description //= "The operation that creates a case."),
         {
             "@id": "ops:HandleCase",
-            "@type": "top:Operation",
+            "@type": "dnswf:Operation",
             Label: "Handle case",
             Description: "Any operation that handles an existing case.",
             Specializations: [

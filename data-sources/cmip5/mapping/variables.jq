@@ -32,18 +32,18 @@ cf_standard_names($cf_names[0]; $cf_fixes[0]) as $cf |
     {
         "@context": {
             rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-            top: "https://w3id.org/hacid/onto/top-level/"
+            dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
         },
         "@graph": [
             {
                 "@id": cmip5_model_variables_collection($model),
-                "@type": "top:Collection",
+                "@type": "dul:Collection",
                 "rdfs:label": {"@value": "\($model) variables", "@language": "en"},
                 "rdfs:comment": {
                     "@value": "Collection of the variables of the CMIP5 datasets of the model \($model) that are not in the CMIP5 CMOR tables.",
                     "@language": "en"
                 },
-                "top:associatedWith": {"@id": (ns + "models/" + ($model | quote))}
+                "dul:associatedWith": {"@id": (ns + "models/" + ($model | quote))}
             }
         ]
     }

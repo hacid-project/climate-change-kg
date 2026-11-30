@@ -12,19 +12,19 @@ include "cmip5-datasets";
 {
     "@context": {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        cliso: "https://w3id.org/cliso/",
         label: {"@id": "rdfs:label", "@language": "en"},
         name: "rdfs:label",
-        acronym: "top:acronym",
-        isMaintainedBy: {"@id": "ccso:isMaintainedBy", "@type": "@id"}
+        acronym: "cliso:acronym",
+        isMaintainedBy: {"@id": "cliso:isMaintainedBy", "@type": "@id"}
     },
     "@graph": [
         .[] |
         (.id | cmip5_institute_iri) as $institute |
         {
             "@id": $institute,
-            "@type": "top:Organization",
+            "@type": "dul:Organization",
             acronym: .id,
             label: .description
         },
@@ -32,7 +32,7 @@ include "cmip5-datasets";
             .models[]? | cmip5_model_name |
             {
                 "@id": cmip5_model_iri,
-                "@type": "ccso:GlobalClimateModel",
+                "@type": "cliso:GlobalClimateModel",
                 name: .,
                 isMaintainedBy: $institute
             }

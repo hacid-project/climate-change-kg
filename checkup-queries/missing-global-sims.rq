@@ -1,13 +1,12 @@
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/>
+PREFIX cliso: <https://w3id.org/cliso/>
 SELECT DISTINCT
   #?global_simulation
   ?model_name
 WHERE {
-  ?simulation a ccso:Simulation;
-  ccso:isDownscalingOf ?global_simulation.
-  FILTER NOT EXISTS {?global_simulation a ccso:Simulation}
+  ?simulation a cliso:Simulation;
+  cliso:isDownscalingOf ?global_simulation.
+  FILTER NOT EXISTS {?global_simulation a cliso:Simulation}
   BIND(STRBEFORE(STRAFTER(STR(?global_simulation),"/simulations/cmip5."),".") AS ?model_name)
 } 

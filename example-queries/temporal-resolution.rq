@@ -1,17 +1,17 @@
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
 PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 
 # Get temporal resolutions for simulations
 
 SELECT DISTINCT ?simulation ?temporalDiscretization ?temporalResolution ?temporalPeriod
 WHERE {
-    ?simulation a ccso:ClimateSimulation;
-        data:hasOutput/data:dependsOnVariable ?temporalVariable.
+    ?simulation a cliso:ClimateSimulation;
+        vds:hasOutput/vds:dependsOnVariable ?temporalVariable.
     ?temporalVariable
-        data:holdsSpecializationOfVariable* dimension:time;
-        data:adoptsQuantization ?temporalDiscretization.
-    OPTIONAL {?temporalDiscretization data:hasResolutionValue ?temporalResolution}
-    OPTIONAL {?temporalDiscretization data:hasPeriodValue ?temporalPeriod}
+        vds:holdsSpecializationOfVariable* dimension:time;
+        vds:adoptsQuantization ?temporalDiscretization.
+    OPTIONAL {?temporalDiscretization vds:hasResolutionValue ?temporalResolution}
+    OPTIONAL {?temporalDiscretization vds:hasPeriodValue ?temporalPeriod}
 }
 LIMIT 100

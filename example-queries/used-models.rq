@@ -1,5 +1,4 @@
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
+PREFIX cliso: <https://w3id.org/cliso/>
 PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 
 # Get models used for simulations
@@ -8,7 +7,7 @@ SELECT
     #(COUNT(DISTINCT ?model) AS ?count)
     DISTINCT ?model
 WHERE {
-    ?simulation a ccso:ClimateSimulation;
-        ccso:usesModel ?model
+    ?simulation a cliso:ClimateSimulation;
+        cliso:usesModel ?model
 }
 LIMIT 100

@@ -16,8 +16,8 @@ detail in `mapping/mip-mapping.md`:
   with its name keeps a separate identity as a **previous variable**,
   `.../variables/mip/<era>/<version>/<out_name>` (`keep`, `sign_change`,
   `unit_change` in `mapping/mip-mapping.json`), linked to the variables that
-  follow it by `data:hasOppositeValueOf` (sign change) or
-  `data:isLinearTransformationOf` (unit change; the factor and offset are not
+  follow it by `vds:hasOppositeValueOf` (sign change) or
+  `vds:isLinearTransformationOf` (unit change; the factor and offset are not
   represented);
 - the renames of the eras identify variables with different names
   (`rename`);
@@ -39,7 +39,7 @@ The evolution of the definitions across all the editions is analysed in
 
 ## Variables (`mapping/variables-jsonld.jq`)
 
-- The variables are `data:DeterministicVariable`s.
+- The variables are `vds:DeterministicVariable`s.
 - A variable in several realms (e.g. `atmos atmosChem`) is a member of each of
   them, instead of a single realm named after the whole string (as in the
   former RML mapping).
@@ -50,7 +50,7 @@ The evolution of the definitions across all the editions is analysed in
   used for the variables defined locally from tables in the same format (the
   CORDEX standard output, see `data-sources/cordex-cmip5/DECISIONS.md`).
 - **Standard names not in the CF table.** A variable is a specialization of
-  the CF variable of its standard name (`data:isSpecializationOfVariable`)
+  the CF variable of its standard name (`vds:isSpecializationOfVariable`)
   only if the name is in the CF standard name table of the KG (its entries and
   aliases, `data-sources/cf-standard-names/data/standard-names.json`), so that
   no link points to a CF variable that is not in the KG. The standard names of
@@ -79,7 +79,7 @@ The evolution of the definitions across all the editions is analysed in
 - **One label for a variable.** A variable with entries in several tables may
   have a different long name in each (e.g. `prra`: "Rainfall Flux", "Rainfall
   Flux over Land", ...). The shortest is its label, the others are alternative
-  labels (`top:altLabel`): before, the variable had all of them as labels
+  labels (`skos:altLabel`): before, the variable had all of them as labels
   (found by the validation, `shape:Variable-uniqueLabel`).
 - **Realms.** The collections of the modeling realms (`realms/<realm>`) have a
   label and a comment, and the realm written in two ways in the tables

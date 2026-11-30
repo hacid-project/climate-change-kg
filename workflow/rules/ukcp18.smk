@@ -76,8 +76,8 @@ rule ukcp18_mip_variable_units:
         "logs/ukcp18/mip_variable_units.log",
     shell:
         "jq -n '[inputs | .[\"@graph\"][]] |"
-        " (map(select(.[\"@type\"] | index(\"top:UnitOfMeasure\")?) | {{key: .[\"@id\"], value: .[\"rdfs:label\"]}}) | from_entries) as $units |"
-        " map(select((.[\"@type\"] | IN(\"data:Variable\", \"data:DeterministicVariable\")) and .hasUnitOfMeasure) | {{key: .[\"@id\"], value: $units[.hasUnitOfMeasure]}}) |"
+        " (map(select(.[\"@type\"] | index(\"dul:UnitOfMeasure\")?) | {{key: .[\"@id\"], value: .[\"rdfs:label\"]}}) | from_entries) as $units |"
+        " map(select((.[\"@type\"] | IN(\"vds:Variable\", \"vds:DeterministicVariable\")) and .hasUnitOfMeasure) | {{key: .[\"@id\"], value: $units[.hasUnitOfMeasure]}}) |"
         " from_entries' {input:q} > {output:q} 2> {log:q}"
 
 

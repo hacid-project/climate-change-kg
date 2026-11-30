@@ -108,17 +108,19 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
     {
         "@context": {
             rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-            top: "https://w3id.org/hacid/onto/top-level/",
-            data: "https://w3id.org/hacid/onto/data/",
+            dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+            vds: "https://w3id.org/vds/",
+            cliso: "https://w3id.org/cliso/",
+            skos: "http://www.w3.org/2004/02/skos/core#",
             label: {"@id": "rdfs:label", "@language": "en"},
             comment: {"@id": "rdfs:comment", "@language": "en"},
-            acronym: "top:acronym",
-            altLabel: {"@id": "top:altLabel", "@language": "en"},
-            isMemberOf: {"@id": "top:isMemberOf", "@type": "@id"},
-            isSpecializationOfVariable: {"@id": "data:isSpecializationOfVariable", "@type": "@id"},
-            dependsOnVariable: {"@id": "data:dependsOnVariable", "@type": "@id"},
-            hasUnitOfMeasure: {"@id": "top:hasUnitOfMeasure", "@type": "@id"},
-            hasValuesOn: {"@id": "data:hasValuesOn", "@type": "@id"}
+            acronym: "cliso:acronym",
+            altLabel: {"@id": "skos:altLabel", "@language": "en"},
+            isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
+            isSpecializationOfVariable: {"@id": "vds:isSpecializationOfVariable", "@type": "@id"},
+            dependsOnVariable: {"@id": "vds:dependsOnVariable", "@type": "@id"},
+            hasUnitOfMeasure: {"@id": "vds:hasUnitOfMeasure", "@type": "@id"},
+            hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"}
         },
         "@graph": [
             # Variables
@@ -129,7 +131,7 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                     ((.units | present | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") // null) as $unit |
                     {
                         "@id": iri_of,
-                        "@type": "data:DeterministicVariable",
+                        "@type": "vds:DeterministicVariable",
                         isMemberOf: [
                             $collection,
                             (_realms | @uri "https://w3id.org/climate-change-kg/data/realms/\(.)")
@@ -159,7 +161,7 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                 (_realm_names[.] // .) as $name |
                 {
                     "@id": @uri "https://w3id.org/climate-change-kg/data/realms/\(.)",
-                    "@type": "top:Collection",
+                    "@type": "dul:Collection",
                     label: "\($name) variables",
                     comment: "Collection of the variables of the modeling realm \(.) in the CMOR tables."
                 }
@@ -169,7 +171,7 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                 [$entries.[] | .units | present] | unique | .[] |
                 {
                     "@id": @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)",
-                    "@type": ["top:UnitOfMeasure", "data:DimensionalSpace"],
+                    "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
                     "rdfs:label": .
                 }
             )

@@ -38,17 +38,17 @@ def gwl_uri:
     else null
     end;
 
-# Types of a projection of a kind (ccso:SingleProjection,
-# ccso:EnsembleProjection, ccso:ProbabilisticProjection) of a scenario or
+# Types of a projection of a kind (cliso:SingleProjection,
+# cliso:EnsembleProjection, cliso:ProbabilisticProjection) of a scenario or
 # experiment (input: its id, e.g. rcp85, historical, gwl2): it is based on a
-# scenario (ccso:ScenarioBasedProjection) only if that is an emission scenario
+# scenario (cliso:ScenarioBasedProjection) only if that is an emission scenario
 # (scenario_uri), so not a historical one, and on a global warming level
-# (ccso:GlobalWarmingLevelBasedProjection) if that is one (gwl_uri)
+# (cliso:GlobalWarmingLevelBasedProjection) if that is one (gwl_uri)
 def projection_types($kind):
     [
         $kind,
-        (if scenario_uri != null then "ccso:ScenarioBasedProjection" else empty end),
-        (if gwl_uri != null then "ccso:GlobalWarmingLevelBasedProjection" else empty end)
+        (if scenario_uri != null then "cliso:ScenarioBasedProjection" else empty end),
+        (if gwl_uri != null then "cliso:GlobalWarmingLevelBasedProjection" else empty end)
     ];
 
 def normalize_model_id:
@@ -144,13 +144,13 @@ def nodes: del(._simulations, ._outputs, ._output, ._ensemble, ._members, ._extr
 def _global_ensemble($output):
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.global.\(.scenario)",
-        "@type": ["ccso:EnsembleSimulation", "ccso:GlobalClimateSimulation"],
+        "@type": ["cliso:EnsembleSimulation", "cliso:GlobalClimateSimulation"],
         id_label: "ukcp18.global.\(.scenario)",
         scenario: (.scenario | scenario_uri),
         has_output: {
             "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.global.\(.scenario)/output",
             id_label: "ukcp18.global.\(.scenario)",
-            "@type": (.scenario | projection_types("ccso:EnsembleProjection")),
+            "@type": (.scenario | projection_types("cliso:EnsembleProjection")),
             scenario: (.scenario | scenario_uri),
             dependent_variable: VARIABLES::variable_iri,
             sub_dataset: $output
@@ -161,7 +161,7 @@ def _global_ensemble($output):
 # simulation of UKCP18, or for a CMIP5 member the processing by UKCP18 of the
 # outputs of its CMIP5 runs (the historical run and the run of the scenario, if
 # in CMIP5, see _runs_not_in_cmip5; product output1), a rescaling (from the
-# grids of the models to the UKCP18 grid, ccso:Rescaling) whose output (a
+# grids of the models to the UKCP18 grid, cliso:Rescaling) whose output (a
 # UKCP18 dataset, rescaled version of those outputs) is the output of the
 # member; the CMIP5
 # runs, with the model (its CMIP5 model id and name, cmip5_model_id and
@@ -171,13 +171,13 @@ def dataset_to_gcm_simulation:
     if $model == "HadGEM3-GC3.05" then 
         {
             "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.global.\(.scenario).\(.model_variant_id)",
-            "@type": ["ccso:GlobalClimateSimulation", "ccso:SingleSimulation"],
+            "@type": ["cliso:GlobalClimateSimulation", "cliso:SingleSimulation"],
             id_label: "ukcp18.global.\(.scenario).\(.model_variant_id)",
             model: @uri "https://w3id.org/climate-change-kg/data/models/\($model)",
             scenario: (.scenario | scenario_uri),
             has_output: {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.global.\(.scenario).\(.model_variant_id)/output",
-                "@type": (.scenario | projection_types("ccso:SingleProjection")),
+                "@type": (.scenario | projection_types("cliso:SingleProjection")),
                 id_label: "ukcp18.global.\(.scenario).\(.model_variant_id)",
                 scenario: (.scenario | scenario_uri),
                 dependent_variable: VARIABLES::variable_iri
@@ -198,12 +198,12 @@ def dataset_to_gcm_simulation:
         _global_ensemble($output) as $ensemble |
         {
             "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/land-gcm/processing/\(.scenario).\(.model_variant_id)",
-            "@type": ["ccso:Rescaling", "ccso:StatisticalProjectionTransformation"],
+            "@type": ["cliso:Rescaling", "cliso:StatisticalProjectionTransformation"],
             label: "processing of \([$iris[].simulation_id] | join(", ")) for \($id)",
             input: [$iris[].output],
             has_output: {
                 "@id": $output,
-                "@type": (.scenario | projection_types("ccso:SingleProjection")),
+                "@type": (.scenario | projection_types("cliso:SingleProjection")),
                 id_label: $id,
                 scenario: (.scenario | scenario_uri),
                 dependent_variable: VARIABLES::variable_iri,
@@ -221,7 +221,7 @@ def dataset_to_rcm_simulation:
     dataset_to_gcm_simulation as $gcm_simulation |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.regional.\(.scenario).\(.model_variant_id)/output",
-        "@type": (.scenario | projection_types("ccso:SingleProjection")),
+        "@type": (.scenario | projection_types("cliso:SingleProjection")),
         id_label: "ukcp18.regional.\(.scenario).\(.model_variant_id)",
         scenario: (.scenario | scenario_uri),
         derived_from: [$gcm_simulation | simulation_outputs],
@@ -229,19 +229,19 @@ def dataset_to_rcm_simulation:
     } as $output |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.regional.\(.scenario).\(.model_variant_id)",
-        "@type": ["ccso:DynamicalDownscaling", "ccso:SingleSimulation"],
+        "@type": ["cliso:DynamicalDownscaling", "cliso:SingleSimulation"],
         id_label: "ukcp18.regional.\(.scenario).\(.model_variant_id)",
         model: ("HadREM3-GA705" | normalize_model_id | CORDEX::cordex_model_iri),
         scenario: (.scenario | scenario_uri),
         ensemble: {
             "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.regional.\(.scenario)",
-            "@type": ["ccso:EnsembleSimulation","ccso:DynamicalDownscaling"],
+            "@type": ["cliso:EnsembleSimulation","cliso:DynamicalDownscaling"],
             id_label: "ukcp18.regional.\(.scenario)",
             scenario: (.scenario | scenario_uri),
             downscaling_of: ($gcm_simulation | simulation_ensemble | JSONLD::id),
             has_output: {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/land-rcm/datasets/\(.scenario)/output",
-                "@type": (.scenario | projection_types("ccso:EnsembleProjection")),
+                "@type": (.scenario | projection_types("cliso:EnsembleProjection")),
                 id_label: "ukcp18.regional.\(.scenario)",
                 scenario: (.scenario | scenario_uri),
                 dependent_variable: VARIABLES::variable_iri,
@@ -257,7 +257,7 @@ def dataset_to_cpm_simulation:
     dataset_to_rcm_simulation as $rcm_simulation |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.local.\(.scenario).\(.model_variant_id)/output",
-        "@type": (.scenario | projection_types("ccso:SingleProjection")),
+        "@type": (.scenario | projection_types("cliso:SingleProjection")),
         id_label: "ukcp18.local.\(.scenario).\(.model_variant_id)",
         scenario: (.scenario | scenario_uri),
         derived_from: ($rcm_simulation.has_output | JSONLD::id),
@@ -265,19 +265,19 @@ def dataset_to_cpm_simulation:
     } as $output |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.local.\(.scenario).\(.model_variant_id)",
-        "@type": ["ccso:DynamicalDownscaling", "ccso:SingleSimulation"],
+        "@type": ["cliso:DynamicalDownscaling", "cliso:SingleSimulation"],
         id_label: "ukcp18.local.\(.scenario).\(.model_variant_id)",
         model: "https://w3id.org/climate-change-kg/data/models/HadREM3-RA11M",
         scenario: (.scenario | scenario_uri),
         ensemble: {
             "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.local.\(.scenario)",
-            "@type": ["ccso:EnsembleSimulation","ccso:DynamicalDownscaling"],
+            "@type": ["cliso:EnsembleSimulation","cliso:DynamicalDownscaling"],
             id_label: "ukcp18.local.\(.scenario)",
             scenario: (.scenario | scenario_uri),
             downscaling_of: ($rcm_simulation.ensemble | JSONLD::id),
             has_output: {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/land-cpm/datasets/\(.scenario)/output",
-                "@type": (.scenario | projection_types("ccso:EnsembleProjection")),
+                "@type": (.scenario | projection_types("cliso:EnsembleProjection")),
                 id_label: "ukcp18.local.\(.scenario)",
                 scenario: (.scenario | scenario_uri),
                 dependent_variable: VARIABLES::variable_iri,
@@ -344,12 +344,12 @@ def dataset_to_cordex_simulation:
     (@uri "https://w3id.org/climate-change-kg/data/ukcp18/EuroCORDEX/datasets/\($product_id)") as $output |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.eurocordex.\(.scenario)",
-        "@type": ["ccso:EnsembleSimulation","ccso:DynamicalDownscaling"],
+        "@type": ["cliso:EnsembleSimulation","cliso:DynamicalDownscaling"],
         id_label: "ukcp18.eurocordex.\(.scenario)",
         scenario: (.scenario | scenario_uri),
         has_output: {
             "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/EuroCORDEX/datasets/\(.scenario)/output",
-            "@type": (.scenario | projection_types("ccso:EnsembleProjection")),
+            "@type": (.scenario | projection_types("cliso:EnsembleProjection")),
             id_label: "ukcp18.eurocordex.\(.scenario)",
             scenario: (.scenario | scenario_uri),
             dependent_variable: VARIABLES::variable_iri,
@@ -359,7 +359,7 @@ def dataset_to_cordex_simulation:
     ($runs | map(. + {institute: $institute, time_frequency: $frequency, variable: $variable})) as $datasets |
     {
         "@id": $output,
-        "@type": (.scenario | projection_types("ccso:SingleProjection")),
+        "@type": (.scenario | projection_types("cliso:SingleProjection")),
         id_label: "ukcp18.\($product_id)",
         scenario: (.scenario | scenario_uri),
         dependent_variable: VARIABLES::variable_iri
@@ -376,8 +376,8 @@ def dataset_to_cordex_simulation:
         {
             "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/EuroCORDEX/processing/\($product_id)",
             "@type": [
-                (if $aggregated then "ccso:Aggregation" else empty end),
-                "ccso:StatisticalProjectionTransformation"
+                (if $aggregated then "cliso:Aggregation" else empty end),
+                "cliso:StatisticalProjectionTransformation"
             ],
             label: "processing of \([$iris[].simulation_id] | join(", ")) for ukcp18.\($product_id)",
             input: [$iris[].output],
@@ -401,7 +401,7 @@ def dataset_to_cordex_simulation:
                 $datasets[] |
                 {
                     "@id": ($output + "/" + (.experiment | @uri)),
-                    "@type": (.experiment | projection_types("ccso:SingleProjection")),
+                    "@type": (.experiment | projection_types("cliso:SingleProjection")),
                     id_label: "ukcp18.\($product_id) (\(.experiment))",
                     scenario: (.experiment | scenario_uri),
                     ($relation): (CORDEX::cordex_dataset_id | CORDEX::cordex_dataset_iri)
@@ -415,7 +415,7 @@ def dataset_to_gcm_derived_projection:
     (.scenario = "rcp85" | dataset_to_gcm_simulation) as $gcm_simulation |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.derived.\(.scenario).\(.model_variant_id)/output",
-        "@type": (.scenario | projection_types("ccso:SingleProjection")),
+        "@type": (.scenario | projection_types("cliso:SingleProjection")),
         id_label: "ukcp18.derived.\(.scenario).\(.model_variant_id)",
         scenario: (.scenario | scenario_uri),
         gwl: (.scenario | gwl_uri),
@@ -425,8 +425,8 @@ def dataset_to_gcm_derived_projection:
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.derived.\(.scenario).\(.model_variant_id)",
         "@type": [
-            "ccso:StatisticalProjectionTransformation",
-            "ccso:SingleProjectionProduction"
+            "cliso:StatisticalProjectionTransformation",
+            "cliso:SingleProjectionProduction"
         ],
         id_label: "ukcp18.derived.\(.scenario).\(.model_variant_id)",
         scenario: (.scenario | scenario_uri),
@@ -434,8 +434,8 @@ def dataset_to_gcm_derived_projection:
         ensemble: {
             "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.derived.\(.scenario)",
             "@type": [
-                "ccso:StatisticalProjectionTransformation",
-                "ccso:EnsembleProjectionProduction"
+                "cliso:StatisticalProjectionTransformation",
+                "cliso:EnsembleProjectionProduction"
             ],
             id_label: "ukcp18.derived.\(.scenario)",
             scenario: (.scenario | scenario_uri),
@@ -443,7 +443,7 @@ def dataset_to_gcm_derived_projection:
             input: ($gcm_simulation | simulation_ensemble | .has_output | JSONLD::id),
             has_output: {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.derived.\(.scenario)/output",
-                "@type": (.scenario | projection_types("ccso:EnsembleProjection")),
+                "@type": (.scenario | projection_types("cliso:EnsembleProjection")),
                 id_label: "ukcp18.derived.\(.scenario)",
                 scenario: (.scenario | scenario_uri),
                 gwl: (.scenario | gwl_uri),
@@ -464,14 +464,14 @@ def dataset_to_gcm_derived_projection:
 def dataset_to_probabilistic_projection:
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.prob.\(.scenario)/output",
-        "@type": (.scenario | projection_types("ccso:ProbabilisticProjection")),
+        "@type": (.scenario | projection_types("cliso:ProbabilisticProjection")),
         id_label: "ukcp18.prob.\(.scenario)",
         scenario: (.scenario | scenario_uri),
         dependent_variable: VARIABLES::variable_iri
     } as $output |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.prob.\(.scenario)",
-        "@type": ["ccso:ProbabilisticProjectionProduction", "ccso:StatisticalProjectionTransformation"],
+        "@type": ["cliso:ProbabilisticProjectionProduction", "cliso:StatisticalProjectionTransformation"],
         id_label: "ukcp18.prob.\(.scenario)",
         scenario: (.scenario | scenario_uri),
         has_output: $output
@@ -480,13 +480,13 @@ def dataset_to_probabilistic_projection:
     else
         {
             "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.prob.\(.scenario).\(.gwl)",
-            "@type": ["ccso:ProbabilisticProjectionProduction", "ccso:StatisticalProjectionTransformation"],
+            "@type": ["cliso:ProbabilisticProjectionProduction", "cliso:StatisticalProjectionTransformation"],
             id_label: "ukcp18.prob.\(.scenario).\(.gwl)",
             gwl: (.gwl | gwl_uri),
             input: ($output | JSONLD::id),
             has_output: {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.prob.\(.scenario).\(.gwl)/output",
-                "@type": (.gwl | projection_types("ccso:ProbabilisticProjection")),
+                "@type": (.gwl | projection_types("cliso:ProbabilisticProjection")),
                 id_label: "ukcp18.prob.\(.scenario).\(.gwl)",
                 gwl: (.gwl | gwl_uri),
                 derived_from: ($output | JSONLD::id),
@@ -500,7 +500,7 @@ def dataset_to_gcm_indices:
     dataset_to_gcm_simulation as $gcm_simulation |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.indices.\(.scenario).\(.model_variant_id)/output",
-        "@type": (.scenario | projection_types("ccso:SingleProjection")),
+        "@type": (.scenario | projection_types("cliso:SingleProjection")),
         id_label: "ukcp18.indices.\(.scenario).\(.model_variant_id)",
         scenario: (.scenario | scenario_uri),
         derived_from: ($gcm_simulation.has_output | JSONLD::id),
@@ -508,18 +508,18 @@ def dataset_to_gcm_indices:
     } as $output |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.indices.\(.scenario).\(.model_variant_id)",
-        "@type": ["ccso:SingleProjectionProduction", "ccso:StatisticalProjectionTransformation"],
+        "@type": ["cliso:SingleProjectionProduction", "cliso:StatisticalProjectionTransformation"],
         id_label: "ukcp18.indices.\(.scenario).\(.model_variant_id)",
         scenario: (.scenario | scenario_uri),
         ensemble: {
             "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.indices.\(.scenario)",
-            "@type": ["ccso:EnsembleProjectionProduction", "ccso:StatisticalProjectionTransformation"],
+            "@type": ["cliso:EnsembleProjectionProduction", "cliso:StatisticalProjectionTransformation"],
             id_label: "ukcp18.indices.\(.scenario)",
             scenario: (.scenario | scenario_uri),
             input: ($gcm_simulation | simulation_ensemble | .has_output | JSONLD::id),
             has_output: {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/derivations/ukcp18.indices.\(.scenario)/output",
-                "@type": (.scenario | projection_types("ccso:EnsembleProjection")),
+                "@type": (.scenario | projection_types("cliso:EnsembleProjection")),
                 id_label: "ukcp18.indices.\(.scenario)",
                 scenario: (.scenario | scenario_uri),
                 dependent_variable: VARIABLES::variable_iri,

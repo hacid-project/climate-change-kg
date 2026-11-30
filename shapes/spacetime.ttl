@@ -7,15 +7,15 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 @prefix geo:   <http://www.opengis.net/ont/geosparql#> .
-@prefix top:   <https://w3id.org/hacid/onto/top-level/> .
-@prefix data:  <https://w3id.org/hacid/onto/data/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix vds: <https://w3id.org/vds/> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
 shape:TemporalRegion a sh:NodeShape ;
     rdfs:label "Temporal region"@en ;
     rdfs:comment "A time interval has a label, exactly one start and one end (xsd:dateTime), and starts before it ends."@en ;
-    sh:targetClass data:TemporalRegion ;
+    sh:targetClass vds:TemporalRegion ;
     sh:property shape:TemporalRegion-label , shape:TemporalRegion-start , shape:TemporalRegion-end .
 
 shape:TemporalRegion-label a sh:PropertyShape ;
@@ -25,15 +25,15 @@ shape:TemporalRegion-label a sh:PropertyShape ;
     sh:message "A temporal region has a label, one per language."@en .
 
 shape:TemporalRegion-start a sh:PropertyShape ;
-    sh:path data:hasStartDateTime ;
+    sh:path vds:hasStartDateTime ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:dateTime ;
-    sh:lessThan data:hasEndDateTime ;
+    sh:lessThan vds:hasEndDateTime ;
     sh:message "A temporal region has exactly one start, an xsd:dateTime before its end."@en .
 
 shape:TemporalRegion-end a sh:PropertyShape ;
-    sh:path data:hasEndDateTime ;
+    sh:path vds:hasEndDateTime ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:dateTime ;
@@ -46,7 +46,7 @@ shape:GeodeticRegion a sh:NodeShape ;
 geometry as WKT: a polygon whose rings are closed (the last point is the first one), as required by WKT. The regions
 in rotated coordinates have the pole of the rotation before the polygon ("SRID=ROTATED_POLAR:<longitude>
 <latitude>;"), a convention of this KG."""@en ;
-    sh:targetClass data:GeodeticRegion ;
+    sh:targetClass vds:GeodeticRegion ;
     sh:property
         shape:GeodeticRegion-label ,
         shape:GeodeticRegion-space ,
@@ -60,9 +60,9 @@ shape:GeodeticRegion-label a sh:PropertyShape ;
     sh:message "A geodetic region has a label, one per language."@en .
 
 shape:GeodeticRegion-space a sh:PropertyShape ;
-    sh:path data:isRegionOf ;
+    sh:path vds:isRegionOf ;
     sh:minCount 1 ;
-    sh:class data:DimensionalSpace ;
+    sh:class vds:DimensionalSpace ;
     sh:severity sh:Warning ;
     sh:message "The geodetic region is not the region of a dimensional space (its reference frame)."@en .
 
@@ -92,7 +92,7 @@ shape:GeodeticRegion-closedRing a sh:PropertyShape ;
 shape:GeodeticPoint a sh:NodeShape ;
     rdfs:label "Geodetic point"@en ;
     rdfs:comment "A geographic point has a label, belongs to a dimensional space and has its geometry as WKT."@en ;
-    sh:targetClass data:GeodeticPoint ;
+    sh:targetClass vds:GeodeticPoint ;
     sh:property shape:GeodeticPoint-label , shape:GeodeticPoint-space , shape:GeodeticPoint-wkt .
 
 shape:GeodeticPoint-label a sh:PropertyShape ;
@@ -102,9 +102,9 @@ shape:GeodeticPoint-label a sh:PropertyShape ;
     sh:message "A geodetic point has a label, one per language."@en .
 
 shape:GeodeticPoint-space a sh:PropertyShape ;
-    sh:path data:isPointOf ;
+    sh:path vds:isPointOf ;
     sh:minCount 1 ;
-    sh:class data:DimensionalSpace ;
+    sh:class vds:DimensionalSpace ;
     sh:message "A geodetic point is the point of a dimensional space (its reference frame)."@en .
 
 shape:GeodeticPoint-wkt a sh:PropertyShape ;
@@ -121,9 +121,9 @@ shape:Grid a sh:NodeShape ;
     rdfs:comment """A dimensional space defined on another one (a grid on a reference frame, a reference frame on a
 dimension): what it is based on, its bounding regions and reference points are described as such, and it adopts at
 most one quantization."""@en ;
-    sh:targetSubjectsOf data:basedOnDimensionalSpace , data:adoptsQuantization , data:hasExactBoundingRegion ,
-        data:hasApproximateBoundingRegion ;
-    sh:class data:DimensionalSpace ;
+    sh:targetSubjectsOf vds:basedOnDimensionalSpace , vds:adoptsQuantization , vds:hasExactBoundingRegion ,
+        vds:hasApproximateBoundingRegion ;
+    sh:class vds:DimensionalSpace ;
     sh:property
         shape:Grid-basis ,
         shape:Grid-boundingRegion ,
@@ -133,37 +133,37 @@ most one quantization."""@en ;
         shape:Grid-subspace .
 
 shape:Grid-basis a sh:PropertyShape ;
-    sh:path data:basedOnDimensionalSpace ;
+    sh:path vds:basedOnDimensionalSpace ;
     sh:minCount 1 ;
-    sh:class data:DimensionalSpace ;
+    sh:class vds:DimensionalSpace ;
     sh:message "A bounded or quantized dimensional space is based on a dimensional space."@en .
 
 shape:Grid-boundingRegion a sh:PropertyShape ;
-    sh:path data:hasExactBoundingRegion ;
+    sh:path vds:hasExactBoundingRegion ;
     sh:maxCount 1 ;
-    sh:class data:Region ;
-    sh:message "A dimensional space has at most one exact bounding region, a data:Region."@en .
+    sh:class vds:Region ;
+    sh:message "A dimensional space has at most one exact bounding region, a vds:Region."@en .
 
 shape:Grid-approximateBoundingRegion a sh:PropertyShape ;
     rdfs:comment "A region that bounds the space only approximately, e.g. one given in the coordinates of another reference frame."@en ;
-    sh:path data:hasApproximateBoundingRegion ;
-    sh:class data:Region ;
-    sh:message "The approximate bounding region of a dimensional space is a data:Region."@en .
+    sh:path vds:hasApproximateBoundingRegion ;
+    sh:class vds:Region ;
+    sh:message "The approximate bounding region of a dimensional space is a vds:Region."@en .
 
 shape:Grid-quantization a sh:PropertyShape ;
-    sh:path data:adoptsQuantization ;
+    sh:path vds:adoptsQuantization ;
     sh:maxCount 1 ;
-    sh:class data:Quantization ;
-    sh:message "A dimensional space adopts at most one quantization, a data:Quantization."@en .
+    sh:class vds:Quantization ;
+    sh:message "A dimensional space adopts at most one quantization, a vds:Quantization."@en .
 
 shape:Grid-referencePoint a sh:PropertyShape ;
-    sh:path data:hasReferencePoint ;
-    sh:class data:Point ;
-    sh:message "The reference point of a dimensional space is a data:Point."@en .
+    sh:path vds:hasReferencePoint ;
+    sh:class vds:Point ;
+    sh:message "The reference point of a dimensional space is a vds:Point."@en .
 
 shape:Grid-subspace a sh:PropertyShape ;
-    sh:path data:hasSubDimensionalSpace ;
-    sh:class data:DimensionalSpace ;
+    sh:path vds:hasSubDimensionalSpace ;
+    sh:class vds:DimensionalSpace ;
     sh:message "The subspace of a dimensional space is a dimensional space."@en .
 
 
@@ -171,53 +171,53 @@ shape:Quantization a sh:NodeShape ;
     rdfs:label "Quantization"@en ;
     rdfs:comment """A quantization (the binning of a grid) is based on the dimensional space it divides and has a
 resolution: a duration for time, a number (degrees) or an amount with its unit for space."""@en ;
-    sh:targetClass data:Quantization ;
+    sh:targetClass vds:Quantization ;
     sh:property
         shape:Quantization-basis ,
         shape:Quantization-resolutionValue ,
         shape:Quantization-resolution ;
     sh:or (
-        [ sh:path data:hasResolutionValue ; sh:minCount 1 ]
-        [ sh:path data:hasResolution ; sh:minCount 1 ]
-        [ sh:path data:hasPeriodValue ; sh:minCount 1 ]
+        [ sh:path vds:hasResolutionValue ; sh:minCount 1 ]
+        [ sh:path vds:hasResolution ; sh:minCount 1 ]
+        [ sh:path vds:hasPeriodValue ; sh:minCount 1 ]
     ) ;
-    sh:message "The quantization has no resolution (data:hasResolutionValue, data:hasResolution) nor period."@en .
+    sh:message "The quantization has no resolution (vds:hasResolutionValue, vds:hasResolution) nor period."@en .
 
 shape:Quantization-basis a sh:PropertyShape ;
-    sh:path data:basedOnDimensionalSpace ;
+    sh:path vds:basedOnDimensionalSpace ;
     sh:minCount 1 ;
-    sh:class data:DimensionalSpace ;
+    sh:class vds:DimensionalSpace ;
     sh:severity sh:Warning ;
     sh:message "The quantization is not based on a dimensional space."@en .
 
 shape:Quantization-resolutionValue a sh:PropertyShape ;
-    sh:path data:hasResolutionValue ;
+    sh:path vds:hasResolutionValue ;
     sh:maxCount 1 ;
     sh:or ( [ sh:datatype xsd:duration ] [ sh:datatype xsd:float ] [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] ) ;
     sh:message "A quantization has at most one resolution value, a duration or a number."@en .
 
 shape:Quantization-resolution a sh:PropertyShape ;
-    sh:path data:hasResolution ;
+    sh:path vds:hasResolution ;
     sh:maxCount 1 ;
-    sh:class top:Amount ;
-    sh:message "The resolution of a quantization is a top:Amount."@en .
+    sh:class dul:Amount ;
+    sh:message "The resolution of a quantization is a dul:Amount."@en .
 
 
 shape:PeriodicBinning a sh:NodeShape ;
     rdfs:label "Periodic binning"@en ;
     rdfs:comment "A periodic binning (e.g. the months of each year) has exactly one period and one resolution in it, durations."@en ;
-    sh:targetClass data:PeriodicBinning ;
+    sh:targetClass vds:PeriodicBinning ;
     sh:property shape:PeriodicBinning-period , shape:PeriodicBinning-inPeriodResolution .
 
 shape:PeriodicBinning-period a sh:PropertyShape ;
-    sh:path data:hasPeriodValue ;
+    sh:path vds:hasPeriodValue ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:duration ;
     sh:message "A periodic binning has exactly one period, an xsd:duration."@en .
 
 shape:PeriodicBinning-inPeriodResolution a sh:PropertyShape ;
-    sh:path data:hasInPeriodResolutionValue ;
+    sh:path vds:hasInPeriodResolutionValue ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:duration ;
@@ -227,19 +227,19 @@ shape:PeriodicBinning-inPeriodResolution a sh:PropertyShape ;
 shape:VariableSpecialization a sh:NodeShape ;
     rdfs:label "Variable specialization"@en ;
     rdfs:comment "The specialization of a variable selects exactly one region of exactly one dimension."@en ;
-    sh:targetClass data:VariableSpecialization ;
+    sh:targetClass vds:VariableSpecialization ;
     sh:property shape:VariableSpecialization-region , shape:VariableSpecialization-dimension .
 
 shape:VariableSpecialization-region a sh:PropertyShape ;
-    sh:path data:hasSelectedRegion ;
+    sh:path vds:hasSelectedRegion ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:class data:Region ;
-    sh:message "A variable specialization selects exactly one region, a data:Region."@en .
+    sh:class vds:Region ;
+    sh:message "A variable specialization selects exactly one region, a vds:Region."@en .
 
 shape:VariableSpecialization-dimension a sh:PropertyShape ;
-    sh:path data:isSpecializationOn ;
+    sh:path vds:isSpecializationOn ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:class data:DimensionalSpace ;
-    sh:message "A variable specialization is on exactly one dimension, a data:DimensionalSpace."@en .
+    sh:class vds:DimensionalSpace ;
+    sh:message "A variable specialization is on exactly one dimension, a vds:DimensionalSpace."@en .

@@ -6,7 +6,7 @@ def to_camel_case:
 walk((
     select(.Name?) |
     (.Name | to_camel_case) as $method_id |
-    ."@type" = "top:Method" |
+    ."@type" = "dul:Method" |
     .Label = .Name |
     ."@id" = @uri "methods:\($method_id)" |
     del(.Name) |
@@ -22,9 +22,8 @@ walk((
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         owl: "http://www.w3.org/2002/07/owl#",
         xsd: "http://www.w3.org/2001/XMLSchema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        skos: "http://www.w3.org/2004/02/skos/core#",
         index: "https://w3id.org/climate-change-kg/data/metoffice/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",
@@ -45,16 +44,16 @@ walk((
             "@language": "en"
         },
         Alias: {
-            "@id": "top:altLabel",
+            "@id": "skos:altLabel",
             "@language": "en"
         },
         Methods: {
-            "@id": "top:isSpecializedBy",
+            "@id": "dul:isSpecializedBy",
             "@type": "@id"
         }
     },
     "@id": "methods:ClimateCaseMethod",
-    "@type": "top:Method",
+    "@type": "dul:Method",
     Label: "Climate case method",
     Methods: .
 }

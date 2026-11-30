@@ -3,7 +3,7 @@
 # CORDEX_standard_output.json, in the format of the CMOR tables), the
 # variables at a single level (mapping/level-variables.json) and the other
 # variables not in the CMOR tables (mapping/local-variables.json, derived from
-# the MIP variable of derived_from, data:derivedFromVariable, if any) that are
+# the MIP variable of derived_from, vds:derivedFromVariable, if any) that are
 # not variables of the KG (see local_variables in cordex-variables.jq), mapped as
 # the variables of the CMOR tables (variables_jsonld in
 # data-sources/cmor-tables/mapping/variables-jsonld.jq), as
@@ -22,8 +22,8 @@
 # Also the variables of a model with their own units (model_variables in
 # mapping/data-issues.json), variables/cordex/<model>/<variable>/<units>,
 # related to the MIP variable (or to the variable defined locally, e.g. hur200)
-# as given by their relation (data:isLinearTransformationOf,
-# data:derivedFromVariable, or none).
+# as given by their relation (vds:isLinearTransformationOf,
+# vds:derivedFromVariable, or none).
 #
 # Arguments (run with -n): --slurpfile data_issues mapping/data-issues.json,
 # --slurpfile standard_output
@@ -71,7 +71,7 @@ def _single_level_quantities:
 (
     [
         $variables[] | select(.derived_from != null) |
-        {key: (.out_name | cordex_variable_iri), value: {"data:derivedFromVariable": {"@id": mip_variable_iri_of(.derived_from; ""; $entries_by_name)}}}
+        {key: (.out_name | cordex_variable_iri), value: {"vds:derivedFromVariable": {"@id": mip_variable_iri_of(.derived_from; ""; $entries_by_name)}}}
     ] |
     from_entries
 ) as $derivations |
@@ -92,14 +92,14 @@ variables_jsonld(
     (.units | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") as $unit |
     {
         "@id": model_variable_iri,
-        "@type": "data:DeterministicVariable",
+        "@type": "vds:DeterministicVariable",
         isMemberOf: [cordex_variables_collection, model_variables_collection(.model)],
         label: "\(.long_name) (\(.variable), \(.units), \(.model))",
         acronym: .variable,
         # relation to the MIP variable
         (
-            {linear_transformation: "data:isLinearTransformationOf", derived: "data:derivedFromVariable"}[.relation // ""] //
-            "data:relatedTo"
+            {linear_transformation: "vds:isLinearTransformationOf", derived: "vds:derivedFromVariable"}[.relation // ""] //
+            "vds:relatedTo"
         ): (
             if .relation then
                 {"@id": (if $local_names[$rule.variable] then $rule.variable | cordex_variable_iri else mip_variable_iri_of($rule.variable; ""; $entries_by_name) end)}
@@ -110,14 +110,14 @@ variables_jsonld(
     },
     {
         "@id": model_variables_collection(.model),
-        "@type": "top:Collection",
+        "@type": "dul:Collection",
         "rdfs:label": {"@value": "\(.model) variables", "@language": "en"},
         "rdfs:comment": {"@value": "Collection of the variables of the CORDEX-CMIP5 datasets of the model \(.model) used differently from the CORDEX standard (e.g. with other units).", "@language": "en"},
-        "top:associatedWith": {"@id": ("https://w3id.org/climate-change-kg/data/models/" + (.model | @uri))}
+        "dul:associatedWith": {"@id": ("https://w3id.org/climate-change-kg/data/models/" + (.model | @uri))}
     },
     {
         "@id": $unit,
-        "@type": ["top:UnitOfMeasure", "data:DimensionalSpace"],
+        "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
         "rdfs:label": .units
     }
 ] |

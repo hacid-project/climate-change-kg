@@ -38,8 +38,8 @@ unit, an acronym as `CMIP5`) is a string without language; a label that is text 
 index, the name of an organization, of a hazard, of an operation, the description of a region or of a grid) is in
 English (`@en`). No other language is used, and the labels of a class are of the same kind, but where the class has
 resources of both kinds (e.g. the CF variables, labelled by their standard name, and the MIP variables, by their long
-name). The same holds for the acronyms (`top:acronym`), always identifiers, for the comments (`rdfs:comment`) and the
-definitions (`top:definition`), always text, and for the alternative labels (`top:altLabel`), of either kind. The shapes check it (`shape:Resource-label`, `shape:Resource-acronym`, `shape:Resource-comment`,
+name). The same holds for the acronyms (`cliso:acronym`), always identifiers, for the comments (`rdfs:comment`) and the
+definitions (`skos:definition`), always text, and for the alternative labels (`skos:altLabel`), of either kind. The shapes check it (`shape:Resource-label`, `shape:Resource-acronym`, `shape:Resource-comment`,
 `shape:LabelLanguage`). The values of these properties for each kind of resource, the schemes of the IRIs and the
 variations left for review are documented in [`doc/conventions.md`](conventions.md).
 
@@ -98,10 +98,14 @@ its notes, on Zenodo and on the website (`website/_data/releases.json`). The com
 
 ## Ontologies
 
-The HACID ontologies used by the KG (`top-level`, `data`, `ccso`) are taken from their repository
-([hacid-project/knowledge-graph](https://github.com/hacid-project/knowledge-graph), `ontologies/{name}/{name}.owl`),
-at the commit of `config/config.yaml` (`ontologies`), through the git storage plugin, to
-`data-sources/ontologies/{name}.owl` (`snakemake --cores 4 ontologies`).
+The ontologies used by the KG are taken each from its repository, at the commit of `config/config.yaml`
+(`ontologies.<name>`: `repo`, `version`, and the `path` of the file in the repository), through the git storage
+plugin, to `data-sources/ontologies/<name>.owl` (`snakemake --cores 4 ontologies`): VDS
+([hacid-project/vds](https://github.com/hacid-project/vds)), CliSO ([hacid-project/cliso](https://github.com/hacid-project/cliso)),
+DnS Workflows ([hacid-project/dnswf](https://github.com/hacid-project/dnswf)), and DOLCE+DnS Ultralite 3.34, which they
+import (`dul`, the copy kept in the repository of VDS). Each is loaded in the named graph of its IRI
+(`graph_names.csv`). Until release 1.2.1 the KG used the HACID ontologies (`top-level`, `data`, `ccso`) of
+[hacid-project/knowledge-graph](https://github.com/hacid-project/knowledge-graph).
 
 ## Global warming levels
 
@@ -268,24 +272,24 @@ The metadata of the UKCP18 datasets (from CEDA) is downloaded from Zenodo
 variables, the MIP variables in other units, the anomaly variables with the baseline periods, the variables with return
 levels with the return periods, and the distribution representations (see `data-sources/ukcp18/DECISIONS.md`). The
 local variables are:
-   - each `<variable>Anom` with respect to a baseline period is an anomaly (`data:isAnomalyOf`) of the MIP variable
+   - each `<variable>Anom` with respect to a baseline period is an anomaly (`vds:isAnomalyOf`) of the MIP variable
      `<variable>`, `.../ukcp/<variable>Anom/<start year>-<end year>` (e.g. `.../ukcp/tasAnom/1981-2000`), with its
-     baseline period (`data:hasBaselineRegion`, a `data:TemporalRegion`, without representing the baseline variable);
-     it is a `data:RelativeAnomaly` for a percentage change (`prAnom`, `cltAnom`, `hussAnom`), otherwise a
-     `data:AbsoluteAnomaly`;
+     baseline period (`vds:hasBaselineRegion`, a `vds:TemporalRegion`, without representing the baseline variable);
+     it is a `vds:RelativeAnomaly` for a percentage change (`prAnom`, `cltAnom`, `hussAnom`), otherwise a
+     `vds:AbsoluteAnomaly`;
    - the indices (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`) and `pr1day`, `pr5day` are derived
-     (`data:derivedFromVariable`) from the MIP variables `ua`, `psl` and `pr`;
+     (`vds:derivedFromVariable`) from the MIP variables `ua`, `psl` and `pr`;
    - the variables whose units differ from those of the MIP variable (e.g. `tas` in degC, `pr` in mm/day) have a local
      version, `.../ukcp/<variable>/<units>`, with its units, which is a linear transformation
-     (`data:isLinearTransformationOf`) of the MIP variable if the units are convertible;
+     (`vds:isLinearTransformationOf`) of the MIP variable if the units are convertible;
    - the return levels of the probabilistic datasets (land-prob) are variables,
      `.../ukcp/<variable>/<return period>` (e.g. `.../ukcp/tasmax/rp20`), derived from the base variable
-     (`data:derivedFromVariable`). A return level is a form of aggregation and, like the others (min, max,
+     (`vds:derivedFromVariable`). A return level is a form of aggregation and, like the others (min, max,
      mean, ...), is not represented in more detail for now (no specific class or return period property);
    - the variable of a probabilistic dataset is a distribution representation of its anomaly or return level
-     (`data:isProbabilisticRepresentationOf`, without modelling the random version), `.../<variable>/pdf`, `cdf` or
-     `sample`, a `data:ProbabilityDensityFunction`, `data:QuantileFunction` (the UKCP18 "cdf" datasets give the values
-     at percentiles) or `data:Sample` with its units (e.g. degC-1 for a pdf); the datasets have the same type.
+     (`vds:isProbabilisticRepresentationOf`, without modelling the random version), `.../<variable>/pdf`, `cdf` or
+     `sample`, a `vds:ProbabilityDensityFunction`, `vds:QuantileFunction` (the UKCP18 "cdf" datasets give the values
+     at percentiles) or `vds:Sample` with its units (e.g. degC-1 for a pdf); the datasets have the same type.
 
 The datasets whose variable is not a variable of the KG (neither a MIP nor a previous variable, nor a UKCP18
 variable linked to MIP variables of the KG) are

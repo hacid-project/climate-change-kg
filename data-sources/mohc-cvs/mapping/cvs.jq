@@ -18,18 +18,19 @@ def interpolate($str):
 def member_spec($scheme_id):
     {
         "@id": @uri "schemes:\($scheme_id)/\(.)",
-        "@type": "top:Concept",
+        "@type": "dul:Concept",
         label: .
     };
 
 {
     "@context": {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        skos: "http://www.w3.org/2004/02/skos/core#",
         schemes: "https://w3id.org/climate-change-kg/data/wf/schemes/",
         label: {"@id": "rdfs:label", "@language": "en"},
         members: {
-            "@reverse": "top:inScheme"
+            "@reverse": "skos:inScheme"
         }
     },
     "@graph": [
@@ -37,7 +38,7 @@ def member_spec($scheme_id):
         .id as $id |
         {
             "@id": @uri "schemes:\($id)",
-            "@type": "top:ConceptScheme",
+            "@type": "skos:ConceptScheme",
             # (the id in words: "Confidence level" for ConfidenceLevel)
             label: ($id | gsub("(?<a>[a-z])(?<b>[A-Z])"; "\(.a) \(.b)") | ascii_downcase | (.[:1] | ascii_upcase) + .[1:])
         } +

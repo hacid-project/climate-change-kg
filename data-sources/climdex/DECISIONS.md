@@ -32,8 +32,8 @@ kept in the repository as source, with the online sources they come from:
 ## Mapping (`mapping/climdex.jq`)
 
 - **Time aggregations.** The aggregation of an index is a
-  `data:AggregationSpecification`, the class of the data ontology that is the
-  range of `data:definesAggregation` (it was `data:Aggregation`, which no
+  `vds:AggregationSpecification`, the class of the data ontology that is the
+  range of `vds:definesAggregation` (it was `vds:Aggregation`, which no
   ontology declares, found by the validation, `shape:Class`).
 
 - **Collection.** All the indices are members of the collection of the Climdex

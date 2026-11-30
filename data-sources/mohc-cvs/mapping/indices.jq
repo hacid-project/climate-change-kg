@@ -26,9 +26,10 @@ def to_camel_case:
     "@context": {
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
+        cliso: "https://w3id.org/cliso/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
         cs: "https://w3id.org/climate-change-kg/data/",
         mohcsector: "https://w3id.org/climate-change-kg/data/mohc/sectors/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
@@ -39,63 +40,63 @@ def to_camel_case:
         dimension: "https://w3id.org/climate-change-kg/data/dimensions/",
         label: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        acronym: "top:acronym",
-        Definition: {"@id": "top:definition", "@language": "en"},
+        acronym: "cliso:acronym",
+        Definition: {"@id": "skos:definition", "@language": "en"},
         Unit: {
-            "@id": "top:hasUnitOfMeasure",
+            "@id": "vds:hasUnitOfMeasure",
             "@type": "@id"
         },
         hasValuesOn: {
-            "@id": "data:hasValuesOn",
+            "@id": "vds:hasValuesOn",
             "@type": "@id"
         },
         dependsOnVariable: {
-            "@id": "data:dependsOnVariable",
+            "@id": "vds:dependsOnVariable",
             "@type": "@id"
         },
         suggestedQuantization: {
-            "@id": "data:hasSuggestedQuantization",
+            "@id": "vds:hasSuggestedQuantization",
             "@type": "@id"
         },
         derivedFrom: {
-            "@id": "data:derivedFromVariable",
+            "@id": "vds:derivedFromVariable",
             "@type": "@id"
         },
         relatedTo: {
-            "@id": "top:isRelatedToConcept",
+            "@id": "dul:isRelatedToConcept",
             "@type": "@id"
         },
         identicalTo: {
-            "@id": "data:isEquivalentTo",
+            "@id": "vds:isEquivalentTo",
             "@type": "@id"
         },
         Sectors: {
-            "@id": "top:isClassifiedBy",
+            "@id": "dul:isClassifiedBy",
             "@type": "@id"
         },
         members: {
-            "@id": "top:hasMember",
+            "@id": "dul:hasMember",
             "@type": "@id"
         },
         inScheme: {
-            "@id": "top:inScheme",
+            "@id": "skos:inScheme",
             "@type": "@id"
         },
         isDefinedIn: {
-            "@reverse": "top:defines"
+            "@reverse": "dul:defines"
         }
     },
     "@graph": [
         {
             "@id": "https://w3id.org/climate-change-kg/data/mohc/sectors",
-            "@type": "top:ConceptScheme",
+            "@type": "skos:ConceptScheme",
             label: "MOHC index sectors"
         },
         (
             $mohc_sectors.[] |
             {
                 "@id": @uri "mohcsector:\(.)",
-                "@type": "top:Concept",
+                "@type": "dul:Concept",
                 label: .,
                 isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/mohc/sectors"}
             }
@@ -105,12 +106,12 @@ def to_camel_case:
             (.key | sub(" ";"-")) as $group_id |
             {
                 "@id": @uri "cs:\($group_id)",
-                "@type": "top:ConceptScheme",
+                "@type": "skos:ConceptScheme",
                 label: .key
             },
             {
                 "@id": @uri "cs:\($group_id)/indices",
-                "@type": "top:Collection",
+                "@type": "dul:Collection",
                 label: "\(.key) indices",
                 members: [
                     .value | to_entries | .[] |
@@ -123,7 +124,7 @@ def to_camel_case:
                         (.References[]? // null) as $reference |
                         $index_body |
                         (.inScheme = @uri "cs:\($group_id)") |
-                        (."@type" = "data:DependentVariable") |
+                        (."@type" = "vds:DependentVariable") |
                         (."@id" = "cs:\($group_id)/indices/\($index_name | to_camel_case)\(
                             if $variant_type == "absolute" then
                                 ""
@@ -162,7 +163,7 @@ def to_camel_case:
                         if .Unit then
                             .Unit |= {
                                 "@id": @uri "unit:\(.)",
-                                "@type": ["top:UnitOfMeasure", "data:DimensionalSpace"],
+                                "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
                                 # (a symbol: without language)
                                 "rdfs:label": .
                             } |

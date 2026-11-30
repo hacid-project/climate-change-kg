@@ -7,6 +7,58 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+To be released as **2.0.0**: the IRIs of the ontology terms change (see "Versions" in the README).
+
+### Knowledge graph
+
+- **The ontologies are decoupled from the HACID project.** The KG no longer uses the HACID ontologies of
+  `hacid-project/knowledge-graph` (top-level, data, CCSO), but:
+  - **VDS: Variables and Dimensional Spaces** (`https://w3id.org/vds`, prefix `vds:`, version 2.0,
+    [hacid-project/vds](https://github.com/hacid-project/vds)), formerly the HACID data module (`data:`);
+  - **CliSO: Climate Services Ontology** (`https://w3id.org/cliso`, prefix `cliso:`, version 3.0,
+    [hacid-project/cliso](https://github.com/hacid-project/cliso)), formerly CCSO (`ccso:`), renamed because
+    `https://w3id.org/ccso/` and the prefix `ccso:` belong to an unrelated ontology;
+  - **DnS Workflows** (`https://w3id.org/dnswf`, prefix `dnswf:`, version 1.0,
+    [hacid-project/dnswf](https://github.com/hacid-project/dnswf)), the workflow pattern of the HACID top-level;
+  - **DOLCE+DnS Ultralite 3.34** (DUL, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, prefix `dul:`),
+    on which the three are based, in place of the HACID top-level, whose terms used by the KG replicated DUL terms.
+
+  Each is loaded in the named graph of its IRI (`graph_names.csv`), in place of the graphs
+  `https://w3id.org/hacid/onto/{top-level,data,ccso}`, from its repository at the commit of `config/config.yaml`
+  (`ontologies.<name>`).
+- **The IRIs of the terms change** in all the data, the shapes and the queries: `data:` becomes `vds:` and `ccso:`
+  becomes `cliso:` with the same local names; the `top:` terms become the DUL terms they replicated (e.g.
+  `top:hasComponent` becomes `dul:hasComponent`, `top:Organization` becomes `dul:Organization`), and the others:
+  `top:altLabel`, `top:definition`, `top:ConceptScheme` and `top:inScheme` become the SKOS terms
+  (`skos:altLabel`, ...); `top:acronym` and `top:componentIdentifier` become `cliso:acronym` and
+  `cliso:componentIdentifier`; `top:name` becomes `foaf:name`; `top:hasUnitOfMeasure` and `top:Interval` (with its
+  boundaries) become `vds:` terms; `top:Operation`, `top:InformationRole` and `top:hasExpectedType` become
+  `dnswf:` terms. The full table is `legacy/renamed-terms.tsv` in each ontology repository.
+- **The old IRIs keep resolving**: `https://w3id.org/hacid/onto/data` and `.../ccso` serve bridges that declare each
+  old term deprecated and equivalent to its new term, and the HACID top-level stays published with its alignment to
+  DUL. The bridges are not loaded in the KG.
+- Some terms were never declared by the ontologies, and are still not declared (unchanged, with the new prefixes):
+  in the KG, `vds:AnnuallyRecurringInterval` (2 occurrences in release 1.2.1: an expected type of the MOHC operations,
+  `data-sources/mohc-cvs/mapping/operations.jq`); in the workflow only, with no triple in release 1.2.1,
+  `vds:relatedTo` (`data-sources/cordex-cmip5/mapping/variables.jq`), `cliso:permitsTemporalResolution`
+  (`data-sources/climdex/mapping/climdex.jq`), `vds:PeriodicRegularGrid` and `vds:RollingRegularGrid`
+  (`consolidation/simTimeCoverage*.ru`).
+- The example queries for the HACID decision support system (`example-queries/for-presentation/`,
+  `example-queries/tasks-for-app.rq`), which use the HACID judgement module and terms that are not in the
+  ontologies, keep the HACID IRIs: they are not queries on the KG.
+- The VoID descriptions of the ontology graphs are `<https://w3id.org/vds#graph>`, `<https://w3id.org/cliso#graph>`,
+  `<https://w3id.org/dnswf#graph>` and `<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#graph>`, as for every
+  named graph (`<graph>#graph`), and the provenance has a source for each ontology (`sources/ontologies/<name>`).
+
+### Workflow
+
+- `config/config.yaml`: `ontologies` gives, for each ontology, its repository, commit and path in the repository
+  (it was one repository and commit for all); `workflow/rules/ontologies.smk`, `metadata/provenance.jq`,
+  `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
+  (`requires`).
+- To check after the first build: the hand-written number of triples of the ontology graphs in `website/sources.md`
+  (3,797 from the files; it was 3,197).
+
 ## 1.2.1 - 2026-11-27
 
 ### Knowledge graph

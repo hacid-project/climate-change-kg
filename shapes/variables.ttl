@@ -3,17 +3,17 @@
 # UKCP18, climate indices), their units of measure and their collections.
 #
 # In the data ontology the datasets and the dimensional spaces are variables
-# too (data:Dataset and data:DimensionalSpace are subclasses of
-# data:DeterministicVariable): the shapes of this file target only the
+# too (vds:Dataset and vds:DimensionalSpace are subclasses of
+# vds:DeterministicVariable): the shapes of this file target only the
 # variables that are neither, through a SPARQL-based target.
 
 @prefix sh:    <http://www.w3.org/ns/shacl#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
-@prefix top:   <https://w3id.org/hacid/onto/top-level/> .
-@prefix data:  <https://w3id.org/hacid/onto/data/> .
-@prefix ccso:  <https://w3id.org/hacid/onto/ccso/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix vds: <https://w3id.org/vds/> .
+@prefix cliso: <https://w3id.org/cliso/> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
@@ -22,15 +22,15 @@ shape:Variable a sh:NodeShape ;
     rdfs:comment """A variable that is neither a dataset nor a dimensional space: a CF standard name, a MIP variable, a
 local variable of a source, a climate index. It has a label (one per language), at most one unit of measure (which
 is also the space of its values), and it belongs to a collection. Its links to other variables point to variables.
-The parameters of the indices (data:IndependentVariable) belong to no collection."""@en ;
+The parameters of the indices (vds:IndependentVariable) belong to no collection."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
-                ?this rdf:type/rdfs:subClassOf* data:Variable .
-                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* data:Dataset }
-                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* data:DimensionalSpace }
+                ?this rdf:type/rdfs:subClassOf* vds:Variable .
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
             }""" ;
     ] ;
     sh:property
@@ -44,12 +44,12 @@ The parameters of the indices (data:IndependentVariable) belong to no collection
         shape:Variable-equivalent ,
         shape:Variable-dependsOn ;
     sh:or (
-        [ sh:path top:isMemberOf ; sh:minCount 1 ]
-        [ sh:path [ sh:inversePath top:hasMember ] ; sh:minCount 1 ]
-        [ sh:class data:IndependentVariable ]
+        [ sh:path dul:isMemberOf ; sh:minCount 1 ]
+        [ sh:path [ sh:inversePath dul:hasMember ] ; sh:minCount 1 ]
+        [ sh:class vds:IndependentVariable ]
     ) ;
     sh:severity sh:Warning ;
-    sh:message "The variable belongs to no collection (neither top:isMemberOf nor top:hasMember)."@en .
+    sh:message "The variable belongs to no collection (neither dul:isMemberOf nor dul:hasMember)."@en .
 
 shape:Variable-label a sh:PropertyShape ;
     sh:path rdfs:label ;
@@ -65,10 +65,10 @@ shape:Variable-uniqueLabel a sh:PropertyShape ;
     sh:message "The variable has more than one label in a language."@en .
 
 shape:Variable-unit a sh:PropertyShape ;
-    sh:path top:hasUnitOfMeasure ;
+    sh:path vds:hasUnitOfMeasure ;
     sh:maxCount 1 ;
-    sh:class top:UnitOfMeasure ;
-    sh:message "A variable has at most one unit of measure, a top:UnitOfMeasure."@en .
+    sh:class dul:UnitOfMeasure ;
+    sh:message "A variable has at most one unit of measure, a dul:UnitOfMeasure."@en .
 
 shape:MeasuredVariable a sh:NodeShape ;
     rdfs:label "Variable with a unit of measure"@en ;
@@ -79,52 +79,52 @@ categories and identifiers (e.g. area_type, region, institution) have no canonic
         sh:prefixes shape:prefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
-                ?this rdf:type/rdfs:subClassOf* data:Variable .
-                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* data:Dataset }
-                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* data:DimensionalSpace }
-                FILTER NOT EXISTS { ?this top:isMemberOf <https://w3id.org/climate-change-kg/data/variables/cf> }
+                ?this rdf:type/rdfs:subClassOf* vds:Variable .
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
+                FILTER NOT EXISTS { ?this dul:isMemberOf <https://w3id.org/climate-change-kg/data/variables/cf> }
             }""" ;
     ] ;
     sh:property shape:Variable-unitRequired .
 
 shape:Variable-unitRequired a sh:PropertyShape ;
-    sh:path top:hasUnitOfMeasure ;
+    sh:path vds:hasUnitOfMeasure ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
     sh:message "The variable has no unit of measure."@en .
 
 shape:Variable-valuesOn a sh:PropertyShape ;
-    rdfs:comment "The values of a variable are in the space of its unit of measure: data:hasValuesOn is the unit."@en ;
-    sh:path data:hasValuesOn ;
+    rdfs:comment "The values of a variable are in the space of its unit of measure: vds:hasValuesOn is the unit."@en ;
+    sh:path vds:hasValuesOn ;
     sh:maxCount 1 ;
-    sh:equals top:hasUnitOfMeasure ;
+    sh:equals vds:hasUnitOfMeasure ;
     sh:severity sh:Warning ;
-    sh:message "data:hasValuesOn of the variable is not its unit of measure (it is missing or different)."@en .
+    sh:message "vds:hasValuesOn of the variable is not its unit of measure (it is missing or different)."@en .
 
 shape:Variable-specialization a sh:PropertyShape ;
-    sh:path data:isSpecializationOfVariable ;
+    sh:path vds:isSpecializationOfVariable ;
     sh:maxCount 1 ;
-    sh:class data:Variable ;
+    sh:class vds:Variable ;
     sh:message "A variable is the specialization of at most one variable."@en .
 
 shape:Variable-derivation a sh:PropertyShape ;
-    sh:path data:derivedFromVariable ;
-    sh:class data:Variable ;
+    sh:path vds:derivedFromVariable ;
+    sh:class vds:Variable ;
     sh:message "A variable is derived from variables."@en .
 
 shape:Variable-linearTransformation a sh:PropertyShape ;
-    sh:path data:isLinearTransformationOf ;
-    sh:class data:Variable ;
+    sh:path vds:isLinearTransformationOf ;
+    sh:class vds:Variable ;
     sh:message "A variable is a linear transformation of variables."@en .
 
 shape:Variable-equivalent a sh:PropertyShape ;
-    sh:path data:isEquivalentTo ;
-    sh:class data:Variable ;
+    sh:path vds:isEquivalentTo ;
+    sh:class vds:Variable ;
     sh:message "A variable is equivalent to variables."@en .
 
 shape:Variable-dependsOn a sh:PropertyShape ;
-    sh:path data:dependsOnVariable ;
-    sh:class data:Variable ;
+    sh:path vds:dependsOnVariable ;
+    sh:class vds:Variable ;
     sh:message "A variable depends on variables (dimensions or parameters)."@en .
 
 
@@ -135,19 +135,19 @@ acronym, and the CF variable it specializes, if any, is a member of cs:variables
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
-        sh:select "SELECT ?this WHERE { ?this top:isMemberOf <https://w3id.org/climate-change-kg/data/variables/mip> }" ;
+        sh:select "SELECT ?this WHERE { ?this dul:isMemberOf <https://w3id.org/climate-change-kg/data/variables/mip> }" ;
     ] ;
     sh:property shape:MIPVariable-acronym , shape:MIPVariable-cf .
 
 shape:MIPVariable-acronym a sh:PropertyShape ;
-    sh:path top:acronym ;
+    sh:path cliso:acronym ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "A MIP variable has exactly one acronym (its name in the CMOR tables)."@en .
 
 shape:MIPVariable-cf a sh:PropertyShape ;
-    sh:path data:isSpecializationOfVariable ;
-    sh:node [ sh:property [ sh:path top:isMemberOf ; sh:hasValue <https://w3id.org/climate-change-kg/data/variables/cf> ] ] ;
+    sh:path vds:isSpecializationOfVariable ;
+    sh:node [ sh:property [ sh:path dul:isMemberOf ; sh:hasValue <https://w3id.org/climate-change-kg/data/variables/cf> ] ] ;
     sh:severity sh:Warning ;
     sh:message "The variable specialized by a MIP variable is not a CF variable."@en .
 
@@ -155,38 +155,38 @@ shape:MIPVariable-cf a sh:PropertyShape ;
 shape:Anomaly a sh:NodeShape ;
     rdfs:label "Anomaly"@en ;
     rdfs:comment "An anomaly is the anomaly of exactly one variable, with respect to exactly one baseline region."@en ;
-    sh:targetClass data:Anomaly ;
-    sh:targetSubjectsOf data:isAnomalyOf , data:hasBaselineRegion ;
-    sh:class data:Anomaly ;
+    sh:targetClass vds:Anomaly ;
+    sh:targetSubjectsOf vds:isAnomalyOf , vds:hasBaselineRegion ;
+    sh:class vds:Anomaly ;
     sh:property shape:Anomaly-of , shape:Anomaly-baseline .
 
 shape:Anomaly-of a sh:PropertyShape ;
-    sh:path data:isAnomalyOf ;
+    sh:path vds:isAnomalyOf ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:class data:Variable ;
+    sh:class vds:Variable ;
     sh:message "An anomaly is the anomaly of exactly one variable."@en .
 
 shape:Anomaly-baseline a sh:PropertyShape ;
-    sh:path data:hasBaselineRegion ;
+    sh:path vds:hasBaselineRegion ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:class data:Region ;
+    sh:class vds:Region ;
     sh:message "An anomaly has exactly one baseline region."@en .
 
 
 shape:DistributionRepresentation a sh:NodeShape ;
     rdfs:label "Distribution representation"@en ;
     rdfs:comment """A variable that is the probabilistic representation of another one (pdf, quantile function, sample)
-is a data:DistributionRepresentation, of exactly one variable."""@en ;
-    sh:targetSubjectsOf data:isProbabilisticRepresentationOf ;
-    sh:class data:DistributionRepresentation ;
+is a vds:DistributionRepresentation, of exactly one variable."""@en ;
+    sh:targetSubjectsOf vds:isProbabilisticRepresentationOf ;
+    sh:class vds:DistributionRepresentation ;
     sh:property shape:DistributionRepresentation-of .
 
 shape:DistributionRepresentation-of a sh:PropertyShape ;
-    sh:path data:isProbabilisticRepresentationOf ;
+    sh:path vds:isProbabilisticRepresentationOf ;
     sh:maxCount 1 ;
-    sh:class data:Variable ;
+    sh:class vds:Variable ;
     sh:message "A distribution representation represents exactly one variable."@en .
 
 
@@ -194,7 +194,7 @@ shape:UnitOfMeasure a sh:NodeShape ;
     rdfs:label "Unit of measure"@en ;
     rdfs:comment """A unit of measure has exactly one label (its symbol). The units are described by each source using
 them, in its own graph: more than one label means that two sources disagree."""@en ;
-    sh:targetClass top:UnitOfMeasure ;
+    sh:targetClass dul:UnitOfMeasure ;
     sh:property shape:UnitOfMeasure-label .
 
 shape:UnitOfMeasure-label a sh:PropertyShape ;
@@ -207,7 +207,7 @@ shape:UnitOfMeasure-label a sh:PropertyShape ;
 shape:Collection a sh:NodeShape ;
     rdfs:label "Collection"@en ;
     rdfs:comment "A collection has a label, and its members and components are described."@en ;
-    sh:targetClass top:Collection ;
+    sh:targetClass dul:Collection ;
     sh:property shape:Collection-label , shape:Collection-component .
 
 shape:Collection-label a sh:PropertyShape ;
@@ -218,15 +218,15 @@ shape:Collection-label a sh:PropertyShape ;
     sh:message "The collection has no label (or more than one in a language)."@en .
 
 shape:Collection-component a sh:PropertyShape ;
-    sh:path top:hasComponent ;
-    sh:class top:Collection ;
+    sh:path dul:hasComponent ;
+    sh:class dul:Collection ;
     sh:message "The components of a collection are collections."@en .
 
 
 shape:Membership a sh:NodeShape ;
     rdfs:label "Membership in a collection"@en ;
     rdfs:comment "What a resource is a member of is a collection."@en ;
-    sh:targetObjectsOf top:isMemberOf ;
-    sh:targetSubjectsOf top:hasMember ;
-    sh:class top:Collection ;
-    sh:message "The resource has members but is not a top:Collection."@en .
+    sh:targetObjectsOf dul:isMemberOf ;
+    sh:targetSubjectsOf dul:hasMember ;
+    sh:class dul:Collection ;
+    sh:message "The resource has members but is not a dul:Collection."@en .

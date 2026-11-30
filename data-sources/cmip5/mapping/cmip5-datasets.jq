@@ -78,16 +78,16 @@ def cmip5_model_jsonld:
     (
         {
             "@id": ($name | cmip5_model_iri),
-            "@type": "ccso:GlobalClimateModel",
+            "@type": "cliso:GlobalClimateModel",
             "rdfs:label": $name,
-            "ccso:isMaintainedBy": ($institutes | map(id(.)))
+            "cliso:isMaintainedBy": ($institutes | map(id(.)))
         },
         (
             .institutes[]? |
             {
                 "@id": cmip5_institute_iri,
-                "@type": "top:Organization",
-                "top:acronym": .
+                "@type": "dul:Organization",
+                "cliso:acronym": .
             }
         )
     ) |
@@ -155,75 +155,75 @@ def cmip5_simulation_jsonld:
         # Output of the simulation
         {
             "@id": $iris.output,
-            "@type": projection_types("ccso:SingleProjection"; $refers_to_scenario),
+            "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": $iris.output_id,
-            "ccso:productId": .product,
+            "cliso:productId": .product,
             "rdfs:comment": [.description[]? | en],
-            "data:holdsSpecializationOfVariable": $holds_variable,
-            "data:dependsOnVariable": id($iris.space),
-            "top:hasComponent": [.datasets[]? | id(.)],
-            "data:isSpecializedAccordingTo": $geodetic_specialization,
-            "ccso:refersToScenario": $refers_to_scenario
+            "vds:holdsSpecializationOfVariable": $holds_variable,
+            "vds:dependsOnVariable": id($iris.space),
+            "dul:hasComponent": [.datasets[]? | id(.)],
+            "vds:isSpecializedAccordingTo": $geodetic_specialization,
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Simulation
         {
             "@id": $iris.simulation,
-            "@type": ["ccso:SingleSimulation", "ccso:GlobalClimateSimulation"],
+            "@type": ["cliso:SingleSimulation", "cliso:GlobalClimateSimulation"],
             "rdfs:label": $iris.simulation_id,
-            "top:componentIdentifier": .ensemble,
-            "data:hasOutput": _id_or_null($iris.output),
-            "ccso:usesModel": $uses_model,
-            "ccso:refersToScenario": $refers_to_scenario
+            "cliso:componentIdentifier": .ensemble,
+            "vds:hasOutput": _id_or_null($iris.output),
+            "cliso:usesModel": $uses_model,
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Ensemble
         {
             "@id": $iris.ensemble,
-            "@type": ["ccso:PerturbedParameterClimateEnsembleSimulation", "ccso:GlobalClimateSimulation"],
+            "@type": ["cliso:PerturbedParameterClimateEnsembleSimulation", "cliso:GlobalClimateSimulation"],
             "rdfs:label": $iris.ensemble_id,
-            "top:hasComponent": id($iris.simulation),
-            "data:hasOutput": _id_or_null($iris.ensemble_output),
-            "ccso:usesModel": $uses_model,
-            "ccso:refersToScenario": $refers_to_scenario
+            "dul:hasComponent": id($iris.simulation),
+            "vds:hasOutput": _id_or_null($iris.ensemble_output),
+            "cliso:usesModel": $uses_model,
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Output of the ensemble
         {
             "@id": $iris.ensemble_output,
-            "@type": projection_types("ccso:EnsembleProjection"; $refers_to_scenario),
+            "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
             "rdfs:label": $iris.ensemble_output_id,
-            "data:holdsSpecializationOfVariable": $holds_variable,
-            "top:hasComponent": id($iris.output),
-            "data:isSpecializedAccordingTo": $geodetic_specialization,
-            "ccso:refersToScenario": $refers_to_scenario
+            "vds:holdsSpecializationOfVariable": $holds_variable,
+            "dul:hasComponent": id($iris.output),
+            "vds:isSpecializedAccordingTo": $geodetic_specialization,
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Experiment
         {
             "@id": $iris.experiment,
-            "@type": ["ccso:ClimateModelIntercomparisonExperiment", "ccso:GlobalClimateSimulation"],
-            "top:hasComponent": id($iris.ensemble),
-            "data:hasOutput": id($iris.experiment_output),
-            "ccso:refersToScenario": $refers_to_scenario
+            "@type": ["cliso:ClimateModelIntercomparisonExperiment", "cliso:GlobalClimateSimulation"],
+            "dul:hasComponent": id($iris.ensemble),
+            "vds:hasOutput": id($iris.experiment_output),
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Output of the experiment
         {
             "@id": $iris.experiment_output,
-            "@type": projection_types("ccso:EnsembleProjection"; $refers_to_scenario),
+            "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
             "rdfs:label": ("output of cmip5.\(.experiment)" | en),
-            "data:holdsSpecializationOfVariable": $holds_variable,
-            "top:hasComponent": _id_or_null($iris.ensemble_output),
-            "data:isSpecializedAccordingTo": $geodetic_specialization,
-            "ccso:refersToScenario": $refers_to_scenario
+            "vds:holdsSpecializationOfVariable": $holds_variable,
+            "dul:hasComponent": _id_or_null($iris.ensemble_output),
+            "vds:isSpecializedAccordingTo": $geodetic_specialization,
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Output of CMIP5
         {
             "@id": (ns + "mips/cmip5/output"),
-            "top:hasComponent": id($iris.experiment_output)
+            "dul:hasComponent": id($iris.experiment_output)
         },
         # Spatial grid
         {
             "@id": $iris.space,
-            "@type": "data:DimensionalSpace",
-            "data:basedOnDimensionalSpace": id(ns + "dimensions/geodetic/reference-frames/WGS84"),
-            "data:hasExactBoundingRegion": id(ns + "dimensions/geodetic/all")
+            "@type": "vds:DimensionalSpace",
+            "vds:basedOnDimensionalSpace": id(ns + "dimensions/geodetic/reference-frames/WGS84"),
+            "vds:hasExactBoundingRegion": id(ns + "dimensions/geodetic/all")
         }
     ) |
     # (no outputs without a product)
@@ -268,15 +268,15 @@ def cmip5_dataset_jsonld($variables):
         # Dataset
         {
             "@id": $dataset,
-            "@type": projection_types("ccso:SingleProjection"; $refers_to_scenario),
+            "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": .master_id,
-            "data:holdsSpecializationOfVariable": ($variables | map(id(.))),
-            "data:dependsOnVariable": [id($iris.space), ($time_grid.variable | values | id(.))],
-            "data:isSpecializedAccordingTo": [
+            "vds:holdsSpecializationOfVariable": ($variables | map(id(.))),
+            "vds:dependsOnVariable": [id($iris.space), ($time_grid.variable | values | id(.))],
+            "vds:isSpecializedAccordingTo": [
                 ($time_specialization | values | id(.)),
                 id(ns + "dimensions/geodetic/all/specialization")
             ],
-            "ccso:refersToScenario": $refers_to_scenario
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Simulation
         (
@@ -295,15 +295,15 @@ def cmip5_dataset_jsonld($variables):
             $time | values |
             {
                 "@id": $time_specialization,
-                "@type": "data:VariableSpecialization",
-                "data:isSpecializationOn": id(ns + "dimensions/time"),
-                "data:hasSelectedRegion": id($region)
+                "@type": "vds:VariableSpecialization",
+                "vds:isSpecializationOn": id(ns + "dimensions/time"),
+                "vds:hasSelectedRegion": id($region)
             },
             {
                 "@id": $region,
-                "@type": "data:TemporalRegion",
-                "data:hasStartDateTime": (.start | typed("xsd:dateTime")),
-                "data:hasEndDateTime": (.end | typed("xsd:dateTime")),
+                "@type": "vds:TemporalRegion",
+                "vds:hasStartDateTime": (.start | typed("xsd:dateTime")),
+                "vds:hasEndDateTime": (.end | typed("xsd:dateTime")),
                 "rdfs:label": ("Time interval \(.start) - \(.end)" | en),
                 "rdfs:comment": ("Time interval starting at date time \(.start) and ending at date time \(.end)." | en)
             },
@@ -311,19 +311,19 @@ def cmip5_dataset_jsonld($variables):
                 $time_grid | values |
                 {
                     "@id": .variable,
-                    "@type": "data:DimensionalSpace",
-                    "data:basedOnDimensionalSpace": id(ns + "dimensions/time/reference-frames/gregorian"),
-                    "data:adoptsQuantization": id(.quantization),
-                    "data:hasExactBoundingRegion": id($region)
+                    "@type": "vds:DimensionalSpace",
+                    "vds:basedOnDimensionalSpace": id(ns + "dimensions/time/reference-frames/gregorian"),
+                    "vds:adoptsQuantization": id(.quantization),
+                    "vds:hasExactBoundingRegion": id($region)
                 },
                 {
                     "@id": .quantization,
                     "@type": "data:\($time.dimensional_space_type)",
-                    "data:basedOnDimensionalSpace": id(ns + "dimensions/time"),
-                    "data:hasResolutionValue": ($time.step | typed("xsd:duration")),
-                    "data:hasPeriodValue": ($time.period | typed("xsd:duration")),
-                    "data:hasInPeriodResolutionValue": ($time.in_period_step | typed("xsd:duration")),
-                    "data:hasOffsetValue": ($time.offset | typed("xsd:duration"))
+                    "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
+                    "vds:hasResolutionValue": ($time.step | typed("xsd:duration")),
+                    "vds:hasPeriodValue": ($time.period | typed("xsd:duration")),
+                    "vds:hasInPeriodResolutionValue": ($time.in_period_step | typed("xsd:duration")),
+                    "vds:hasOffsetValue": ($time.offset | typed("xsd:duration"))
                 }
             )
         )

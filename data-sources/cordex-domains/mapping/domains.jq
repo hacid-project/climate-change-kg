@@ -32,30 +32,30 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         xsd: "http://www.w3.org/2001/XMLSchema#",
         geo: "http://www.opengis.net/ont/geosparql#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
         label: {"@id": "rdfs:label", "@language": "en"},
         name: "rdfs:label",
         comment: {"@id": "rdfs:comment", "@language": "en"},
         asWKT: "geo:asWKT",
-        isMemberOf: {"@id": "top:isMemberOf", "@type": "@id"},
-        isConstituentOf: {"@id": "top:isConstituentOf", "@type": "@id"},
-        basedOnDimensionalSpace: {"@id": "data:basedOnDimensionalSpace", "@type": "@id"},
-        adoptsQuantization: {"@id": "data:adoptsQuantization", "@type": "@id"},
-        hasExactBoundingRegion: {"@id": "data:hasExactBoundingRegion", "@type": "@id"},
-        hasSelectedRegion: {"@id": "data:hasSelectedRegion", "@type": "@id"},
-        isSpecializationOn: {"@id": "data:isSpecializationOn", "@type": "@id"},
-        hasReferencePoint: {"@id": "data:hasReferencePoint", "@type": "@id"},
-        isPointOf: {"@id": "data:isPointOf", "@type": "@id"},
-        isRegionOf: {"@id": "data:isRegionOf", "@type": "@id"},
-        hasResolutionValue: "data:hasResolutionValue"
+        isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
+        isConstituentOf: {"@id": "dul:isConstituentOf", "@type": "@id"},
+        basedOnDimensionalSpace: {"@id": "vds:basedOnDimensionalSpace", "@type": "@id"},
+        adoptsQuantization: {"@id": "vds:adoptsQuantization", "@type": "@id"},
+        hasExactBoundingRegion: {"@id": "vds:hasExactBoundingRegion", "@type": "@id"},
+        hasSelectedRegion: {"@id": "vds:hasSelectedRegion", "@type": "@id"},
+        isSpecializationOn: {"@id": "vds:isSpecializationOn", "@type": "@id"},
+        hasReferencePoint: {"@id": "vds:hasReferencePoint", "@type": "@id"},
+        isPointOf: {"@id": "vds:isPointOf", "@type": "@id"},
+        isRegionOf: {"@id": "vds:isRegionOf", "@type": "@id"},
+        hasResolutionValue: "vds:hasResolutionValue"
     },
     "@graph": ([
         $grids[] |
         # Domain
         {
             "@id": domain,
-            "@type": "top:Concept",
+            "@type": "dul:Concept",
             isMemberOf: "\(cs)cordex/domains",
             name: "CORDEX:\(.area_id)",
             comment: "CORDEX geographic domain for \(.domain) (\(.area_id))."
@@ -63,7 +63,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         # Grid
         {
             "@id": "\(grid)/ds",
-            "@type": "data:DimensionalSpace",
+            "@type": "vds:DimensionalSpace",
             isConstituentOf: domain,
             name: "CORDEX:\(.CORDEX_domain)",
             comment: "CORDEX geographic grid for \(.area_id), with \(.type) coordinates and a resolution of \(.dlon)° degrees (\(.CORDEX_domain)).",
@@ -73,14 +73,14 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         },
         {
             "@id": "\(grid)/specialization",
-            "@type": "data:VariableSpecialization",
+            "@type": "vds:VariableSpecialization",
             isSpecializationOn: geodetic,
             hasSelectedRegion: region
         },
         # Discretization
         {
             "@id": quantization,
-            "@type": "data:SimpleRegularBinning",
+            "@type": "vds:SimpleRegularBinning",
             basedOnDimensionalSpace: geodetic,
             hasResolutionValue: (.dlon | float),
             label: "\(.dlon)° geodetic grid",
@@ -90,7 +90,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         if .type == "rotated" then
             {
                 "@id": region,
-                "@type": "data:GeodeticRegion",
+                "@type": "vds:GeodeticRegion",
                 isRegionOf: rotated_space,
                 label: "Rectangular geodetic region \(coordinates) : \(.ur_lon)° \(.ur_lat)° on rotated coordinates (pole: \(.pollon)° \(.pollat)°)",
                 comment: "Rectangular geodetic region comprised between lower left coordinates \(coordinates) and upper right coordinates \(.ur_lon)° \(.ur_lat)°, based on rotated coordinates from WGS84 (pole has coordinates \(.pollon)° \(.pollat)°).",
@@ -99,7 +99,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             # Rotated dimensional space
             {
                 "@id": rotated_space,
-                "@type": "data:Continuum",
+                "@type": "vds:Continuum",
                 basedOnDimensionalSpace: wgs84,
                 hasReferencePoint: pole,
                 label: "Rotated geodetic: pole \(.pollon)° \(.pollat)°",
@@ -107,7 +107,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             },
             {
                 "@id": pole,
-                "@type": "data:GeodeticPoint",
+                "@type": "vds:GeodeticPoint",
                 isPointOf: wgs84,
                 label: "Geodetic point \(.pollon)° \(.pollat)°",
                 comment: "Geodetic point with longitude \(.pollon)° and latitude \(.pollat)°, in reference to the World Geodetic System 1984 (WGS84).",
@@ -116,7 +116,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         else
             {
                 "@id": region,
-                "@type": "data:GeodeticRegion",
+                "@type": "vds:GeodeticRegion",
                 isRegionOf: wgs84,
                 label: "Rectangular geodetic region \(coordinates) : \(.ur_lon)° \(.ur_lat)°",
                 comment: "Rectangular geodetic region comprised between lower left coordinates \(coordinates) and upper right coordinates \(.ur_lon)° \(.ur_lat)°, based on WGS84.",

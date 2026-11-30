@@ -15,7 +15,8 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
-@prefix top:   <https://w3id.org/hacid/onto/top-level/> .
+@prefix cliso: <https://w3id.org/cliso/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 shape:prefixes a owl:Ontology ;
@@ -24,9 +25,11 @@ shape:prefixes a owl:Ontology ;
         [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
         [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
         [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
-        [ sh:prefix "top" ; sh:namespace "https://w3id.org/hacid/onto/top-level/"^^xsd:anyURI ] ,
-        [ sh:prefix "data" ; sh:namespace "https://w3id.org/hacid/onto/data/"^^xsd:anyURI ] ,
-        [ sh:prefix "ccso" ; sh:namespace "https://w3id.org/hacid/onto/ccso/"^^xsd:anyURI ] .
+        [ sh:prefix "dul" ; sh:namespace "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"^^xsd:anyURI ] ,
+        [ sh:prefix "vds" ; sh:namespace "https://w3id.org/vds/"^^xsd:anyURI ] ,
+        [ sh:prefix "cliso" ; sh:namespace "https://w3id.org/cliso/"^^xsd:anyURI ] ,
+        [ sh:prefix "dnswf" ; sh:namespace "https://w3id.org/dnswf/"^^xsd:anyURI ] ,
+        [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
 
 
 shape:Resource a sh:NodeShape ;
@@ -63,7 +66,7 @@ are text. No other language is used."""@en ;
 
 shape:Resource-acronym a sh:PropertyShape ;
     rdfs:comment "An acronym is an identifier (the name of a variable in the tables, the id of an institute or of an experiment): a string without language."@en ;
-    sh:path top:acronym ;
+    sh:path cliso:acronym ;
     sh:datatype xsd:string ;
     sh:message "The acronym is not a string without language."@en .
 
@@ -76,13 +79,13 @@ shape:Resource-comment a sh:PropertyShape ;
 
 shape:Resource-definition a sh:PropertyShape ;
     rdfs:comment "A definition is text: in English."@en ;
-    sh:path top:definition ;
+    sh:path skos:definition ;
     sh:languageIn ( "en" ) ;
     sh:message "The definition is not in English."@en .
 
 shape:Resource-altLabel a sh:PropertyShape ;
     rdfs:comment "An alternative label is, as a label, a string without language (an identifier or a standard name, e.g. the alias of a CF standard name) or in English (text, e.g. another name of a method)."@en ;
-    sh:path top:altLabel ;
+    sh:path skos:altLabel ;
     sh:or ( [ sh:datatype xsd:string ] [ sh:languageIn ( "en" ) ] ) ;
     sh:message "The alternative label is neither a string without language nor in English."@en .
 

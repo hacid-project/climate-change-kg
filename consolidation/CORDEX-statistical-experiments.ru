@@ -3,15 +3,15 @@
 #
 # The mapping of the CORDEX-CMIP5 datasets maps each page of the search results
 # on its own, so it cannot tell whether an experiment has both dynamical and
-# statistical downscalings: its node is a ccso:ClimateModelIntercomparisonExperiment
-# and a ccso:DynamicalDownscaling as given by the records of the regional
-# climate models, a ccso:EnsembleProjectionProduction and a ccso:Downscaling as
+# statistical downscalings: its node is a cliso:ClimateModelIntercomparisonExperiment
+# and a cliso:DynamicalDownscaling as given by the records of the regional
+# climate models, a cliso:EnsembleProjectionProduction and a cliso:Downscaling as
 # given by those of the statistical models (statistical_downscaling_models in
 # data-sources/cordex-cmip5/mapping/data-issues.json, see
 # data-sources/cordex-cmip5/DECISIONS.md). Here, once all the records are
 # loaded:
 # - an experiment whose components are all statistical downscalings is a
-#   ccso:StatisticalDownscaling (in CORDEX-CMIP5, those of the domain AUS, with
+#   cliso:StatisticalDownscaling (in CORDEX-CMIP5, those of the domain AUS, with
 #   BOM-SDM only);
 # - an experiment with a statistical downscaling among its components is not a
 #   climate simulation: the types given by the records of the regional climate
@@ -21,33 +21,33 @@
 # and model, and of a driving model too) are typed by the mapping.
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX top:  <https://w3id.org/hacid/onto/top-level/>
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+PREFIX cliso: <https://w3id.org/cliso/>
 
 INSERT {
-    GRAPH ?graph { ?experiment rdf:type ccso:StatisticalDownscaling }
+    GRAPH ?graph { ?experiment rdf:type cliso:StatisticalDownscaling }
 }
 WHERE {
     GRAPH ?graph {
-        ?experiment rdf:type ccso:Downscaling ;
-            top:hasComponent ?ensemble .
-        ?ensemble rdf:type ccso:StatisticalDownscaling .
+        ?experiment rdf:type cliso:Downscaling ;
+            dul:hasComponent ?ensemble .
+        ?ensemble rdf:type cliso:StatisticalDownscaling .
         FILTER NOT EXISTS {
-            ?experiment top:hasComponent ?other .
-            ?other rdf:type ccso:DynamicalDownscaling .
+            ?experiment dul:hasComponent ?other .
+            ?other rdf:type cliso:DynamicalDownscaling .
         }
     }
 } ;
 
 DELETE {
     GRAPH ?graph {
-        ?experiment rdf:type ccso:ClimateModelIntercomparisonExperiment , ccso:DynamicalDownscaling .
+        ?experiment rdf:type cliso:ClimateModelIntercomparisonExperiment , cliso:DynamicalDownscaling .
     }
 }
 WHERE {
     GRAPH ?graph {
-        ?experiment rdf:type ccso:Downscaling ;
-            top:hasComponent ?ensemble .
-        ?ensemble rdf:type ccso:StatisticalDownscaling .
+        ?experiment rdf:type cliso:Downscaling ;
+            dul:hasComponent ?ensemble .
+        ?ensemble rdf:type cliso:StatisticalDownscaling .
     }
 }

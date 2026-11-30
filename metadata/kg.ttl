@@ -54,8 +54,8 @@
     dcterms:description """The Climate Change Knowledge Graph (CCKG): the climate variables (CF standard names, MIP
 variables of the CMOR tables, climate indices), the climate models and the simulations of CMIP5 and CORDEX-CMIP5 with
 their datasets, the UKCP18 datasets, the emission scenarios and global warming levels, and the controlled vocabularies
-of hazards, methods and operations of climate services, described with the HACID ontologies (top-level, data and
-CCSO). It was first developed in the European project HACID (Hybrid Human Artificial Collective Intelligence in
+of hazards, methods and operations of climate services, described with the ontologies VDS (Variables and Dimensional
+Spaces), CliSO (Climate Services Ontology) and DnS Workflows, based on DOLCE+DnS Ultralite. It was first developed in the European project HACID (Hybrid Human Artificial Collective Intelligence in
 Open-Ended Decision Making)."""@en ;
     dcterms:publisher <organizations/CNR-ISTC> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -69,7 +69,8 @@ Open-Ended Decision Making)."""@en ;
     dcterms:conformsTo <https://w3id.org/climate-change-kg/shapes> ;
     void:feature <http://www.w3.org/ns/formats/N-Quads> ;
     void:uriSpace "https://w3id.org/climate-change-kg/data/" ;
-    void:vocabulary <https://w3id.org/hacid/onto/top-level/> , <https://w3id.org/hacid/onto/data/> , <https://w3id.org/hacid/onto/ccso/> ;
+    void:vocabulary <https://w3id.org/vds/> , <https://w3id.org/cliso/> , <https://w3id.org/dnswf/> ,
+        <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> , <http://www.w3.org/2004/02/skos/core#> ;
     void:exampleResource <variables/mip/tas> , <models/HadGEM2-ES> , <scenarios/RCP/RCP8.5> ,
         <simulations/cmip5.HadGEM2-ES.rcp85.r1i1p1> .
 
@@ -98,20 +99,25 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 # --- The named graphs
 
-<https://w3id.org/hacid/onto/top-level#graph> a void:Dataset ;
-    dcterms:title "HACID top-level ontology"@en ;
-    dcterms:description "The top-level ontology of HACID: entities, events, collections, concepts, descriptions, roles and their general relations."@en ;
-    prov:wasDerivedFrom <sources/ontologies> .
+<https://w3id.org/vds#graph> a void:Dataset ;
+    dcterms:title "VDS: Variables and Dimensional Spaces"@en ;
+    dcterms:description "The ontology of variables, datasets, dimensional spaces, regions and quantizations, and the processes generating and transforming data (formerly the HACID data module)."@en ;
+    prov:wasDerivedFrom <sources/ontologies/vds> .
 
-<https://w3id.org/hacid/onto/data#graph> a void:Dataset ;
-    dcterms:title "HACID data ontology"@en ;
-    dcterms:description "The data ontology of HACID: variables, datasets, dimensional spaces, regions and quantizations, and the processes generating and transforming data."@en ;
-    prov:wasDerivedFrom <sources/ontologies> .
+<https://w3id.org/cliso#graph> a void:Dataset ;
+    dcterms:title "CliSO: Climate Services Ontology"@en ;
+    dcterms:description "The Climate Services Ontology: climate models, simulations, projections, scenarios, hazards (formerly CCSO, the Core Climate Services Ontology)."@en ;
+    prov:wasDerivedFrom <sources/ontologies/cliso> .
 
-<https://w3id.org/hacid/onto/ccso#graph> a void:Dataset ;
-    dcterms:title "CCSO - Core Climate Services Ontology"@en ;
-    dcterms:description "The Core Climate Services Ontology: climate models, simulations, projections, scenarios, hazards."@en ;
-    prov:wasDerivedFrom <sources/ontologies> .
+<https://w3id.org/dnswf#graph> a void:Dataset ;
+    dcterms:title "DnS Workflows"@en ;
+    dcterms:description "The pattern of workflows, operations and information roles, used for the operations of climate services."@en ;
+    prov:wasDerivedFrom <sources/ontologies/dnswf> .
+
+<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#graph> a void:Dataset ;
+    dcterms:title "DOLCE+DnS Ultralite (DUL)"@en ;
+    dcterms:description "The foundational ontology on which VDS, CliSO and DnS Workflows are based (version 3.34): entities, events, objects, collections, concepts, descriptions, situations, roles and their general relations."@en ;
+    prov:wasDerivedFrom <sources/ontologies/dul> .
 
 <https://w3id.org/climate-change-kg/data#graph> a void:Dataset ;
     dcterms:title "Common entities"@en ;
@@ -174,8 +180,17 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 # --- The sources (their versions are added by provenance.jq)
 
-<sources/ontologies> a prov:Entity ;
-    dcterms:title "HACID ontologies"@en .
+<sources/ontologies/vds> a prov:Entity ;
+    dcterms:title "VDS ontology"@en .
+
+<sources/ontologies/cliso> a prov:Entity ;
+    dcterms:title "CliSO ontology"@en .
+
+<sources/ontologies/dnswf> a prov:Entity ;
+    dcterms:title "DnS Workflows ontology"@en .
+
+<sources/ontologies/dul> a prov:Entity ;
+    dcterms:title "DOLCE+DnS Ultralite 3.34 (the copy kept with VDS)"@en .
 
 <sources/cf-standard-names> a prov:Entity ;
     dcterms:title "CF standard name table"@en ;

@@ -277,10 +277,12 @@ def sources(cfg, cmor_previous_editions):
     eras = {era["era"]: era for era in cfg["eras"]}
     current = eras[cfg["current"]]
     labels = {"cmip5": "CMIP5", "cmip6": "CMIP6", "cmip6plus": "CMIP6Plus"}
+    ontologies = {}
+    for name, o in cfg["ontologies"].items():  # vds_repo, vds_commit, vds_commit_short, ...
+        ontologies.update({f"{name}_repo": page(o["repo"]), f"{name}_commit": o["version"],
+                           f"{name}_commit_short": short(o["version"])})
     return {
-        "ontologies_repo": page(cfg["ontologies"]["repo"]),
-        "ontologies_commit": cfg["ontologies"]["version"],
-        "ontologies_commit_short": short(cfg["ontologies"]["version"]),
+        **ontologies,
         "cf_standard_names_version": str(cfg["cf_standard_names"]["version"]),
         "cmor_tables_current": f"{labels.get(current['era'], current['era'])} {current.get('version', '')}".strip(),
         "cmor_tables_previous_editions": cmor_previous_editions,
@@ -404,18 +406,20 @@ def zenodo_metadata(cfg, f, reserve=False):
         }
         for name in ("cmip5", "cordex_cmip5", "ukcp18")
     ]
-    ontologies = cfg["ontologies"]
-    if ontologies.get("doi"):
-        related.append({"identifier": ontologies["doi"], "relation": "requires", "resource_type": "software", "scheme": "doi"})
-    else:
-        related.append(
-            {
-                "identifier": f"{f['sources']['ontologies_repo']}/tree/{ontologies['version']}",
-                "relation": "requires",
-                "resource_type": "software",
-                "scheme": "url",
-            }
-        )
+    for name, ontology in cfg["ontologies"].items():
+        if name == "dul":  # a copy kept in the repository of VDS
+            continue
+        if ontology.get("doi"):
+            related.append({"identifier": ontology["doi"], "relation": "requires", "resource_type": "software", "scheme": "doi"})
+        else:
+            related.append(
+                {
+                    "identifier": f"{f['sources'][f'{name}_repo']}/tree/{ontology['version']}",
+                    "relation": "requires",
+                    "resource_type": "software",
+                    "scheme": "url",
+                }
+            )
     if cfg["metadata"].get("website_url"):
         related.append(
             {"identifier": cfg["metadata"]["website_url"], "relation": "isDocumentedBy", "resource_type": "other", "scheme": "url"}

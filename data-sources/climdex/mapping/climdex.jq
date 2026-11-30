@@ -155,7 +155,7 @@ def convert_timescales:
 def convert_parameter:
     {
         "@id": @uri "parameter:\(.propertyId)",
-        "@type": "data:IndependentVariable",
+        "@type": "vds:IndependentVariable",
         "label": .shortName,
         "acronym": .varLabel,
         # (the method of a heatwave has no units)
@@ -248,8 +248,8 @@ def convert_parameter:
     $input_as_json_extended.[] |
     {
         "@id": @uri "index:\(.shortName)",
-#        "@type": [(if (.parametric | not) then ["ccso:Index"] else [] end).[] , "ccso:ParametricIndex" ],
-        "@type": "data:DependentVariable",
+#        "@type": [(if (.parametric | not) then ["cliso:Index"] else [] end).[] , "cliso:ParametricIndex" ],
+        "@type": "vds:DependentVariable",
         # (all the indices, also those of no sector, see by_sector.jq)
         isMemberOf: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"},
         acronym: .shortName,
@@ -263,7 +263,7 @@ def convert_parameter:
         dependsOnVariable: ["dimension:geodetic", "dimension:time", if .parameters then (.parameters | .[] | convert_parameter) else empty end],
         definesAggregation: {
             "@id": @uri "aggregation:\(.shortName)",
-            "@type": "data:AggregationSpecification",
+            "@type": "vds:AggregationSpecification",
             aggregatesVariable: "dimension:time",
             suggestedQuantization: [ .timeScales | convert_timescales | .[] | "temporalgrid:\(.)" ]
         },
@@ -276,9 +276,10 @@ def convert_parameter:
     "@context": {
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
+        cliso: "https://w3id.org/cliso/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
         index: "https://w3id.org/climate-change-kg/data/climdex/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",
@@ -289,45 +290,45 @@ def convert_parameter:
         temporalgrid: "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/regular/",
         label: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        acronym: "top:acronym",
-        definition: {"@id": "top:definition", "@language": "en"},
+        acronym: "cliso:acronym",
+        definition: {"@id": "skos:definition", "@language": "en"},
         hasUnitOfMeasure: {
-            "@id": "top:hasUnitOfMeasure",
+            "@id": "vds:hasUnitOfMeasure",
             "@type": "@id"
         },
         hasValuesOn: {
-            "@id": "data:hasValuesOn",
+            "@id": "vds:hasValuesOn",
             "@type": "@id"
         },
         dependsOnVariable: {
-            "@id": "data:dependsOnVariable",
+            "@id": "vds:dependsOnVariable",
             "@type": "@id"
         },
         definesAggregation: {
-            "@id": "data:definesAggregation",
+            "@id": "vds:definesAggregation",
             "@type": "@id"
         },
         aggregatesVariable: {
-            "@id": "data:aggregatesVariable",
+            "@id": "vds:aggregatesVariable",
             "@type": "@id"
         },
         suggestedQuantization: {
-            "@id": "data:hasSuggestedQuantization",
+            "@id": "vds:hasSuggestedQuantization",
             "@type": "@id"
         },
         permitsTemporalResolution: {
-            "@id": "ccso:permitsTemporalResolution",
+            "@id": "cliso:permitsTemporalResolution",
             "@type": "@id"
         },
         basedOnVariable: {
-            "@id": "data:derivedFromVariable",
+            "@id": "vds:derivedFromVariable",
             "@type": "@id"
         },
         generated: {
-            "@reverse": "data:holdsSpecializationOfVariable"
+            "@reverse": "vds:holdsSpecializationOfVariable"
         },
         isMemberOf: {
-            "@reverse": "top:hasMember"
+            "@reverse": "dul:hasMember"
         }
     },
     "@graph": [

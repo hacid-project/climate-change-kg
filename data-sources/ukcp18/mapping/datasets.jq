@@ -124,15 +124,15 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/datasets/\(.id)",
         "@type": [
             if $collection == "land-prob"
-                then "ccso:ProbabilisticProjection"
-                else "ccso:SingleProjection"
+                then "cliso:ProbabilisticProjection"
+                else "cliso:SingleProjection"
             end,
             # its kind of distribution representation, as its variable
             (VARIABLES::distribution_representation_type | values),
             # based on a global warming level, as the output of its derivation
             # (the land-derived datasets of gwl2 and gwl4, and the land-prob
             # datasets of a level in a scenario)
-            ($gwl | values | "ccso:GlobalWarmingLevelBasedProjection")
+            ($gwl | values | "cliso:GlobalWarmingLevelBasedProjection")
         ],
         id_label: "ukcp18.\(.id[:-3])",
         gwl: $gwl,
@@ -173,7 +173,7 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
                 ($simulation | SIMULATIONS::simulation_ensemble)?.has_output |
                 if . then {
                     "@id": (JSONLD::id + "/" + $rescale),
-                    "@type": "data:Dataset",
+                    "@type": "vds:Dataset",
                     is_rescaled_version_of: JSONLD::id
                 }
                 end

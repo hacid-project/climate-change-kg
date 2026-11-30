@@ -2,13 +2,14 @@
 # creators).
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix top: <https://w3id.org/hacid/onto/top-level/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @base <https://w3id.org/climate-change-kg/data/> .
 
-<person/miguel-ceriani> a top:Person ;
+<person/miguel-ceriani> a dul:Person ;
     rdfs:label "Miguel Ceriani" ;
-    top:name "Miguel Ceriani" .
+    foaf:name "Miguel Ceriani" .
 
-<person/andrea-giovanni-nuzzolese> a top:Person ;
+<person/andrea-giovanni-nuzzolese> a dul:Person ;
     rdfs:label "Andrea Giovanni Nuzzolese" ;
-    top:name "Andrea Giovanni Nuzzolese" .
+    foaf:name "Andrea Giovanni Nuzzolese" .

@@ -7,9 +7,9 @@
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
-@prefix top:   <https://w3id.org/hacid/onto/top-level/> .
-@prefix data:  <https://w3id.org/hacid/onto/data/> .
-@prefix ccso:  <https://w3id.org/hacid/onto/ccso/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix vds: <https://w3id.org/vds/> .
+@prefix cliso: <https://w3id.org/cliso/> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
@@ -18,8 +18,8 @@ shape:DataGeneratingProcess a sh:NodeShape ;
     rdfs:comment """Any process generating datasets (simulations, experiments, transformations, projects): it has
 exactly one label, its outputs and inputs are datasets, its components are processes, and it refers to at most one
 scenario and one global warming level."""@en ;
-    sh:targetClass data:DataGeneratingProcess ;
-    sh:targetSubjectsOf data:hasOutput ;
+    sh:targetClass vds:DataGeneratingProcess ;
+    sh:targetSubjectsOf vds:hasOutput ;
     sh:property
         shape:DataGeneratingProcess-label ,
         shape:DataGeneratingProcess-output ,
@@ -35,8 +35,8 @@ shape:DataGeneratingProcess-label a sh:PropertyShape ;
     sh:message "A process has exactly one label."@en .
 
 shape:DataGeneratingProcess-output a sh:PropertyShape ;
-    sh:path data:hasOutput ;
-    sh:class data:Dataset ;
+    sh:path vds:hasOutput ;
+    sh:class vds:Dataset ;
     sh:message "The output of a process is a dataset."@en .
 
 shape:ProcessOutput a sh:NodeShape ;
@@ -48,59 +48,59 @@ simulation in the KG (the CMIP5 experiments without datasets in the sources), ar
         sh:prefixes shape:prefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
-                ?this rdf:type/rdfs:subClassOf* data:DataGeneratingProcess .
+                ?this rdf:type/rdfs:subClassOf* vds:DataGeneratingProcess .
                 # (an experiment of a vocabulary without simulations in the KG)
                 FILTER NOT EXISTS {
-                    ?this rdf:type ccso:ClimateModelIntercomparisonExperiment .
-                    FILTER NOT EXISTS { ?this top:hasComponent ?component }
+                    ?this rdf:type cliso:ClimateModelIntercomparisonExperiment .
+                    FILTER NOT EXISTS { ?this dul:hasComponent ?component }
                 }
             }""" ;
     ] ;
     sh:property shape:DataGeneratingProcess-outputRequired .
 
 shape:DataGeneratingProcess-outputRequired a sh:PropertyShape ;
-    sh:path data:hasOutput ;
+    sh:path vds:hasOutput ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
     sh:message "The process has no output."@en .
 
 shape:DataGeneratingProcess-input a sh:PropertyShape ;
-    sh:path data:hasInput ;
-    sh:class data:Dataset ;
+    sh:path vds:hasInput ;
+    sh:class vds:Dataset ;
     sh:message "The input of a process is a dataset."@en .
 
 shape:DataGeneratingProcess-component a sh:PropertyShape ;
-    sh:path top:hasComponent ;
-    sh:or ( [ sh:class data:DataGeneratingProcess ] [ sh:class top:Action ] ) ;
+    sh:path dul:hasComponent ;
+    sh:or ( [ sh:class vds:DataGeneratingProcess ] [ sh:class dul:Action ] ) ;
     sh:message "The components of a process are processes."@en .
 
 shape:DataGeneratingProcess-scenario a sh:PropertyShape ;
-    sh:path ccso:refersToScenario ;
+    sh:path cliso:refersToScenario ;
     sh:maxCount 1 ;
-    sh:class ccso:EmissionScenario ;
-    sh:message "A process refers to at most one scenario, a ccso:EmissionScenario."@en .
+    sh:class cliso:EmissionScenario ;
+    sh:message "A process refers to at most one scenario, a cliso:EmissionScenario."@en .
 
 shape:DataGeneratingProcess-gwl a sh:PropertyShape ;
-    sh:path ccso:refersToGlobalWarmingLevel ;
+    sh:path cliso:refersToGlobalWarmingLevel ;
     sh:maxCount 1 ;
-    sh:class ccso:GlobalWarmingLevel ;
-    sh:message "A process refers to at most one global warming level, a ccso:GlobalWarmingLevel."@en .
+    sh:class cliso:GlobalWarmingLevel ;
+    sh:message "A process refers to at most one global warming level, a cliso:GlobalWarmingLevel."@en .
 
 
 shape:ScenarioConsistency a sh:NodeShape ;
     rdfs:label "Consistency of the scenarios"@en ;
     rdfs:comment """A process and what is linked to it agree on the scenario: its output, its components and the
 simulation it downscales do not refer to a different scenario."""@en ;
-    sh:targetSubjectsOf ccso:refersToScenario ;
+    sh:targetSubjectsOf cliso:refersToScenario ;
     sh:sparql [
         sh:prefixes shape:prefixes ;
         sh:message "The resource refers to the scenario {?scenario}, but {?value}, linked by {?link}, to {?other}."@en ;
         sh:select """
             SELECT $this ?value ?link ?scenario ?other WHERE {
-                $this ccso:refersToScenario ?scenario .
-                VALUES ?link { data:hasOutput top:hasComponent ccso:isDownscalingOf }
+                $this cliso:refersToScenario ?scenario .
+                VALUES ?link { vds:hasOutput dul:hasComponent cliso:isDownscalingOf }
                 $this ?link ?value .
-                ?value ccso:refersToScenario ?other .
+                ?value cliso:refersToScenario ?other .
                 FILTER (?other != ?scenario)
             }""" ;
     ] .
@@ -110,33 +110,33 @@ shape:SingleSimulation a sh:NodeShape ;
     rdfs:label "Single simulation"@en ;
     rdfs:comment """A single simulation (a run of a model) uses exactly one model, has no component, and its outputs
 are single projections."""@en ;
-    sh:targetClass ccso:SingleSimulation ;
+    sh:targetClass cliso:SingleSimulation ;
     sh:property
         shape:SingleSimulation-model ,
         shape:SingleSimulation-component ,
         shape:SingleSimulation-output .
 
 shape:SingleSimulation-model a sh:PropertyShape ;
-    sh:path ccso:usesModel ;
+    sh:path cliso:usesModel ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "A single simulation uses exactly one model."@en .
 
 shape:SingleSimulation-component a sh:PropertyShape ;
-    sh:path top:hasComponent ;
+    sh:path dul:hasComponent ;
     sh:maxCount 0 ;
     sh:message "A single simulation has no component."@en .
 
 shape:SingleSimulation-output a sh:PropertyShape ;
-    sh:path data:hasOutput ;
-    sh:class ccso:SingleProjection ;
+    sh:path vds:hasOutput ;
+    sh:class cliso:SingleProjection ;
     sh:message "The output of a single simulation is a single projection."@en .
 
 
 shape:EnsembleSimulation a sh:NodeShape ;
     rdfs:label "Ensemble simulation"@en ;
     rdfs:comment "The outputs of an ensemble simulation are ensemble projections."@en ;
-    sh:targetClass ccso:EnsembleSimulation ;
+    sh:targetClass cliso:EnsembleSimulation ;
     sh:property shape:EnsembleSimulation-output .
 
 shape:EnsembleComponents a sh:NodeShape ;
@@ -148,67 +148,67 @@ simulations is known only from a controlled vocabulary (see shape:ProcessOutput)
         sh:prefixes shape:prefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
-                ?this rdf:type/rdfs:subClassOf* ccso:EnsembleSimulation .
-                FILTER NOT EXISTS { ?this rdf:type ccso:ClimateModelIntercomparisonExperiment }
+                ?this rdf:type/rdfs:subClassOf* cliso:EnsembleSimulation .
+                FILTER NOT EXISTS { ?this rdf:type cliso:ClimateModelIntercomparisonExperiment }
             }""" ;
     ] ;
     sh:property shape:EnsembleSimulation-component .
 
 shape:EnsembleSimulation-component a sh:PropertyShape ;
-    sh:path top:hasComponent ;
+    sh:path dul:hasComponent ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
     sh:message "The ensemble simulation has no component."@en .
 
 shape:EnsembleSimulation-output a sh:PropertyShape ;
-    sh:path data:hasOutput ;
-    sh:class ccso:EnsembleProjection ;
+    sh:path vds:hasOutput ;
+    sh:class cliso:EnsembleProjection ;
     sh:message "The output of an ensemble simulation is an ensemble projection."@en .
 
 
 shape:ClimateSimulation a sh:NodeShape ;
     rdfs:label "Climate simulation"@en ;
     rdfs:comment "A climate simulation uses at most one model, a climate model."@en ;
-    sh:targetClass ccso:ClimateSimulation ;
-    sh:targetSubjectsOf ccso:usesModel ;
+    sh:targetClass cliso:ClimateSimulation ;
+    sh:targetSubjectsOf cliso:usesModel ;
     sh:property shape:ClimateSimulation-model .
 
 shape:ClimateSimulation-model a sh:PropertyShape ;
-    sh:path ccso:usesModel ;
+    sh:path cliso:usesModel ;
     sh:maxCount 1 ;
-    sh:class ccso:ClimateModel ;
-    sh:message "A climate simulation uses at most one model, a ccso:ClimateModel."@en .
+    sh:class cliso:ClimateModel ;
+    sh:message "A climate simulation uses at most one model, a cliso:ClimateModel."@en .
 
 
 shape:GlobalClimateSimulation a sh:NodeShape ;
     rdfs:label "Global climate simulation"@en ;
     rdfs:comment "The model of a global climate simulation is a global climate model."@en ;
-    sh:targetClass ccso:GlobalClimateSimulation ;
+    sh:targetClass cliso:GlobalClimateSimulation ;
     sh:property shape:GlobalClimateSimulation-model .
 
 shape:GlobalClimateSimulation-model a sh:PropertyShape ;
-    sh:path ccso:usesModel ;
-    sh:class ccso:GlobalClimateModel ;
-    sh:message "The model of a global climate simulation is a ccso:GlobalClimateModel."@en .
+    sh:path cliso:usesModel ;
+    sh:class cliso:GlobalClimateModel ;
+    sh:message "The model of a global climate simulation is a cliso:GlobalClimateModel."@en .
 
 
 shape:DynamicalDownscaling a sh:NodeShape ;
     rdfs:label "Dynamical downscaling"@en ;
     rdfs:comment """The model of a dynamical downscaling is a regional or local (e.g. convection permitting) climate
 model, and what it downscales is a described simulation. A single run downscales a simulation."""@en ;
-    sh:targetClass ccso:DynamicalDownscaling ;
-    sh:targetSubjectsOf ccso:isDownscalingOf ;
+    sh:targetClass cliso:DynamicalDownscaling ;
+    sh:targetSubjectsOf cliso:isDownscalingOf ;
     sh:property shape:DynamicalDownscaling-model , shape:DynamicalDownscaling-driving .
 
 shape:DynamicalDownscaling-model a sh:PropertyShape ;
-    sh:path ccso:usesModel ;
-    sh:or ( [ sh:class ccso:RegionalClimateModel ] [ sh:class ccso:LocalClimateModel ] ) ;
+    sh:path cliso:usesModel ;
+    sh:or ( [ sh:class cliso:RegionalClimateModel ] [ sh:class cliso:LocalClimateModel ] ) ;
     sh:message "The model of a dynamical downscaling is a regional or local climate model."@en .
 
 shape:DynamicalDownscaling-driving a sh:PropertyShape ;
-    sh:path ccso:isDownscalingOf ;
-    sh:class ccso:Simulation ;
-    sh:message "What is downscaled is a ccso:Simulation."@en .
+    sh:path cliso:isDownscalingOf ;
+    sh:class cliso:Simulation ;
+    sh:message "What is downscaled is a cliso:Simulation."@en .
 
 
 shape:DownscalingRun a sh:NodeShape ;
@@ -222,9 +222,9 @@ the KG."""@en ;
         sh:prefixes shape:prefixes ;
         sh:select """
             SELECT ?this WHERE {
-                { ?this rdf:type ccso:SingleSimulation , ccso:DynamicalDownscaling }
+                { ?this rdf:type cliso:SingleSimulation , cliso:DynamicalDownscaling }
                 UNION
-                { ?this rdf:type ccso:SingleProjectionProduction , ccso:StatisticalDownscaling }
+                { ?this rdf:type cliso:SingleProjectionProduction , cliso:StatisticalDownscaling }
                 # (the id of the simulation has its experiment)
                 FILTER (!CONTAINS(STR(?this), ".evaluation."))
             }""" ;
@@ -232,7 +232,7 @@ the KG."""@en ;
     sh:property shape:DownscalingRun-driving .
 
 shape:DownscalingRun-driving a sh:PropertyShape ;
-    sh:path ccso:isDownscalingOf ;
+    sh:path cliso:isDownscalingOf ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
     sh:message "The downscaling run has no driving simulation."@en .
@@ -241,42 +241,42 @@ shape:DownscalingRun-driving a sh:PropertyShape ;
 shape:StatisticalDownscaling a sh:NodeShape ;
     rdfs:label "Statistical downscaling"@en ;
     rdfs:comment """A statistical downscaling (e.g. the CORDEX-CMIP5 runs of BOM-SDM and DeepESD-EE) is not a climate
-simulation and uses no climate model: its statistical model is one of its participants (top:hasParticipant)."""@en ;
-    sh:targetClass ccso:StatisticalDownscaling ;
+simulation and uses no climate model: its statistical model is one of its participants (dul:hasParticipant)."""@en ;
+    sh:targetClass cliso:StatisticalDownscaling ;
     sh:property shape:StatisticalDownscaling-noClimateModel .
 
 shape:StatisticalDownscaling-noClimateModel a sh:PropertyShape ;
-    sh:path ccso:usesModel ;
+    sh:path cliso:usesModel ;
     sh:maxCount 0 ;
-    sh:message "A statistical downscaling uses no climate model (ccso:usesModel); its model is a participant."@en .
+    sh:message "A statistical downscaling uses no climate model (cliso:usesModel); its model is a participant."@en .
 
 
 shape:ProjectionTransformation a sh:NodeShape ;
     rdfs:label "Projection transformation"@en ;
     rdfs:comment """A transformation of projections (rescaling, aggregation, statistical transformation) has inputs
 and exactly one output. The downscalings, dynamical (climate simulations) or statistical, are left out: their runs are
-linked to the simulation they downscale by ccso:isDownscalingOf (the output of a driving CMIP5 simulation, which
+linked to the simulation they downscale by cliso:isDownscalingOf (the output of a driving CMIP5 simulation, which
 depends on its product, is not known)."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
-                ?this rdf:type/rdfs:subClassOf* ccso:ProjectionTransformation .
-                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* ccso:ClimateSimulation }
-                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* ccso:Downscaling }
+                ?this rdf:type/rdfs:subClassOf* cliso:ProjectionTransformation .
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* cliso:ClimateSimulation }
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* cliso:Downscaling }
             }""" ;
     ] ;
     sh:property shape:ProjectionTransformation-input , shape:ProjectionTransformation-output .
 
 shape:ProjectionTransformation-input a sh:PropertyShape ;
-    sh:path data:hasInput ;
+    sh:path vds:hasInput ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
     sh:message "The transformation has no input."@en .
 
 shape:ProjectionTransformation-output a sh:PropertyShape ;
-    sh:path data:hasOutput ;
+    sh:path vds:hasOutput ;
     sh:maxCount 1 ;
     sh:message "A transformation has exactly one output."@en .
 
@@ -284,7 +284,7 @@ shape:ProjectionTransformation-output a sh:PropertyShape ;
 shape:ClimateModel a sh:NodeShape ;
     rdfs:label "Climate model"@en ;
     rdfs:comment "A climate model has exactly one label and is maintained by agents."@en ;
-    sh:targetClass ccso:ClimateModel ;
+    sh:targetClass cliso:ClimateModel ;
     sh:property shape:ClimateModel-label , shape:ClimateModel-maintainer , shape:ClimateModel-maintainerRequired .
 
 shape:ClimateModel-label a sh:PropertyShape ;
@@ -294,12 +294,12 @@ shape:ClimateModel-label a sh:PropertyShape ;
     sh:message "A climate model has exactly one label."@en .
 
 shape:ClimateModel-maintainer a sh:PropertyShape ;
-    sh:path ccso:isMaintainedBy ;
-    sh:class top:Agent ;
-    sh:message "A climate model is maintained by a top:Agent."@en .
+    sh:path cliso:isMaintainedBy ;
+    sh:class dul:Agent ;
+    sh:message "A climate model is maintained by a dul:Agent."@en .
 
 shape:ClimateModel-maintainerRequired a sh:PropertyShape ;
-    sh:path ccso:isMaintainedBy ;
+    sh:path cliso:isMaintainedBy ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
     sh:message "The climate model has no maintainer."@en .
@@ -309,7 +309,7 @@ shape:Organization a sh:NodeShape ;
     rdfs:label "Organization"@en ;
     rdfs:comment """An organization has one label (its name) and one acronym. The organizations are described by each
 source referring to them, in its own graph: more than one name or acronym means that two sources disagree."""@en ;
-    sh:targetClass top:Organization ;
+    sh:targetClass dul:Organization ;
     sh:property shape:Organization-label , shape:Organization-acronym .
 
 shape:Organization-label a sh:PropertyShape ;
@@ -320,7 +320,7 @@ shape:Organization-label a sh:PropertyShape ;
     sh:message "The organization has no label, or more than one."@en .
 
 shape:Organization-acronym a sh:PropertyShape ;
-    sh:path top:acronym ;
+    sh:path cliso:acronym ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:severity sh:Warning ;
@@ -330,7 +330,7 @@ shape:Organization-acronym a sh:PropertyShape ;
 shape:EmissionScenario a sh:NodeShape ;
     rdfs:label "Emission scenario"@en ;
     rdfs:comment "An emission scenario (RCP, SSP) has a label, a description and an acronym."@en ;
-    sh:targetClass ccso:EmissionScenario ;
+    sh:targetClass cliso:EmissionScenario ;
     sh:property shape:EmissionScenario-label , shape:EmissionScenario-comment , shape:EmissionScenario-acronym .
 
 shape:EmissionScenario-label a sh:PropertyShape ;
@@ -346,7 +346,7 @@ shape:EmissionScenario-comment a sh:PropertyShape ;
     sh:message "The emission scenario has no description."@en .
 
 shape:EmissionScenario-acronym a sh:PropertyShape ;
-    sh:path top:acronym ;
+    sh:path cliso:acronym ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "An emission scenario has exactly one acronym."@en .
@@ -355,7 +355,7 @@ shape:EmissionScenario-acronym a sh:PropertyShape ;
 shape:GlobalWarmingLevel a sh:NodeShape ;
     rdfs:label "Global warming level"@en ;
     rdfs:comment "A global warming level has a label and exactly one value: a positive number of degrees Celsius, an xsd:decimal for all the levels, so that they compare and sort alike."@en ;
-    sh:targetClass ccso:GlobalWarmingLevel ;
+    sh:targetClass cliso:GlobalWarmingLevel ;
     sh:property shape:GlobalWarmingLevel-label , shape:GlobalWarmingLevel-value .
 
 shape:GlobalWarmingLevel-label a sh:PropertyShape ;

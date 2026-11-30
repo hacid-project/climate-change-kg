@@ -1,31 +1,31 @@
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/> 
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 PREFIX vars: <https://w3id.org/climate-change-kg/data/variables/>
 
 INSERT {
     GRAPH <https://w3id.org/climate-change-kg/data/variables> {
         <https://w3id.org/climate-change-kg/data/variables>
-            a top:Collection;
+            a dul:Collection;
             rdfs:label "Standard variables"@en;
             rdfs:comment "Collection of all the standard variables represented in this knowledge graph."@en;
-            top:hasComponent ?var_collection;
-            top:hasMember ?var.
+            dul:hasComponent ?var_collection;
+            dul:hasMember ?var.
     }
 }
 WHERE {
     VALUES ?var_collection {vars:mip vars:cf}.
-    ?var top:isMemberOf ?var_collection
+    ?var dul:isMemberOf ?var_collection
 };
 
 INSERT {
     GRAPH <https://w3id.org/climate-change-kg/data/indices> {
         <https://w3id.org/climate-change-kg/data/indices>
-            a top:Collection;
+            a dul:Collection;
             rdfs:label "Standard indices"@en;
             rdfs:comment "Collection of all the standard indices represented in this knowledge graph."@en;
-            top:hasComponent ?index_collection;
-            top:hasMember ?index.
+            dul:hasComponent ?index_collection;
+            dul:hasMember ?index.
     }
 }
 WHERE {
@@ -36,6 +36,6 @@ WHERE {
         <https://w3id.org/climate-change-kg/data/ETCCDI/indices>
         <https://w3id.org/climate-change-kg/data/UK-CRI/indices>
     }.
-    ?index_collection top:hasMember ?index
+    ?index_collection dul:hasMember ?index
 };
 

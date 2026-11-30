@@ -262,13 +262,13 @@ def scenario_iris:
         ns + "scenarios/\(.)"
     ];
 
-# Types of a projection of a kind (ccso:SingleProjection,
-# ccso:EnsembleProjection) referring to scenarios ($scenarios, e.g. from
-# scenario_iris): it is based on a scenario (ccso:ScenarioBasedProjection) only
+# Types of a projection of a kind (cliso:SingleProjection,
+# cliso:EnsembleProjection) referring to scenarios ($scenarios, e.g. from
+# scenario_iris): it is based on a scenario (cliso:ScenarioBasedProjection) only
 # if it refers to one, so not the projections of the historical and evaluation
 # experiments, nor those of several experiments
 def projection_types($kind; $scenarios):
-    [$kind, (if ($scenarios | length) > 0 then "ccso:ScenarioBasedProjection" else empty end)];
+    [$kind, (if ($scenarios | length) > 0 then "cliso:ScenarioBasedProjection" else empty end)];
 
 # IRIs of the temporal region, of its specialization and of the temporal grid
 # (variable and quantization) of a temporal grid (input: temporal_grid)
@@ -289,7 +289,5 @@ def esgf_context:
     {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         xsd: "http://www.w3.org/2001/XMLSchema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
-        data: "https://w3id.org/hacid/onto/data/"
+        cliso: "https://w3id.org/cliso/",
     };

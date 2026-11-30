@@ -1,34 +1,34 @@
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/> 
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
 PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 PREFIX time: <https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/>
 
 INSERT {
     GRAPH ?simulationGraph {
         ?simulationOutput
-            data:dependsOnVariable ?simulationTemporalGrid;
-            data:isSpecializedAccordingTo ?simulationTemporalSpecialization.
-        ?simulationTemporalGrid a data:DimensionalSpace;
-            data:basedOnDimensionalSpace time:gregorian;
-            data:hasExactBoundingRegion ?simulationTemporalRegion;
-            data:adoptsQuantization ?simulationQuantization.
-        ?simulationTemporalSpecialization a data:VariableSpecialization;
-            data:isSpecializationOn dimension:time;
-            data:hasSelectedRegion ?simulationTemporalRegion.
-        ?simulationTemporalRegion a data:TemporalRegion;
+            vds:dependsOnVariable ?simulationTemporalGrid;
+            vds:isSpecializedAccordingTo ?simulationTemporalSpecialization.
+        ?simulationTemporalGrid a vds:DimensionalSpace;
+            vds:basedOnDimensionalSpace time:gregorian;
+            vds:hasExactBoundingRegion ?simulationTemporalRegion;
+            vds:adoptsQuantization ?simulationQuantization.
+        ?simulationTemporalSpecialization a vds:VariableSpecialization;
+            vds:isSpecializationOn dimension:time;
+            vds:hasSelectedRegion ?simulationTemporalRegion.
+        ?simulationTemporalRegion a vds:TemporalRegion;
             rdfs:label ?simulationTemporalRegionLabel;
             rdfs:comment ?simulationTemporalRegionComment;
-            data:hasStartDateTime ?simulationStartTime;
-            data:hasEndDateTime ?simulationEndTime.
+            vds:hasStartDateTime ?simulationStartTime;
+            vds:hasEndDateTime ?simulationEndTime.
         ?simulationQuantization
 #            a ?finestTemporalQuantizationType;
-            a data:SimpleRegularBinning;
-            data:hasResolutionValue ?minResolution.
-#           data:hasPeriodValue ?minGridPeriod.
+            a vds:SimpleRegularBinning;
+            vds:hasResolutionValue ?minResolution.
+#           vds:hasPeriodValue ?minGridPeriod.
     }
 }
 WHERE {
@@ -50,23 +50,23 @@ WHERE {
 	        # (the simulations, and the statistical downscalings, which are not
 	        # simulations: their runs and ensembles, see
 	        # data-sources/cordex-cmip5/DECISIONS.md)
-	        { ?simulation rdf:type/rdfs:subClassOf ccso:Simulation }
+	        { ?simulation rdf:type/rdfs:subClassOf cliso:Simulation }
 	        UNION
-	        { ?simulation rdf:type ccso:StatisticalDownscaling }
+	        { ?simulation rdf:type cliso:StatisticalDownscaling }
             GRAPH ?simulationGraph {
-                ?simulation data:hasOutput ?simulationOutput
+                ?simulation vds:hasOutput ?simulationOutput
             }
-            ?simulationOutput top:hasComponent+/data:dependsOnVariable ?temporalDS.
+            ?simulationOutput dul:hasComponent+/vds:dependsOnVariable ?temporalDS.
             ?temporalDS
-                data:basedOnDimensionalSpace+ dimension:time;
-                data:hasExactBoundingRegion [
-                    data:hasStartDateTime ?startTime;
-                    data:hasEndDateTime ?endTime
+                vds:basedOnDimensionalSpace+ dimension:time;
+                vds:hasExactBoundingRegion [
+                    vds:hasStartDateTime ?startTime;
+                    vds:hasEndDateTime ?endTime
                 ];
-                data:adoptsQuantization ?quantization.
+                vds:adoptsQuantization ?quantization.
             ?quantization a ?quantizationType.
             OPTIONAL {
-                ?quantization data:hasResolutionValue ?resolution.
+                ?quantization vds:hasResolutionValue ?resolution.
                 BIND(STR(?resolution) AS ?duration)
                 BIND(
                     COALESCE(xsd:integer(REPLACE(?duration, "^P([0-9]+)Y.*$", "$1")), 0) * 31556952 +
@@ -79,17 +79,17 @@ WHERE {
                 )
                 BIND(CONCAT(SUBSTR("000000000000", STRLEN(STR(?seconds)) + 1), STR(?seconds), " ", ?duration) AS ?resolutionKey)
             }.
-#                OPTIONAL {?quantization data:hasPeriodValue ?gridPeriod}.
+#                OPTIONAL {?quantization vds:hasPeriodValue ?gridPeriod}.
             VALUES (?quantizationType ?quantizationTypeId) {
-                (data:SimpleRegularBinning 'regular')
-                (data:SinglePeriodicBinning 'periodic')
-                (data:RegularPeriodicBinning 'regular-periodic')
-                (data:SingleBinBinning 'constant')
+                (vds:SimpleRegularBinning 'regular')
+                (vds:SinglePeriodicBinning 'periodic')
+                (vds:RegularPeriodicBinning 'regular-periodic')
+                (vds:SingleBinBinning 'constant')
             }.
             FILTER NOT EXISTS {
-                ?simulationOutput data:dependsOnVariable [
-                    data:basedOnDimensionalSpace+ dimension:time;
-                    data:hasExactBoundingRegion ?simulationTemporalRegion
+                ?simulationOutput vds:dependsOnVariable [
+                    vds:basedOnDimensionalSpace+ dimension:time;
+                    vds:hasExactBoundingRegion ?simulationTemporalRegion
                 ]
             }
         }
@@ -153,8 +153,8 @@ WHERE {
         ) AS ?simulationQuantization
     ).
     # VALUES (?finestTemporalQuantizationType ?mostFineGrainedQuantizationTypeId) {
-    #     (data:RollingRegularGrid 'rolling')
-    #     (data:PeriodicRegularGrid 'periodic')
-    #     (data:ConstantDimensionalSpace 'constant')
+    #     (vds:RollingRegularGrid 'rolling')
+    #     (vds:PeriodicRegularGrid 'periodic')
+    #     (vds:ConstantDimensionalSpace 'constant')
     # }.
 }

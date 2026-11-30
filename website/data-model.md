@@ -9,19 +9,24 @@ nav_order: 2
 To favour interoperability, the knowledge graph is represented using semantic web standards, specifically using RDF a base data model and a network of ontologies to define and formalize the adopted schema.
 
 The following ontologies are used in the graph:
-- [HACID top-level ontology](https://w3id.org/hacid/onto/top-level), containing broad terms used throughout the [HACID project](https://www.hacid-project.eu/) and based mostly on the upper ontology [DOLCE-Ultralite](https://en.wikipedia.org/wiki/Upper_ontology#DOLCE);
-- [Core Climate Services Ontology (CCSO)](https://w3id.org/hacid/onto/ccso), containing terms that are specific to the climate domain;
-- [HACID data ontology module](https://w3id.org/hacid/onto/data), containing a semantically rich representation of datasets, variables, dimensional spaces.
+- [VDS: Variables and Dimensional Spaces](https://w3id.org/vds), containing a semantically rich representation of datasets, variables, dimensional spaces;
+- [CliSO: Climate Services Ontology](https://w3id.org/cliso), containing terms that are specific to the climate domain;
+- [DnS Workflows](https://w3id.org/dnswf), for the operations of climate services and the information they are associated with;
+- [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL), the foundational ontology on which the other three are based, for broad terms such as collections, concepts, components and participants.
 
-The ontologies are developed in the [knowledge-graph](https://github.com/hacid-project/knowledge-graph) repository; each build of the knowledge graph uses them at a fixed commit (release {{ site.data.releases.current.version }}: [`{{ site.data.releases.current.sources.ontologies_commit_short }}`]({{ site.data.releases.current.sources.ontologies_repo }}/tree/{{ site.data.releases.current.sources.ontologies_commit }})), loaded in the named graphs of their IRIs.
+VDS, CliSO and DnS Workflows were first developed in the [HACID project](https://www.hacid-project.eu/), on a top-level ontology that replicated the terms of DUL. Until release 1.2.1 the knowledge graph used them under the namespaces of the project (`https://w3id.org/hacid/onto/`), as the data module, the Core Climate Services Ontology (CCSO) and part of the top-level: the old IRIs still resolve, and declare their terms equivalent to the new ones.
+
+Each ontology is developed in its own repository ([vds](https://github.com/hacid-project/vds), [cliso](https://github.com/hacid-project/cliso), [dnswf](https://github.com/hacid-project/dnswf); DUL 3.34 is the copy kept with VDS), and each build of the knowledge graph uses them at a fixed commit (release {{ site.data.releases.current.version }}: VDS [`{{ site.data.releases.current.sources.vds_commit_short }}`]({{ site.data.releases.current.sources.vds_repo }}/tree/{{ site.data.releases.current.sources.vds_commit }}), CliSO [`{{ site.data.releases.current.sources.cliso_commit_short }}`]({{ site.data.releases.current.sources.cliso_repo }}/tree/{{ site.data.releases.current.sources.cliso_commit }}), DnS Workflows [`{{ site.data.releases.current.sources.dnswf_commit_short }}`]({{ site.data.releases.current.sources.dnswf_repo }}/tree/{{ site.data.releases.current.sources.dnswf_commit }})), loaded in the named graphs of their IRIs.
 
 ## Namespaces
 
 | Prefix | Namespace | Used for |
 |:-------|:----------|:---------|
-| `top:` | `https://w3id.org/hacid/onto/top-level/` | top-level ontology |
-| `data:` | `https://w3id.org/hacid/onto/data/` | data ontology module |
-| `ccso:` | `https://w3id.org/hacid/onto/ccso/` | climate services ontology |
+| `vds:` | `https://w3id.org/vds/` | VDS: variables, dimensional spaces, datasets |
+| `cliso:` | `https://w3id.org/cliso/` | CliSO: climate services ontology |
+| `dnswf:` | `https://w3id.org/dnswf/` | DnS Workflows: operations and information roles |
+| `dul:` | `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#` | DOLCE+DnS Ultralite |
+| `skos:` | `http://www.w3.org/2004/02/skos/core#` | alternative labels, definitions, concept schemes |
 | | `https://w3id.org/climate-change-kg/data/` | all the instances |
 | `cf:` | `https://w3id.org/climate-change-kg/data/variables/cf/` | CF standard variables |
 | `mip:` | `https://w3id.org/climate-change-kg/data/variables/mip/` | MIP variables (and, below `mip/<era>/<version>/`, previous variables) |
@@ -35,52 +40,52 @@ The ontologies are developed in the [knowledge-graph](https://github.com/hacid-p
 
 ### Variables
 
-A variable (`data:Variable`) takes values on a dimensional space (`data:hasValuesOn`) and, if it is a dependent variable, depends on other variables (`data:dependsOnVariable`, e.g., time and space).
-Variables are organised by specialisation: a MIP variable such as `mip:tasmax` is a specialisation (`data:isSpecializationOfVariable`) of the CF variable `cf:air_temperature` (near the surface, with the maximum as aggregation in time), and a dataset holds a specialisation of its variable (`data:holdsSpecializationOfVariable`) restricted to its spatio-temporal coverage and granularity.
+A variable (`vds:Variable`) takes values on a dimensional space (`vds:hasValuesOn`) and, if it is a dependent variable, depends on other variables (`vds:dependsOnVariable`, e.g., time and space).
+Variables are organised by specialisation: a MIP variable such as `mip:tasmax` is a specialisation (`vds:isSpecializationOfVariable`) of the CF variable `cf:air_temperature` (near the surface, with the maximum as aggregation in time), and a dataset holds a specialisation of its variable (`vds:holdsSpecializationOfVariable`) restricted to its spatio-temporal coverage and granularity.
 Other relations among variables are:
-- `data:derivedFromVariable`, for a variable computed from others (e.g., a climate index from the variables it is based on);
-- `data:isLinearTransformationOf`, for the same quantity in other units (e.g., a CMIP5 variable whose units changed in CMIP6, or `tas` in °C in UKCP18), and `data:hasOppositeValueOf`, for the opposite sign;
-- `data:isEquivalentTo`, for variables with the same values (e.g., equivalent indices of different catalogues);
-- `data:isAnomalyOf`, for an anomaly with respect to a baseline period (`data:hasBaselineRegion`), either a `data:AbsoluteAnomaly` or a `data:RelativeAnomaly` (a percentage change);
-- `data:isProbabilisticRepresentationOf`, for the representation of the probability distribution of a variable, as a `data:ProbabilityDensityFunction`, a `data:QuantileFunction` (the values at given percentiles) or a `data:Sample`.
+- `vds:derivedFromVariable`, for a variable computed from others (e.g., a climate index from the variables it is based on);
+- `vds:isLinearTransformationOf`, for the same quantity in other units (e.g., a CMIP5 variable whose units changed in CMIP6, or `tas` in °C in UKCP18), and `vds:hasOppositeValueOf`, for the opposite sign;
+- `vds:isEquivalentTo`, for variables with the same values (e.g., equivalent indices of different catalogues);
+- `vds:isAnomalyOf`, for an anomaly with respect to a baseline period (`vds:hasBaselineRegion`), either a `vds:AbsoluteAnomaly` or a `vds:RelativeAnomaly` (a percentage change);
+- `vds:isProbabilisticRepresentationOf`, for the representation of the probability distribution of a variable, as a `vds:ProbabilityDensityFunction`, a `vds:QuantileFunction` (the values at given percentiles) or a `vds:Sample`.
 
-Variables are grouped in collections (`top:isMemberOf`), e.g., `https://w3id.org/climate-change-kg/data/variables/cf`, `.../variables/mip`, `.../climdex/indices`.
+Variables are grouped in collections (`dul:isMemberOf`), e.g., `https://w3id.org/climate-change-kg/data/variables/cf`, `.../variables/mip`, `.../climdex/indices`.
 
 ### Dimensional spaces and quantisations
 
 The values of the independent variables (time, space) are described by dimensional spaces, either continuous or discrete.
-A dataset depends on a quantised version of time and space (e.g., a monthly series over a period, a grid of 0.44°), whose quantisation, with its resolution (`data:hasResolutionValue`), is given by `data:adoptsQuantization` (formerly `data:hasDiscretization`, still declared as a deprecated equivalent).
-The spatial and temporal coverage of a dataset are given by its specialisations (`data:isSpecializedAccordingTo`), selecting a region (`data:hasSelectedRegion`) of a dimensional space.
-Climate indices have suggested quantisations (`data:hasSuggestedQuantization`), e.g., yearly.
+A dataset depends on a quantised version of time and space (e.g., a monthly series over a period, a grid of 0.44°), whose quantisation, with its resolution (`vds:hasResolutionValue`), is given by `vds:adoptsQuantization` (`data:hasDiscretization` in the HACID data module).
+The spatial and temporal coverage of a dataset are given by its specialisations (`vds:isSpecializedAccordingTo`), selecting a region (`vds:hasSelectedRegion`) of a dimensional space.
+Climate indices have suggested quantisations (`vds:hasSuggestedQuantization`), e.g., yearly.
 
 ### Projections, simulations and ensembles
 
-A dataset produced to project the climate is a `ccso:Projection`: a `ccso:SingleProjection`, an `ccso:EnsembleProjection` or a `ccso:ProbabilisticProjection`, referring to an emissions scenario (`ccso:ScenarioBasedProjection`) or to a global warming level.
-Projections are produced by processes (`data:hasOutput`): simulations of climate models (`ccso:ClimateSimulation`, `ccso:usesModel`) or statistical transformations of other projections (`ccso:StatisticalProjectionTransformation`, e.g., `ccso:Rescaling`, `ccso:Aggregation`).
+A dataset produced to project the climate is a `cliso:Projection`: a `cliso:SingleProjection`, an `cliso:EnsembleProjection` or a `cliso:ProbabilisticProjection`, referring to an emissions scenario (`cliso:ScenarioBasedProjection`) or to a global warming level.
+Projections are produced by processes (`vds:hasOutput`): simulations of climate models (`cliso:ClimateSimulation`, `cliso:usesModel`) or statistical transformations of other projections (`cliso:StatisticalProjectionTransformation`, e.g., `cliso:Rescaling`, `cliso:Aggregation`).
 
-- A single simulation (`ccso:SingleSimulation`) is identified by its model, experiment and ensemble member; its output is made of datasets (`top:hasComponent`).
-- The simulations of a model for an experiment form an ensemble (`ccso:PerturbedParameterClimateEnsembleSimulation`), and the ensembles of an experiment form a `ccso:ClimateModelIntercomparisonExperiment` (`top:hasComponent`); the outputs of the ensembles are ensemble projections.
-- A dynamical downscaling (`ccso:DynamicalDownscaling`) is a simulation of a regional or local model driven by another simulation (`ccso:isDownscalingOf`), e.g., a CORDEX-CMIP5 simulation driven by a CMIP5 simulation, or a UKCP18 local simulation driven by a regional one. A statistical downscaling (`ccso:StatisticalDownscaling`) is a statistical transformation of the output of a simulation, also linked to it by `ccso:isDownscalingOf`, e.g., the CORDEX-CMIP5 runs of the statistical models BOM-SDM and DeepESD-EE, whose model is a participant (`top:hasParticipant`), not a `ccso:ClimateModel`.
-- Climate models are global (`ccso:GlobalClimateModel`), regional (`ccso:RegionalClimateModel`) or convection-permitting (`ccso:ConvectionPermittingClimateModel`), maintained by institutions (`ccso:isMaintainedBy`).
-- Emissions scenarios (`ccso:EmissionScenario`) are representative concentration pathways (`ccso:GreenhouseGasConcentrationPathway`) or shared socio-economic pathways (`ccso:SharedSocioeconomicPathway`); simulations refer to them by `ccso:refersToScenario`, and projections at a global warming level (`ccso:GlobalWarmingLevel`) by `ccso:refersToGlobalWarmingLevel`.
+- A single simulation (`cliso:SingleSimulation`) is identified by its model, experiment and ensemble member; its output is made of datasets (`dul:hasComponent`).
+- The simulations of a model for an experiment form an ensemble (`cliso:PerturbedParameterClimateEnsembleSimulation`), and the ensembles of an experiment form a `cliso:ClimateModelIntercomparisonExperiment` (`dul:hasComponent`); the outputs of the ensembles are ensemble projections.
+- A dynamical downscaling (`cliso:DynamicalDownscaling`) is a simulation of a regional or local model driven by another simulation (`cliso:isDownscalingOf`), e.g., a CORDEX-CMIP5 simulation driven by a CMIP5 simulation, or a UKCP18 local simulation driven by a regional one. A statistical downscaling (`cliso:StatisticalDownscaling`) is a statistical transformation of the output of a simulation, also linked to it by `cliso:isDownscalingOf`, e.g., the CORDEX-CMIP5 runs of the statistical models BOM-SDM and DeepESD-EE, whose model is a participant (`dul:hasParticipant`), not a `cliso:ClimateModel`.
+- Climate models are global (`cliso:GlobalClimateModel`), regional (`cliso:RegionalClimateModel`) or convection-permitting (`cliso:ConvectionPermittingClimateModel`), maintained by institutions (`cliso:isMaintainedBy`).
+- Emissions scenarios (`cliso:EmissionScenario`) are representative concentration pathways (`cliso:GreenhouseGasConcentrationPathway`) or shared socio-economic pathways (`cliso:SharedSocioeconomicPathway`); simulations refer to them by `cliso:refersToScenario`, and projections at a global warming level (`cliso:GlobalWarmingLevel`) by `cliso:refersToGlobalWarmingLevel`.
 
 ### Lineage of datasets
 
 A dataset derived from others is linked to them, and to the process that derived it:
-- `data:hasInput` relates a process to the datasets (or outputs) it takes as input, and `data:hasOutput` to its output;
-- `data:hasRescaledVersion` relates a dataset to its versions on another grid or regional split (e.g., the UKCP18 probabilistic projections on the 25 km grid of the UK, or the regridded CMIP5 members of the UKCP18 global ensemble);
-- `data:isLinearTransformationOf` and `data:isEquivalentTo` relate datasets with the same values in other or the same units (e.g., the UKCP18 EuroCORDEX datasets and the CORDEX-CMIP5 datasets they come from).
+- `vds:hasInput` relates a process to the datasets (or outputs) it takes as input, and `vds:hasOutput` to its output;
+- `vds:hasRescaledVersion` relates a dataset to its versions on another grid or regional split (e.g., the UKCP18 probabilistic projections on the 25 km grid of the UK, or the regridded CMIP5 members of the UKCP18 global ensemble);
+- `vds:isLinearTransformationOf` and `vds:isEquivalentTo` relate datasets with the same values in other or the same units (e.g., the UKCP18 EuroCORDEX datasets and the CORDEX-CMIP5 datasets they come from).
 
 ### Hazards and indices
 
-A climate hazard is a type of climate phenomenon (`ccso:HazardType`), organised in a hierarchy (`top:specializes`), with the climate indices that are indicators of it (`ccso:hasIndicator`).
+A climate hazard is a type of climate phenomenon (`cliso:HazardType`), organised in a hierarchy (`dul:specializes`), with the climate indices that are indicators of it (`cliso:hasIndicator`).
 
 ### Climate service workflow
 
-The types of action performed to address a climate case are operations (`top:Operation`) and the ways of performing them are methods (`top:Method`), both organised in hierarchies (`top:specializes`).
-An operation can define roles (`top:definesRole`) for the information it is associated with, with the expected type of that information (`top:hasExpectedType`).
+The types of action performed to address a climate case are operations (`dnswf:Operation`) and the ways of performing them are methods (`dul:Method`), both organised in hierarchies (`dul:specializes`).
+An operation can define roles (`dul:definesRole`) for the information it is associated with, with the expected type of that information (`dnswf:hasExpectedType`).
 
 ## Inference
 
-Many relations are declared in one direction and inferred in the other (e.g., `top:isMemberOf` and `top:hasMember`), and classes and properties are organised in hierarchies (e.g., a `ccso:GlobalClimateSimulation` is a `ccso:ClimateSimulation`).
+Many relations are declared in one direction and inferred in the other (e.g., `dul:isMemberOf` and `dul:hasMember`), and classes and properties are organised in hierarchies (e.g., a `cliso:GlobalClimateSimulation` is a `cliso:ClimateSimulation`).
 The [example queries](example-queries) rely on such inferences (subclasses, subproperties, inverse and equivalent properties), which the public SPARQL endpoint provides.

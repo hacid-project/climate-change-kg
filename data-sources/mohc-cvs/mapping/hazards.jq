@@ -6,7 +6,7 @@ def to_camel_case:
 walk((
     select(.Name?) |
     (.Name | to_camel_case) as $hazard_id |
-    ."@type" = "ccso:HazardType" |
+    ."@type" = "cliso:HazardType" |
     .Label = .Name |
     ."@id" = @uri "hazards:\($hazard_id)" |
     if .AssociatedIndices then
@@ -31,9 +31,8 @@ walk((
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         owl: "http://www.w3.org/2002/07/owl#",
         xsd: "http://www.w3.org/2001/XMLSchema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        cliso: "https://w3id.org/cliso/",
         cs: "https://w3id.org/climate-change-kg/data/",
         index: "https://w3id.org/climate-change-kg/data/metoffice/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
@@ -48,14 +47,14 @@ walk((
         Id: "@id",
         Label: {"@id": "rdfs:label", "@language": "en"},
         Description: {"@id": "rdfs:comment", "@language": "en"},
-        Specializations: "top:isSpecializedBy",
+        Specializations: "dul:isSpecializedBy",
         AssociatedIndices: {
-            "@id": "ccso:hasIndicator",
+            "@id": "cliso:hasIndicator",
             "@type": "@id"
         }
     },
     "@id": "hazards:ClimateHazardType",
-    "@type": "ccso:HazardType",
+    "@type": "cliso:HazardType",
     Label: "Climate hazard type",
     Specializations: .
 }

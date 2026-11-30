@@ -42,9 +42,9 @@ def cordex_model_iri: ns + "models/\(quote)";
 #   the ESGF facet institute, e.g. KNMI);
 # - statistical (optional): for a statistical downscaling model, its rule of
 #   statistical_downscaling_models (mapping/data-issues.json), {comment,
-#   reference}: the model is then a top:Description (the ontologies have no
+#   reference}: the model is then a dul:Description (the ontologies have no
 #   class for a statistical model), with the comment and the reference, not a
-#   ccso:RegionalClimateModel.
+#   cliso:RegionalClimateModel.
 def cordex_model_jsonld:
     .name as $name |
     .statistical as $statistical |
@@ -52,18 +52,18 @@ def cordex_model_jsonld:
     (
         {
             "@id": ($name | cordex_model_iri),
-            "@type": (if $statistical then "top:Description" else "ccso:RegionalClimateModel" end),
+            "@type": (if $statistical then "dul:Description" else "cliso:RegionalClimateModel" end),
             "rdfs:label": $name,
             "rdfs:comment": (if $statistical then $statistical.comment | en else null end),
             "rdfs:seeAlso": (if $statistical then $statistical.reference | id(.) else null end),
-            "ccso:isMaintainedBy": ($institutes | map(id(.)))
+            "cliso:isMaintainedBy": ($institutes | map(id(.)))
         },
         (
             .institutes[]? |
             {
                 "@id": cmip5_institute_iri,
-                "@type": "top:Organization",
-                "top:acronym": .
+                "@type": "dul:Organization",
+                "cliso:acronym": .
             }
         )
     ) |
@@ -172,15 +172,15 @@ def cordex_dataset_part_jsonld:
     (
         {
             "@id": $dataset,
-            "@type": projection_types("ccso:SingleProjection"; $refers_to_scenario),
+            "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": cordex_dataset_id,
-            "data:dependsOnVariable": ($iris.grid | values | id("\(.)/ds")),
-            "data:isSpecializedAccordingTo": ($iris.grid | values | id("\(.)/specialization")),
-            "ccso:refersToScenario": $refers_to_scenario
+            "vds:dependsOnVariable": ($iris.grid | values | id("\(.)/ds")),
+            "vds:isSpecializedAccordingTo": ($iris.grid | values | id("\(.)/specialization")),
+            "cliso:refersToScenario": $refers_to_scenario
         },
         {
             "@id": $iris.output,
-            "top:hasComponent": id($dataset)
+            "dul:hasComponent": id($dataset)
         }
     ) |
     _nodes;
@@ -199,10 +199,10 @@ def cordex_dataset_part_jsonld:
 # are dynamical downscalings (climate simulations, using the model); those of
 # a statistical downscaling model (input statistical) are statistical
 # downscalings (projection productions, not simulations), whose model is a
-# participant (top:hasParticipant, as ccso:usesModel is for climate models).
-# The experiment is a ccso:ClimateModelIntercomparisonExperiment and a
-# ccso:DynamicalDownscaling for a regional climate model, a
-# ccso:EnsembleProjectionProduction and a ccso:Downscaling for a statistical
+# participant (dul:hasParticipant, as cliso:usesModel is for climate models).
+# The experiment is a cliso:ClimateModelIntercomparisonExperiment and a
+# cliso:DynamicalDownscaling for a regional climate model, a
+# cliso:EnsembleProjectionProduction and a cliso:Downscaling for a statistical
 # model: an experiment with both is typed once all the records are loaded
 # (consolidation/CORDEX-statistical-experiments.ru).
 #
@@ -230,17 +230,17 @@ def cordex_simulation_jsonld:
     # link to the model
     (if $statistical then
         {
-            run: ["ccso:SingleProjectionProduction", "ccso:StatisticalDownscaling"],
-            ensemble: ["ccso:EnsembleProjectionProduction", "ccso:StatisticalDownscaling"],
-            experiment: ["ccso:EnsembleProjectionProduction", "ccso:Downscaling"],
-            model: "top:hasParticipant"
+            run: ["cliso:SingleProjectionProduction", "cliso:StatisticalDownscaling"],
+            ensemble: ["cliso:EnsembleProjectionProduction", "cliso:StatisticalDownscaling"],
+            experiment: ["cliso:EnsembleProjectionProduction", "cliso:Downscaling"],
+            model: "dul:hasParticipant"
         }
     else
         {
-            run: ["ccso:SingleSimulation", "ccso:DynamicalDownscaling"],
-            ensemble: ["ccso:EnsembleSimulation", "ccso:DynamicalDownscaling"],
-            experiment: ["ccso:ClimateModelIntercomparisonExperiment", "ccso:DynamicalDownscaling"],
-            model: "ccso:usesModel"
+            run: ["cliso:SingleSimulation", "cliso:DynamicalDownscaling"],
+            ensemble: ["cliso:EnsembleSimulation", "cliso:DynamicalDownscaling"],
+            experiment: ["cliso:ClimateModelIntercomparisonExperiment", "cliso:DynamicalDownscaling"],
+            model: "cliso:usesModel"
         }
     end) as $kind |
     (
@@ -248,111 +248,111 @@ def cordex_simulation_jsonld:
             # Output of the simulation
             {
                 "@id": $iris.output,
-                "@type": projection_types("ccso:SingleProjection"; $refers_to_scenario),
+                "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
                 "rdfs:label": $iris.output_id,
-                "data:holdsSpecializationOfVariable": $variable_ids,
-                "data:dependsOnVariable": $geodetic_variable,
-                "data:isSpecializedAccordingTo": $geodetic_specialization,
-                "top:hasComponent": [.datasets[]? | id(.)],
-                "ccso:refersToScenario": $refers_to_scenario
+                "vds:holdsSpecializationOfVariable": $variable_ids,
+                "vds:dependsOnVariable": $geodetic_variable,
+                "vds:isSpecializedAccordingTo": $geodetic_specialization,
+                "dul:hasComponent": [.datasets[]? | id(.)],
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Simulation
             {
                 "@id": $iris.simulation,
                 "@type": $kind.run,
                 "rdfs:label": $iris.simulation_id,
-                "ccso:isDownscalingOf": _id_or_null($iris.driving_simulation),
-                "data:hasOutput": id($iris.output),
+                "cliso:isDownscalingOf": _id_or_null($iris.driving_simulation),
+                "vds:hasOutput": id($iris.output),
                 ($kind.model): $uses_model,
-                "ccso:refersToScenario": $refers_to_scenario
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Driving ensemble
             {
                 "@id": $iris.driving_ensemble,
                 "@type": $kind.ensemble,
                 "rdfs:label": $iris.driving_ensemble_id,
-                "top:hasComponent": id($iris.simulation),
-                "data:hasOutput": id($iris.driving_ensemble_output),
+                "dul:hasComponent": id($iris.simulation),
+                "vds:hasOutput": id($iris.driving_ensemble_output),
                 ($kind.model): $uses_model,
-                "ccso:refersToScenario": $refers_to_scenario
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Output of the driving ensemble
             {
                 "@id": $iris.driving_ensemble_output,
-                "@type": projection_types("ccso:EnsembleProjection"; $refers_to_scenario),
+                "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
                 "rdfs:label": $iris.driving_ensemble_output_id,
-                "data:holdsSpecializationOfVariable": $variable_ids,
-                "top:hasComponent": id($iris.output),
-                "data:dependsOnVariable": $geodetic_variable,
-                "data:isSpecializedAccordingTo": $geodetic_specialization,
-                "ccso:refersToScenario": $refers_to_scenario
+                "vds:holdsSpecializationOfVariable": $variable_ids,
+                "dul:hasComponent": id($iris.output),
+                "vds:dependsOnVariable": $geodetic_variable,
+                "vds:isSpecializedAccordingTo": $geodetic_specialization,
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Ensemble
             {
                 "@id": $iris.ensemble,
-                "@type": (if $statistical then $kind.ensemble else ["ccso:ClimateModelIntercomparisonExperiment", "ccso:DynamicalDownscaling"] end),
+                "@type": (if $statistical then $kind.ensemble else ["cliso:ClimateModelIntercomparisonExperiment", "cliso:DynamicalDownscaling"] end),
                 "rdfs:label": $iris.ensemble_id,
-                "top:hasComponent": id($iris.driving_ensemble),
-                "data:hasOutput": id($iris.ensemble_output),
+                "dul:hasComponent": id($iris.driving_ensemble),
+                "vds:hasOutput": id($iris.ensemble_output),
                 ($kind.model): $uses_model,
-                "ccso:refersToScenario": $refers_to_scenario
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Output of the ensemble
             {
                 "@id": $iris.ensemble_output,
-                "@type": projection_types("ccso:EnsembleProjection"; $refers_to_scenario),
+                "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
                 "rdfs:label": $iris.ensemble_id,
-                "data:holdsSpecializationOfVariable": $variable_ids,
-                "top:hasComponent": id($iris.driving_ensemble_output),
-                "data:dependsOnVariable": $geodetic_variable,
-                "data:isSpecializedAccordingTo": $geodetic_specialization,
-                "ccso:refersToScenario": $refers_to_scenario
+                "vds:holdsSpecializationOfVariable": $variable_ids,
+                "dul:hasComponent": id($iris.driving_ensemble_output),
+                "vds:dependsOnVariable": $geodetic_variable,
+                "vds:isSpecializedAccordingTo": $geodetic_specialization,
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Experiment
             {
                 "@id": $iris.experiment,
                 "@type": $kind.experiment,
                 "rdfs:label": $iris.experiment_id,
-                "top:hasComponent": id($iris.ensemble),
-                "data:hasOutput": id($iris.experiment_output),
-                "ccso:refersToScenario": $refers_to_scenario
+                "dul:hasComponent": id($iris.ensemble),
+                "vds:hasOutput": id($iris.experiment_output),
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Output of the experiment
             {
                 "@id": $iris.experiment_output,
-                "@type": projection_types("ccso:EnsembleProjection"; $refers_to_scenario),
+                "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
                 "rdfs:label": ("output of \($iris.experiment_id)" | en),
-                "data:holdsSpecializationOfVariable": $variable_ids,
-                "top:hasComponent": id($iris.ensemble_output),
-                "data:dependsOnVariable": $geodetic_variable,
-                "data:isSpecializedAccordingTo": $geodetic_specialization,
-                "ccso:refersToScenario": $refers_to_scenario
+                "vds:holdsSpecializationOfVariable": $variable_ids,
+                "dul:hasComponent": id($iris.ensemble_output),
+                "vds:dependsOnVariable": $geodetic_variable,
+                "vds:isSpecializedAccordingTo": $geodetic_specialization,
+                "cliso:refersToScenario": $refers_to_scenario
             },
             # Domain
             {
                 "@id": $iris.domain,
-                "@type": "top:Action",
+                "@type": "dul:Action",
                 "rdfs:label": $iris.domain_id,
-                "top:hasComponent": id($iris.experiment),
-                "data:hasOutput": id($iris.domain_output)
+                "dul:hasComponent": id($iris.experiment),
+                "vds:hasOutput": id($iris.domain_output)
             },
             # Output of the domain (of all its experiments: of no scenario)
             {
                 "@id": $iris.domain_output,
-                "@type": "ccso:EnsembleProjection",
+                "@type": "cliso:EnsembleProjection",
                 "rdfs:label": ("output of \($iris.domain_id)" | en),
-                "top:hasComponent": id($iris.experiment_output),
-                "data:dependsOnVariable": $geodetic_variable,
-                "data:isSpecializedAccordingTo": $geodetic_specialization
+                "dul:hasComponent": id($iris.experiment_output),
+                "vds:dependsOnVariable": $geodetic_variable,
+                "vds:isSpecializedAccordingTo": $geodetic_specialization
             },
             # CORDEX-CMIP5 and its output
             {
                 "@id": (ns + "mips/cordex-cmip5"),
-                "top:hasComponent": id($iris.domain)
+                "dul:hasComponent": id($iris.domain)
             },
             {
                 "@id": (ns + "mips/cordex-cmip5/output"),
-                "top:hasComponent": id($iris.domain_output)
+                "dul:hasComponent": id($iris.domain_output)
             }
         ) |
         _nodes
@@ -403,18 +403,18 @@ def cordex_dataset_jsonld($variables; $grids):
         # Dataset
         {
             "@id": $dataset,
-            "@type": projection_types("ccso:SingleProjection"; $refers_to_scenario),
+            "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": .master_id,
-            "data:isSpecializationOfVariable": ($variables | map(id(.))),
-            "data:dependsOnVariable": [
+            "vds:isSpecializationOfVariable": ($variables | map(id(.))),
+            "vds:dependsOnVariable": [
                 ($grid | values | id("\(.)/ds")),
                 ($time_iris.variable | values | id(.))
             ],
-            "data:isSpecializedAccordingTo": [
+            "vds:isSpecializedAccordingTo": [
                 ($grid | values | id("\(.)/specialization")),
                 ($time_iris.specialization | values | id(.))
             ],
-            "ccso:refersToScenario": $refers_to_scenario
+            "cliso:refersToScenario": $refers_to_scenario
         },
         # Simulation
         (
@@ -441,15 +441,15 @@ def cordex_dataset_jsonld($variables; $grids):
             $time | values |
             {
                 "@id": $time_iris.specialization,
-                "@type": "data:VariableSpecialization",
-                "data:isSpecializationOn": id(ns + "dimensions/time"),
-                "data:hasSelectedRegion": id($time_iris.region)
+                "@type": "vds:VariableSpecialization",
+                "vds:isSpecializationOn": id(ns + "dimensions/time"),
+                "vds:hasSelectedRegion": id($time_iris.region)
             },
             {
                 "@id": $time_iris.region,
-                "@type": "data:TemporalRegion",
-                "data:hasStartDateTime": (.start | typed("xsd:dateTime")),
-                "data:hasEndDateTime": (.end | typed("xsd:dateTime")),
+                "@type": "vds:TemporalRegion",
+                "vds:hasStartDateTime": (.start | typed("xsd:dateTime")),
+                "vds:hasEndDateTime": (.end | typed("xsd:dateTime")),
                 "rdfs:label": ("Time interval \(.start) - \(.end)" | en),
                 "rdfs:comment": ("Time interval starting at date time \(.start) and ending at date time \(.end)." | en)
             },
@@ -457,22 +457,22 @@ def cordex_dataset_jsonld($variables; $grids):
                 select($time_iris.variable != null) |
                 {
                     "@id": $time_iris.variable,
-                    "@type": "data:DimensionalSpace",
-                    "data:basedOnDimensionalSpace": [
+                    "@type": "vds:DimensionalSpace",
+                    "vds:basedOnDimensionalSpace": [
                         id(ns + "dimensions/time/reference-frames/gregorian"),
                         id($time_iris.quantization)
                     ],
-                    "data:adoptsQuantization": id($time_iris.quantization),
-                    "data:hasExactBoundingRegion": id($time_iris.region)
+                    "vds:adoptsQuantization": id($time_iris.quantization),
+                    "vds:hasExactBoundingRegion": id($time_iris.region)
                 },
                 {
                     "@id": $time_iris.quantization,
                     "@type": "data:\(.dimensional_space_type)",
-                    "data:basedOnDimensionalSpace": id(ns + "dimensions/time"),
-                    "data:hasResolutionValue": (.step | typed("xsd:duration")),
-                    "data:hasPeriodValue": (.period | typed("xsd:duration")),
-                    "data:hasInPeriodResolutionValue": (.in_period_step | typed("xsd:duration")),
-                    "data:hasOffsetValue": (.offset | typed("xsd:duration"))
+                    "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
+                    "vds:hasResolutionValue": (.step | typed("xsd:duration")),
+                    "vds:hasPeriodValue": (.period | typed("xsd:duration")),
+                    "vds:hasInPeriodResolutionValue": (.in_period_step | typed("xsd:duration")),
+                    "vds:hasOffsetValue": (.offset | typed("xsd:duration"))
                 }
             )
         )

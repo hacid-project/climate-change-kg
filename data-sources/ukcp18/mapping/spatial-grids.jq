@@ -26,14 +26,14 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
 {
     "@type": {
         "@id": {
-            based_on_ds: "data:basedOnDimensionalSpace",
-            discretization: "data:adoptsQuantization",
-            resolution: "data:hasResolution",
-            exact_bounding_region: "data:hasExactBoundingRegion",
-            approximate_bounding_region: "data:hasApproximateBoundingRegion",
-            pole: "data:hasReferencePoint",
-            point_of: "data:isPointOf",
-            region_of: "data:isRegionOf"
+            based_on_ds: "vds:basedOnDimensionalSpace",
+            discretization: "vds:adoptsQuantization",
+            resolution: "vds:hasResolution",
+            exact_bounding_region: "vds:hasExactBoundingRegion",
+            approximate_bounding_region: "vds:hasApproximateBoundingRegion",
+            pole: "vds:hasReferencePoint",
+            point_of: "vds:isPointOf",
+            region_of: "vds:isRegionOf"
         },
         "geo:wktLiteral": {
             wkt: "geo:asWKT"
@@ -58,17 +58,17 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
             resolution_id: $id,
             for_domain: "uk",
             "@id": "https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/OSGB36/grids/\($id)",
-            "@type": "data:DiscreteDimensionalSpace",
+            "@type": "vds:DiscreteDimensionalSpace",
             label: "\($id) geodetic grid based on OSGB",
             comment: "A geodetic grid of resolution \($km)km x \($km)km, based on Ordnance Survey of Great Britain (OSGB).",
             based_on_ds: "georef:OSGB36",
             discretization: {
                 "@id": "https://w3id.org/climate-change-kg/data/geodeticgrid/km/\($km)",
                 based_on_ds: "dimension:geodetic",
-                "@type": "data:SimpleRegularBinning",
+                "@type": "vds:SimpleRegularBinning",
                 resolution: {
                     "@id": @uri "https://w3id.org/climate-change-kg/data/value/m/\($m)",
-                    "@type": "top:Amount",
+                    "@type": "dul:Amount",
                     value: "\($m)",
                     uom: "https://w3id.org/climate-change-kg/data/unitsofmeasure/m"
                 }
@@ -84,7 +84,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         resolution_id: "n216",
         for_domain: "uk",
         "@id": "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216",
-        "@type": "data:DiscreteDimensionalSpace",
+        "@type": "vds:DiscreteDimensionalSpace",
         label: "N216 geodetic grid",
         comment: "A global geodetic grid of approximate resolution 60km x 60km, developed by the UK Met Office.",
         based_on_ds: "dimension:geodetic",
@@ -97,7 +97,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         resolution_id: "60km",
         for_domain: "global",
         "@id": "https://w3id.org/climate-change-kg/data/ukcp18/grids/WGS84/60km",
-        "@type": "data:DiscreteDimensionalSpace",
+        "@type": "vds:DiscreteDimensionalSpace",
         label: "UKCP18 global geodetic grid",
         comment: "A global geodetic grid of approximate resolution 60km x 60km, based on WGS84.",
         based_on_ds: "georef:WGS84",
@@ -120,18 +120,18 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
             resolution_id: "\(.km)km",
             for_domain: "uk", #if .km == 12 then "eur" else "uk" end,
             "@id": "https://w3id.org/climate-change-kg/data/ukcp18/grids/rotated-WGS84/\(.km)km",
-            "@type": "data:DiscreteDimensionalSpace",
+            "@type": "vds:DiscreteDimensionalSpace",
             label: "UKCP18 \(.km)km grid on rotated pole coordinates",
             comment: "A geodetic grid of approximate resolution \(.km)km x \(.km)km, based on a rotated pole coordinate system.",
             based_on_ds: (.pole | {
                 "@id": "georef:rotated-WGS84/\(.long),\(.lat)",
-                "@type": "data:Continuum",
+                "@type": "vds:Continuum",
                 label: "Rotated geodetic: pole \(.long)° \(.lat)°",
                 comment: "Rotated geodetic dimensional space, with polar coordinates \(.long)° \(.lat)°, in reference to the World Geodetic System 1984 (WGS84).",
                 based_on_ds: "georef:WGS84",
                 pole: {
                     "@id": "georef:WGS84/points/\(.long),\(.lat)",
-                    "@type": "data:GeodeticPoint",
+                    "@type": "vds:GeodeticPoint",
                     point_of: "georef:WGS84",
                     label: "Geodetic point \(.long)° \(.lat)°",
                     comment: "Geodetic point with longitude \(.long)° and latitude \(.lat)°, in reference to the World Geodetic System 1984 (WGS84).",
@@ -141,12 +141,12 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
             discretization: {
                 "@id": "https://w3id.org/climate-change-kg/data/ukcp18/grids/rotated-WGS84/\(.km)km/discretization",
                 based_on_ds: "dimension:geodetic",
-                "@type": "data:SimpleRegularBinning",
+                "@type": "vds:SimpleRegularBinning",
                 resolution: (
                     (.km * 1000) as $m |
                     {
                         "@id": @uri "https://w3id.org/climate-change-kg/data/value/m/\($m)",
-                        "@type": "top:Amount",
+                        "@type": "dul:Amount",
                         value: "\($m)",
                         uom: "https://w3id.org/climate-change-kg/data/unitsofmeasure/m"
                     }
@@ -167,7 +167,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
             resolution_id: "\(.id)",
             for_domain: "uk",
             "@id": "https://w3id.org/climate-change-kg/data/ukcp18/regional-splits/\(.id)",
-            "@type": "data:DiscreteDimensionalSpace",
+            "@type": "vds:DiscreteDimensionalSpace",
             label: "UKCP18 \(.items_label)",
             comment: "Subdivision of UK by \(.items_label) as adopted in UKCP18.",
             based_on_ds: "dimension:geodetic"
@@ -179,8 +179,8 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
     "@context": {
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
         geo: "http://www.opengis.net/ont/geosparql#",
         dimension: "https://w3id.org/climate-change-kg/data/dimensions/",
         georef: "https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/"
@@ -190,7 +190,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         # OSGB
         {
             "@id": "georef:OSGB36",
-            "@type": "data:Continuum",
+            "@type": "vds:Continuum",
             label: "Ordnance Survey of Great Britain (OSGB)",
             comment: "OSGB is a coordinate reference system for Great Britain.",
             based_on_ds: "dimension:geodetic",
@@ -202,7 +202,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         # another projection) only approximately
         {
             "@id": osgb_area_of_use,
-            "@type": "data:GeodeticRegion",
+            "@type": "vds:GeodeticRegion",
             region_of: "georef:WGS84",
             label: "Rectangular geodetic region -9.01° 49.75° : 2.01° 61.01°",
             comment: "Rectangular geodetic region comprised between lower left coordinates -9.01° 49.75° and upper right coordinates 2.01° 61.01°: the area of use of the OSGB36 / British National Grid coordinate reference system (EPSG:27700), Great Britain and the UK continental shelf.",

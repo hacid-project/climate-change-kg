@@ -2,7 +2,7 @@
     "@context": {
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
+        cliso: "https://w3id.org/cliso/",
         gwl: "https://w3id.org/climate-change-kg/data/GWLs/",
         label: "rdfs:label",
         comment: {
@@ -17,7 +17,7 @@
     "@graph": [
         range(1.5;6.5;0.5) | {
             "@id": "gwl:GWL\(.)",
-            "@type": "ccso:GlobalWarmingLevel",
+            "@type": "cliso:GlobalWarmingLevel",
             label: "GWL\(.)",
             comment: "Global warming level of \(.)°C, i.e. \(.)°C of global mean temperature increase compared to pre-industrial times (1871-1900)",
             # (as a decimal for all the levels: the numbers of JSON-LD are
