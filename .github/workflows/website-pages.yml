@@ -9,7 +9,7 @@ name: Deploy website to Pages
 on:
   push:
     branches: ["main"]
-    paths: ["website/**", "shapes/*.ttl", ".github/workflows/website-*.yml"]
+    paths: ["website/**", "shapes/*.ttl", "ontologies/*.ttl", ".github/workflows/website-*.yml"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:

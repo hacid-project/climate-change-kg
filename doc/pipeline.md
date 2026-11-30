@@ -104,7 +104,8 @@ plugin, to `data-sources/ontologies/<name>.owl` (`snakemake --cores 4 ontologies
 ([hacid-project/vds](https://github.com/hacid-project/vds)), CliSO ([hacid-project/cliso](https://github.com/hacid-project/cliso)),
 DnS Workflows ([hacid-project/dnswf](https://github.com/hacid-project/dnswf)), and DOLCE+DnS Ultralite 3.34, which they
 import (`dul`, the copy kept in the repository of VDS). Each is loaded in the named graph of its IRI
-(`graph_names.csv`). Until release 1.2.1 the KG used the HACID ontologies (`top-level`, `data`, `ccso`) of
+(`graph_names.csv`). The alignment of the SKOS terms used by the KG to DUL is written by hand in this repository
+(`ontologies/skos-dul.ttl`, `https://w3id.org/climate-change-kg/onto/skos-dul`) and loaded the same way. Until release 1.2.1 the KG used the HACID ontologies (`top-level`, `data`, `ccso`) of
 [hacid-project/knowledge-graph](https://github.com/hacid-project/knowledge-graph).
 
 ## Global warming levels

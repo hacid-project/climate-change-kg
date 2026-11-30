@@ -119,6 +119,10 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
     dcterms:description "The foundational ontology on which VDS, CliSO and DnS Workflows are based (version 3.34): entities, events, objects, collections, concepts, descriptions, situations, roles and their general relations."@en ;
     prov:wasDerivedFrom <sources/ontologies/dul> .
 
+<https://w3id.org/climate-change-kg/onto/skos-dul#graph> a void:Dataset ;
+    dcterms:title "Alignment of SKOS to DOLCE+DnS Ultralite"@en ;
+    dcterms:description "The SKOS terms used by the KG (alternative labels, definitions, concept schemes and their members), declared and aligned to DUL (ontologies/skos-dul.ttl of the workflow)."@en .
+
 <https://w3id.org/climate-change-kg/data#graph> a void:Dataset ;
     dcterms:title "Common entities"@en ;
     dcterms:description "Entities shared by the sources, written by hand: space and time dimensions and their reference frames, collections, model intercomparison projects, emission scenarios (RCP, SSP) and global warming levels."@en .

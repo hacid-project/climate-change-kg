@@ -3,6 +3,7 @@ data-sources/ontologies/vds.owl,https://w3id.org/vds,n
 data-sources/ontologies/cliso.owl,https://w3id.org/cliso,n
 data-sources/ontologies/dnswf.owl,https://w3id.org/dnswf,n
 data-sources/ontologies/dul.owl,http://www.ontologydesignpatterns.org/ont/dul/DUL.owl,n
+ontologies/skos-dul.ttl,https://w3id.org/climate-change-kg/onto/skos-dul,n
 data-sources/collections.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/common-spacetime.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/mips.ttl,https://w3id.org/climate-change-kg/data,n

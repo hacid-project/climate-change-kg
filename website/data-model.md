@@ -12,7 +12,8 @@ The following ontologies are used in the graph:
 - [VDS: Variables and Dimensional Spaces](https://w3id.org/vds), containing a semantically rich representation of datasets, variables, dimensional spaces;
 - [CliSO: Climate Services Ontology](https://w3id.org/cliso), containing terms that are specific to the climate domain;
 - [DnS Workflows](https://w3id.org/dnswf), for the operations of climate services and the information they are associated with;
-- [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL), the foundational ontology on which the other three are based, for broad terms such as collections, concepts, components and participants.
+- [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL), the foundational ontology on which the other three are based, for broad terms such as collections, concepts, components and participants;
+- [SKOS](http://www.w3.org/2004/02/skos/core) for alternative labels, definitions and concept schemes, aligned to DUL by a small module of the knowledge graph, [`https://w3id.org/climate-change-kg/onto/skos-dul`](https://w3id.org/climate-change-kg/onto/skos-dul): a concept scheme is a `dul:Description`, and `skos:inScheme` a sub-property of `dul:isConceptUsedIn`.
 
 VDS, CliSO and DnS Workflows were first developed in the [HACID project](https://www.hacid-project.eu/), on a top-level ontology that replicated the terms of DUL. Until release 1.2.1 the knowledge graph used them under the namespaces of the project (`https://w3id.org/hacid/onto/`), as the data module, the Core Climate Services Ontology (CCSO) and part of the top-level: the old IRIs still resolve, and declare their terms equivalent to the new ones.
 

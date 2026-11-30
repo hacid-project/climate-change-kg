@@ -103,7 +103,7 @@ ontologies:
     path: vds.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
-    version: 6a13c8ecd60d6daa84647529fe01789867a41d96
+    version: 6ecf1bd967fcff235b5237a4990616eef627e3e4
     path: cliso.owl
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
