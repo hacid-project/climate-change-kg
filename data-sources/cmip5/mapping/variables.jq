@@ -32,7 +32,12 @@ cf_standard_names($cf_names[0]; $cf_fixes[0]) as $cf |
     {
         "@context": {
             rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-            dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
+            dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+            vds: "https://w3id.org/vds/",
+            cliso: "https://w3id.org/cliso/",
+            dnswf: "https://w3id.org/dnswf/",
+            skos: "http://www.w3.org/2004/02/skos/core#",
+            dcterms: "http://purl.org/dc/terms/"
         },
         "@graph": [
             {

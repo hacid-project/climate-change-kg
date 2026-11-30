@@ -52,7 +52,7 @@ The data of each source are in their own named graph, while the default graph of
 
 | Named graph | Content |
 |:------------|:--------|
-| `https://w3id.org/vds`, `https://w3id.org/cliso`, `https://w3id.org/dnswf`, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, `https://w3id.org/climate-change-kg/onto/skos-dul` | the ontologies, and the alignment of SKOS to DUL |
+| `https://w3id.org/vds`, `https://w3id.org/cliso`, `https://w3id.org/dnswf`, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul` | the ontologies, and the SKOS and Dublin Core terms aligned to DUL |
 | `https://w3id.org/climate-change-kg/data` | scenarios, global warming levels, dimensions, collections |
 | `https://w3id.org/climate-change-kg/data/cf` | CF standard variables |
 | `https://w3id.org/climate-change-kg/data/cmor-tables` | MIP variables |

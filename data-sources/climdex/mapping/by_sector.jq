@@ -24,13 +24,16 @@
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
-        cliso: "https://w3id.org/cliso/",
         skos: "http://www.w3.org/2004/02/skos/core#",
+        vds: "https://w3id.org/vds/",
+        cliso: "https://w3id.org/cliso/",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         index: "https://w3id.org/climate-change-kg/data/climdex/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         label: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        acronym: "cliso:acronym",
+        acronym: "skos:notation",
         definition: {"@id": "skos:definition", "@language": "en"},
         isMemberOf:  {
             "@reverse": "dul:hasMember"

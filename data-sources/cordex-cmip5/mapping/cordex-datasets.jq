@@ -12,7 +12,7 @@
 # missing or null.
 #
 # The nodes are JSON-LD nodes, without empty values, using the prefixes of
-# esgf_context (rdfs, xsd, top, ccso, data, see esgf.jq); the same node can be
+# esgf_context (rdfs, xsd, dul, vds, cliso, skos, dcterms, see esgf.jq); the same node can be
 # given more than once (e.g. for each dataset of a simulation) and must be
 # merged, e.g. with unique or by a JSON-LD processor.
 #
@@ -63,7 +63,7 @@ def cordex_model_jsonld:
             {
                 "@id": cmip5_institute_iri,
                 "@type": "dul:Organization",
-                "cliso:acronym": .
+                "skos:notation": .
             }
         )
     ) |
@@ -467,7 +467,7 @@ def cordex_dataset_jsonld($variables; $grids):
                 },
                 {
                     "@id": $time_iris.quantization,
-                    "@type": "data:\(.dimensional_space_type)",
+                    "@type": "vds:\(.dimensional_space_type)",
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
                     "vds:hasResolutionValue": (.step | typed("xsd:duration")),
                     "vds:hasPeriodValue": (.period | typed("xsd:duration")),

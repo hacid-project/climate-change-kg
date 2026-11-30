@@ -10,6 +10,7 @@
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix vds: <https://w3id.org/vds/> .
 @prefix cliso: <https://w3id.org/cliso/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
@@ -307,10 +308,10 @@ shape:ClimateModel-maintainerRequired a sh:PropertyShape ;
 
 shape:Organization a sh:NodeShape ;
     rdfs:label "Organization"@en ;
-    rdfs:comment """An organization has one label (its name) and one acronym. The organizations are described by each
-source referring to them, in its own graph: more than one name or acronym means that two sources disagree."""@en ;
+    rdfs:comment """An organization has one label (its name) and one code (skos:notation, its id). The organizations are
+described by each source referring to them, in its own graph: more than one name or code means that two sources disagree."""@en ;
     sh:targetClass dul:Organization ;
-    sh:property shape:Organization-label , shape:Organization-acronym .
+    sh:property shape:Organization-label , shape:Organization-notation .
 
 shape:Organization-label a sh:PropertyShape ;
     sh:path rdfs:label ;
@@ -319,19 +320,19 @@ shape:Organization-label a sh:PropertyShape ;
     sh:severity sh:Warning ;
     sh:message "The organization has no label, or more than one."@en .
 
-shape:Organization-acronym a sh:PropertyShape ;
-    sh:path cliso:acronym ;
+shape:Organization-notation a sh:PropertyShape ;
+    sh:path skos:notation ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:severity sh:Warning ;
-    sh:message "The organization has no acronym, or more than one."@en .
+    sh:message "The organization has no code (skos:notation), or more than one."@en .
 
 
 shape:EmissionScenario a sh:NodeShape ;
     rdfs:label "Emission scenario"@en ;
-    rdfs:comment "An emission scenario (RCP, SSP) has a label, a description and an acronym."@en ;
+    rdfs:comment "An emission scenario (RCP, SSP) has a label, a description and a code (skos:notation)."@en ;
     sh:targetClass cliso:EmissionScenario ;
-    sh:property shape:EmissionScenario-label , shape:EmissionScenario-comment , shape:EmissionScenario-acronym .
+    sh:property shape:EmissionScenario-label , shape:EmissionScenario-comment , shape:EmissionScenario-notation .
 
 shape:EmissionScenario-label a sh:PropertyShape ;
     sh:path rdfs:label ;
@@ -345,11 +346,11 @@ shape:EmissionScenario-comment a sh:PropertyShape ;
     sh:severity sh:Warning ;
     sh:message "The emission scenario has no description."@en .
 
-shape:EmissionScenario-acronym a sh:PropertyShape ;
-    sh:path cliso:acronym ;
+shape:EmissionScenario-notation a sh:PropertyShape ;
+    sh:path skos:notation ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:message "An emission scenario has exactly one acronym."@en .
+    sh:message "An emission scenario has exactly one code (skos:notation)."@en .
 
 
 shape:GlobalWarmingLevel a sh:NodeShape ;

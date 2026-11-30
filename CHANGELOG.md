@@ -26,21 +26,26 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   Each is loaded in the named graph of its IRI (`graph_names.csv`), in place of the graphs
   `https://w3id.org/hacid/onto/{top-level,data,ccso}`, from its repository at the commit of `config/config.yaml`
   (`ontologies.<name>`).
-- **The SKOS terms used by the KG are aligned to DUL** by a new module of the workflow, `ontologies/skos-dul.ttl`
-  (`https://w3id.org/climate-change-kg/onto/skos-dul`, loaded in the named graph of its IRI): `skos:ConceptScheme`
-  is a `dul:Description` and `skos:inScheme` a sub-property of `dul:isConceptUsedIn`; `skos:altLabel` and
-  `skos:definition` are declared as annotation properties (DUL has no lexical terms). Only the four SKOS terms of the
-  KG are covered, and SKOS is not imported (it is not OWL 2 DL). On the endpoint, the members of the schemes are
-  therefore also linked to them by `dul:isConceptUsedIn` (they were by `top:associatedWith`). The website publishes
-  the modules of `ontologies/` at `onto/<name>.ttl` (`website/collect-shapes.sh`), where
-  `https://w3id.org/climate-change-kg/onto/<name>` will redirect (a w3id.org pull request). CliSO no longer declares
-  the SKOS terms but `skos:altLabel` (pinned at `6ecf1bd`).
+- **The SKOS and Dublin Core terms used by the KG are declared and aligned to DUL** by a new module of the workflow,
+  `ontologies/vocabularies-dul.ttl` (`https://w3id.org/climate-change-kg/onto/vocabularies-dul`, loaded in the named
+  graph of its IRI): `skos:ConceptScheme` is a `dul:Description` and `skos:inScheme` a sub-property of
+  `dul:isConceptUsedIn`; `skos:altLabel` and `skos:definition` are declared as annotation properties, `skos:notation`
+  and `dcterms:identifier` as datatype properties (they hold strings: DUL has no lexical terms). Only the terms of
+  the KG are covered, and SKOS and Dublin Core are not imported (they are not OWL 2 DL). On the endpoint, the members
+  of the schemes are therefore also linked to them by `dul:isConceptUsedIn` (they were by `top:associatedWith`). The
+  website publishes the modules of `ontologies/` at `onto/<name>.ttl` (`website/collect-shapes.sh`), where
+  `https://w3id.org/climate-change-kg/onto/<name>` will redirect (a w3id.org pull request). CliSO declares no SKOS
+  or Dublin Core term (pinned at `1ccf207`).
 - **The IRIs of the terms change** in all the data, the shapes and the queries: `data:` becomes `vds:` and `ccso:`
   becomes `cliso:` with the same local names; the `top:` terms become the DUL terms they replicated (e.g.
   `top:hasComponent` becomes `dul:hasComponent`, `top:Organization` becomes `dul:Organization`), and the others:
   `top:altLabel`, `top:definition`, `top:ConceptScheme` and `top:inScheme` become the SKOS terms
-  (`skos:altLabel`, ...); `top:acronym` and `top:componentIdentifier` become `cliso:acronym` and
-  `cliso:componentIdentifier`; `top:hasUnitOfMeasure` and `top:Interval` (with its
+  (`skos:altLabel`, ...); `top:acronym` becomes `skos:notation` (the codes of variables, indices,
+  institutions, experiments and scenarios in their vocabularies); `top:componentIdentifier` becomes
+  `dcterms:identifier` on the simulations (their ensemble members, identifiers within the ensemble), and is dropped
+  from the 102 CMIP5 experiments, where it repeated their code (`skos:notation`); the shapes on these values are
+  renamed (`shape:Resource-notation`, `shape:Organization-notation`, `shape:EmissionScenario-notation`,
+  `shape:MIPVariable-notation`, were `...-acronym`); `top:hasUnitOfMeasure` and `top:Interval` (with its
   boundaries) become `vds:` terms; `top:Operation`, `top:InformationRole` and `top:hasExpectedType` become
   `dnswf:` terms. The full table is `legacy/renamed-terms.tsv` in each ontology repository.
 - **`data-sources/people.ttl` is dropped**, with its 6 triples in the graph of the common entities: it typed two of
@@ -70,7 +75,7 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
   (`requires`).
 - To check after the first build: the hand-written number of triples of the ontology graphs in `website/sources.md`
-  (3,814 from the files, 21 of them the alignment of SKOS to DUL; it was 3,197).
+  (3,805 from the files, 26 of them the module `vocabularies-dul`; it was 3,197).
 
 ## 1.2.1 - 2026-11-27
 

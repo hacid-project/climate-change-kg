@@ -289,5 +289,10 @@ def esgf_context:
     {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         xsd: "http://www.w3.org/2001/XMLSchema#",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
         cliso: "https://w3id.org/cliso/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        dcterms: "http://purl.org/dc/terms/",
+        dnswf: "https://w3id.org/dnswf/"
     };

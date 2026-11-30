@@ -1,5 +1,7 @@
 PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 PREFIX cliso: <https://w3id.org/cliso/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX mips: <https://w3id.org/climate-change-kg/data/mips/>
@@ -47,7 +49,7 @@ WHERE {
                 ?gcm_simulation cliso:usesModel ?gcm.
                 ?gcm rdfs:label ?gcm_label;
                     cliso:isMaintainedBy ?gcm_inst .
-                ?gcm_inst cliso:acronym ?gcm_inst_code .
+                ?gcm_inst skos:notation ?gcm_inst_code .
                 OPTIONAL {
                     ?gcm_inst rdfs:label ?gcm_inst_label .
                 }
@@ -59,6 +61,6 @@ WHERE {
 
         ?experiment rdfs:label ?experiment_label.
 
-        ?gcm_simulation cliso:componentIdentifier ?gcm_simulation_member_id.
+        ?gcm_simulation dcterms:identifier ?gcm_simulation_member_id.
     }
 }

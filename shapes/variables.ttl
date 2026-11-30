@@ -13,7 +13,7 @@
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix vds: <https://w3id.org/vds/> .
-@prefix cliso: <https://w3id.org/cliso/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
@@ -131,19 +131,19 @@ shape:Variable-dependsOn a sh:PropertyShape ;
 shape:MIPVariable a sh:NodeShape ;
     rdfs:label "MIP variable"@en ;
     rdfs:comment """A variable of the CMOR tables (member of cs:variables/mip): it has its name in the tables as
-acronym, and the CF variable it specializes, if any, is a member of cs:variables/cf."""@en ;
+code (skos:notation), and the CF variable it specializes, if any, is a member of cs:variables/cf."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
         sh:select "SELECT ?this WHERE { ?this dul:isMemberOf <https://w3id.org/climate-change-kg/data/variables/mip> }" ;
     ] ;
-    sh:property shape:MIPVariable-acronym , shape:MIPVariable-cf .
+    sh:property shape:MIPVariable-notation , shape:MIPVariable-cf .
 
-shape:MIPVariable-acronym a sh:PropertyShape ;
-    sh:path cliso:acronym ;
+shape:MIPVariable-notation a sh:PropertyShape ;
+    sh:path skos:notation ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:message "A MIP variable has exactly one acronym (its name in the CMOR tables)."@en .
+    sh:message "A MIP variable has exactly one code (skos:notation: its name in the CMOR tables)."@en .
 
 shape:MIPVariable-cf a sh:PropertyShape ;
     sh:path vds:isSpecializationOfVariable ;

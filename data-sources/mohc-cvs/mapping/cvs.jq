@@ -27,6 +27,10 @@ def member_spec($scheme_id):
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
         skos: "http://www.w3.org/2004/02/skos/core#",
+        vds: "https://w3id.org/vds/",
+        cliso: "https://w3id.org/cliso/",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         schemes: "https://w3id.org/climate-change-kg/data/wf/schemes/",
         label: {"@id": "rdfs:label", "@language": "en"},
         members: {

@@ -14,9 +14,13 @@ include "cmip5-datasets";
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
         cliso: "https://w3id.org/cliso/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        vds: "https://w3id.org/vds/",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         label: {"@id": "rdfs:label", "@language": "en"},
         name: "rdfs:label",
-        acronym: "cliso:acronym",
+        acronym: "skos:notation",
         isMaintainedBy: {"@id": "cliso:isMaintainedBy", "@type": "@id"}
     },
     "@graph": [

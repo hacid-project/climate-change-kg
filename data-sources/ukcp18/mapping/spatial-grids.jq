@@ -181,6 +181,10 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
         vds: "https://w3id.org/vds/",
+        cliso: "https://w3id.org/cliso/",
+        dnswf: "https://w3id.org/dnswf/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        dcterms: "http://purl.org/dc/terms/",
         geo: "http://www.opengis.net/ont/geosparql#",
         dimension: "https://w3id.org/climate-change-kg/data/dimensions/",
         georef: "https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/"

@@ -74,7 +74,7 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | `simulations.ttl` | `DataGeneratingProcess`, `ScenarioConsistency` | Label, inputs, outputs and components of any process; a process and its output, components and driving simulation agree on the scenario |
 | | `ProcessOutput`, `EnsembleComponents` | A process has an output and an ensemble has components, but for the experiments known only from a controlled vocabulary (the CMIP5 experiments without datasets in the sources) |
 | | `SingleSimulation`, `EnsembleSimulation`, `ClimateSimulation`, `GlobalClimateSimulation`, `DynamicalDownscaling`, `DownscalingRun`, `StatisticalDownscaling`, `ProjectionTransformation` | The model of each kind of simulation, its components and the kind of its outputs; the driving simulation of a downscaling; no climate model for a statistical downscaling; inputs and output of a transformation |
-| | `ClimateModel`, `Organization`, `EmissionScenario`, `GlobalWarmingLevel` | Labels, maintainers, acronyms, values |
+| | `ClimateModel`, `Organization`, `EmissionScenario`, `GlobalWarmingLevel` | Labels, maintainers, codes, values |
 | `vocabularies.ttl` | `HazardType`, `Operation`, `InformationRole`, `Method`, `Concept`, `ConceptScheme`, `Classification`, `IndexAggregation` | The controlled vocabularies: labels, descriptions, indicators, roles, schemes, the time aggregations of the indices |
 
 The shapes use SHACL Core, SPARQL-based constraints (`sh:sparql`, SHACL-SPARQL) where a check compares several

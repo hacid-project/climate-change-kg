@@ -3,6 +3,11 @@
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         cliso: "https://w3id.org/cliso/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
+        dnswf: "https://w3id.org/dnswf/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        dcterms: "http://purl.org/dc/terms/",
         gwl: "https://w3id.org/climate-change-kg/data/GWLs/",
         label: "rdfs:label",
         comment: {

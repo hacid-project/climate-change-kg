@@ -35,7 +35,7 @@ methods, operations) to the KG.
   (`_AssociatedVariable`) is kept.
 
 - **Space of the values.** An index with a unit of measure has its values on
-  it (`data:hasValuesOn`), as the CF and MIP variables and the Climdex indices.
+  it (`vds:hasValuesOn`), as the CF and MIP variables and the Climdex indices.
 
 - **Labels of schemes and collections.** The schemes of the indices and their
   collections are labelled with the name of the scheme (`mapping/indices.jq`),

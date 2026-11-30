@@ -15,7 +15,6 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
-@prefix cliso: <https://w3id.org/cliso/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
@@ -46,7 +45,7 @@ minted by a mapping for something no mapping describes) or a malformed IRI."""@e
                 FILTER (isIRI(?this) && STRSTARTS(STR(?this), "https://w3id.org/climate-change-kg/data/"))
             }""" ;
     ] ;
-    sh:property shape:Resource-type , shape:Resource-label , shape:Resource-acronym , shape:Resource-comment ,
+    sh:property shape:Resource-type , shape:Resource-label , shape:Resource-notation , shape:Resource-comment ,
         shape:Resource-definition , shape:Resource-altLabel .
 
 shape:Resource-type a sh:PropertyShape ;
@@ -64,11 +63,11 @@ are text. No other language is used."""@en ;
     sh:message "The label is neither a string without language nor in English."@en .
 
 
-shape:Resource-acronym a sh:PropertyShape ;
-    rdfs:comment "An acronym is an identifier (the name of a variable in the tables, the id of an institute or of an experiment): a string without language."@en ;
-    sh:path cliso:acronym ;
+shape:Resource-notation a sh:PropertyShape ;
+    rdfs:comment "A code (skos:notation) is an identifier (the name of a variable in the tables, the id of an institute or of an experiment): a string without language."@en ;
+    sh:path skos:notation ;
     sh:datatype xsd:string ;
-    sh:message "The acronym is not a string without language."@en .
+    sh:message "The code (skos:notation) is not a string without language."@en .
 
 shape:Resource-comment a sh:PropertyShape ;
     rdfs:comment "A comment is text: in English."@en ;

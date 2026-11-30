@@ -161,6 +161,8 @@ walk((
         vds: "https://w3id.org/vds/",
         dnswf: "https://w3id.org/dnswf/",
         skos: "http://www.w3.org/2004/02/skos/core#",
+        cliso: "https://w3id.org/cliso/",
+        dcterms: "http://purl.org/dc/terms/",
         index: "https://w3id.org/climate-change-kg/data/metoffice/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",

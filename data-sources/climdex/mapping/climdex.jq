@@ -280,6 +280,8 @@ def convert_parameter:
         vds: "https://w3id.org/vds/",
         cliso: "https://w3id.org/cliso/",
         skos: "http://www.w3.org/2004/02/skos/core#",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         index: "https://w3id.org/climate-change-kg/data/climdex/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",
@@ -290,7 +292,7 @@ def convert_parameter:
         temporalgrid: "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/regular/",
         label: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        acronym: "cliso:acronym",
+        acronym: "skos:notation",
         definition: {"@id": "skos:definition", "@language": "en"},
         hasUnitOfMeasure: {
             "@id": "vds:hasUnitOfMeasure",

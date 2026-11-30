@@ -11,7 +11,7 @@
 # function; the optional keys can be missing or null.
 #
 # The nodes are JSON-LD nodes, without empty values, using the prefixes of
-# esgf_context (rdfs, xsd, top, ccso, data); the same node can be given more
+# esgf_context (rdfs, xsd, dul, vds, cliso, skos, dcterms); the same node can be given more
 # than once (e.g. for each dataset of a simulation) and must be merged, e.g.
 # with unique or by a JSON-LD processor.
 #
@@ -87,7 +87,7 @@ def cmip5_model_jsonld:
             {
                 "@id": cmip5_institute_iri,
                 "@type": "dul:Organization",
-                "cliso:acronym": .
+                "skos:notation": .
             }
         )
     ) |
@@ -170,7 +170,7 @@ def cmip5_simulation_jsonld:
             "@id": $iris.simulation,
             "@type": ["cliso:SingleSimulation", "cliso:GlobalClimateSimulation"],
             "rdfs:label": $iris.simulation_id,
-            "cliso:componentIdentifier": .ensemble,
+            "dcterms:identifier": .ensemble,
             "vds:hasOutput": _id_or_null($iris.output),
             "cliso:usesModel": $uses_model,
             "cliso:refersToScenario": $refers_to_scenario
@@ -318,7 +318,7 @@ def cmip5_dataset_jsonld($variables):
                 },
                 {
                     "@id": .quantization,
-                    "@type": "data:\($time.dimensional_space_type)",
+                    "@type": "vds:\($time.dimensional_space_type)",
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
                     "vds:hasResolutionValue": ($time.step | typed("xsd:duration")),
                     "vds:hasPeriodValue": ($time.period | typed("xsd:duration")),

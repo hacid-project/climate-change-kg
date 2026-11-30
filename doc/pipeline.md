@@ -38,8 +38,8 @@ unit, an acronym as `CMIP5`) is a string without language; a label that is text 
 index, the name of an organization, of a hazard, of an operation, the description of a region or of a grid) is in
 English (`@en`). No other language is used, and the labels of a class are of the same kind, but where the class has
 resources of both kinds (e.g. the CF variables, labelled by their standard name, and the MIP variables, by their long
-name). The same holds for the acronyms (`cliso:acronym`), always identifiers, for the comments (`rdfs:comment`) and the
-definitions (`skos:definition`), always text, and for the alternative labels (`skos:altLabel`), of either kind. The shapes check it (`shape:Resource-label`, `shape:Resource-acronym`, `shape:Resource-comment`,
+name). The same holds for the codes (`skos:notation`), always identifiers, for the comments (`rdfs:comment`) and the
+definitions (`skos:definition`), always text, and for the alternative labels (`skos:altLabel`), of either kind. The shapes check it (`shape:Resource-label`, `shape:Resource-notation`, `shape:Resource-comment`,
 `shape:LabelLanguage`). The values of these properties for each kind of resource, the schemes of the IRIs and the
 variations left for review are documented in [`doc/conventions.md`](conventions.md).
 
@@ -104,8 +104,8 @@ plugin, to `data-sources/ontologies/<name>.owl` (`snakemake --cores 4 ontologies
 ([hacid-project/vds](https://github.com/hacid-project/vds)), CliSO ([hacid-project/cliso](https://github.com/hacid-project/cliso)),
 DnS Workflows ([hacid-project/dnswf](https://github.com/hacid-project/dnswf)), and DOLCE+DnS Ultralite 3.34, which they
 import (`dul`, the copy kept in the repository of VDS). Each is loaded in the named graph of its IRI
-(`graph_names.csv`). The alignment of the SKOS terms used by the KG to DUL is written by hand in this repository
-(`ontologies/skos-dul.ttl`, `https://w3id.org/climate-change-kg/onto/skos-dul`) and loaded the same way. Until release 1.2.1 the KG used the HACID ontologies (`top-level`, `data`, `ccso`) of
+(`graph_names.csv`). The terms of SKOS and Dublin Core used by the KG are declared, and aligned to DUL, by a module written by hand in this repository
+(`ontologies/vocabularies-dul.ttl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul`) and loaded the same way. Until release 1.2.1 the KG used the HACID ontologies (`top-level`, `data`, `ccso`) of
 [hacid-project/knowledge-graph](https://github.com/hacid-project/knowledge-graph).
 
 ## Global warming levels
