@@ -18,7 +18,7 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   - **CliSO: Climate Services Ontology** (`https://w3id.org/cliso`, prefix `cliso:`, version 3.0,
     [hacid-project/cliso](https://github.com/hacid-project/cliso)), formerly CCSO (`ccso:`), renamed because
     `https://w3id.org/ccso/` and the prefix `ccso:` belong to an unrelated ontology;
-  - **DnS Workflows** (`https://w3id.org/dnswf`, prefix `dnswf:`, version 1.0,
+  - **DnS Workflows** (`https://w3id.org/dnswf`, prefix `dnswf:`, version 1.0.1,
     [hacid-project/dnswf](https://github.com/hacid-project/dnswf)), the workflow pattern of the HACID top-level;
   - **DOLCE+DnS Ultralite 3.34** (DUL, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, prefix `dul:`),
     on which the three are based, in place of the HACID top-level, whose terms used by the KG replicated DUL terms.
