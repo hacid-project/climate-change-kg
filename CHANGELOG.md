@@ -13,9 +13,9 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
 
 - **The ontologies are decoupled from the HACID project.** The KG no longer uses the HACID ontologies of
   `hacid-project/knowledge-graph` (top-level, data, CCSO), but:
-  - **VDS: Variables and Dimensional Spaces** (`https://w3id.org/vds`, prefix `vds:`, version 2.0,
+  - **VDS: Variables and Dimensional Spaces** (`https://w3id.org/vds`, prefix `vds:`, version 2.0.1,
     [hacid-project/vds](https://github.com/hacid-project/vds)), formerly the HACID data module (`data:`);
-  - **CliSO: Climate Services Ontology** (`https://w3id.org/cliso`, prefix `cliso:`, version 3.0,
+  - **CliSO: Climate Services Ontology** (`https://w3id.org/cliso`, prefix `cliso:`, version 3.0.1,
     [hacid-project/cliso](https://github.com/hacid-project/cliso)), formerly CCSO (`ccso:`), renamed because
     `https://w3id.org/ccso/` and the prefix `ccso:` belong to an unrelated ontology;
   - **DnS Workflows** (`https://w3id.org/dnswf`, prefix `dnswf:`, version 1.0.1,
@@ -75,7 +75,7 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
   (`requires`).
 - To check after the first build: the hand-written number of triples of the ontology graphs in `website/sources.md`
-  (3,806 from the files, 28 of them the module `vocabularies-dul`; it was 3,197).
+  (3,808 from the files, 28 of them the module `vocabularies-dul`; it was 3,197).
 
 ## 1.2.1 - 2026-11-27
 

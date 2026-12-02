@@ -99,11 +99,11 @@ ontologies:
   # metadata in place of its commit.
   vds:
     repo: https://github.com/hacid-project/vds.git
-    version: 09353b80e3c1e471132b0f6c34fd5f5ef2046900
+    version: edde501a000bb46584e4b72bb41328fa8c504361
     path: vds.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
-    version: 1ccf2077f117a25b99d5e769135852ca1e46f6d5
+    version: 7ab64a6bfd46c163968fc231664eccb5ee02cfcb
     path: cliso.owl
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
@@ -111,7 +111,7 @@ ontologies:
     path: dnswf.owl
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 09353b80e3c1e471132b0f6c34fd5f5ef2046900
+    version: edde501a000bb46584e4b72bb41328fa8c504361
     path: imports/DUL.owl
 
 consolidate:
