@@ -13,6 +13,8 @@
 #   skos:ConceptScheme    11 schemes (of the MOHC controlled vocabularies)
 #   dcterms:identifier   666 values: ensemble members, local to their ensemble
 #                            (formerly top:componentIdentifier)
+#   dcterms:title          5 values: the titles of the shared socioeconomic
+#                            pathways
 # The metadata graph of the KG uses other Dublin Core terms, on the description
 # of the KG as a dataset: it is not described by the ontologies of the KG.
 # SKOS and Dublin Core are not imported (they are not OWL 2 DL): the terms are
@@ -76,3 +78,7 @@ dcterms:identifier a owl:DatatypeProperty ;
     rdfs:comment """A datatype property (Dublin Core recommends a literal). In the KG, the identifier of a component
 within its parent in a dul:hasComponent hierarchy, which is the context that makes it unambiguous: the ensemble member
 of a simulation (r1i1p1) within its ensemble."""@en .
+
+dcterms:title a owl:AnnotationProperty ;
+    rdfs:comment """An annotation property, as in the headers of VDS and CliSO. In the KG, the titles of the shared
+socioeconomic pathways (e.g. "SSP2: Middle of the road")."""@en .

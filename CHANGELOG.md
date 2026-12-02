@@ -29,7 +29,7 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
 - **The SKOS and Dublin Core terms used by the KG are declared and aligned to DUL** by a new module of the workflow,
   `ontologies/vocabularies-dul.ttl` (`https://w3id.org/climate-change-kg/onto/vocabularies-dul`, loaded in the named
   graph of its IRI): `skos:ConceptScheme` is a `dul:Description` and `skos:inScheme` a sub-property of
-  `dul:isConceptUsedIn`; `skos:altLabel` and `skos:definition` are declared as annotation properties, `skos:notation`
+  `dul:isConceptUsedIn`; `skos:altLabel` and `skos:definition` are declared as annotation properties (and `dcterms:title`), `skos:notation`
   and `dcterms:identifier` as datatype properties (they hold strings: DUL has no lexical terms). Only the terms of
   the KG are covered, and SKOS and Dublin Core are not imported (they are not OWL 2 DL). On the endpoint, the members
   of the schemes are therefore also linked to them by `dul:isConceptUsedIn` (they were by `top:associatedWith`). The
@@ -75,7 +75,7 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
   (`requires`).
 - To check after the first build: the hand-written number of triples of the ontology graphs in `website/sources.md`
-  (3,805 from the files, 26 of them the module `vocabularies-dul`; it was 3,197).
+  (3,807 from the files, 28 of them the module `vocabularies-dul`; it was 3,197).
 
 ## 1.2.1 - 2026-11-27
 
