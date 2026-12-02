@@ -63,7 +63,7 @@ Each source is loaded in its own named graph; the default graph of the SPARQL en
 
 | Named graph | Content | Triples |
 |:------------|:--------|--------:|
-| `https://w3id.org/vds`, `https://w3id.org/cliso`, `https://w3id.org/dnswf`, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul` | the ontologies, and the SKOS and Dublin Core terms aligned to DUL | 3,807 |
+| `https://w3id.org/vds`, `https://w3id.org/cliso`, `https://w3id.org/dnswf`, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul` | the ontologies, and the SKOS and Dublin Core terms aligned to DUL | 3,806 |
 | `https://w3id.org/climate-change-kg/data` | collections, dimensions, scenarios, global warming levels | 209 |
 | `https://w3id.org/climate-change-kg/data/cf` | CF standard names | 31,578 |
 | `https://w3id.org/climate-change-kg/data/cmor-tables` | MIP variables and previous variables | 16,757 |

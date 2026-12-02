@@ -75,7 +75,7 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
   (`requires`).
 - To check after the first build: the hand-written number of triples of the ontology graphs in `website/sources.md`
-  (3,807 from the files, 28 of them the module `vocabularies-dul`; it was 3,197).
+  (3,806 from the files, 28 of them the module `vocabularies-dul`; it was 3,197).
 
 ## 1.2.1 - 2026-11-27
 
