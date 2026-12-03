@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 2.0.0 - 2026-12-03
+
 To be released as **2.0.0**: the IRIs of the ontology terms change (see "Versions" in the README).
 
 ### Knowledge graph
