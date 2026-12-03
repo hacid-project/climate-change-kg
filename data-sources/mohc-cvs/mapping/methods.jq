@@ -3,6 +3,14 @@ def to_camel_case:
     map((.[:1] | ascii_upcase) + (.[1:] | ascii_downcase)) |
     join("");
 
+# Local name of an operation, as in mapping/operations.jq (split also on "-"
+# and "/", e.g. "Apply additional spatial and/or temporal downscaling":
+# ApplyAdditionalSpatialAndOrTemporalDownscaling)
+def operation_id:
+    split("[ -/]";"g") |
+    map((.[:1] | ascii_upcase) + (.[1:] | ascii_downcase)) |
+    join("");
+
 walk((
     select(.Name?) |
     (.Name | to_camel_case) as $method_id |
@@ -11,7 +19,7 @@ walk((
     ."@id" = @uri "methods:\($method_id)" |
     del(.Name) |
     if .ApplicableToOperations then
-        .ApplicableToOperations |= map(to_camel_case | @uri "ops:\(.)")
+        .ApplicableToOperations |= map(operation_id | @uri "ops:\(.)")
     end
 ) // .) |
 
@@ -52,6 +60,11 @@ walk((
         },
         Methods: {
             "@id": "dul:isSpecializedBy",
+            "@type": "@id"
+        },
+        # The operations a method is applicable to (see DECISIONS.md)
+        ApplicableToOperations: {
+            "@id": "dul:associatedWith",
             "@type": "@id"
         }
     },

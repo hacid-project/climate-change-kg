@@ -54,7 +54,7 @@
     "Definition": "Algorithms that correct and minimise systematic differences of simulated GCM and RCM outputs relative to observational data.",
     "Usage": "When combining model and obs climate data",
     "ApplicableToOperations": [
-      "Apply data preprocessingn"
+      "Apply data preprocessing"
     ],
     "Name": "Bias correction",
     "Methods": [
@@ -238,7 +238,7 @@
       {
         "Definition": "Dispersion of the values ​​of a random variable around its expected value",
         "ApplicableToOperations": [
-          "Uncertainty quantification application"
+          "Quantify uncertainty"
         ],
         "Name": "Standard deviation",
         "DefinitionSources": [

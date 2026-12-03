@@ -50,6 +50,12 @@ To be released as **3.0.0**: the IRIs of the units of measure change, and the va
   `.../value/m/{60000,25000,12000,5000,2200}` (resolutions of the OSGB grids and of the 2.2 km grid) get
   `dul:hasDataValue` (`xsd:decimal`) and `vds:isMeasuredIn` (`.../unitsofmeasure/m`), which the mapping wrote but
   its context dropped (`data-sources/ukcp18/mapping/spatial-grids.jq`): 10 triples more.
+- **Methods linked to the operations they apply to** (`data-sources/mohc-cvs/mapping/methods.jq`): the
+  `ApplicableToOperations` of the methods, built by the mapping but dropped by its JSON-LD context, are now
+  `dul:associatedWith` links from the method to the operation (102 links, 58 methods, 15 operations). The operation
+  names are turned into IRIs as in `operations.jq`, and two names are fixed in `data/methods.json` (`Apply data
+  preprocessingn`; `Uncertainty quantification application`, now `Quantify uncertainty`); see the `DECISIONS.md` of
+  the source. CQ17 has a second query, the methods applicable to an operation.
 - **Label of the latitude** (`dimensions/geodetic-lat`, `data-sources/common-spacetime.ttl`): "Latitude", it was
   "Latititude".
 

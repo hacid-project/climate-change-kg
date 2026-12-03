@@ -51,6 +51,25 @@ methods, operations) to the KG.
   `CreateCase`, without description in the source, have one
   (`mapping/operations.jq`).
 
+## Methods (`mapping/methods.jq`)
+
+- **Operations a method applies to** (`ApplicableToOperations`, since the next
+  release, 3.0.0; before, the key was not in the JSON-LD context and the link
+  was dropped): `dul:associatedWith` from the method (`dul:Method`) to the
+  operation (`dnswf:Operation`), 102 links of 58 methods to 15 operations.
+  Not `dul:isRelatedToConcept` (domain and range `dul:Concept`: the methods
+  would be inferred concepts) nor `dul:usesConcept` (a method can apply to a
+  task it does not itself use or know of): the generic association, until a
+  more precise property is defined (e.g. in DnS Workflows). The operation names
+  are turned into IRIs as in `mapping/operations.jq` (also splitting on `-` and
+  `/`, e.g. `ApplyAdditionalSpatialAndOrTemporalDownscaling`); the IRIs of the
+  methods are unchanged.
+- **Names fixed in the data** (`data/methods.json`): `Apply data
+  preprocessingn` (Bias correction) is `Apply data preprocessing`;
+  `Uncertainty quantification application` (Standard deviation), which is not
+  an operation, is `Quantify uncertainty` (the operation of that name;
+  inferred, to confirm with the Met Office co-authors).
+
 ## Validation
 
 The Snakemake rules give byte-identical outputs to the JSON-LD previously kept
