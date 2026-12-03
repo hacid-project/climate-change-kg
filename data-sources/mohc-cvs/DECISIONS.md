@@ -34,6 +34,13 @@ methods, operations) to the KG.
   variables `tasmin` and `tasmax`. The original text of the sources
   (`_AssociatedVariable`) is kept.
 
+- **Variants.** Each variant of an index (`Variants`: absolute, change, relative change, each with its
+  reference periods) is a variable, derived from the previous variant (`vds:derivedFromVariable`); the first one
+  has the IRI of the index. Some indices repeat the same variant (two or three `absolute` variants without
+  reference, e.g. `Tropical Nights`, `Cold Weather Alert`: 9 indices of UK-CRI), which got the same IRI, so that the
+  index was derived from itself; the repeated variants are now mapped once (by IRI). Checked by
+  `shape:Derivation` (`shapes/variables.ttl`).
+
 - **Space of the values.** An index with a unit of measure has its values on
   it (`vds:hasValuesOn`), as the CF and MIP variables and the Climdex indices.
 

@@ -66,9 +66,11 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | `variables.ttl` | `Variable` | The variables of the catalogues (CF, MIP, local variables, indices): label, unit of measure, collection, links to other variables |
 | | `MeasuredVariable` | A variable has a unit of measure, but for the CF variables (the standard names of categories and identifiers have no canonical unit) |
 | | `MIPVariable`, `Anomaly`, `DistributionRepresentation` | Acronym and CF variable of a MIP variable; variable and baseline of an anomaly; variable of a distribution representation |
+| | `Derivation` | No variable is derived from itself |
 | | `UnitOfMeasure`, `Collection`, `Membership` | One label per unit; labels and components of the collections; what has members is a collection |
 | `spacetime.ttl` | `TemporalRegion`, `GeodeticRegion`, `GeodeticPoint` | Start before end, as `xsd:dateTime`; geometries as WKT, with closed polygons |
 | | `Grid`, `Quantization`, `PeriodicBinning`, `VariableSpecialization` | What a grid is based on, its bounding region and quantization; resolutions and periods; region and dimension of a specialization |
+| | `Amount` | An amount (e.g. a resolution in metres) has exactly one number and one unit of measure |
 | `datasets.ttl` | `Dataset`, `Projection` | Components, variables, grids and specializations of a dataset; no unattached dataset; label, scenario and global warming level of a projection |
 | | `VariableDataset`, `EnsembleProjection`, `ScenarioBasedProjection`, `ScenarioReference`, `GlobalWarmingLevelBasedProjection`, `DistributionDataset` | A dataset of a variable has a grid; an ensemble has components; a projection is scenario based if and only if it refers to a scenario (so not the historical ones), and likewise for a global warming level; a probabilistic dataset has the representation of its variable |
 | `simulations.ttl` | `DataGeneratingProcess`, `ScenarioConsistency` | Label, inputs, outputs and components of any process; a process and its output, components and driving simulation agree on the scenario |

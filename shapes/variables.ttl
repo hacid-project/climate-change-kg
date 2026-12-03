@@ -230,3 +230,18 @@ shape:Membership a sh:NodeShape ;
     sh:targetSubjectsOf dul:hasMember ;
     sh:class dul:Collection ;
     sh:message "The resource has members but is not a dul:Collection."@en .
+
+
+shape:Derivation a sh:NodeShape ;
+    rdfs:label "Derivation of a variable"@en ;
+    rdfs:comment """No variable is derived from itself (vds:derivedFromVariable): a variable derived from itself is a
+mapping error, e.g. a variant of an index repeated in the source and mapped to the same IRI."""@en ;
+    sh:targetSubjectsOf vds:derivedFromVariable ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The variable is derived from itself."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this vds:derivedFromVariable $this .
+            }""" ;
+    ] .

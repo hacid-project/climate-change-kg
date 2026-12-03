@@ -33,10 +33,16 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
             approximate_bounding_region: "vds:hasApproximateBoundingRegion",
             pole: "vds:hasReferencePoint",
             point_of: "vds:isPointOf",
-            region_of: "vds:isRegionOf"
+            region_of: "vds:isRegionOf",
+            # the unit of measure of an amount (e.g. the resolution of a grid in metres)
+            uom: "vds:hasUnitOfMeasure"
         },
         "geo:wktLiteral": {
             wkt: "geo:asWKT"
+        },
+        "http://www.w3.org/2001/XMLSchema#decimal": {
+            # the number of an amount, in its unit of measure
+            value: "dul:hasDataValue"
         }
     },
     "@language": {

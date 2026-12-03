@@ -174,6 +174,9 @@ def to_camel_case:
                         end |
                         del(.Variants)
                     ] |
+                    # (the source repeats some variants, e.g. three "absolute" variants of Cold Weather Alert:
+                    # one node per IRI, so that no variant is derived from itself)
+                    reduce .[] as $variant ([]; if any(.[]; ."@id" == $variant."@id") then . else . + [$variant] end) |
                     . as $variants |
                     range(. | length) |
                     (if . > 0 then $variants[. - 1] else null end) as $prev_variant |

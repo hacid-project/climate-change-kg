@@ -15,6 +15,20 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   range in place of `dul:Region`, and its label is "Region" again. No term is added or removed, and the data do not
   change. With inference, every `dul:Region` is also a `vds:Region` (in release 2.0.0: 13 geodetic points and 5 amounts
   more). Checked on the dump of release 2.0.0 with the VDS graph replaced: the SHACL shapes give the same 54 results.
+- **No UK-CRI index is derived from itself.** 9 indices of UK-CRI (e.g. Tropical Nights, Very Hot Days, Cold Weather
+  Alert) repeat the same variant in the source (two or three `absolute` variants), which were mapped to the same IRI,
+  each derived from the previous one: the index was `vds:derivedFromVariable` of itself. The repeated variants are now
+  mapped once (`data-sources/mohc-cvs/mapping/indices.jq`): 9 triples less, nothing else changes.
+- **The resolutions of the UKCP18 grids in metres have their number and unit.** The 5 amounts
+  `.../value/m/{60000,25000,12000,5000,2200}` (resolutions of the OSGB grids and of the 2.2 km grid) get
+  `dul:hasDataValue` (`xsd:decimal`) and `vds:hasUnitOfMeasure` (`.../unitsofmeasure/m`), which the mapping wrote but
+  its context dropped (`data-sources/ukcp18/mapping/spatial-grids.jq`): 10 triples more.
+
+### Validation
+
+- **New shapes:** `shape:Derivation` (`shapes/variables.ttl`), no variable derived from itself (SHACL-SPARQL); and
+  `shape:Amount` (`shapes/spacetime.ttl`), an amount has exactly one number and one unit of measure, a
+  `dul:UnitOfMeasure`.
 
 ## 2.0.0 - 2026-12-03
 
