@@ -49,6 +49,7 @@ rule ukcp18_metadata:
 # resolution to grid used to map the datasets
 rule ukcp18_spatial_grids:
     input:
+        GRIDS_MODULE,
         mapping="data-sources/ukcp18/mapping/spatial-grids.jq",
         modules=[
             "data-sources/ukcp18/mapping/utils.jq",
@@ -61,7 +62,7 @@ rule ukcp18_spatial_grids:
         "logs/ukcp18/spatial_grids.log",
     shell:
         "root=$PWD; cd data-sources/ukcp18 &&"
-        " jq -L mapping -f mapping/spatial-grids.jq --null-input > $root/{output.rdf:q} 2> $root/{log:q} &&"
+        " jq -L mapping -L ../grids/mapping -f mapping/spatial-grids.jq --null-input > $root/{output.rdf:q} 2> $root/{log:q} &&"
         " jq .grid_map $root/{output.rdf:q} > $root/{output.grid_map:q} 2>> $root/{log:q}"
 
 

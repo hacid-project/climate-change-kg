@@ -151,10 +151,11 @@ shape:Grid-approximateBoundingRegion a sh:PropertyShape ;
     sh:message "The approximate bounding region of a dimensional space is a vds:Region."@en .
 
 shape:Grid-quantization a sh:PropertyShape ;
+    rdfs:comment "A grid with a different step on each axis adopts three quantizations: an approximate one of the geodetic dimension and an exact one of each axis."@en ;
     sh:path vds:adoptsQuantization ;
-    sh:maxCount 1 ;
+    sh:maxCount 3 ;
     sh:class vds:Quantization ;
-    sh:message "A dimensional space adopts at most one quantization, a vds:Quantization."@en .
+    sh:message "A dimensional space adopts at most three quantizations (one of the space, one of each axis), vds:Quantization."@en .
 
 shape:Grid-referencePoint a sh:PropertyShape ;
     sh:path vds:hasReferencePoint ;
@@ -170,18 +171,22 @@ shape:Grid-subspace a sh:PropertyShape ;
 shape:Quantization a sh:NodeShape ;
     rdfs:label "Quantization"@en ;
     rdfs:comment """A quantization (the binning of a grid) is based on the dimensional space it divides and has a
-resolution: a duration for time, a number (degrees) or an amount with its unit for space."""@en ;
+resolution: a duration for time, an amount with its unit (degrees or metres) for space, exact or approximate."""@en ;
     sh:targetClass vds:Quantization ;
     sh:property
         shape:Quantization-basis ,
         shape:Quantization-resolutionValue ,
-        shape:Quantization-resolution ;
+        shape:Quantization-resolution ,
+        shape:Quantization-exactResolution ,
+        shape:Quantization-approximateResolution ;
     sh:or (
         [ sh:path vds:hasResolutionValue ; sh:minCount 1 ]
         [ sh:path vds:hasResolution ; sh:minCount 1 ]
+        [ sh:path vds:hasExactResolution ; sh:minCount 1 ]
+        [ sh:path vds:hasApproximateResolution ; sh:minCount 1 ]
         [ sh:path vds:hasPeriodValue ; sh:minCount 1 ]
     ) ;
-    sh:message "The quantization has no resolution (vds:hasResolutionValue, vds:hasResolution) nor period."@en .
+    sh:message "The quantization has no resolution (vds:hasResolutionValue, vds:hasResolution, vds:hasExactResolution, vds:hasApproximateResolution) nor period."@en .
 
 shape:Quantization-basis a sh:PropertyShape ;
     sh:path vds:basedOnDimensionalSpace ;
@@ -201,6 +206,18 @@ shape:Quantization-resolution a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:class dul:Amount ;
     sh:message "The resolution of a quantization is a dul:Amount."@en .
+
+shape:Quantization-exactResolution a sh:PropertyShape ;
+    sh:path vds:hasExactResolution ;
+    sh:maxCount 1 ;
+    sh:class dul:Amount ;
+    sh:message "A quantization has at most one exact resolution, a dul:Amount."@en .
+
+shape:Quantization-approximateResolution a sh:PropertyShape ;
+    sh:path vds:hasApproximateResolution ;
+    sh:maxCount 1 ;
+    sh:class dul:Amount ;
+    sh:message "A quantization has at most one approximate resolution, a dul:Amount."@en .
 
 
 shape:Amount a sh:NodeShape ;

@@ -58,6 +58,9 @@ include: "rules/gwls.smk"
 include: "rules/units.smk"
 
 
+include: "rules/grids.smk"
+
+
 include: "rules/cf_standard_names.smk"
 
 

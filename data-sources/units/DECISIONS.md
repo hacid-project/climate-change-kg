@@ -2,7 +2,7 @@
 
 Decisions taken in describing the units of measure of the KG, with the place where each one is applied. The units
 are not a source of their own: they are the units of the variables of all the sources (CF standard names, CMOR tables,
-CORDEX, UKCP18, Climdex, UK-CRI), and of the amounts of the UKCP18 grids.
+CORDEX, UKCP18, Climdex, UK-CRI), and of the amounts of the resolutions of the grids.
 
 ## Canonical units (`mapping/unit-table.json`)
 
@@ -74,8 +74,8 @@ same unit written differently (`degC`, `degree_C`, `°C`; `day`, `days`; `1`, `1
   values are on (`vds:hasValuesOn`), as VDS 2.2.0 states: the two properties had the same value on every variable
   (7,028 in release 2.0.0), and `vds:hasUnitOfMeasure` is now only the parent of `vds:adoptsUnitOfMeasure`
   (dimensional spaces) and `vds:isMeasuredIn` (regions).
-- **Amounts.** The resolutions of the UKCP18 grids in metres (`value/m/<n>`, `dul:Amount`) are measured in
-  (`vds:isMeasuredIn`) the unit `unitsofmeasure/m` (`ukcp18/mapping/spatial-grids.jq`).
+- **Amounts.** The resolutions of the grids (`value/m/<n>` and `value/deg/<n>`, `dul:Amount`) are measured in
+  (`vds:isMeasuredIn`) the unit `unitsofmeasure/m` or `unitsofmeasure/deg` (`grids/mapping/quantizations.jq`).
 - **Units not in the table.** A mapping that meets a unit string that is not in the table writes its node, with the
   IRI of the string and the string as label and notation (`unknown_unit_node` of `mapping/units.jq`): the shape
   `shape:UnitOfMeasure-ucum` warns about it (no UCUM code), and the string should be added to the table.

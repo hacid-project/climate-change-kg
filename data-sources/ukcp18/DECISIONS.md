@@ -305,6 +305,17 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   `xsd:decimal`) and unit (`vds:isMeasuredIn`, `.../unitsofmeasure/m`, the property of VDS 2.2.0 for the unit of a
   region). The mapping wrote both, but its context did not map them, so they were dropped and the number was only in
   the IRI (up to release 2.0.0). Checked by `shape:Amount` (`shapes/spacetime.ttl`).
+- **Quantizations shared with the other grids** (since release 3.0.0). The quantizations are made by
+  `data-sources/grids/mapping/quantizations.jq` (see `data-sources/grids/DECISIONS.md`):
+  `dimensions/geodetic/quantizations/regular-distance/<metres>` in place of `geodeticgrid/km/<n>` and of
+  `ukcp18/grids/rotated-WGS84/2.2km/discretization`. The resolution of the OSGB grids is exact
+  (`vds:hasExactResolution`); those of the N216 and global 60 km grids (grids of constant angle, 60 km is their
+  nominal size) and of the 2.2 km grid on rotated pole coordinates are approximate (`vds:hasApproximateResolution`,
+  quantizations `.../regular-distance/<metres>/approximate`): N216 was stated as an exact 60 km grid.
+- **Grid of the EuroCORDEX datasets.** The datasets taken from CORDEX-CMIP5 (`dataset_to_cordex_simulation` in
+  `mapping/simulations.jq`), and their historical and scenario parts, had no spatial grid (12,578 datasets in release
+  2.0.0): they now depend on the CORDEX grid `cordex/grids/EUR-11/ds`, the grid of the CORDEX-CMIP5 datasets they come
+  from. The datasets rescaled to the UK grids keep the grid of their files.
 
 - **Region covered by OSGB.** The OSGB36 reference frame and its grids had as
   exact bounding region a region without geometry (found by the validation,

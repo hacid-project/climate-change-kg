@@ -1,6 +1,10 @@
 import "./mapping/utils" as UTILS;
 import "./mapping/jsonld" as JSONLD;
 
+# The quantizations of the grids and their resolutions (amounts in metres):
+# data-sources/grids/mapping/quantizations.jq, in the library path (-L)
+include "quantizations";
+
 # For each resolution available in UKCP18, this script generates a corresponding grids (dimensional space)
 # and possibly the corresponding general discretizatyion specification.
 
@@ -28,22 +32,14 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         "@id": {
             based_on_ds: "vds:basedOnDimensionalSpace",
             discretization: "vds:adoptsQuantization",
-            resolution: "vds:hasResolution",
             exact_bounding_region: "vds:hasExactBoundingRegion",
             approximate_bounding_region: "vds:hasApproximateBoundingRegion",
             pole: "vds:hasReferencePoint",
             point_of: "vds:isPointOf",
-            region_of: "vds:isRegionOf",
-            # the unit of measure of an amount (e.g. the resolution of a grid in
-            # metres: the canonical unit m of data-sources/units)
-            uom: "vds:isMeasuredIn"
+            region_of: "vds:isRegionOf"
         },
         "geo:wktLiteral": {
             wkt: "geo:asWKT"
-        },
-        "http://www.w3.org/2001/XMLSchema#decimal": {
-            # the number of an amount, in its unit of measure
-            value: "dul:hasDataValue"
         }
     },
     "@language": {
@@ -69,17 +65,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
             label: "\($id) geodetic grid based on OSGB",
             comment: "A geodetic grid of resolution \($km)km x \($km)km, based on Ordnance Survey of Great Britain (OSGB).",
             based_on_ds: "georef:OSGB36",
-            discretization: {
-                "@id": "https://w3id.org/climate-change-kg/data/geodeticgrid/km/\($km)",
-                based_on_ds: "dimension:geodetic",
-                "@type": "vds:SimpleRegularBinning",
-                resolution: {
-                    "@id": @uri "https://w3id.org/climate-change-kg/data/value/m/\($m)",
-                    "@type": "dul:Amount",
-                    value: "\($m)",
-                    uom: "https://w3id.org/climate-change-kg/data/unitsofmeasure/m"
-                }
-            },
+            discretization: ($m | quantization("geodetic"; "distance"; false)),
             # (as its reference frame: the grid is within its area of use)
             approximate_bounding_region: osgb_area_of_use
         }
@@ -95,7 +81,8 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         label: "N216 geodetic grid",
         comment: "A global geodetic grid of approximate resolution 60km x 60km, developed by the UK Met Office.",
         based_on_ds: "dimension:geodetic",
-        discretization: "https://w3id.org/climate-change-kg/data/geodeticgrid/km/60",
+        # nominal resolution (the steps of the grid differ on the two axes)
+        discretization: (60000 | quantization("geodetic"; "distance"; true)),
         exact_bounding_region: "dimension:geodetic/all"
     },
 
@@ -108,7 +95,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         label: "UKCP18 global geodetic grid",
         comment: "A global geodetic grid of approximate resolution 60km x 60km, based on WGS84.",
         based_on_ds: "georef:WGS84",
-        discretization: "https://w3id.org/climate-change-kg/data/geodeticgrid/km/60",
+        discretization: (60000 | quantization("geodetic"; "distance"; true)),
         exact_bounding_region: "dimension:geodetic/all"
     },
 
@@ -145,20 +132,7 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
                     wkt: "POINT(\(.long) \(.lat))"
                 }
             }),
-            discretization: {
-                "@id": "https://w3id.org/climate-change-kg/data/ukcp18/grids/rotated-WGS84/\(.km)km/discretization",
-                based_on_ds: "dimension:geodetic",
-                "@type": "vds:SimpleRegularBinning",
-                resolution: (
-                    (.km * 1000) as $m |
-                    {
-                        "@id": @uri "https://w3id.org/climate-change-kg/data/value/m/\($m)",
-                        "@type": "dul:Amount",
-                        value: "\($m)",
-                        uom: "https://w3id.org/climate-change-kg/data/unitsofmeasure/m"
-                    }
-                )
-            }
+            discretization: (.km * 1000 | quantization("geodetic"; "distance"; true))
             # exact_bounding_region: "dimension:geodetic/all"
         }
     ),

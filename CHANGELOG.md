@@ -7,8 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
-To be released as **3.0.0**: the IRIs of the units of measure change, and the variables no longer have
-`vds:hasUnitOfMeasure` (see "Versions" in the README).
+To be released as **3.0.0**: the IRIs of the units of measure and of the quantizations of the UKCP18 grids change,
+and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the README).
 
 ### Knowledge graph
 
@@ -58,6 +58,21 @@ To be released as **3.0.0**: the IRIs of the units of measure change, and the va
   the source. CQ17 has a second query, the methods applicable to an operation.
 - **Label of the latitude** (`dimensions/geodetic-lat`, `data-sources/common-spacetime.ttl`): "Latitude", it was
   "Latititude".
+- **Quantizations of the spatial grids in one form** (new module `data-sources/grids/mapping/quantizations.jq`,
+  shared by the mappings of the CORDEX domains and of UKCP18; see `data-sources/grids/DECISIONS.md`). A quantization
+  is `dimensions/<geodetic, geodetic-long or geodetic-lat>/quantizations/regular-<angle or distance>/<n>[/approximate]`,
+  a `vds:SimpleRegularBinning` with its resolution as an amount with its unit (`value/deg/<n>` or `value/m/<n>`,
+  measured in `unitsofmeasure/deg` or `unitsofmeasure/m`), exact (`vds:hasExactResolution`) or approximate
+  (`vds:hasApproximateResolution`). The CORDEX grids keep the IRIs of their quantizations, whose resolution was a bare
+  `xsd:float` in degrees (`vds:hasResolutionValue`); the UKCP18 quantizations `geodeticgrid/km/<n>` and
+  `ukcp18/grids/rotated-WGS84/2.2km/discretization` are now `.../regular-distance/<metres>`, approximate for the
+  N216, global 60 km and 2.2 km grids (N216 was stated as an exact 60 km grid). A grid with different steps on its
+  axes can adopt an approximate quantization of the space and an exact one of each axis (not yet used: the CMIP5
+  grids, which still have no quantization, and N216 need a source of their steps). CQ11 and CQ15 query the new
+  resolutions (same results on the dump of release 2.0.0 with the new CORDEX grids).
+- **Grid of the EuroCORDEX datasets of UKCP18** (`data-sources/ukcp18/mapping/simulations.jq`): the datasets taken
+  from CORDEX-CMIP5, and their historical and scenario parts (12,578 datasets in release 2.0.0), had no spatial grid:
+  they now depend on `cordex/grids/EUR-11/ds`.
 
 ### Validation
 
@@ -77,6 +92,10 @@ To be released as **3.0.0**: the IRIs of the units of measure change, and the va
   same 54 results (0 violations, 43 warnings, 11 infos), and on a test graph the expected results of the new
   constraints. With HermiT (VDS 2.2.0, CliSO 3.0.2, DnS Workflows 1.0.2, DUL and `vocabularies-dul.ttl` 1.1): the
   data are consistent, and its 314 predicate signatures and all its characteristic sets satisfiable.
+- **Quantizations** (`shapes/spacetime.ttl`): `shape:Quantization` accepts an exact or approximate resolution
+  (`shape:Quantization-exactResolution`, `shape:Quantization-approximateResolution`: at most one, a `dul:Amount`), and
+  a grid adopts at most three quantizations (`shape:Grid-quantization`, it was one). The new CORDEX and UKCP18 grids,
+  with the ontologies, the dimensions and their units, give no result.
 
 ## 2.0.0 - 2026-12-03
 

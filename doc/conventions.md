@@ -186,10 +186,9 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | Temporal grids | `<time interval>/quantized/<type>/<durations>` | `.../regions/<start>-<end>/quantized/regular/P1M` |
 | Specializations | `<region or grid>/specialization` | `cordex/grids/EUR-11/specialization` |
 | CORDEX domains and grids | `cordex/domains/<area>`, `cordex/grids/<domain>/ds` | `cordex/grids/EUR-11/ds` |
-| Quantizations of the CORDEX grids | `dimensions/geodetic/quantizations/regular-angle/<degrees>` | `.../regular-angle/0.11` |
+| Quantizations of the spatial grids | `dimensions/<geodetic, geodetic-long or geodetic-lat>/quantizations/regular-<angle or distance>/<degrees or metres>[/approximate]`, with resolution `value/<deg or m>/<n>` | `.../geodetic/quantizations/regular-angle/0.11`, `.../regular-distance/60000/approximate` |
 | Grid of a CMIP5 simulation | `simulations/<id>/geodetic-grid` | |
 | UKCP18 grids | `dimensions/geodetic/reference-frames/OSGB36/grids/<n>km`, `ukcp18/grids/<name>`, `ukcp18/regional-splits/<kind>` | `ukcp18/grids/N216` |
-| Quantizations of the UKCP18 grids | `geodeticgrid/km/<n>`, `ukcp18/grids/rotated-WGS84/2.2km/discretization`, with resolution `value/m/<n>` | `geodeticgrid/km/12` |
 | **Controlled vocabularies** | | |
 | Hazard types | `hazard-types/<Name in camel case>` | `hazard-types/CoastalErosion` |
 | Operations, their roles, methods | `wf/ops/<Name>`, `wf/ops/<Name>/associated-data`, `wf/methods/<Name>` | `wf/ops/AddCaseTitle` |
@@ -199,10 +198,10 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 ### Variations and open cases
 
 - **Top-level names.** Most resources are under a plural name for their kind (`datasets`, `simulations`, `models`,
-  `organizations`, `scenarios`), but: `person` is singular; `GWLs` is in upper case; `unitsofmeasure` and
-  `geodeticgrid` are written without separator while `hazard-types` has one; the schemes of the MOHC indices
-  (`Climate-ADAPT`, `Copernicus-CCS`, `ETCCDI`, `UK-CRI`) are directly under the namespace; `value/m/<n>` and
-  `geodeticgrid/km/<n>` are the only resources under `value` and `geodeticgrid`.
+  `organizations`, `scenarios`), but: `person` is singular; `GWLs` is in upper case; `unitsofmeasure` is written
+  without separator while `hazard-types` has one; the schemes of the MOHC indices (`Climate-ADAPT`, `Copernicus-CCS`,
+  `ETCCDI`, `UK-CRI`) are directly under the namespace; the amounts of the resolutions of the grids
+  (`value/<unit>/<n>`) are the only resources under `value`.
 - **By kind or by source.** The CMIP5 and CORDEX-CMIP5 resources are under their kind (`datasets/cmip5...`,
   `simulations/cordex...`, with the source as prefix of the id), while most UKCP18 resources are under their source
   (`ukcp18/datasets/...`, `ukcp18/<collection>/datasets/...`, `ukcp18/<collection>/processing/...`), but for its
@@ -243,8 +242,8 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
   segments are not resources.
 - **Grids.** The grids are under the dimension and reference frame (`.../OSGB36/grids/12km`), under their source
   (`cordex/grids/<id>/ds`, `ukcp18/grids/N216`) or under a simulation (`simulations/<id>/geodetic-grid`); their
-  quantizations under the dimension (`dimensions/geodetic/quantizations/regular-angle/0.11`), under the grid
-  (`ukcp18/grids/rotated-WGS84/2.2km/discretization`) or on their own (`geodeticgrid/km/12`).
+  quantizations, shared by the grids of every source since release 3.0.0, are all under the dimension they divide
+  (`dimensions/geodetic/quantizations/regular-angle/0.11`, see `data-sources/grids/DECISIONS.md`).
 - **Graphs and resources with the same IRI.** `variables` and `indices` are both a named graph and the collection it
   contains; the graph of the common entities is the namespace without the final slash; the ontologies are in the
   graphs named as themselves.

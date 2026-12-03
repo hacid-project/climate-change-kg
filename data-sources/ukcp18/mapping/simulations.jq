@@ -321,6 +321,8 @@ def _converted_cordex_units: {"degC": true, "mm/day": true, "hPa": true};
 #   datasets of UKCP18 come from those of CORDEX of the same frequency.
 # The CORDEX-CMIP5 simulations (with their driving CMIP5 simulations and their
 # regional model) are members of the ensemble.
+# The datasets (and their parts) depend on the CORDEX grid EUR-11, the grid of
+# the CORDEX-CMIP5 datasets they come from.
 def dataset_to_cordex_simulation:
     (.model_id | normalize_model_id) as $rcm_name |
     {
@@ -342,6 +344,8 @@ def dataset_to_cordex_simulation:
         CORDEX::cordex_dataset_id
     ) as $product_id |
     (@uri "https://w3id.org/climate-change-kg/data/ukcp18/EuroCORDEX/datasets/\($product_id)") as $output |
+    # the spatial grid of the datasets: the CORDEX grid of their domain
+    ("\("EUR-11" | CORDEX::cordex_grid_iri(null))/ds") as $grid |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.eurocordex.\(.scenario)",
         "@type": ["cliso:EnsembleSimulation","cliso:DynamicalDownscaling"],
@@ -362,7 +366,8 @@ def dataset_to_cordex_simulation:
         "@type": (.scenario | projection_types("cliso:SingleProjection")),
         id_label: "ukcp18.\($product_id)",
         scenario: (.scenario | scenario_uri),
-        dependent_variable: VARIABLES::variable_iri
+        dependent_variable: VARIABLES::variable_iri,
+        independent_variable: $grid
     } as $product |
     {
         _simulations: [$iris[].simulation],
@@ -404,6 +409,7 @@ def dataset_to_cordex_simulation:
                     "@type": (.experiment | projection_types("cliso:SingleProjection")),
                     id_label: "ukcp18.\($product_id) (\(.experiment))",
                     scenario: (.experiment | scenario_uri),
+                    independent_variable: $grid,
                     ($relation): (CORDEX::cordex_dataset_id | CORDEX::cordex_dataset_iri)
                 }
             ),
