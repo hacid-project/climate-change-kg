@@ -74,8 +74,15 @@ To be released as **2.0.0**: the IRIs of the ontology terms change (see "Version
   (it was one repository and commit for all); `workflow/rules/ontologies.smk`, `metadata/provenance.jq`,
   `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
   (`requires`).
-- To check after the first build: the hand-written number of triples of the ontology graphs in `website/sources.md`
-  (3,844 from the files, 28 of them the module `vocabularies-dul`; it was 3,197).
+- The ontology graphs have 3,720 triples in the KG (`website/sources.md`; it was 3,197): 3,844 in the files, 28 of
+  them the module `vocabularies-dul`, less the 124 axioms that make `dul:associatedWith` the parent of most properties,
+  and symmetric and transitive, removed by `consolidation/limitAssociatedWith.ru` to keep the closure of the endpoint
+  small (VDS 43, CliSO 8, DnS Workflows 12, DUL 61). Checked by a build of this branch (3,718) and by replaying the load
+  and the updates on the ontology graphs alone with Jena 6.2.0 (3,720 with the fix below).
+- `consolidation/unify-labels.ru` keeps or deletes only English or untagged labels. A label in another language could
+  be taken as the common one (its comparison with an English label is an error, which passes the test), so the
+  update deleted both English labels of `dul:Classification` and kept the Italian one. The data have only English and
+  untagged labels: no change for them.
 
 ## 1.2.1 - 2026-11-27
 
