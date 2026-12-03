@@ -40,8 +40,11 @@ Decisions taken in mapping the CMIP5 datasets (the ESGF search results,
   - **Without quantization** (the steps are not in the table): the models given only by their spectral truncation,
     `bcc-csm1-1` (T42), `CanCM4` and `CanESM2` (T63), `CNRM-CM5` and `CNRM-CM5-2` (TL127; CNRM-CM5-2 is the same
     model as CNRM-CM5 but for the volcanoes, note of the table), whose Gaussian grid depends on the model (linear or
-    quadratic): to be checked against the output files (the `lon`/`lat` of a dataset); and `CSIRO-Mk3L-1-2`, not in
-    the table. On the snapshot: 564 of the 641 grids of the CMIP5 simulations have quantizations, 77 not (CanESM2 24,
+    quadratic), so that it cannot be derived from the truncation alone; and `CSIRO-Mk3L-1-2`, not in the table. Their
+    grids could be read from the output files (the `lon` and `lat` of a dataset), but the KG takes no metadata from
+    the data files of any source: decision of M. Ceriani (2026-12-03), left for after the submission of the data
+    paper (no such step in release 3.0.0 or before), as a possible future step, which could also check the steps
+    taken from AR5. On the snapshot: 564 of the 641 grids of the CMIP5 simulations have quantizations, 77 not (CanESM2 24,
     CanCM4 22, CNRM-CM5 21, CSIRO-Mk3L-1-2 8, CNRM-CM5-2 2).
   - The grids of the CMIP5 simulations driving CORDEX-CMIP5 or part of UKCP18 are made by the same function, so they
     get the same quantizations.
