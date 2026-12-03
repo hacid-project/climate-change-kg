@@ -28,7 +28,9 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 - **New shapes:** `shape:Derivation` (`shapes/variables.ttl`), no variable derived from itself (SHACL-SPARQL); and
   `shape:Amount` (`shapes/spacetime.ttl`), an amount has exactly one number and one unit of measure, a
-  `dul:UnitOfMeasure`.
+  `dul:UnitOfMeasure`. Checked on the dump of release 2.0.0 (with VDS 2.1.0): as it is, they give 19 violations (9
+  self-derivations, 5 amounts without number, 5 without unit); with the two fixes above applied to it, 0 violations,
+  43 warnings and 11 infos, the same 54 results as release 2.0.0.
 
 ## 2.0.0 - 2026-12-03
 
