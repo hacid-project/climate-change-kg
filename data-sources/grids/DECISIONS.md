@@ -47,13 +47,18 @@ Since release 3.0.0 (the IRIs of the quantizations of UKCP18 change):
   constant angle, so their size in metres varies with latitude) and the 2.2 km grid on rotated pole coordinates (the
   grid is in degrees, about 0.0198°, of which 2.2 km is the nominal size). The approximate quantization has its own
   IRI (`/approximate`), as it is not the same binning as the exact one of the same number.
-- **Grids with different steps on the two axes** (`axis_quantizations`; e.g. N216, 0.833° × 0.556°, and most CMIP5
-  grids, e.g. 1.875° × 1.25°): the grid adopts three quantizations, an approximate quantization of `geodetic` by the
-  coarser step (so that the queries on the resolution of a grid find it), and an exact quantization of each axis,
-  on `dimensions/geodetic-long` and `dimensions/geodetic-lat`. `shape:Grid-quantization` allows up to three. To be
-  improved: the exact resolution of the geodetic quantization stated directly as a pair of amounts (VDS has no such
-  property yet).
-- **Not yet applied** to N216 (its exact steps need a source) and to the CMIP5 grids (below).
+- **Grids with different steps on the two axes** (`grid_quantizations`, input as an entry of
+  `data-sources/cmip5/mapping/model-grids.json`; e.g. N216, 0.8333° × 0.5556°, and most CMIP5 grids, e.g. 1.875° ×
+  1.25°): the grid adopts up to three quantizations, an approximate quantization of `geodetic` (by the nominal
+  resolution, if given, otherwise by the coarser step, so that the queries on the resolution of a grid find it), and
+  a quantization of each axis with a step, on `dimensions/geodetic-long` and `dimensions/geodetic-lat`, exact unless
+  the step is approximate. A grid with the same exact step on both axes (or the same approximate one) adopts one
+  quantization of `geodetic`. `shape:Grid-quantization` allows up to three. To be improved: the exact resolution of
+  the geodetic quantization stated directly as a pair of amounts (VDS has no such property yet).
+- **Steps that are not exact.** A step is approximate when the source rounds it (e.g. 0.9° for the 0.942° of the
+  finite-volume grid of CCSM4, 1.9° for the 180/94° of IPSL-CM5A-LR) or states it as approximate, when the grid is
+  not equally spaced on that axis (the Gaussian latitudes of the spectral models), and when it is not a finite
+  decimal (N216: 360/432° and 180/324°, written 0.8333 and 0.5556).
 
 ## Grids of the sources
 
@@ -61,7 +66,9 @@ Since release 3.0.0 (the IRIs of the quantizations of UKCP18 change):
   on both axes (`dlon` = `dlat`), so one exact quantization of `geodetic`, as before, with the resolution now an
   amount in degrees.
 - **UKCP18** (`ukcp18/mapping/spatial-grids.jq`): OSGB 60, 25, 12 and 5 km grids exact in metres; N216, global 60 km,
-  2.2 km approximate in metres. The regional splits (countries, regions, river basins) are sets of regions, not
+  2.2 km approximate in metres. N216 also has the steps of its axes, approximate: 432 longitudes and 324 intervals
+  of latitude (the Met Office N*n* grids have 2*n* longitudes and 1.5*n* intervals of latitude, as N96, 192 × 145 points,
+  and N48, 3.75° × 2.5°, in IPCC AR5 WG1 Table 9.A.1), 0.8333° × 0.5556°. The regional splits (countries, regions, river basins) are sets of regions, not
   regular grids: no quantization.
 - **UKCP18, EuroCORDEX datasets** (`ukcp18/mapping/simulations.jq`): the datasets taken from CORDEX-CMIP5 (and their
   historical and scenario parts) had no spatial grid (12,578 datasets in release 2.0.0); they now depend on the grid
@@ -69,7 +76,7 @@ Since release 3.0.0 (the IRIs of the quantizations of UKCP18 change):
 - **CORDEX-CMIP5 datasets of the domains AUS, ARC-22 and SAM-20** (361 datasets in release 2.0.0: AUS 265, of
   BOM-SDM; ARC-22 51; SAM-20 45): no grid, as their domains are not in the domain tables pinned
   (`config/config.yaml`, `cordex_domains`). Left without grid until a source of their grids is pinned.
-- **CMIP5 simulations** (`simulations/<id>/geodetic-grid`, 649 grids): no quantization, as the ESGF records of the
-  snapshot give only the bounding box (CMIP5 has no `nominal_resolution`). Decided: a curated table of the
-  atmospheric grid of each model, with its source, mapped with `axis_quantizations`. **Pending:** a source for the
-  table (the IPCC AR5 WG1 Table 9.A.1 could not be fetched automatically).
+- **CMIP5 simulations** (`simulations/<id>/geodetic-grid`): the ESGF records of the snapshot give only the bounding
+  box (CMIP5 has no `nominal_resolution`): the quantizations are those of the atmospheric grid of the model, from a
+  table curated from IPCC AR5 WG1 Table 9.A.1 (`data-sources/cmip5/mapping/model-grids.json`, see
+  `data-sources/cmip5/DECISIONS.md`).

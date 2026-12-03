@@ -20,6 +20,32 @@ Decisions taken in mapping the CMIP5 datasets (the ESGF search results,
   frequency (the frequencies shorter than a day to days, `monClim` to months),
   as in the RML mapping (`round_datetime` in `esgf.jq`).
 
+- **Spatial grids of the simulations** (`mapping/model-grids.json`, `cmip5_simulation_jsonld`; since release
+  3.0.0). The grid of a simulation (`simulations/<id>/geodetic-grid`, on WGS84, bounded by the whole globe) had no
+  resolution: the ESGF records give only the bounding box, and CMIP5 has no `nominal_resolution`. It now adopts the
+  quantizations of the atmospheric grid of the model (decision of M. Ceriani, 2026-12-03: a curated table of the
+  model grids), as a `vds:DiscreteDimensionalSpace`, with the grid of the table in its comment.
+  - **Source:** IPCC AR5 WG1, Chapter 9 (Flato et al., 2013), Appendix 9.A, Table 9.A.1, column Atmosphere, (2)
+    Horizontal Grid (itself from the CMIP5 questionnaire as of January 2013): the PDF of the appendix, provided by M.
+    Ceriani (2026-12-03). The table keeps the entry of AR5 verbatim (`ar5_grid`) and its model name (`ar5_name`),
+    with the steps derived from it, only from what the entry states: steps in degrees or numbers of points (e.g.
+    `192 × 145 N96`: 1.875° × 1.25°; `320 × 160 TL159`: 1.125°), or a nominal resolution (`Nominally 1°`, `approx.
+    1.8° T63`, `~200 km C48L48`, a cubed sphere).
+  - **Approximate steps:** the latitudes of the spectral models (Gaussian grids, not equally spaced: CMCC, MIROC,
+    MRI), the values rounded by the table (`0.9º × 1.25º` of CCSM4 and CESM1-BGC, 0.942° in latitude; `1.9°` of
+    IPSL-CM5A/B-LR and NorESM1, 180/94° and 180/95°; `1,25°` of IPSL-CM5A-MR, 180/142°), and those stated with `~`,
+    `approx.` or `Nominally` (only a nominal resolution of the geodetic space: CSIRO-Mk3-6-0, GISS-E2-H-CC,
+    GISS-E2-R-CC, MPI-ESM-LR/MR/P, GFDL-CM3 in km). EC-EARTH: only its longitude step (1.125°) is stated, with a
+    nominal 1.125° for the space. FGOALS-g2 (`2.8125° × 2.8125°`) is taken as stated, one exact step.
+  - **Without quantization** (the steps are not in the table): the models given only by their spectral truncation,
+    `bcc-csm1-1` (T42), `CanCM4` and `CanESM2` (T63), `CNRM-CM5` and `CNRM-CM5-2` (TL127; CNRM-CM5-2 is the same
+    model as CNRM-CM5 but for the volcanoes, note of the table), whose Gaussian grid depends on the model (linear or
+    quadratic): to be checked against the output files (the `lon`/`lat` of a dataset); and `CSIRO-Mk3L-1-2`, not in
+    the table. On the snapshot: 564 of the 641 grids of the CMIP5 simulations have quantizations, 77 not (CanESM2 24,
+    CanCM4 22, CNRM-CM5 21, CSIRO-Mk3L-1-2 8, CNRM-CM5-2 2).
+  - The grids of the CMIP5 simulations driving CORDEX-CMIP5 or part of UKCP18 are made by the same function, so they
+    get the same quantizations.
+
 ## Ids and metadata (`mapping/cmip5-datasets.jq`)
 
 The nodes of the datasets, simulations, ensembles, experiments and models are

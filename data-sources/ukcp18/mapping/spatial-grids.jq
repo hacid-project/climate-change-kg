@@ -79,10 +79,19 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
         "@id": "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216",
         "@type": "vds:DiscreteDimensionalSpace",
         label: "N216 geodetic grid",
-        comment: "A global geodetic grid of approximate resolution 60km x 60km, developed by the UK Met Office.",
+        comment: "A global geodetic grid of approximate resolution 60km x 60km (0.83° in longitude by 0.56° in latitude), developed by the UK Met Office.",
         based_on_ds: "dimension:geodetic",
-        # nominal resolution (the steps of the grid differ on the two axes)
-        discretization: (60000 | quantization("geodetic"; "distance"; true)),
+        # nominal resolution 60 km, and the steps of the two axes: N216 has
+        # 432 longitudes and 324 intervals of latitude (Nn: 2n and 1.5n, as
+        # N96, 192 x 145, and N48, 3.75 x 2.5 degrees, in IPCC AR5 WG1 Table
+        # 9.A.1), 360/432 and 180/324 degrees, not finite decimals
+        discretization: (
+            {
+                lon: "0.8333", lat: "0.5556", lon_approximate: true, lat_approximate: true,
+                nominal: {kind: "distance", value: "60000"}
+            } |
+            grid_quantizations
+        ),
         exact_bounding_region: "dimension:geodetic/all"
     },
 

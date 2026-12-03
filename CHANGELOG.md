@@ -67,9 +67,17 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   `xsd:float` in degrees (`vds:hasResolutionValue`); the UKCP18 quantizations `geodeticgrid/km/<n>` and
   `ukcp18/grids/rotated-WGS84/2.2km/discretization` are now `.../regular-distance/<metres>`, approximate for the
   N216, global 60 km and 2.2 km grids (N216 was stated as an exact 60 km grid). A grid with different steps on its
-  axes can adopt an approximate quantization of the space and an exact one of each axis (not yet used: the CMIP5
-  grids, which still have no quantization, and N216 need a source of their steps). CQ11 and CQ15 query the new
-  resolutions (same results on the dump of release 2.0.0 with the new CORDEX grids).
+  axes adopts an approximate quantization of the space and one of each axis, on `dimensions/geodetic-long` and
+  `dimensions/geodetic-lat` (N216: 0.8333° × 0.5556°, approximate). CQ11 and CQ15 query the new resolutions (same
+  results on the dump of release 2.0.0 with the new CORDEX grids).
+- **Resolutions of the CMIP5 simulation grids** (`data-sources/cmip5/mapping/model-grids.json`, used by
+  `cmip5_simulation_jsonld`; see `data-sources/cmip5/DECISIONS.md`): the grids of the CMIP5 simulations
+  (`simulations/<id>/geodetic-grid`), which had no resolution, adopt the quantizations of the atmospheric grid of
+  their model, curated from IPCC AR5 WG1 Table 9.A.1 (its entry quoted in the comment of the grid). 38 of the 44
+  models; on the snapshot, 564 of the 641 grids. Without quantization: the models given only by a spectral
+  truncation (bcc-csm1-1, CanCM4, CanESM2, CNRM-CM5, CNRM-CM5-2) and CSIRO-Mk3L-1-2, not in the table. The rules
+  loading `cmip5-datasets.jq` (CMIP5, CMIP5 vocabularies, CORDEX-CMIP5, UKCP18) have `data-sources/grids/mapping` in
+  their library path.
 - **Dependencies of the variables** (`vds:dependsOnVariable`): every variable other than a dataset is now dependent
   or independent, but for the CF standard names (quantities, not variables on given dimensions). Up to release 2.0.0,
   5,380 variables were neither: 5,095 CF variables, 160 local variables of UKCP18, 11 of CORDEX-CMIP5, and 114 MOHC

@@ -322,7 +322,9 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   `ukcp18/grids/rotated-WGS84/2.2km/discretization`. The resolution of the OSGB grids is exact
   (`vds:hasExactResolution`); those of the N216 and global 60 km grids (grids of constant angle, 60 km is their
   nominal size) and of the 2.2 km grid on rotated pole coordinates are approximate (`vds:hasApproximateResolution`,
-  quantizations `.../regular-distance/<metres>/approximate`): N216 was stated as an exact 60 km grid.
+  quantizations `.../regular-distance/<metres>/approximate`): N216 was stated as an exact 60 km grid. N216 also
+  adopts approximate quantizations of the longitude and the latitude, 0.8333° and 0.5556° (432 longitudes and 324
+  intervals of latitude, see `data-sources/grids/DECISIONS.md`).
 - **Grid of the EuroCORDEX datasets.** The datasets taken from CORDEX-CMIP5 (`dataset_to_cordex_simulation` in
   `mapping/simulations.jq`), and their historical and scenario parts, had no spatial grid (12,578 datasets in release
   2.0.0): they now depend on the CORDEX grid `cordex/grids/EUR-11/ds`, the grid of the CORDEX-CMIP5 datasets they come

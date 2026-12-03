@@ -69,16 +69,33 @@ def quantization($dimension; $kind; $approximate):
             resolution_amount($kind)
     };
 
-# The quantizations of a grid with a step per axis (input: {lon, lat}, the
-# steps in degrees, numbers or strings): an approximate quantization of the
-# geodetic dimension, by the coarser step, and an exact quantization of each
-# axis (approximate as well if $approximate, for steps that are not exact
-# decimals, e.g. 5/6°)
-def axis_quantizations($approximate):
-    . as {$lon, $lat} |
-    ([$lon, $lat] | map(tonumber) | max) as $coarser |
-    [
-        ($coarser | quantization("geodetic"; "angle"; true)),
-        ($lon | quantization("geodetic-long"; "angle"; $approximate)),
-        ($lat | quantization("geodetic-lat"; "angle"; $approximate))
-    ];
+# The quantizations of a grid (input: {lon, lat, lon_approximate,
+# lat_approximate, nominal}, as an entry of data-sources/cmip5/mapping/
+# model-grids.json: the steps in degrees, numbers or strings, each optional,
+# and the nominal resolution {kind, value}, optional), as an array:
+# - the same step on both axes, both exact or both approximate, and no nominal
+#   resolution: one quantization of the geodetic dimension;
+# - otherwise: an approximate quantization of the geodetic dimension (by the
+#   nominal resolution, or by the coarser step), and a quantization of each
+#   axis with a step (exact unless approximate);
+# - nothing given: none.
+def grid_quantizations:
+    . as {$lon, $lat, $nominal} |
+    (.lon_approximate // false) as $lon_approximate |
+    (.lat_approximate // false) as $lat_approximate |
+    if $lon != null and $lat != null and $nominal == null and
+        ($lon | tonumber) == ($lat | tonumber) and $lon_approximate == $lat_approximate then
+        [$lon | quantization("geodetic"; "angle"; $lon_approximate)]
+    else
+        [
+            (
+                if $nominal != null then
+                    $nominal.value | quantization("geodetic"; $nominal.kind; true)
+                else
+                    ([$lon, $lat] | map(values | tonumber) | max | values | quantization("geodetic"; "angle"; true))
+                end
+            ),
+            ($lon | values | quantization("geodetic-long"; "angle"; $lon_approximate)),
+            ($lat | values | quantization("geodetic-lat"; "angle"; $lat_approximate))
+        ]
+    end;
