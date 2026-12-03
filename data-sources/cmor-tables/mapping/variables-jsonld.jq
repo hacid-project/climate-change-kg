@@ -10,6 +10,11 @@
 # Port of the RML mapping in ../rml/variables.ttl (same IRIs and triples), except
 # that a variable in multiple realms (e.g. "atmos atmosChem") is now a member of
 # each of them, instead of a single realm named after the whole string.
+#
+# The units of measure are the canonical units of data-sources/units (jq -L
+# data-sources/units/mapping, or the relative path from where jq runs).
+
+include "units";
 
 # Lists in the tables are either space-separated strings (CMIP5/CMIP6) or arrays (MIP tables)
 def words:
@@ -121,7 +126,6 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
             isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
             isSpecializationOfVariable: {"@id": "vds:isSpecializationOfVariable", "@type": "@id"},
             dependsOnVariable: {"@id": "vds:dependsOnVariable", "@type": "@id"},
-            hasUnitOfMeasure: {"@id": "vds:hasUnitOfMeasure", "@type": "@id"},
             hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"}
         },
         "@graph": [
@@ -130,7 +134,7 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                 [
                     $entries.[] |
                     .out_name as $out_name |
-                    ((.units | present | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") // null) as $unit |
+                    ((.units | present | unit_iri) // null) as $unit |
                     {
                         "@id": iri_of,
                         "@type": "vds:DeterministicVariable",
@@ -151,7 +155,6 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                         ] | unique,
                         comment: ((.comment | present) // null),
                         acronym: $out_name,
-                        hasUnitOfMeasure: $unit,
                         hasValuesOn: $unit
                     } |
                     with_entries(select(.value != null and .value != []))
@@ -168,15 +171,8 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                     comment: "Collection of the variables of the modeling realm \(.) in the CMOR tables."
                 }
             ),
-            # Units of measure
-            (
-                [$entries.[] | .units | present] | unique | .[] |
-                {
-                    "@id": @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)",
-                    "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-                    "rdfs:label": .
-                }
-            )
+            # Units of measure not in the table of data-sources/units
+            ([$entries.[] | .units | present] | unique | .[] | unknown_unit_node)
         ]
     };
 

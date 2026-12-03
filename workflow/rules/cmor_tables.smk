@@ -110,6 +110,7 @@ rule cmor_tables_variable_iris:
 # MIP variables: all the variables of the current edition
 rule cmor_tables_map_variables:
     input:
+        UNITS_MODULE,
         tables="data-sources/cmor-tables/data/{era}/{version}.json",
         mapping="data-sources/cmor-tables/mapping/variables.jq",
         modules="data-sources/cmor-tables/mapping/variables-jsonld.jq",
@@ -120,7 +121,7 @@ rule cmor_tables_map_variables:
     log:
         "logs/cmor_tables/map_variables/{era}/{version}.log",
     shell:
-        "jq -L data-sources/cmor-tables/mapping"
+        "jq -L data-sources/cmor-tables/mapping -L data-sources/units/mapping"
         " --slurpfile cf_names {input.cf_names:q} --slurpfile cf_fixes {input.cf_fixes:q}"
         " -f {input.mapping:q} {input.tables:q} > {output:q} 2> {log:q}"
 
@@ -128,6 +129,7 @@ rule cmor_tables_map_variables:
 # Previous variables of an edition (keep/sign_change/unit_change entries of the mapping)
 rule cmor_tables_map_previous_variables:
     input:
+        UNITS_MODULE,
         tables="data-sources/cmor-tables/data/{era}/{version}.json",
         mapping="data-sources/cmor-tables/mapping/mip-previous-variables.jq",
         modules=[
@@ -143,7 +145,7 @@ rule cmor_tables_map_previous_variables:
     log:
         "logs/cmor_tables/map_previous_variables/{era}/{version}.log",
     shell:
-        "jq -L data-sources/cmor-tables/mapping"
+        "jq -L data-sources/cmor-tables/mapping -L data-sources/units/mapping"
         " --arg era {wildcards.era:q} --arg version {wildcards.version:q}"
         " --slurpfile eras {input.eras:q}"
         " --slurpfile cf_names {input.cf_names:q} --slurpfile cf_fixes {input.cf_fixes:q}"

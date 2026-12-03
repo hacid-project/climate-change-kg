@@ -157,7 +157,7 @@ The outputs:
 | `logs/` | the log of every step |
 
 Parts of the build can be run on their own: `mapping` (all the mappings), a single source (`ontologies`, `gwls`,
-`cf_standard_names`, `cmor_tables`, `cmip5_cvs`, `cmip5`, `cordex_domains`, `cordex_cmip5_cvs`, `cordex_cmip5`,
+`units`, `cf_standard_names`, `cmor_tables`, `cmip5_cvs`, `cmip5`, `cordex_domains`, `cordex_cmip5_cvs`, `cordex_cmip5`,
 `ukcp18`, `climdex`, `mohc_cvs`), `consolidate` (load, updates, metadata, export), `validate`, `metadata`. For example:
 
 ```bash

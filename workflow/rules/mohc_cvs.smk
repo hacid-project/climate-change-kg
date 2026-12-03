@@ -19,6 +19,7 @@ rule mohc_cvs:
 
 rule mohc_cvs_map:
     input:
+        UNITS_MODULE,
         data=lambda wildcards: f"data-sources/mohc-cvs/data/{MOHC_CVS[wildcards.name]}.json",
         mapping="data-sources/mohc-cvs/mapping/{name}.jq",
         # schemes of the values of the operations
@@ -32,5 +33,5 @@ rule mohc_cvs_map:
     log:
         "logs/mohc_cvs/map_{name}.log",
     shell:
-        "jq --slurpfile cv_map {input.cv_map:q} --slurpfile cf_names {input.cf_names:q}"
+        "jq -L data-sources/units/mapping --slurpfile cv_map {input.cv_map:q} --slurpfile cf_names {input.cf_names:q}"
         " -f {input.mapping:q} {input.data:q} > {output:q} 2> {log:q}"

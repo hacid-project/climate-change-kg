@@ -206,7 +206,7 @@ shape:Quantization-resolution a sh:PropertyShape ;
 shape:Amount a sh:NodeShape ;
     rdfs:label "Amount"@en ;
     rdfs:comment """An amount (e.g. the resolution of a grid in metres) has its number (dul:hasDataValue) and its unit
-of measure (vds:hasUnitOfMeasure): the number is not only in its IRI."""@en ;
+of measure (vds:isMeasuredIn): the number is not only in its IRI."""@en ;
     sh:targetClass dul:Amount ;
     sh:property shape:Amount-value , shape:Amount-unit .
 
@@ -218,11 +218,11 @@ shape:Amount-value a sh:PropertyShape ;
     sh:message "An amount has exactly one number (dul:hasDataValue)."@en .
 
 shape:Amount-unit a sh:PropertyShape ;
-    sh:path vds:hasUnitOfMeasure ;
+    sh:path vds:isMeasuredIn ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:class dul:UnitOfMeasure ;
-    sh:message "An amount has exactly one unit of measure, a dul:UnitOfMeasure."@en .
+    sh:class vds:UnitOfMeasure ;
+    sh:message "An amount is measured in exactly one unit of measure (vds:isMeasuredIn), a vds:UnitOfMeasure."@en .
 
 
 shape:PeriodicBinning a sh:NodeShape ;

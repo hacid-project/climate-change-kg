@@ -35,7 +35,7 @@ without language (`shape:Resource-notation`), a comment and a definition are in 
 | CF variables | the standard name | none | `cf-standard-names/mapping/standard-names.jq` |
 | MIP variables, local variables of CMIP5, CORDEX and UKCP18 | `<long name> (<name>[, <qualifier>])` | `en` | `cmor-tables/mapping/variables-jsonld.jq`, `ukcp18/mapping/ukcp18-variables.jq` |
 | Climdex and MOHC indices, parameters of the indices | their name | `en` | `climdex/mapping/climdex.jq`, `mohc-cvs/mapping/indices.jq` |
-| Units of measure | their symbol | none | all the mappings of variables, `climdex/added-units.ttl` |
+| Units of measure | their UCUM code (e.g. `kg.m-2.s-1`) | none | `units/mapping/units-jsonld.jq` (the table of the canonical units) |
 | Sectors, values of the schemes, hazard types, operations, methods | their name | `en` | `climdex/mapping/by_sector.jq`, `mohc-cvs/mapping/*.jq` |
 | CORDEX domains and grids | `CORDEX:<id>` | none | `cordex-domains/mapping/domains.jq` |
 | Dimensions, reference frames, regions, points, time intervals, other grids, quantizations | a description | `en` | `common-spacetime.ttl`, `cordex-domains/mapping/domains.jq`, `ukcp18/mapping/spatial-grids.jq`, `time.jq`, `esgf.jq` |
@@ -152,7 +152,8 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | UKCP18 variables | `variables/ukcp/<name>`, then `/<units>`, `/<baseline years>`, `/rp<return period>`, and `/pdf`, `/cdf`, `/sample` | `variables/ukcp/tasAnom/1981-2000/cdf` |
 | Climdex indices, parameters, aggregations, sectors | `climdex/indices/<short name>`, `climdex/parameters/<id>`, `climdex/index-time-aggregations/<short name>`, `climdex/sectors/<name>` | `climdex/indices/FD` |
 | MOHC indices | `<scheme>/indices/<Name in camel case>`, then `/<variant>[/<reference period>]` | `Climate-ADAPT/indices/HighSnowDays/change-absolute` |
-| Units of measure | `unitsofmeasure/<symbol>` | `unitsofmeasure/K%20m%20s-1` |
+| Units of measure | `unitsofmeasure/<UCUM code>` | `unitsofmeasure/K.m.s-1`, `unitsofmeasure/%25` |
+| Physical dimensions of the units | `dimensions/physical/<QUDT dimension vector>` | `dimensions/physical/A0E0L1I0M0H0T-1D0` |
 | Collections of variables | the IRI the variables are under | `variables/mip`, `climdex/indices`, `variables/cordex/<model>`, `realms/<realm>` |
 | **Datasets and outputs** | | |
 | CMIP5 and CORDEX-CMIP5 datasets | `datasets/<id>` | `datasets/cmip5.output1.MOHC.HadGEM2-ES.rcp85.mon.atmos.Amon.r1i1p1` |
@@ -221,8 +222,11 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
   punctuation of the names are kept: encoded in the hazard types and the methods
   (`wf/methods/AiMethods%28experimental%29`), not encoded in the MOHC indices
   (`Copernicus-CCS/indices/ConsecutiveFrostDays(cfd)`, `UK-CRI/indices/12-monthRiverDrought(extreme)`).
-- **Encoded separators.** The units with a slash are encoded in one segment (`unitsofmeasure/m3%2Fm3`,
-  `variables/ukcp/pr/mm%2Fday`), which some servers and clients decode or reject.
+- **Encoded separators.** The UKCP18 variables with a unit with a slash have it encoded in one segment
+  (`variables/ukcp/pr/mm%2Fday`), which some servers and clients decode or reject. The units of measure have their UCUM
+  code, without slashes, but with some characters encoded (`unitsofmeasure/%25`, `unitsofmeasure/10%2A-3`,
+  `unitsofmeasure/%5BpH%5D`, `unitsofmeasure/%7Bpsu%7D`); up to release 2.0.0 they had the unit string of the source
+  (`unitsofmeasure/m3%2Fm3`).
 - **Punctuation in the local names.** Coordinates and intervals use `,` and `:` (`points/-162.0,39.25`,
   `regions/rectangle/<lon>,<lat>:<lon>,<lat>`, `regions/<start>-<end>` with the colons of the times); the pole of a
   rotated frame is a segment of coordinates (`rotated-WGS84/<lon>,<lat>`).

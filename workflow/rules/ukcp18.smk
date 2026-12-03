@@ -31,7 +31,7 @@ UKCP18_VARIABLES_MODULES = [
     "data-sources/ukcp18/mapping/utils.jq",
     "data-sources/cmor-tables/mapping/mip-variables.jq",
     "data-sources/cmor-tables/mapping/mip-mapping.json",
-]
+] + UNITS_MODULE
 
 
 # Metadata of the UKCP18 datasets (Zenodo record of config.yaml, ukcp18.snapshot),
@@ -65,8 +65,9 @@ rule ukcp18_spatial_grids:
         " jq .grid_map $root/{output.rdf:q} > $root/{output.grid_map:q} 2>> $root/{log:q}"
 
 
-# Units of the variables of the KG (MIP and previous variables), by IRI, to
-# check the datasets with other units (rule ukcp18_variables_check)
+# Units of the variables of the KG (MIP and previous variables), by IRI: the
+# canonical unit their values are on (data-sources/units), to check the datasets
+# with other units (rule ukcp18_variables_check)
 rule ukcp18_mip_variable_units:
     input:
         rules.cmor_tables.input,
@@ -76,8 +77,7 @@ rule ukcp18_mip_variable_units:
         "logs/ukcp18/mip_variable_units.log",
     shell:
         "jq -n '[inputs | .[\"@graph\"][]] |"
-        " (map(select(.[\"@type\"] | index(\"dul:UnitOfMeasure\")?) | {{key: .[\"@id\"], value: .[\"rdfs:label\"]}}) | from_entries) as $units |"
-        " map(select((.[\"@type\"] | IN(\"vds:Variable\", \"vds:DeterministicVariable\")) and .hasUnitOfMeasure) | {{key: .[\"@id\"], value: $units[.hasUnitOfMeasure]}}) |"
+        " map(select((.[\"@type\"] | IN(\"vds:Variable\", \"vds:DeterministicVariable\")) and .hasValuesOn) | {{key: .[\"@id\"], value: .hasValuesOn}}) |"
         " from_entries' {input:q} > {output:q} 2> {log:q}"
 
 
@@ -111,7 +111,7 @@ rule ukcp18_map_variables:
         "logs/ukcp18/map_variables.log",
     shell:
         "root=$PWD; cd data-sources/ukcp18 &&"
-        " jq -n -L mapping -L ../cmor-tables/mapping -f mapping/variables.jq"
+        " jq -n -L mapping -L ../cmor-tables/mapping -L ../units/mapping -f mapping/variables.jq"
         " > $root/{output:q} 2> $root/{log:q}"
 
 
@@ -179,7 +179,7 @@ rule ukcp18_map_datasets:
         "logs/ukcp18/map_datasets.log",
     shell:
         "root=$PWD; mkdir -p {output:q}; cd data-sources/ukcp18 &&"
-        " jq -n -c -L mapping -L ../cmor-tables/mapping -L ../cmip5/mapping -L ../cordex-cmip5/mapping"
+        " jq -n -c -L mapping -L ../cmor-tables/mapping -L ../units/mapping -L ../cmip5/mapping -L ../cordex-cmip5/mapping"
         " --slurpfile mip_index $root/{input.mip_index:q}"
         " -f mapping/datasets.jq $root/{input.metadata:q} 2> $root/{log:q} |"
         " jq -n -c -L mapping -L $root/workflow/scripts --argjson block_size {params.block_size}"
@@ -205,7 +205,7 @@ rule ukcp18_unmapped_variables:
     shell:
         "root=$PWD;"
         " cd data-sources/ukcp18 &&"
-        " jq -n -L mapping -L ../cmor-tables/mapping --slurpfile kg_variables $root/{input.kg_variables:q}"
+        " jq -n -L mapping -L ../cmor-tables/mapping -L ../units/mapping --slurpfile kg_variables $root/{input.kg_variables:q}"
         " --slurpfile mip_index $root/{input.mip_index:q}"
         " -f analysis/unmapped-variables.jq $root/{input.metadata:q} 2> $root/{log:q} |"
         " gzip -n > $root/{output:q}"
@@ -229,6 +229,6 @@ rule ukcp18_variables_check:
     shell:
         "root=$PWD;"
         " cd data-sources/ukcp18 &&"
-        " jq -n -L mapping -L ../cmor-tables/mapping --slurpfile mip_units $root/{input.mip_units:q}"
+        " jq -n -L mapping -L ../cmor-tables/mapping -L ../units/mapping --slurpfile mip_units $root/{input.mip_units:q}"
         " --slurpfile mip_index $root/{input.mip_index:q}"
         " -f analysis/variables-check.jq $root/{input.metadata:q} > $root/{output:q} 2> $root/{log:q}"

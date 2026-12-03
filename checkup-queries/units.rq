@@ -1,20 +1,22 @@
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX vds: <https://w3id.org/vds/>
 
-SELECT ?unit (GROUP_CONCAT(?graph_id; separator=",") as ?graphs) 
-#?st ?ot (count(1) as ?c)
+# The units of measure of the KG (data-sources/units): their UCUM code, the
+# unit strings of the sources that denote them, the unit of QUDT and the number
+# of variables with values on them. A unit without UCUM code is a unit string
+# of a source that is not in data-sources/units/mapping/unit-table.json.
+SELECT ?unit ?ucum
+    (GROUP_CONCAT(DISTINCT ?notation; separator=" | ") AS ?notations)
+    (SAMPLE(?qudt_unit) AS ?qudt)
+    (COUNT(DISTINCT ?variable) AS ?variables)
 WHERE {
-  graph ?g {
-	  ?s a dul:UnitOfMeasure.
-  }
-  BIND(STRAFTER(STR(?g), "https://w3id.org/climate-change-kg/data/") AS ?graph_id)
-#  BIND(STRAFTER(STR(?s), "https://w3id.org/climate-change-kg/data/unitsofmeasure/") AS ?id)
-  optional {
-    ?s rdfs:label ?unit
-  }
+    ?unit a vds:UnitOfMeasure .
+    OPTIONAL { ?unit qudt:ucumCode ?ucum }
+    OPTIONAL { ?unit skos:notation ?notation }
+    OPTIONAL { ?unit skos:exactMatch ?qudt_unit }
+    OPTIONAL { ?variable vds:hasValuesOn ?unit }
 }
-group by ?unit
-order by ?unit
-limit 200
+GROUP BY ?unit ?ucum
+ORDER BY DESC(?variables) ?ucum

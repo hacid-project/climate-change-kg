@@ -34,8 +34,9 @@ def osgb_area_of_use: "georef:WGS84/regions/rectangle/-9.01,49.75:2.01,61.01";
             pole: "vds:hasReferencePoint",
             point_of: "vds:isPointOf",
             region_of: "vds:isRegionOf",
-            # the unit of measure of an amount (e.g. the resolution of a grid in metres)
-            uom: "vds:hasUnitOfMeasure"
+            # the unit of measure of an amount (e.g. the resolution of a grid in
+            # metres: the canonical unit m of data-sources/units)
+            uom: "vds:isMeasuredIn"
         },
         "geo:wktLiteral": {
             wkt: "geo:asWKT"

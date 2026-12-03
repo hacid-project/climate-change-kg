@@ -2,8 +2,8 @@
 # indices (data/table.md, the table of the indices of the Climpact user guide)
 # and their classification by sector (data/by-sector.json, curated from the
 # Climdex page of the indices by sector), both kept in the repository as
-# source. The units and time grids they use and that are defined nowhere else
-# are in added-units.ttl and added-grids.ttl.
+# source. The time grids they use and that are defined nowhere else are in
+# added-grids.ttl; their units are the canonical units of data-sources/units.
 
 
 rule climdex:
@@ -15,6 +15,7 @@ rule climdex:
 # The indices, parsing the Markdown table (read as a raw string)
 rule climdex_map_indices:
     input:
+        UNITS_MODULE,
         table="data-sources/climdex/data/table.md",
         mapping="data-sources/climdex/mapping/climdex.jq",
     output:
@@ -22,7 +23,7 @@ rule climdex_map_indices:
     log:
         "logs/climdex/map_indices.log",
     shell:
-        "jq -R -s -f {input.mapping:q} {input.table:q} > {output:q} 2> {log:q}"
+        "jq -R -s -L data-sources/units/mapping -f {input.mapping:q} {input.table:q} > {output:q} 2> {log:q}"
 
 
 rule climdex_map_sectors:

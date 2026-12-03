@@ -11,7 +11,7 @@
 #   snakemake --cores 4 consolidate             # the KG loaded, consolidated, described and exported (kg/)
 #   snakemake --cores 4 validate                # the consolidated KG validated with its SHACL shapes (shapes/)
 #   snakemake --cores 4 metadata                # the metadata of the KG (VoID, DCAT, PROV), loaded in it
-#   snakemake --cores 4 <source>                # the mapping of one source: ontologies, gwls,
+#   snakemake --cores 4 <source>                # the mapping of one source: ontologies, gwls, units,
 #                                               # cf_standard_names, cmor_tables, cmip5_cvs, cmip5,
 #                                               # cordex_domains, cordex_cmip5_cvs, cordex_cmip5, ukcp18,
 #                                               # climdex, mohc_cvs
@@ -53,6 +53,9 @@ include: "rules/ontologies.smk"
 
 
 include: "rules/gwls.smk"
+
+
+include: "rules/units.smk"
 
 
 include: "rules/cf_standard_names.smk"
@@ -101,6 +104,7 @@ rule mapping:
     input:
         rules.ontologies.input,
         rules.gwls.input,
+        rules.units.input,
         rules.cf_standard_names.input,
         rules.cmor_tables.input,
         rules.cmip5_cvs.input,

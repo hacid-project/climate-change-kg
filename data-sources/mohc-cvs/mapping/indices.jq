@@ -1,3 +1,6 @@
+# The units of measure (data-sources/units)
+include "units";
+
 [
     "Transport",
     "Biodiversity/Ecosystems",
@@ -38,16 +41,11 @@ def to_camel_case:
         climdex: "https://w3id.org/climate-change-kg/data/climdex/indices/",
         variable: "https://w3id.org/climate-change-kg/data/variables/mip/",
         cfvariable: "https://w3id.org/climate-change-kg/data/variables/cf/",
-        unit: "https://w3id.org/climate-change-kg/data/unitsofmeasure/",
         dimension: "https://w3id.org/climate-change-kg/data/dimensions/",
         label: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
         acronym: "skos:notation",
         Definition: {"@id": "skos:definition", "@language": "en"},
-        Unit: {
-            "@id": "vds:hasUnitOfMeasure",
-            "@type": "@id"
-        },
         hasValuesOn: {
             "@id": "vds:hasValuesOn",
             "@type": "@id"
@@ -163,15 +161,11 @@ def to_camel_case:
                             .Unit = "%"
                         end |
                         if .Unit then
-                            .Unit |= {
-                                "@id": @uri "unit:\(.)",
-                                "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-                                # (a symbol: without language)
-                                "rdfs:label": .
-                            } |
-                            # (the values of the index are in the space of its unit)
-                            .hasValuesOn = .Unit."@id"
+                            # (the values of the index are in the space of its unit: the
+                            # canonical unit of data-sources/units, or its node if not there)
+                            .hasValuesOn = (.Unit | first(unknown_unit_node, unit_iri))
                         end |
+                        del(.Unit) |
                         del(.Variants)
                     ] |
                     # (the source repeats some variants, e.g. three "absolute" variants of Cold Weather Alert:

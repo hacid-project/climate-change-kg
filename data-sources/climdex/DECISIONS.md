@@ -24,10 +24,13 @@ kept in the repository as source, with the online sources they come from:
   sectors of the indices, but incompletely: the classification is taken from
   the Climdex page of the indices by sector
   (https://www.climdex.org/learn/indices/sector/), curated manually.
-- **Units and time grids** (`added-units.ttl`, `added-grids.ttl`). Written by
-  hand: the unit `°C2` (of the indices defined on the Excess Heat Factor) and
-  the time grids of 3 and 6 months, used by the mapping and defined nowhere
-  else in the KG.
+- **Time grids** (`added-grids.ttl`). Written by hand: the time grids of 3 and
+  6 months, used by the mapping and defined nowhere else in the KG. The unit
+  `°C2` (of the indices defined on the Excess Heat Factor) was also written by
+  hand (`added-units.ttl`, up to release 2.0.0): it is now the canonical unit
+  `K2` of `data-sources/units`, like all the units of the indices
+  (`convert_unit` gives the strings of the table, e.g. `degree-days` is `°C-days`,
+  the unit `K.d`).
 
 ## Mapping (`mapping/climdex.jq`)
 

@@ -302,9 +302,9 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
 
 - **Resolutions in metres.** The resolutions of the OSGB grids (60, 25, 12 and 5 km) and of the 2.2 km grid on rotated
   pole coordinates are amounts (`dul:Amount`, `.../value/m/<metres>`) with their number (`dul:hasDataValue`, an
-  `xsd:decimal`) and unit (`vds:hasUnitOfMeasure`, `.../unitsofmeasure/m`). The mapping wrote both, but its context
-  did not map them, so they were dropped and the number was only in the IRI (up to release 2.0.0). Checked by
-  `shape:Amount` (`shapes/spacetime.ttl`).
+  `xsd:decimal`) and unit (`vds:isMeasuredIn`, `.../unitsofmeasure/m`, the property of VDS 2.2.0 for the unit of a
+  region). The mapping wrote both, but its context did not map them, so they were dropped and the number was only in
+  the IRI (up to release 2.0.0). Checked by `shape:Amount` (`shapes/spacetime.ttl`).
 
 - **Region covered by OSGB.** The OSGB36 reference frame and its grids had as
   exact bounding region a region without geometry (found by the validation,

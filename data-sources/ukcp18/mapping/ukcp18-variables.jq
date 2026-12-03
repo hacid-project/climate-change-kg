@@ -3,9 +3,11 @@
 # specification in mapping/ukcp-variables.json (see DECISIONS.md), and
 # otherwise the MIP variables resolved through
 # data-sources/cmor-tables/mapping/mip-mapping.json (the modules of
-# data-sources/cmor-tables/mapping must be in the library path, -L).
+# data-sources/cmor-tables/mapping must be in the library path, -L), with values
+# on the canonical units of data-sources/units (also in the library path).
 
 include "mip-variables";
+include "units";
 
 import "./mapping/ukcp-variables" as $UKCP_VARIABLES;
 import "./mapping/ukcp18-time" as UKCP18_TIME;
@@ -246,9 +248,9 @@ def variable_iri: .variable_iri // variable_iri(mip_index);
 def variable_key: [.variable, .units, .cmip5_table_id, .collection, .return_period, .prob_data_type, .anomaly_type, .baseline_period] | tojson;
 
 # Nodes of the local variables (generated from mapping/ukcp-variables.json), with the terms of
-# the context of variables.jq; and the nodes of their units and baseline periods
+# the context of variables.jq; and the nodes of their baseline periods and of
+# their units that are not in the table of data-sources/units
 def ukcp_variable_nodes:
-    def unit: "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(@uri)";
     [
         _local_variables[] |
         (.baseline | if . then UKCP18_TIME::str_to_interval else null end) as $baseline |
@@ -264,17 +266,10 @@ def ukcp_variable_nodes:
             derived_from_variable: .derived_from,
             is_linear_transformation_of: .linear_transformation_of,
             is_probabilistic_representation_of: .probabilistic_representation_of,
-            has_unit_of_measure: (.units | if . then unit else null end),
-            has_values_on: (.units | if . then unit else null end)
+            has_values_on: (.units | if . then unit_iri else null end)
         }
     ] |
     ([.[].baseline | values] | unique_by(."@id")) as $baselines |
     map(del(.baseline)) +
-    $baselines + (
-        [.[].has_unit_of_measure | values] | unique |
-        map({
-            "@id": .,
-            "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-            "rdfs:label": (ltrimstr("https://w3id.org/climate-change-kg/data/unitsofmeasure/") | @urid)
-        })
-    );
+    $baselines +
+    ([_local_variables[].units | values] | unique | map(unknown_unit_node));

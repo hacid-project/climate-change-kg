@@ -34,6 +34,7 @@ rule cf_standard_names_json:
 
 rule cf_standard_names_map:
     input:
+        UNITS_MODULE,
         table="data-sources/cf-standard-names/data/cf-standard-name-table.json",
         mapping="data-sources/cf-standard-names/mapping/standard-names.jq",
     output:
@@ -41,7 +42,7 @@ rule cf_standard_names_map:
     log:
         "logs/cf_standard_names/map.log",
     shell:
-        "jq -f {input.mapping:q} {input.table:q} > {output:q} 2> {log:q}"
+        "jq -L data-sources/units/mapping -f {input.mapping:q} {input.table:q} > {output:q} 2> {log:q}"
 
 
 # The names of the table (entries and aliases), as a sorted array, to tell the

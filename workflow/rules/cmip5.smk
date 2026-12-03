@@ -24,6 +24,7 @@ rule cmip5_metadata:
 
 rule cmip5_map_datasets:
     input:
+        UNITS_MODULE,
         datasets="data-sources/cmip5/data/cmip5.json",
         mapping="data-sources/cmip5/mapping/datasets.jq",
         model_variables="data-sources/cmip5/mapping/variables.json",
@@ -44,7 +45,7 @@ rule cmip5_map_datasets:
     log:
         "logs/cmip5/map_datasets.log",
     shell:
-        "jq -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping"
+        "jq -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping -L data-sources/units/mapping"
         " --slurpfile cmor_tables {input.cmor_tables:q} --slurpfile mip_index {input.mip_index:q}"
         " --slurpfile model_variables {input.model_variables:q}"
         " -f {input.mapping:q} {input.datasets:q} > {output:q} 2> {log:q}"
@@ -53,6 +54,7 @@ rule cmip5_map_datasets:
 # Variables defined locally for the models (mapping/variables.json)
 rule cmip5_map_variables:
     input:
+        UNITS_MODULE,
         variables="data-sources/cmip5/mapping/variables.json",
         mapping="data-sources/cmip5/mapping/variables.jq",
         cf_names="data-sources/cf-standard-names/data/standard-names.json",
@@ -68,6 +70,6 @@ rule cmip5_map_variables:
     log:
         "logs/cmip5/map_variables.log",
     shell:
-        "jq -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping"
+        "jq -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping -L data-sources/units/mapping"
         " --slurpfile cf_names {input.cf_names:q} --slurpfile cf_fixes {input.cf_fixes:q}"
         " -f {input.mapping:q} {input.variables:q} > {output:q} 2> {log:q}"

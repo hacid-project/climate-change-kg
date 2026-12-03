@@ -32,7 +32,6 @@ walk((
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",
         variable: "https://w3id.org/climate-change-kg/data/variables/mip/",
-        unit: "https://w3id.org/climate-change-kg/data/unitsofmeasure/",
         dimension: "https://w3id.org/climate-change-kg/data/dimensions/",
         aggregation: "https://w3id.org/climate-change-kg/data/climdex/index-time-aggregations/",
         temporalgrid: "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/",

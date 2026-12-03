@@ -5,18 +5,22 @@
 # - unused: the local variables of no dataset;
 # - other_units: the variables of the datasets without a local variable, whose
 #   units are not those of their MIP variable (a local variable may be needed),
-#   with the number of datasets.
+#   with the number of datasets. The units are compared as canonical units
+#   (data-sources/units): spellings of the same unit (e.g. degC, degree_C) do
+#   not count as other units.
 #
 # Input (read with -n): the metadata of the UKCP18 datasets, a JSON value for
 # each (data/ceda_ukcp18_metadata.jsonl), counted by key (variable_key) one at a
 # time.
-# Arguments: --slurpfile mip_units <units of the variables of the KG, by IRI>,
-# --slurpfile mip_index <data/mip-mapping-index.json>;
-# the modules of mapping and of data-sources/cmor-tables/mapping must be in the
-# library path (-L), run from data-sources/ukcp18.
+# Arguments: --slurpfile mip_units <the canonical unit of each variable of the
+# KG, by IRI (data/mip-variable-units.json)>, --slurpfile mip_index
+# <data/mip-mapping-index.json>; the modules of mapping, of
+# data-sources/cmor-tables/mapping and of data-sources/units/mapping must be in
+# the library path (-L), run from data-sources/ukcp18.
 
 import "./mapping/ukcp18-variables" as VARIABLES;
 import "./mapping/ukcp18-ids" as IDS;
+include "units";
 
 $mip_units[0] as $mip_units |
 $mip_index[0] as $mip_index |
@@ -47,7 +51,7 @@ reduce (
     unused: [$local[] | select($datasets[.] == null)],
     other_units: [
         $keys[] |
-        select(.local == [] and .units != null and $mip_units[.iri] != null and $mip_units[.iri] != .units) |
-        {variable, units, mip_units: $mip_units[.iri], iri, collection, count}
+        select(.local == [] and .units != null and $mip_units[.iri] != null and $mip_units[.iri] != (.units | unit_iri)) |
+        {variable, units, mip_units: ($mip_units[.iri] | ltrimstr(unit_namespace) | @urid), iri, collection, count}
     ]
 }

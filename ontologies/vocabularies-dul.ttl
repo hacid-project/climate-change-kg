@@ -1,6 +1,6 @@
-# The terms of SKOS and Dublin Core used by the Climate Change Knowledge Graph,
-# declared and aligned to DOLCE+DnS Ultralite (DUL), the foundational ontology
-# of VDS, CliSO and DnS Workflows. Loaded in the KG as the named graph of its
+# The terms of SKOS, Dublin Core and QUDT used by the Climate Change Knowledge
+# Graph, declared and aligned to DOLCE+DnS Ultralite (DUL), the foundational
+# ontology of VDS, CliSO and DnS Workflows. Loaded in the KG as the named graph of its
 # IRI (graph_names.csv), and published on the website as onto/vocabularies-dul.ttl.
 #
 # Only the terms that the KG uses are covered (counted on release 1.2.1
@@ -15,10 +15,18 @@
 #                            (formerly top:componentIdentifier)
 #   dcterms:title          5 values: the titles of the shared socioeconomic
 #                            pathways
+# and, since version 1.1, the terms of the units of measure (data-sources/units,
+# 2026-12-03):
+#   skos:exactMatch      186 links: 120 units of measure to the same units of
+#                            QUDT, 66 physical dimensions to the dimension
+#                            vectors of QUDT
+#   qudt:ucumCode        134 values: the UCUM codes of the units of measure
+#   skos:notation        (also) the unit strings of the sources that denote a
+#                            unit of measure
 # The metadata graph of the KG uses other Dublin Core terms, on the description
 # of the KG as a dataset: it is not described by the ontologies of the KG.
-# SKOS and Dublin Core are not imported (they are not OWL 2 DL): the terms are
-# declared here, with the kind of entity that the KG needs.
+# SKOS, Dublin Core and QUDT are not imported (they are not OWL 2 DL): the
+# terms are declared here, with the kind of entity that the KG needs.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -26,23 +34,28 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 
 <https://w3id.org/climate-change-kg/onto/vocabularies-dul> a owl:Ontology ;
-    rdfs:label "SKOS and Dublin Core terms of the CCKG, aligned to DOLCE+DnS Ultralite"@en ;
-    dcterms:title "SKOS and Dublin Core terms of the Climate Change Knowledge Graph, aligned to DOLCE+DnS Ultralite"@en ;
-    rdfs:comment """Declares the terms of SKOS and Dublin Core used by the Climate Change Knowledge Graph, and places
+    rdfs:label "SKOS, Dublin Core and QUDT terms of the CCKG, aligned to DOLCE+DnS Ultralite"@en ;
+    dcterms:title "SKOS, Dublin Core and QUDT terms of the Climate Change Knowledge Graph, aligned to DOLCE+DnS Ultralite"@en ;
+    rdfs:comment """Declares the terms of SKOS, Dublin Core and QUDT used by the Climate Change Knowledge Graph, and places
 them in DOLCE+DnS Ultralite (DUL), on which its other ontologies (VDS, CliSO, DnS Workflows) are based. Only the terms
 that the KG uses are covered. A concept scheme is a description, and a resource in a scheme is a concept used in that
 description (dul:Description, dul:isConceptUsedIn). The lexical properties (alternative labels, definitions) are
-annotation properties, and the codes and identifiers (skos:notation, dcterms:identifier) datatype properties: they
-hold strings, outside the logical scope of DUL, and are only declared. SKOS and Dublin Core are not imported (they are
-not OWL 2 DL): the terms are declared here."""@en ;
+annotation properties, and the codes and identifiers (skos:notation, dcterms:identifier, qudt:ucumCode) datatype
+properties: they hold strings, outside the logical scope of DUL, and are only declared. The links of the units of
+measure and of the physical dimensions to the same resources of QUDT (skos:exactMatch) are an object property, as in
+SKOS, without a place in DUL. SKOS, Dublin Core and QUDT are not imported (they are not OWL 2 DL): the terms are
+declared here."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:versionInfo "1.0" ;
+    owl:versionInfo "1.1" ;
     dcterms:creator <https://orcid.org/0000-0002-5074-2112> ;
     dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-03"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    rdfs:seeAlso <https://w3id.org/climate-change-kg> , <http://www.w3.org/2004/02/skos/core> , <http://purl.org/dc/terms/> .
+    rdfs:seeAlso <https://w3id.org/climate-change-kg> , <http://www.w3.org/2004/02/skos/core> , <http://purl.org/dc/terms/> ,
+        <http://qudt.org/schema/qudt/> .
 
 skos:ConceptScheme a owl:Class ;
     rdfs:subClassOf dul:Description ;
@@ -66,13 +79,28 @@ keeps the alternative labels apart from the labels."""@en .
 skos:definition a owl:AnnotationProperty ;
     rdfs:comment "An annotation property, as in SKOS: DUL has no lexical terms."@en .
 
+skos:exactMatch a owl:ObjectProperty ;
+    rdfs:comment """An object property, as SKOS declares it (where it is also symmetric and transitive, which is not
+stated here: the KG only links its resources to external ones). In the KG, a unit of measure is the same as a unit of
+QUDT (e.g. .../unitsofmeasure/kg.m-2.s-1 and http://qudt.org/vocab/unit/KiloGM-PER-M2-SEC), and a physical dimension
+the same as a dimension vector of QUDT (http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H0T-1D0): the resources of
+QUDT are not described in the KG. Not placed in DUL: a mapping relation between resources of different
+vocabularies."""@en .
+
+qudt:ucumCode a owl:DatatypeProperty ;
+    rdfs:comment """A datatype property, as QUDT declares it. In the KG, the UCUM code of a unit of measure (e.g.
+kg.m-2.s-1, Cel, %), a string without language (QUDT types it as qudt:UCUMcs, a datatype that is not declared here):
+the code that identifies the canonical unit, also its label and the last segment of its IRI. A unit of measure has
+one UCUM code, while QUDT may give several equivalent codes for a unit."""@en .
+
 skos:notation a owl:DatatypeProperty ;
     rdfs:comment """A datatype property, as SKOS declares it. In the KG, the code of a resource in the controlled
-vocabulary it comes from, a string without language: the name of a variable in the CMOR tables or in UKCP18
-(tasmax), the code of a climate index (TNlt2), the id of an institution (MOHC) or of an experiment (rcp45) in the
-ESGF vocabularies, the short name of a scenario (RCP 4.5). The resources are not in SKOS concept schemes, so the
-uniqueness of notations within a scheme does not apply: the code is shared by the versions of a variable in the
-editions of the CMOR tables, and by a UKCP18 variable and its probabilistic representations."""@en .
+vocabulary it comes from, a string without language: the name of a variable in the CMOR tables or in UKCP18 (tasmax),
+the code of a climate index (TNlt2), the id of an institution (MOHC) or of an experiment (rcp45) in the ESGF
+vocabularies, the short name of a scenario (RCP 4.5), a unit string of a source denoting a unit of measure (kg m-2 s-1,
+degC). The resources are not in SKOS concept schemes, so the uniqueness of notations within a scheme does not apply: the
+code is shared by the versions of a variable in the editions of the CMOR tables, and by a UKCP18 variable and its
+probabilistic representations."""@en .
 
 dcterms:identifier a owl:DatatypeProperty ;
     rdfs:comment """A datatype property (Dublin Core recommends a literal). In the KG, the identifier of a component

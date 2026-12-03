@@ -14,14 +14,15 @@
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix vds: <https://w3id.org/vds/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
 shape:Variable a sh:NodeShape ;
     rdfs:label "Variable of a catalogue"@en ;
     rdfs:comment """A variable that is neither a dataset nor a dimensional space: a CF standard name, a MIP variable, a
-local variable of a source, a climate index. It has a label (one per language), at most one unit of measure (which
-is also the space of its values), and it belongs to a collection. Its links to other variables point to variables.
+local variable of a source, a climate index. It has a label (one per language), its values on at most one dimensional
+space (its unit of measure, if it is measured), and it belongs to a collection. Its links to other variables point to variables.
 The parameters of the indices (vds:IndependentVariable) belong to no collection."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -65,10 +66,12 @@ shape:Variable-uniqueLabel a sh:PropertyShape ;
     sh:message "The variable has more than one label in a language."@en .
 
 shape:Variable-unit a sh:PropertyShape ;
+    rdfs:comment """The unit of measure of a variable is the dimensional space its values are on (vds:hasValuesOn),
+not a property of its own: VDS 2.2.0 keeps vds:hasUnitOfMeasure for its sub-properties, vds:adoptsUnitOfMeasure
+(dimensional spaces) and vds:isMeasuredIn (regions)."""@en ;
     sh:path vds:hasUnitOfMeasure ;
-    sh:maxCount 1 ;
-    sh:class dul:UnitOfMeasure ;
-    sh:message "A variable has at most one unit of measure, a dul:UnitOfMeasure."@en .
+    sh:maxCount 0 ;
+    sh:message "The unit of measure of a variable is the space of its values (vds:hasValuesOn), not vds:hasUnitOfMeasure."@en .
 
 shape:MeasuredVariable a sh:NodeShape ;
     rdfs:label "Variable with a unit of measure"@en ;
@@ -88,18 +91,18 @@ categories and identifiers (e.g. area_type, region, institution) have no canonic
     sh:property shape:Variable-unitRequired .
 
 shape:Variable-unitRequired a sh:PropertyShape ;
-    sh:path vds:hasUnitOfMeasure ;
-    sh:minCount 1 ;
+    sh:path vds:hasValuesOn ;
+    sh:qualifiedValueShape [ sh:class vds:UnitOfMeasure ] ;
+    sh:qualifiedMinCount 1 ;
     sh:severity sh:Warning ;
-    sh:message "The variable has no unit of measure."@en .
+    sh:message "The variable has no unit of measure (its values are not on a vds:UnitOfMeasure)."@en .
 
 shape:Variable-valuesOn a sh:PropertyShape ;
-    rdfs:comment "The values of a variable are in the space of its unit of measure: vds:hasValuesOn is the unit."@en ;
+    rdfs:comment "The values of a variable are on at most one dimensional space: for a measured variable, its unit of measure."@en ;
     sh:path vds:hasValuesOn ;
     sh:maxCount 1 ;
-    sh:equals vds:hasUnitOfMeasure ;
-    sh:severity sh:Warning ;
-    sh:message "vds:hasValuesOn of the variable is not its unit of measure (it is missing or different)."@en .
+    sh:class vds:DimensionalSpace ;
+    sh:message "A variable has values on at most one dimensional space (vds:hasValuesOn), a vds:DimensionalSpace."@en .
 
 shape:Variable-specialization a sh:PropertyShape ;
     sh:path vds:isSpecializationOfVariable ;
@@ -192,16 +195,32 @@ shape:DistributionRepresentation-of a sh:PropertyShape ;
 
 shape:UnitOfMeasure a sh:NodeShape ;
     rdfs:label "Unit of measure"@en ;
-    rdfs:comment """A unit of measure has exactly one label (its symbol). The units are described by each source using
-them, in its own graph: more than one label means that two sources disagree."""@en ;
+    rdfs:comment """A unit of measure is described once, as a canonical unit (data-sources/units): one label and one UCUM
+code (the same: a unit not in the table is labelled by its string), and at most one physical dimension it is based on. A unit without UCUM code is a unit string of a
+source that is not in the table of the canonical units (data-sources/units/mapping/unit-table.json), to be added
+there."""@en ;
     sh:targetClass dul:UnitOfMeasure ;
-    sh:property shape:UnitOfMeasure-label .
+    sh:property shape:UnitOfMeasure-label , shape:UnitOfMeasure-ucum , shape:UnitOfMeasure-dimension .
 
 shape:UnitOfMeasure-label a sh:PropertyShape ;
     sh:path rdfs:label ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "A unit of measure has exactly one label."@en .
+
+shape:UnitOfMeasure-ucum a sh:PropertyShape ;
+    sh:path qudt:ucumCode ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:severity sh:Warning ;
+    sh:message "The unit of measure has no UCUM code (or more than one): a unit string of a source that is not in data-sources/units/mapping/unit-table.json."@en .
+
+shape:UnitOfMeasure-dimension a sh:PropertyShape ;
+    sh:path vds:basedOnDimensionalSpace ;
+    sh:maxCount 1 ;
+    sh:class vds:DimensionalSpace ;
+    sh:message "A unit of measure is based on at most one dimensional space (the physical dimension of the quantities it measures)."@en .
 
 
 shape:Collection a sh:NodeShape ;

@@ -1,12 +1,15 @@
 # Mapping of the CF standard name table (data/cf-standard-name-table.json,
 # converted from the XML of the table by xq, i.e. with the conventions of
 # xmltodict: attributes as "@" keys, empty elements as null) to JSON-LD: a variable for each entry,
-# member of the CF variables, with its units of measure, and the aliases, the
-# same as (owl:sameAs) their entries, with the alias as alternative label.
+# member of the CF variables, with values on its unit of measure (the canonical
+# unit of its canonical units, data-sources/units), and the aliases, the same as
+# (owl:sameAs) their entries, with the alias as alternative label.
 #
 # The entries whose name is also an alias (of another entry) are left out, and
 # an alias of several entries is only an alternative label of each of them, see
 # DECISIONS.md. Missing units or descriptions are left out.
+
+include "units";
 
 def present: select(. != null and . != "");
 
@@ -26,7 +29,6 @@ def present: select(. != null and . != "");
         label: "rdfs:label",
         comment: {"@id": "rdfs:comment", "@language": "en"},
         isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
-        hasUnitOfMeasure: {"@id": "vds:hasUnitOfMeasure", "@type": "@id"},
         hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"},
         sameAs: {"@id": "owl:sameAs", "@type": "@id"},
         altLabel: "skos:altLabel"
@@ -35,27 +37,19 @@ def present: select(. != null and . != "");
         # Variables
         (
             $entries[] |
-            ((.canonical_units | present | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") // null) as $unit |
+            ((.canonical_units | present | unit_iri) // null) as $unit |
             {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/variables/cf/\(."@id")",
                 "@type": "vds:DeterministicVariable",
                 isMemberOf: "https://w3id.org/climate-change-kg/data/variables/cf",
                 label: ."@id",
                 comment: ((.description | present) // null),
-                hasUnitOfMeasure: $unit,
                 hasValuesOn: $unit
             } |
             with_entries(select(.value != null))
         ),
-        # Units of measure
-        (
-            [$entries[].canonical_units | present] | unique | .[] |
-            {
-                "@id": @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)",
-                "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-                "rdfs:label": .
-            }
-        ),
+        # Units of measure not in the table of data-sources/units
+        ([$entries[].canonical_units | present] | unique | .[] | unknown_unit_node),
         # Aliases
         (
             .alias[] |

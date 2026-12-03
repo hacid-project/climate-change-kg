@@ -7,30 +7,68 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+To be released as **3.0.0**: the IRIs of the units of measure change, and the variables no longer have
+`vds:hasUnitOfMeasure` (see "Versions" in the README).
+
 ### Knowledge graph
 
-- **VDS 2.1.0** ([10.5281/zenodo.24778631](https://doi.org/10.5281/zenodo.24778631)) in place of 2.0.2, in the graph
+- **VDS 2.2.0** ([10.5281/zenodo.24785293](https://doi.org/10.5281/zenodo.24785293)) in place of 2.0.2, in the graph
   `https://w3id.org/vds` (`config/config.yaml`, `ontologies.vds`; the copy of DUL 3.34 is pinned to the same commit and
-  is unchanged). `vds:Region` is now equivalent to `dul:Region` (it was a sub-class of it), VDS uses it as domain and
-  range in place of `dul:Region`, and its label is "Region" again. No term is added or removed, and the data do not
-  change. With inference, every `dul:Region` is also a `vds:Region` (in release 2.0.0: 13 geodetic points and 5 amounts
-  more). Checked on the dump of release 2.0.0 with the VDS graph replaced: the SHACL shapes give the same 54 results.
+  is unchanged). From VDS 2.1.0: `vds:Region` is equivalent to `dul:Region` (it was a sub-class of it), VDS uses it as
+  domain and range in place of `dul:Region`, and its label is "Region" again; with inference, every `dul:Region` is
+  also a `vds:Region` (in release 2.0.0: 13 geodetic points and 5 amounts more). From VDS 2.2.0: the resolutions,
+  periods and offsets of the quantizations have range `dul:Amount`; a unit of measure is a dimensional space
+  (`vds:UnitOfMeasure`), adopted by the spaces measured in it (`vds:adoptsUnitOfMeasure`), while a region (e.g. an
+  amount) is measured in it (`vds:isMeasuredIn`); `vds:hasUnitOfMeasure` is the parent of both. VDS 2.1.0 alone,
+  checked on the dump of release 2.0.0 with the VDS graph replaced, gave the same 54 results of the SHACL shapes.
+- **Units of measure: one for each UCUM code**, with their QUDT units and physical dimensions (new source
+  `data-sources/units`, `snakemake --cores 4 units`; see its `DECISIONS.md`). The 159 units of release 2.0.0, minted by
+  each source from its unit strings (`unitsofmeasure/kg%20m-2%20s-1`, `unitsofmeasure/degC`,
+  `unitsofmeasure/degree_C`, `unitsofmeasure/%C2%B0C`, ...), are now 134 canonical units, one for each
+  [UCUM](https://ucum.org/) code (`unitsofmeasure/kg.m-2.s-1`, `unitsofmeasure/Cel`), from a table curated in the
+  repository (`data-sources/units/mapping/unit-table.json`). Each unit is a `vds:UnitOfMeasure`, labelled by its UCUM
+  code, with the code (`qudt:ucumCode`), the unit strings of the sources that denote it (`skos:notation`), the same
+  unit of [QUDT](https://qudt.org/) 3.5.4 (`skos:exactMatch`, 120 units) and the physical dimension of the quantities
+  it measures (`vds:basedOnDimensionalSpace`), one of 66 new dimensional spaces
+  `dimensions/physical/<QUDT dimension vector>`, the same as the dimension vectors of QUDT. The units are described
+  once, in the graph `https://w3id.org/climate-change-kg/data`, instead of in the graph of each source that uses them;
+  the strings that are not units (e.g. `proportion of time`, `events/year`, `day of year (1 = January 1st)`) are
+  mapped to the unit they imply (`1`, `a-1`, `d`), and the degrees Celsius in products and powers to kelvin
+  (`°C-days` is `K.d`), as UCUM requires. The climdex unit `°C2` written by hand (`added-units.ttl`) is removed: it is
+  `K2`.
+- **No `vds:hasUnitOfMeasure` on the variables**: the unit of measure of a variable is the space of its values
+  (`vds:hasValuesOn`), which had the same value on all the 7,028 variables with a unit (all the mappings of variables).
+  Queries for the unit of a variable use `vds:hasValuesOn` (e.g. `?variable vds:hasValuesOn/qudt:ucumCode ?ucum`; the
+  query `list-previous-variables` of the website is updated).
+- **The SKOS, Dublin Core and QUDT terms** used by the KG are declared in `ontologies/vocabularies-dul.ttl` (version
+  1.1): `skos:exactMatch` (an object property) and `qudt:ucumCode` (a datatype property) are added.
 - **No UK-CRI index is derived from itself.** 9 indices of UK-CRI (e.g. Tropical Nights, Very Hot Days, Cold Weather
   Alert) repeat the same variant in the source (two or three `absolute` variants), which were mapped to the same IRI,
   each derived from the previous one: the index was `vds:derivedFromVariable` of itself. The repeated variants are now
   mapped once (`data-sources/mohc-cvs/mapping/indices.jq`): 9 triples less, nothing else changes.
 - **The resolutions of the UKCP18 grids in metres have their number and unit.** The 5 amounts
   `.../value/m/{60000,25000,12000,5000,2200}` (resolutions of the OSGB grids and of the 2.2 km grid) get
-  `dul:hasDataValue` (`xsd:decimal`) and `vds:hasUnitOfMeasure` (`.../unitsofmeasure/m`), which the mapping wrote but
+  `dul:hasDataValue` (`xsd:decimal`) and `vds:isMeasuredIn` (`.../unitsofmeasure/m`), which the mapping wrote but
   its context dropped (`data-sources/ukcp18/mapping/spatial-grids.jq`): 10 triples more.
 
 ### Validation
 
 - **New shapes:** `shape:Derivation` (`shapes/variables.ttl`), no variable derived from itself (SHACL-SPARQL); and
-  `shape:Amount` (`shapes/spacetime.ttl`), an amount has exactly one number and one unit of measure, a
-  `dul:UnitOfMeasure`. Checked on the dump of release 2.0.0 (with VDS 2.1.0): as it is, they give 19 violations (9
+  `shape:Amount` (`shapes/spacetime.ttl`), an amount has exactly one number and one unit of measure (now
+  `vds:isMeasuredIn` a `vds:UnitOfMeasure`, see below). Checked on the dump of release 2.0.0 (with VDS 2.1.0): as it is, they give 19 violations (9
   self-derivations, 5 amounts without number, 5 without unit); with the two fixes above applied to it, 0 violations,
   43 warnings and 11 infos, the same 54 results as release 2.0.0.
+- **Shapes of the units of measure** (`shapes/variables.ttl`, `shapes/spacetime.ttl`): `shape:Variable-unit` now
+  requires that a variable has no `vds:hasUnitOfMeasure`; `shape:Variable-valuesOn`, at most one space of the values,
+  a `vds:DimensionalSpace` (it required it to be the unit); `shape:Variable-unitRequired` (warning), the values on a
+  `vds:UnitOfMeasure`; `shape:UnitOfMeasure`, one label and one UCUM code (`shape:UnitOfMeasure-ucum`, a warning for a
+  unit string that is not in the table of `data-sources/units`) and at most one physical dimension
+  (`shape:UnitOfMeasure-dimension`); `shape:Amount-unit`, `vds:isMeasuredIn` a `vds:UnitOfMeasure`. Checked on the
+  dump of release 2.0.0 with all the changes above applied to it (VDS 2.2.0, the fixes, the units: 7,028
+  `vds:hasUnitOfMeasure` removed, 4,971 references to units remapped, the units of `data-sources/units` added): the
+  same 54 results (0 violations, 43 warnings, 11 infos), and on a test graph the expected results of the new
+  constraints. With HermiT (VDS 2.2.0, CliSO 3.0.2, DnS Workflows 1.0.2, DUL and `vocabularies-dul.ttl` 1.1): the
+  data are consistent, and its 314 predicate signatures and all its characteristic sets satisfiable.
 
 ## 2.0.0 - 2026-12-03
 

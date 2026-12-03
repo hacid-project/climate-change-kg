@@ -104,7 +104,7 @@ plugin, to `data-sources/ontologies/<name>.owl` (`snakemake --cores 4 ontologies
 ([hacid-project/vds](https://github.com/hacid-project/vds)), CliSO ([hacid-project/cliso](https://github.com/hacid-project/cliso)),
 DnS Workflows ([hacid-project/dnswf](https://github.com/hacid-project/dnswf)), and DOLCE+DnS Ultralite 3.34, which they
 import (`dul`, the copy kept in the repository of VDS). Each is loaded in the named graph of its IRI
-(`graph_names.csv`). The terms of SKOS and Dublin Core used by the KG are declared, and aligned to DUL, by a module written by hand in this repository
+(`graph_names.csv`). The terms of SKOS, Dublin Core and QUDT used by the KG are declared, and aligned to DUL, by a module written by hand in this repository
 (`ontologies/vocabularies-dul.ttl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul`) and loaded the same way. Until release 1.2.1 the KG used the HACID ontologies (`top-level`, `data`, `ccso`) of
 [hacid-project/knowledge-graph](https://github.com/hacid-project/knowledge-graph).
 
@@ -112,6 +112,17 @@ import (`dul`, the copy kept in the repository of VDS). Each is loaded in the na
 
 The global warming levels (1.5 to 6 °C, by 0.5 °C) are generated with jq (`data-sources/gwls/mapping/gwls.jq`,
 without input) to `data-sources/gwls/rdf/gwls.jsonld` (`snakemake --cores 4 gwls`).
+
+## Units of measure
+
+The units of measure of the variables of all the sources are canonical units, one for each
+[UCUM](https://ucum.org/) code, in a table curated in the repository (`data-sources/units/mapping/unit-table.json`):
+for each unit, its UCUM code, the unit strings of the sources that denote it, the same unit of
+[QUDT](https://qudt.org/) and its physical dimension (see `data-sources/units/DECISIONS.md`). The table is mapped with
+jq (`mapping/units-jsonld.jq`, `snakemake --cores 4 units`) to `data-sources/units/rdf/units.jsonld`, in the graph of
+the common entities, and the mappings of the sources refer to its units through the jq module `mapping/units.jq`
+(in their library path, `-L data-sources/units/mapping`): the unit string of a variable gives the IRI of its unit,
+the space of its values (`vds:hasValuesOn`).
 
 ## CF standard names
 
@@ -310,8 +321,8 @@ the [Climpact user guide](https://github.com/ARCCSS-extremes/climpact/blob/maste
 [Climdex page of the indices by sector](https://www.climdex.org/learn/indices/sector/), curated in
 `data-sources/climdex/data/by-sector.json`. Both are kept in the repository as source (see `DECISIONS.md`) and mapped
 with jq (`mapping/climdex.jq`, `mapping/by_sector.jq`, `snakemake --cores 4 climdex`) to
-`data-sources/climdex/rdf/climdex.jsonld` and `climdex-sectors.jsonld`. The units and time grids they use that are
-defined nowhere else are in `added-units.ttl` and `added-grids.ttl`.
+`data-sources/climdex/rdf/climdex.jsonld` and `climdex-sectors.jsonld`. The time grids they use that are defined
+nowhere else are in `added-grids.ttl`.
 
 ## Met Office Hadley Centre controlled vocabularies
 

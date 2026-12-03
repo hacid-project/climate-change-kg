@@ -89,7 +89,7 @@ variables_jsonld(
 .["@graph"] += [
     $data_issues[0].model_variables[]? |
     . as $rule |
-    (.units | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") as $unit |
+    (.units | unit_iri) as $unit |
     {
         "@id": model_variable_iri,
         "@type": "vds:DeterministicVariable",
@@ -105,7 +105,6 @@ variables_jsonld(
                 {"@id": (if $local_names[$rule.variable] then $rule.variable | cordex_variable_iri else mip_variable_iri_of($rule.variable; ""; $entries_by_name) end)}
             else null end
         ),
-        hasUnitOfMeasure: $unit,
         hasValuesOn: $unit
     },
     {
@@ -115,10 +114,6 @@ variables_jsonld(
         "rdfs:comment": {"@value": "Collection of the variables of the CORDEX-CMIP5 datasets of the model \(.model) used differently from the CORDEX standard (e.g. with other units).", "@language": "en"},
         "dul:associatedWith": {"@id": ("https://w3id.org/climate-change-kg/data/models/" + (.model | @uri))}
     },
-    {
-        "@id": $unit,
-        "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-        "rdfs:label": .units
-    }
+    (.units | unknown_unit_node)
 ] |
 .["@graph"] |= (map(with_entries(select(.value != null))) | unique)

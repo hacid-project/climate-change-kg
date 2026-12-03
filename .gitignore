@@ -187,6 +187,7 @@ data-sources/cmip5-cvs/data
 data-sources/cordex-cmip5-cvs/data
 data-sources/cordex-cmip5-cvs/rdf
 data-sources/gwls/rdf
+data-sources/units/rdf
 data-sources/ontologies
 data-sources/cmor-tables/data
 data-sources/observations/data

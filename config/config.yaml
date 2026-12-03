@@ -99,9 +99,9 @@ ontologies:
   # metadata in place of its commit.
   vds:
     repo: https://github.com/hacid-project/vds.git
-    version: d33fe63bee680f0a3c42e54786fe7039924dd24d  # v2.1.0
+    version: 6899a6798eac9c3ffba2927d07115d1766591716  # v2.2.0
     path: vds.owl
-    doi: 10.5281/zenodo.24778631
+    doi: 10.5281/zenodo.24785293
   cliso:
     repo: https://github.com/hacid-project/cliso.git
     version: bc5b9e6e1c1c2722ecf9b5c71e9da0f08ce368c2  # v3.0.2
@@ -114,7 +114,7 @@ ontologies:
     doi: 10.5281/zenodo.24750514
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: d33fe63bee680f0a3c42e54786fe7039924dd24d  # v2.1.0
+    version: 6899a6798eac9c3ffba2927d07115d1766591716  # v2.2.0
     path: imports/DUL.owl
 
 consolidate:
