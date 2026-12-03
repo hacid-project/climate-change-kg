@@ -7,6 +7,15 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **VDS 2.1.0** ([10.5281/zenodo.24778631](https://doi.org/10.5281/zenodo.24778631)) in place of 2.0.2, in the graph
+  `https://w3id.org/vds` (`config/config.yaml`, `ontologies.vds`; the copy of DUL 3.34 is pinned to the same commit and
+  is unchanged). `vds:Region` is now equivalent to `dul:Region` (it was a sub-class of it), VDS uses it as domain and
+  range in place of `dul:Region`, and its label is "Region" again. No term is added or removed, and the data do not
+  change. With inference, every `dul:Region` is also a `vds:Region` (in release 2.0.0: 13 geodetic points and 5 amounts
+  more). Checked on the dump of release 2.0.0 with the VDS graph replaced: the SHACL shapes give the same 54 results.
+
 ## 2.0.0 - 2026-12-03
 
 To be released as **2.0.0**: the IRIs of the ontology terms change (see "Versions" in the README).
