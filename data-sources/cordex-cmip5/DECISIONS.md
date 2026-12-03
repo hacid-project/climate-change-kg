@@ -238,7 +238,16 @@ documented with each function.
   as in the CMOR tables (e.g. "Air Temperature at 200hPa").
 - **Dimensions.** The rotated grid of the standard output (`rlon rlat`) is the
   geodetic dimension, as `longitude latitude` in the CMOR tables (only `rlon`
-  is mapped, as `longitude`).
+  is mapped, as `longitude`). The 24 entries of the standard output without
+  dimensions (all near-surface fields: `hurs`, `huss`, `sfcWind`,
+  `sfcWindmax`, `uas`, `vas`, `wsgsmax`) are on the grid of the domain
+  (`rlon rlat time`): `wsgsmax`, the only one defined locally, had no
+  dependency up to release 2.0.0.
+- **Dimensions of the variables of a model** (`model_variables`, below): those
+  of the variable they are a version of (its local definition, or its entries
+  in the CMIP5 CMOR tables), as the other units do not change the dimensions
+  (`dependencies_of_name` in `mapping/variables.jq`; the 10 variables had none
+  up to release 2.0.0).
 - **Variables at a single level not requested** (`mapping/level-variables.json`,
   `level_variables` in `mapping/cordex-variables.jq`). The variables of the
   datasets at a single pressure or height level (`<base><level>`, e.g.

@@ -125,6 +125,9 @@ def to_camel_case:
                         $index_body |
                         (.inScheme = @uri "cs:\($group_id)") |
                         (."@type" = "vds:DependentVariable") |
+                        # values at a place over a period (a year, a season, ...), as the
+                        # Climdex indices (the depth of the ocean indices is fixed)
+                        (.dependsOnVariable = ["dimension:geodetic", "dimension:time"]) |
                         (."@id" = "cs:\($group_id)/indices/\($index_name | to_camel_case)\(
                             if $variant_type == "absolute" then
                                 ""

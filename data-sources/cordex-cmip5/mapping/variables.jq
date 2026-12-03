@@ -23,7 +23,8 @@
 # mapping/data-issues.json), variables/cordex/<model>/<variable>/<units>,
 # related to the MIP variable (or to the variable defined locally, e.g. hur200)
 # as given by their relation (vds:isLinearTransformationOf,
-# vds:derivedFromVariable, or none).
+# vds:derivedFromVariable, or none), and depending on the dimensions of that
+# variable.
 #
 # Arguments (run with -n): --slurpfile data_issues mapping/data-issues.json,
 # --slurpfile standard_output
@@ -64,9 +65,21 @@ def _single_level_quantities:
     if $name != null and $quantities[$name.base] != null and (.specified | not) then
         .long_name = "\($quantities[$name.base]) at \($name.level)hPa"
     end |
-    del(.specified)
+    del(.specified) |
+    # the entries of the standard output without dimensions (24, all
+    # near-surface fields: hurs, huss, sfcWind, sfcWindmax, uas, vas, wsgsmax)
+    # are on the grid of the domain
+    .dimensions //= "rlon rlat time"
 ] as $variables |
 ($variables | map({key: .out_name, value: true}) | from_entries) as $local_names |
+# The dimensions a variable depends on (input: its name), as IRIs: those of its
+# local definition, or of its entries in the CMIP5 CMOR tables
+def dependencies_of_name:
+    . as $name |
+    (if $local_names[$name] then [$variables[] | select(.out_name == $name)] else $entries_by_name[$name] // [] end) |
+    [.[] | _dependencies[]] | unique | without_geodetic_axes |
+    map("https://w3id.org/climate-change-kg/data/dimensions/\(.)") |
+    if . == [] then null end;
 # the MIP variables the variables are derived from (derived_from), by IRI
 (
     [
@@ -96,6 +109,8 @@ variables_jsonld(
         isMemberOf: [cordex_variables_collection, model_variables_collection(.model)],
         label: "\(.long_name) (\(.variable), \(.units), \(.model))",
         acronym: .variable,
+        # the dimensions of the variable it is a version of
+        dependsOnVariable: (.variable | dependencies_of_name),
         # relation to the MIP variable
         (
             {linear_transformation: "vds:isLinearTransformationOf", derived: "vds:derivedFromVariable"}[.relation // ""] //

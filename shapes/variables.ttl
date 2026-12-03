@@ -52,6 +52,31 @@ The parameters of the indices (vds:IndependentVariable) belong to no collection.
     sh:severity sh:Warning ;
     sh:message "The variable belongs to no collection (neither dul:isMemberOf nor dul:hasMember)."@en .
 
+shape:VariableDependence a sh:NodeShape ;
+    rdfs:label "Dependence of a variable"@en ;
+    rdfs:comment """A variable of a catalogue (as for shape:Variable) is dependent, depending on the dimensions (and
+parameters) it varies with (vds:dependsOnVariable, e.g. dimensions/geodetic and dimensions/time), or independent
+(vds:IndependentVariable, e.g. the parameters of the indices; the dimensional spaces are independent too, and not
+targeted). The CF standard names are exempt: a standard name is a quantity, not a variable on given dimensions
+(some are coordinates themselves, e.g. latitude, time or air_pressure)."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this rdf:type/rdfs:subClassOf* vds:Variable .
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
+                FILTER NOT EXISTS { ?this dul:isMemberOf <https://w3id.org/climate-change-kg/data/variables/cf> }
+            }""" ;
+    ] ;
+    sh:or (
+        [ sh:path vds:dependsOnVariable ; sh:minCount 1 ]
+        [ sh:class vds:IndependentVariable ]
+    ) ;
+    sh:severity sh:Warning ;
+    sh:message "The variable is neither dependent (it depends on no variable, vds:dependsOnVariable) nor independent (vds:IndependentVariable)."@en .
+
 shape:Variable-label a sh:PropertyShape ;
     sh:path rdfs:label ;
     sh:minCount 1 ;

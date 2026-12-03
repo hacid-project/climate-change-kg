@@ -110,6 +110,17 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   (`sources_analysis`) reports the datasets of each local variable, the local
   variables of no dataset, and the datasets without a local variable whose
   units are not those of their MIP variable (a local variable may be missing).
+- **Dimensions of the local variables** (`vds:dependsOnVariable`, since
+  release 3.0.0; none up to release 2.0.0). The datasets of 119 of the 160
+  local variables are on a spatial grid or a regional split and over time
+  (the other 41 are the bases of distributions, whose datasets are), so the
+  variables depend on `dimensions/geodetic` and `dimensions/time`, unless the
+  specification gives their `dimensions`: the circulation indices (`jetlat`,
+  `jetstr`, `naodjf`, `wtype8`, `wtype30`), one value for the North Atlantic
+  and Europe at each time, depend on the time only. Anomalies, return levels
+  and distributions have the dimensions of their base. **To check:** the
+  datasets of the circulation indices are on the global 60 km grid (as the
+  resolution in their metadata), which they do not vary on.
 - **Resolution to the MIP variables.** The other datasets have the MIP
   variable of their variable name in the CMIP5 era (UKCP18 is based on CMIP5
   models), units and, for the land-gcm datasets, the CMIP5 table of the source

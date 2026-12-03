@@ -23,6 +23,13 @@ def _mip_variable_iri_of($name): {out_name: $name, era: "cmip5"} | mip_variable_
 
 def _lcfirst: (.[0:1] | ascii_downcase) + .[1:];
 
+# Dimensions the local variables depend on, unless given (dimensions in the
+# specification, e.g. ["time"] for the circulation indices, one value for the
+# North Atlantic at each time) or taken from the variable they come from: the
+# UKCP18 variables are fields on the grids (or regions) of the UK, Europe or
+# the world over time, as their datasets (see DECISIONS.md)
+def _default_dimensions: ["geodetic", "time"];
+
 # Inverse of units (input: units, e.g. "W m-2" -> "W-1 m2"), for the
 # probability densities
 def _inverse_units:
@@ -62,6 +69,7 @@ def _generated_variables:
             text: "\($d.label) of \($base.text | _lcfirst)",
             tags: ($base.tags + [$name]),
             units: ($base.units | if . and $d.inverse_units then _inverse_units else . end),
+            dimensions: $base.dimensions,
             probabilistic_representation_of: ($base.path | _local_iri)
         };
     [
@@ -72,6 +80,7 @@ def _generated_variables:
                 text: .value.label,
                 tags: [.key],
                 units: .value.units,
+                dimensions: (.value.dimensions // _default_dimensions),
                 derived_from: [.value.derived_from[]? | _mip_variable_iri_of(.)]
             }
         ),
@@ -85,6 +94,7 @@ def _generated_variables:
                 text: $label,
                 tags: [$variable, .key],
                 units: .key,
+                dimensions: _default_dimensions,
                 local_version_of: $mip,
                 linear_transformation_of: (if .value.linear then $mip else null end)
             }
@@ -100,6 +110,7 @@ def _generated_variables:
                 text: "\($anomaly.label) \(if $anomaly.type == "relative" then "relative anomaly" else "anomaly" end) with respect to \(.value.label)",
                 tags: [$id, .key],
                 units: $anomaly.units,
+                dimensions: _default_dimensions,
                 anomaly_of: _mip_variable_iri_of($anomaly.anomaly_of),
                 baseline: "\(.value.start)-\(.value.end)"
             } |
@@ -115,6 +126,7 @@ def _generated_variables:
                 text: (.value.label // $local.label),
                 tags: [$variable],
                 units: (.value.units // $local.units),
+                dimensions: ($local.dimensions // _default_dimensions),
                 iri: (if $spec.variables[$variable] then [$variable] | _local_iri else _mip_variable_iri_of($variable) end)
             } as $base |
             $levels.periods | to_entries[] |
@@ -123,6 +135,7 @@ def _generated_variables:
                 text: "\($base.text) \(.value.years)-year return level",
                 tags: [$variable, .key],
                 units: $base.units,
+                dimensions: $base.dimensions,
                 derived_from: [$base.iri]
             } |
             ., distributions($levels.distributions)
@@ -260,6 +273,7 @@ def ukcp_variable_nodes:
             is_member_of: _ukcp_variables_collection,
             label: "\(.text) (\(.tags | join(", ")))",
             acronym: .tags[0],
+            independent_variable: [.dimensions[] | "https://w3id.org/climate-change-kg/data/dimensions/\(.)"],
             is_anomaly_of: .anomaly_of,
             has_baseline_region: $baseline."@id",
             baseline: $baseline,

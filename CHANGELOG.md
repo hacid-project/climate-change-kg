@@ -70,6 +70,25 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   axes can adopt an approximate quantization of the space and an exact one of each axis (not yet used: the CMIP5
   grids, which still have no quantization, and N216 need a source of their steps). CQ11 and CQ15 query the new
   resolutions (same results on the dump of release 2.0.0 with the new CORDEX grids).
+- **Dependencies of the variables** (`vds:dependsOnVariable`): every variable other than a dataset is now dependent
+  or independent, but for the CF standard names (quantities, not variables on given dimensions). Up to release 2.0.0,
+  5,380 variables were neither: 5,095 CF variables, 160 local variables of UKCP18, 11 of CORDEX-CMIP5, and 114 MOHC
+  indices typed `vds:DependentVariable` without dependencies.
+  - MIP variables (`data-sources/cmor-tables/mapping/variables-jsonld.jq`, `_dimension_map`): also the latitude of
+    the zonal means (`dimensions/geodetic-lat`), the stations (`site`, `location`: `dimensions/geodetic`), the altitude
+    levels and the ocean half levels (`alt16`, `alt40`, `olevhalf`: `dimensions/elevation`), and the pressure levels
+    (`plevs`, `plev3` ... `plev39`) on the new dimension **`dimensions/air-pressure`**
+    (`data-sources/common-spacetime.ttl`): 120 of the 1,323 MIP variables gain dimensions (93 the air pressure, 40
+    the latitude, 8 the elevation), none lose any. The latitude is dropped where the variable also depends on the
+    whole geodetic dimension. Singleton, categorical, soil and density axes are still not mapped.
+  - CORDEX-CMIP5 (`data-sources/cordex-cmip5/mapping/variables.jq`): the variables of a model have the dimensions of
+    the variable they are a version of (10), and the entries of the standard output without dimensions, all
+    near-surface fields, are on the grid of the domain (`wsgsmax`).
+  - UKCP18 (`data-sources/ukcp18/mapping/ukcp18-variables.jq`, `ukcp-variables.json`): `dimensions/geodetic` and
+    `dimensions/time` (155, as their datasets), the time only for the circulation indices (`jetlat`, `jetstr`,
+    `naodjf`, `wtype8`, `wtype30`).
+  - MOHC indices (`data-sources/mohc-cvs/mapping/indices.jq`; Climate-ADAPT, UK-CRI, Copernicus-CCS, ETCCDI):
+    `dimensions/geodetic` and `dimensions/time`, as the Climdex indices (114).
 - **Grid of the EuroCORDEX datasets of UKCP18** (`data-sources/ukcp18/mapping/simulations.jq`): the datasets taken
   from CORDEX-CMIP5, and their historical and scenario parts (12,578 datasets in release 2.0.0), had no spatial grid:
   they now depend on `cordex/grids/EUR-11/ds`.
@@ -96,6 +115,11 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   (`shape:Quantization-exactResolution`, `shape:Quantization-approximateResolution`: at most one, a `dul:Amount`), and
   a grid adopts at most three quantizations (`shape:Grid-quantization`, it was one). The new CORDEX and UKCP18 grids,
   with the ontologies, the dimensions and their units, give no result.
+- **New shape `shape:VariableDependence`** (`shapes/variables.ttl`, warning): a variable of a catalogue (not a dataset,
+  not a dimensional space, not a CF variable) depends on some variable or is a `vds:IndependentVariable`. On the new
+  mappings of the MIP, CORDEX-CMIP5 and UKCP18 variables and of the MOHC indices (with VDS, DUL and the dimensions):
+  no result; on the dump of release 2.0.0 it would give 285 warnings (the UKCP18, CORDEX-CMIP5 and MOHC variables
+  above).
 
 ## 2.0.0 - 2026-12-03
 

@@ -64,6 +64,7 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `PropertyDatatype` | The literals of a datatype property have the datatype of its `rdfs:range` (one result per property). The domains and ranges of the object properties are not checked: the published KG is served with RDFS inference, which gives their types to the subjects and objects |
 | | `LabelLanguage` | The labels of the instances of a class are all without language (identifiers, standard names) or all in English (text); one result per class with both, expected where a class has both kinds of label |
 | `variables.ttl` | `Variable` | The variables of the catalogues (CF, MIP, local variables, indices): label, unit of measure, collection, links to other variables |
+| | `VariableDependence` | A variable is dependent (`vds:dependsOnVariable`) or independent (`vds:IndependentVariable`), but for the CF variables (warning) |
 | | `MeasuredVariable` | A variable has a unit of measure, but for the CF variables (the standard names of categories and identifiers have no canonical unit) |
 | | `MIPVariable`, `Anomaly`, `DistributionRepresentation` | Acronym and CF variable of a MIP variable; variable and baseline of an anomaly; variable of a distribution representation |
 | | `Derivation` | No variable is derived from itself |

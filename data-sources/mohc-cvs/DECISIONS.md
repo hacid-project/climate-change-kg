@@ -43,6 +43,13 @@ methods, operations) to the KG.
 
 - **Space of the values.** An index with a unit of measure has its values on
   it (`vds:hasValuesOn`), as the CF and MIP variables and the Climdex indices.
+- **Dimensions.** The indices (and their variants) were typed
+  `vds:DependentVariable` without saying what they depend on (114 indices up
+  to release 2.0.0). They now depend on `dimensions/geodetic` and
+  `dimensions/time`, as the Climdex indices: all are values at a place (a
+  cell, a station, a river reach, a coast) over a period (a year, a season, a
+  return period); the depth of the ocean indices (dissolved oxygen, pH) is
+  fixed.
 
 - **Labels of schemes and collections.** The schemes of the indices and their
   collections are labelled with the name of the scheme (`mapping/indices.jq`),

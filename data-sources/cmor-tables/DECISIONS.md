@@ -46,6 +46,31 @@ The evolution of the definitions across all the editions is analysed in
 - The dimensions are mapped to the dimensional spaces of
   `data-sources/common-spacetime.ttl` (`_dimension_map`), including the rotated
   longitude `rlon` of the CORDEX tables (as `longitude`).
+- **Dimensions of the variables** (since release 3.0.0; checked on the axes of
+  the CMIP6 coordinate table, `CMIP6_coordinate.json` of 6.6.30, 2026-12-03).
+  Up to release 2.0.0 only `longitude`, `time*`, `gridlatitude` and the model
+  levels (`alevel`, `alevhalf`, `olevel`) were mapped. Now also: `latitude`
+  without longitude (the zonal means, e.g. `bry`, `msftmz`) as
+  `dimensions/geodetic-lat`; the stations (`site`, `location` in the CMIP5
+  tables) as `dimensions/geodetic`; the altitude levels (`alt16`, `alt40`) and
+  the ocean half levels (`olevhalf`) as `dimensions/elevation`; the pressure
+  levels (`plevs`, `plev3` ... `plev39`, axes of `air_pressure`) as the new
+  dimension `dimensions/air-pressure` (decision of M. Ceriani, 2026-12-03: a
+  dimension of its own, not the elevation, as the elevation of a pressure
+  level varies with place and time). A variable is the union of the entries
+  of its out_name in all the tables, so the latitude is dropped when an entry
+  depends on the whole geodetic dimension (`without_geodetic_axes`,
+  `_no_geodetic_axes`). Not mapped: the singleton axes (scalar coordinates,
+  e.g. `height2m`, `p850`, `depth0m`), the categorical axes (`basin`,
+  `landUse`, `tau`, `spectband`, `type*`, ...) and the soil and density levels
+  (`sdepth`, `rho`): to be decided. On the current edition (cmip6plus
+  `v6.5.0.4`, 1,323 variables): 120 variables gain dimensions, none lose any
+  (air pressure 93, latitude 40, elevation 8; 34 of them depended only on the
+  time); the stations add no variable, as those variables are also on grids in
+  other tables. The `cell_methods` (e.g. `longitude: mean` of the zonal means)
+  are not used: they say how the values are aggregated over an axis that is
+  then absent from the dimensions, so they add no dependency (they could
+  describe the aggregations).
 - The same mapping (`variables_jsonld`, with the collection as parameter) is
   used for the variables defined locally from tables in the same format (the
   CORDEX standard output, see `data-sources/cordex-cmip5/DECISIONS.md`).

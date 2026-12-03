@@ -39,6 +39,10 @@ dimension:elevation a vds:Continuum;
     rdfs:label "Elevation"@en ;
     rdfs:comment "The abstract dimensional space corresponding to the elevation subdimension of space, i.e. the relative distance from the surface of the Earth (considered here with a broad meaning, e.g., sea-level, atmospheric pressure, or spheroid based). Usually used to compare points and regions placed on the Earth surface or relatively close to it. It includes every elevation region, no matter how it is defined."@en.
 
+dimension:air-pressure a vds:Continuum;
+    rdfs:label "Air pressure"@en ;
+    rdfs:comment "The abstract dimensional space of the air pressure, as vertical coordinate of the atmosphere (the pressure levels of the variables of climate models, e.g. 850 hPa). The level of a given pressure has an elevation that varies with place and time: it is a dimension of its own, not a reference frame of the elevation. It includes every interval of air pressure, no matter how it is defined."@en.
+
 dimension:time a vds:Continuum;
     rdfs:label "Time"@en ;
     rdfs:comment "The abstract dimensional space corresponding to the physical understanding of time (which is a subdimension of spacetime). It includes every temporal region (interval), no matter how it is defined."@en .

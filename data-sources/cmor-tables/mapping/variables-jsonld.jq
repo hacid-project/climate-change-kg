@@ -47,17 +47,73 @@ def _dimension_map:
         "longitude": ["geodetic"],
         "xant": ["geodetic"],
         "xgre": ["geodetic"],
+        # latitude without longitude (zonal means): the latitude only (with
+        # longitude, it is part of geodetic, see _dependencies)
+        "latitude": ["geodetic-lat"],
+        "gridlatitude": ["geodetic-lat"],
+        # stations (CFsubhr, CF3hr, ...; location in the CMIP5 tables): points
+        # of the geodetic space
+        "site": ["geodetic"],
+        "location": ["geodetic"],
         "time": ["time"],
         "time1": ["time"],
         "time2": ["time"],
         "time3": ["time"],
-        "gridlatitude": ["geodetic-lat"],
         # rotated grids of the CORDEX tables (rlon rlat, as longitude latitude)
         "rlon": ["geodetic"],
         "alevel": ["elevation"],
         "alevhalf": ["elevation"],
-        "olevel": ["elevation"]
+        "olevel": ["elevation"],
+        "olevhalf": ["elevation"],
+        # altitude levels (CFMIP: the CALIPSO and CloudSat levels)
+        "alt16": ["elevation"],
+        "alt40": ["elevation"],
+        # pressure levels: the vertical coordinate of air pressure
+        "plevs": ["air-pressure"],
+        "plev3": ["air-pressure"],
+        "plev4": ["air-pressure"],
+        "plev7": ["air-pressure"],
+        "plev7c": ["air-pressure"],
+        "plev7h": ["air-pressure"],
+        "plev8": ["air-pressure"],
+        "plev17": ["air-pressure"],
+        "plev19": ["air-pressure"],
+        "plev23": ["air-pressure"],
+        "plev27": ["air-pressure"],
+        "plev39": ["air-pressure"]
     };
+
+# Dimensions a variable entry depends on (input: the entry): those of its axes
+# (_dimension_map; the singleton axes, e.g. height2m or p850, the categorical
+# ones, e.g. basin or landUse, and the soil and density levels, sdepth and rho,
+# are not mapped)
+def _dependencies:
+    [.dimensions | words | _dimension_map[.] // [] | .[]] | unique;
+
+# Dimensions (input: an array of names of dimensions) without the axes of the
+# geodetic dimension (latitude, of the zonal means) when the geodetic dimension
+# itself is there
+def without_geodetic_axes:
+    if index("geodetic") then map(select(IN("geodetic-lat", "geodetic-long") | not)) end;
+
+# The nodes of the variables (input: an array of nodes) without the
+# dependencies on an axis of the geodetic dimension (latitude, of the zonal
+# means) when a node of the same variable (another entry, e.g. of another
+# table) depends on the geodetic dimension itself
+def _no_geodetic_axes:
+    "https://w3id.org/climate-change-kg/data/dimensions/" as $dim |
+    group_by(."@id") |
+    map(
+        if any(.[]; .dependsOnVariable // [] | index("\($dim)geodetic")) then
+            map(
+                if .dependsOnVariable then
+                    .dependsOnVariable |= map(select(IN("\($dim)geodetic-lat", "\($dim)geodetic-long") | not)) |
+                    if .dependsOnVariable == [] then del(.dependsOnVariable) end
+                end
+            )
+        end |
+        .[]
+    ) | unique;
 
 # Variable entries of all the tables, with their out_name and table
 # (table_id without the "Table " prefix of the CMIP5/CMIP6 tables)
@@ -109,7 +165,6 @@ def _one_label:
 # cf_standard_name)
 def variables_jsonld(iri_of; label_of; $collection; $cf):
     . as $entries |
-    _dimension_map as $dimension_map |
     {
         "@context": {
             rdfs: "http://www.w3.org/2000/01/rdf-schema#",
@@ -150,15 +205,15 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                             ) // null
                         ),
                         dependsOnVariable: [
-                            .dimensions | words | $dimension_map[.] // [] | .[] |
+                            _dependencies | without_geodetic_axes | .[] |
                             @uri "https://w3id.org/climate-change-kg/data/dimensions/\(.)"
-                        ] | unique,
+                        ],
                         comment: ((.comment | present) // null),
                         acronym: $out_name,
                         hasValuesOn: $unit
                     } |
                     with_entries(select(.value != null and .value != []))
-                ] | unique | _one_label | .[]
+                ] | unique | _one_label | _no_geodetic_axes | .[]
             ),
             # Realms
             (
