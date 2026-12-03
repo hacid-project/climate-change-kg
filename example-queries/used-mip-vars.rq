@@ -1,13 +1,13 @@
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
 PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 
 # Get 1st level variables (MIP) used in simulations
 
 SELECT ?var (COUNT(DISTINCT ?simulation) AS ?count)
 WHERE {
-    ?simulation a ccso:ClimateSimulation;
-        data:hasOutput/data:holdsSpecializationOfVariable ?var
+    ?simulation a cliso:ClimateSimulation;
+        vds:hasOutput/vds:holdsSpecializationOfVariable ?var
 }
 GROUP BY ?var
 ORDER BY DESC(?count)

@@ -1,13 +1,13 @@
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/> 
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 
 # List all collections
 
 SELECT ?collection ?collection_label (COUNT(1) AS ?num_members)
 WHERE {
-    ?collection a top:Collection;
+    ?collection a dul:Collection;
         rdfs:label ?collection_label;
-        top:hasMember []
+        dul:hasMember []
 }
 GROUP BY ?collection ?collection_label
 

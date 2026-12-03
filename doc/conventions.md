@@ -1,7 +1,7 @@
 # Conventions of the KG: text properties and IRIs
 
 This document records the conventions followed by the mappings for the text properties of the resources
-(`rdfs:label`, `top:acronym`, `rdfs:comment`) and for their IRIs, as found in the consolidated KG, together with the
+(`rdfs:label`, `skos:notation`, `rdfs:comment`) and for their IRIs, as found in the consolidated KG, together with the
 variations and the open cases left for a future review. It describes the data graphs (namespace
 `https://w3id.org/climate-change-kg/data/`), not the ontologies, which are loaded as published.
 
@@ -11,12 +11,12 @@ variations and the open cases left for a future review. It describes the data gr
 
 | Kind of value | Language | Examples |
 | --- | --- | --- |
-| An identifier or a standard name | none (`xsd:string`) | the id of a dataset or of a simulation, the name of a model, a CF standard name, the symbol of a unit, an acronym |
+| An identifier or a standard name | none (`xsd:string`) | the id of a dataset or of a simulation, the name of a model, a CF standard name, the symbol of a unit, a code (`skos:notation`) |
 | Text | English (`@en`) | the long name of a variable, the name of an organization, the description of a grid |
 
 No other language is used. The shapes check it (`shapes/generic.ttl`): a label is without language or in English
-(`shape:Resource-label`, and likewise an alternative label, `shape:Resource-altLabel`), an acronym is without
-language (`shape:Resource-acronym`), a comment and a definition are in English (`shape:Resource-comment`,
+(`shape:Resource-label`, and likewise an alternative label, `shape:Resource-altLabel`), a code (`skos:notation`) is
+without language (`shape:Resource-notation`), a comment and a definition are in English (`shape:Resource-comment`,
 `shape:Resource-definition`); the classes whose instances have labels of both kinds are listed, as information, by
 `shape:LabelLanguage`.
 
@@ -32,7 +32,6 @@ language (`shape:Resource-acronym`), a comment and a definition are in English (
 | UKCP18 processings of other sources | `processing of <ids> for <id>` | `en` | `ukcp18/mapping/simulations.jq` |
 | Models | their name (e.g. `HadGEM2-ES`) | none | `cmip5-datasets.jq`, `cordex-datasets.jq`, `cordex-cmip5-cvs/mapping/models.jq`, `ukcp18/mapping/models.jq` |
 | Organizations | their name | `en` | `cmip5-cvs/mapping/institutions.jq`, `cordex-cmip5-cvs/mapping/models.jq` |
-| People | their name | none | `data-sources/people.ttl` |
 | CF variables | the standard name | none | `cf-standard-names/mapping/standard-names.jq` |
 | MIP variables, local variables of CMIP5, CORDEX and UKCP18 | `<long name> (<name>[, <qualifier>])` | `en` | `cmor-tables/mapping/variables-jsonld.jq`, `ukcp18/mapping/ukcp18-variables.jq` |
 | Climdex and MOHC indices, parameters of the indices | their name | `en` | `climdex/mapping/climdex.jq`, `mohc-cvs/mapping/indices.jq` |
@@ -50,17 +49,17 @@ resources with a descriptive label:
 
 | Class | Without language | In English | Possible alignment |
 | --- | --- | --- | --- |
-| `data:DeterministicVariable` | the CF variables (standard names) | the MIP and local variables (long names) | none: both follow the rule |
-| `ccso:ScenarioBasedProjection`, `ccso:EnsembleProjection` | ids | "output of ..." of the experiments and domains | an id as label (e.g. `cmip5.rcp45.output`) |
-| `ccso:StatisticalProjectionTransformation` (with `ccso:Aggregation`, `ccso:Rescaling`) | the ids of the derivations | "processing of ... for ..." | an id as label, or the text as comment |
-| `ccso:ClimateModelIntercomparisonExperiment`, `ccso:GlobalClimateSimulation` | the ids of the CORDEX experiments and of the simulations | the descriptions of the CMIP5 experiments | the id of the experiment as label (it is its `top:acronym`) and the description as comment |
-| `top:Concept` | the CORDEX domains (`CORDEX:AFR`) | sectors and values of the schemes | none: both follow the rule |
-| `data:ProbabilityDensityFunction`, `data:QuantileFunction`, `data:Sample` | the UKCP18 probabilistic datasets (ids) | the variables they represent | none: datasets and variables share the class |
+| `vds:DeterministicVariable` | the CF variables (standard names) | the MIP and local variables (long names) | none: both follow the rule |
+| `cliso:ScenarioBasedProjection`, `cliso:EnsembleProjection` | ids | "output of ..." of the experiments and domains | an id as label (e.g. `cmip5.rcp45.output`) |
+| `cliso:StatisticalProjectionTransformation` (with `cliso:Aggregation`, `cliso:Rescaling`) | the ids of the derivations | "processing of ... for ..." | an id as label, or the text as comment |
+| `cliso:ClimateModelIntercomparisonExperiment`, `cliso:GlobalClimateSimulation` | the ids of the CORDEX experiments and of the simulations | the descriptions of the CMIP5 experiments | the id of the experiment as label (it is its `skos:notation`) and the description as comment |
+| `dul:Concept` | the CORDEX domains (`CORDEX:AFR`) | sectors and values of the schemes | none: both follow the rule |
+| `vds:ProbabilityDensityFunction`, `vds:QuantileFunction`, `vds:Sample` | the UKCP18 probabilistic datasets (ids) | the variables they represent | none: datasets and variables share the class |
 
 Other open cases:
 
 - **More than one name.** A variable of the CMOR tables with a different long name in each table (e.g.
-  `variables/mip/prra`) has the shortest as label and the others as `top:altLabel`. The update
+  `variables/mip/prra`) has the shortest as label and the others as `skos:altLabel`. The update
   `consolidation/unify-labels.ru` keeps, among the English labels of a resource, the one contained in all the others,
   if any.
 - **No label.** The grids of the datasets (temporal grids, `simulations/<id>/geodetic-grid`), the specializations,
@@ -69,11 +68,14 @@ Other open cases:
 - **Names of the units.** The labels of the units are their symbols as written by each source (`degC`, `°C`, `K`,
   `proportion of time`): they are not normalised across the sources.
 
-### `top:acronym`
+### `skos:notation`
 
-Always an identifier, without language.
+The code of a resource in the controlled vocabulary it comes from, without language (until release 1.2.1,
+`top:acronym`; in the mappings, still the JSON field `acronym`). The resources are not in SKOS concept schemes: the
+same code is shared by the versions of a variable in the editions of the CMOR tables, and by a UKCP18 variable and its
+probabilistic representations.
 
-| Resources | Acronym | Source |
+| Resources | Code | Source |
 | --- | --- | --- |
 | MIP and local variables | their name in the tables or in the datasets (e.g. `tas`, `tasAnom`) | `cmor-tables/mapping/variables-jsonld.jq`, `cordex-cmip5/mapping/variables.jq`, `ukcp18/mapping/ukcp18-variables.jq` |
 | Climdex indices and their parameters | their short name (e.g. `TX10p`, `n`) | `climdex/mapping/climdex.jq` |
@@ -83,10 +85,11 @@ Always an identifier, without language.
 
 Open cases:
 
-- The acronyms of the scenarios have a space (`RCP 4.5`), unlike their ids in the sources and in their IRIs
+- The codes of the scenarios have a space (`RCP 4.5`), unlike their ids in the sources and in their IRIs
   (`RCP4.5`).
-- The CF variables, the MOHC indices, the models, the CORDEX experiments and the UKCP18 simulations have no acronym:
-  their identifier is their label. For the CMIP5 experiments it is also in `top:componentIdentifier`.
+- The CF variables, the MOHC indices, the models, the CORDEX experiments and the UKCP18 simulations have no code:
+  their identifier is their label. Until release 1.2.1 the id of the CMIP5 experiments was also in
+  `top:componentIdentifier`, with the same value.
 
 ### `rdfs:comment`
 
@@ -116,16 +119,17 @@ Open cases:
 
   | Property | Values | Language | Check |
   | --- | --- | --- | --- |
-  | `top:definition` | the definitions of the Climdex and MOHC indices (text) | `en` | `shape:Resource-definition` |
-  | `top:altLabel` | the aliases of the CF standard names (standard names) | none | `shape:Resource-altLabel` |
-  | `top:altLabel` | the alternative names of the methods and the other long names of the MIP variables (text) | `en` | `shape:Resource-altLabel` |
-  | `top:name` | the names of the people | none | |
-  | `top:componentIdentifier`, `ccso:productId` | ids of experiments, ensemble members, products | none | |
+  | `skos:definition` | the definitions of the Climdex and MOHC indices (text) | `en` | `shape:Resource-definition` |
+  | `skos:altLabel` | the aliases of the CF standard names (standard names) | none | `shape:Resource-altLabel` |
+  | `skos:altLabel` | the alternative names of the methods and the other long names of the MIP variables (text) | `en` | `shape:Resource-altLabel` |
+  | `dcterms:identifier` | the ensemble members of the simulations (e.g. `r1i1p1`), identifiers within their ensemble (until release 1.2.1, `top:componentIdentifier`) | none | |
+  | `cliso:productId` | the product of the CMIP5 outputs (`output1`) | none | |
   | `dcterms:title` | the titles of the shared socioeconomic pathways (text) | `en` | |
 
-  Since release 1.1.0 (ontologies at `bfb0310`), the top-level ontology gives `top:altLabel` the range
-  `rdfs:Literal`, so both kinds of values are allowed. With the former range, `xsd:string`, the values in English were
-  reported by `shape:PropertyDatatype` (a warning).
+  `skos:altLabel` is an annotation property, without range, so both kinds of values are allowed. Until release 1.2.1
+  the KG used `top:altLabel` of the HACID top-level ontology: from release 1.1.0 (ontologies at `bfb0310`) its range
+  was `rdfs:Literal`; before, with the range `xsd:string`, the values in English were reported by
+  `shape:PropertyDatatype` (a warning).
 
 ## IRIs
 
@@ -169,7 +173,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | UKCP18 processings of other sources | `ukcp18/<collection>/processing/<id>` | `ukcp18/land-gcm/processing/rcp26.18` |
 | **Models, agents, scenarios** | | |
 | Models | `models/<name>` | `models/HadGEM2-ES` |
-| Organizations, people | `organizations/<id>`, `person/<name>` | `organizations/MOHC` |
+| Organizations, people (the creators of the KG, only in its metadata) | `organizations/<id>`, `person/<given>-<family>` | `organizations/MOHC`, `person/miguel-ceriani` |
 | Scenarios | `scenarios/<family>/<id>` | `scenarios/RCP/RCP8.5` |
 | Global warming levels | `GWLs/GWL<level>` | `GWLs/GWL1.5` |
 | **Space and time** | | |
@@ -208,7 +212,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
   (which is not under the IRI of the experiment, `mips/cmip5/experiments/<experiment>`), and
   `ukcp18/<collection>/datasets/<scenario>/output`.
 - **Experiments.** The CMIP5 experiments are under their project (`mips/cmip5/experiments/<id>`), the CORDEX ones
-  under `simulations` (`simulations/cordex.<domain>.<experiment>`), as the CORDEX domains (typed only `top:Action`).
+  under `simulations` (`simulations/cordex.<domain>.<experiment>`), as the CORDEX domains (typed only `dul:Action`).
 - **File extension.** The UKCP18 datasets have the file name with `.nc` in the IRI (not in the label); the land-prob
   datasets of the scenario `a1b` are renamed to `sres-a1b`.
 - **Local names from text.** Where there is no id in the source, the local name is made from the name: in camel case

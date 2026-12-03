@@ -32,7 +32,10 @@ Every source is taken at a fixed version, given by the configuration of the work
 
 | Source | Version |
 |:--|:--|
-| HACID ontologies (top-level, data, CCSO; [hacid-project/knowledge-graph]($ontologies_repo)) | commit `$ontologies_commit_short` |
+| VDS ontology ([hacid-project/vds]($vds_repo)) | commit `$vds_commit_short` |
+| CliSO ontology ([hacid-project/cliso]($cliso_repo)) | commit `$cliso_commit_short` |
+| DnS Workflows ontology ([hacid-project/dnswf]($dnswf_repo)) | commit `$dnswf_commit_short` |
+| DOLCE+DnS Ultralite 3.34 (the copy in [hacid-project/vds]($dul_repo)) | commit `$dul_commit_short` |
 | CF Standard Name Table | version $cf_standard_names_version |
 | CMOR tables | $cmor_tables_current, and $cmor_tables_previous_editions earlier editions for the previous variables |
 | Climdex/Climpact indices | table of the Climpact user guide (v3.2/v3.3), sectors of climdex.org |

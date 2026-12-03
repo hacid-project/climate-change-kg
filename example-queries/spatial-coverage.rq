@@ -1,15 +1,15 @@
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
 PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 
 # Get geodetic (spatial) coverage for simulations
 
 SELECT *
 WHERE {
-    ?simulation a ccso:ClimateSimulation;
-        data:hasOutput/data:isSpecializedAccordingTo [
-            data:isSpecializationOn/data:holdsSpecializationOfVariable* dimension:geodetic;
-            data:hasSelectedRegion ?geodeticRegion
+    ?simulation a cliso:ClimateSimulation;
+        vds:hasOutput/vds:isSpecializedAccordingTo [
+            vds:isSpecializationOn/vds:holdsSpecializationOfVariable* dimension:geodetic;
+            vds:hasSelectedRegion ?geodeticRegion
         ]
 }
 LIMIT 100

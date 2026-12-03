@@ -17,7 +17,7 @@ You can start by checking the [example queries](example-queries).
 
 ## Namespace
 
-The resources of the knowledge graph are in the namespace `https://w3id.org/climate-change-kg/data/`. Until November 2026 the namespace was `https://w3id.org/hacid/data/cs/` (and the endpoint `https://w3id.org/hacid/cs/sparql`): the old URIs redirect to the new ones. The ontologies keep their namespaces (`https://w3id.org/hacid/onto/`).
+The resources of the knowledge graph are in the namespace `https://w3id.org/climate-change-kg/data/`. Until November 2026 the namespace was `https://w3id.org/hacid/data/cs/` (and the endpoint `https://w3id.org/hacid/cs/sparql`): the old URIs redirect to the new ones. From release 2.0.0 the ontologies have their own namespaces too (VDS `https://w3id.org/vds/`, CliSO `https://w3id.org/cliso/`, DnS Workflows `https://w3id.org/dnswf/`, see the [data model](data-model.md)); their old IRIs (`https://w3id.org/hacid/onto/data/`, `.../ccso/`) still resolve, and declare their terms equivalent to the new ones.
 
 ## Navigate as Linked Data
 
@@ -52,7 +52,7 @@ The data of each source are in their own named graph, while the default graph of
 
 | Named graph | Content |
 |:------------|:--------|
-| `https://w3id.org/hacid/onto/top-level`, `https://w3id.org/hacid/onto/data`, `https://w3id.org/hacid/onto/ccso` | the ontologies |
+| `https://w3id.org/vds`, `https://w3id.org/cliso`, `https://w3id.org/dnswf`, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul` | the ontologies, and the SKOS and Dublin Core terms aligned to DUL |
 | `https://w3id.org/climate-change-kg/data` | scenarios, global warming levels, dimensions, collections |
 | `https://w3id.org/climate-change-kg/data/cf` | CF standard variables |
 | `https://w3id.org/climate-change-kg/data/cmor-tables` | MIP variables |

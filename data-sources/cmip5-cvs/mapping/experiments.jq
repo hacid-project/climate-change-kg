@@ -1,30 +1,32 @@
 {
     "@context": {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        cliso: "https://w3id.org/cliso/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        vds: "https://w3id.org/vds/",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         label: "rdfs:label",
         label_en: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        acronym: "top:acronym",
-        experimentId: "top:componentIdentifier",
+        acronym: "skos:notation",
         isComponentOf: {
-            "@reverse": "top:hasComponent"
+            "@reverse": "dul:hasComponent"
         }
     },
     "@graph": [
         {
             "@id": "https://w3id.org/climate-change-kg/data/mips/cmip5",
-            "@type": "top:Action",
+            "@type": "dul:Action",
             label: "CMIP5",
             comment: "Coupled Model Intercomparison Project Phase 5"
         },
         (
             .[] | {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/mips/cmip5/experiments/\(.id)",
-                "@type": ["ccso:ClimateModelIntercomparisonExperiment", "ccso:GlobalClimateSimulation"],
+                "@type": ["cliso:ClimateModelIntercomparisonExperiment", "cliso:GlobalClimateSimulation"],
                 acronym: .id,
-                experimentId: .id,
                 label_en: .description,
                 isComponentOf: {"@id": "https://w3id.org/climate-change-kg/data/mips/cmip5"},
             }

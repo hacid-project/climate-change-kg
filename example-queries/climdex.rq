@@ -1,15 +1,15 @@
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+PREFIX vds: <https://w3id.org/vds/>
 
 # Get indeces, variables, datasets
 
 SELECT 
 	*
 WHERE {
-    ?sector top:isDefinedIn <https://w3id.org/climate-change-kg/data/climdex/sectors>;
-    	top:classifies ?index.
-    ?index data:derivedFromVariable ?mip_var.
-    ?mip_var data:derivedFromVariable ?cf_var.
-    ?dataset data:holdsSpecializationOfVariable ?mip_var
+    ?sector dul:isDefinedIn <https://w3id.org/climate-change-kg/data/climdex/sectors>;
+    	dul:classifies ?index.
+    ?index vds:derivedFromVariable ?mip_var.
+    ?mip_var vds:derivedFromVariable ?cf_var.
+    ?dataset vds:holdsSpecializationOfVariable ?mip_var
 }

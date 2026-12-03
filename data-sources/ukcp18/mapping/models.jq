@@ -8,7 +8,7 @@ import "./mapping/context" as CONTEXT;
     "@graph": [
         {
             id_label: "HadGEM3-GC3.05",
-            "@type": "ccso:GlobalClimateModel"
+            "@type": "cliso:GlobalClimateModel"
         },
         # HadREM3-GA705 in the UKCP18 metadata: the model of CORDEX-CMIP5
         # (MOHC-HadREM3-GA7-05), under its CORDEX name (the synonym in
@@ -16,11 +16,11 @@ import "./mapping/context" as CONTEXT;
         {
             id_label: "HadREM3-GA7-05",
             comment: "Met Office Hadley Centre regional climate model HadREM3 with the Global Atmosphere 7.05 configuration (HadREM3-GA705 in UKCP18)",
-            "@type": "ccso:RegionalClimateModel"
+            "@type": "cliso:RegionalClimateModel"
         },
         {
             id_label: "HadREM3-RA11M",
-            "@type": "ccso:ConvectionPermittingClimateModel"
+            "@type": "cliso:ConvectionPermittingClimateModel"
         } |
         ."@id" = @uri "https://w3id.org/climate-change-kg/data/models/\(.id_label)" |
         .maintained_by =  "https://w3id.org/climate-change-kg/data/organizations/MOHC"

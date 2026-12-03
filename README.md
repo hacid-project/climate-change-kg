@@ -173,7 +173,7 @@ What to edit for common changes:
 |:--|:--|:--|
 | A mapping, or the curated data of a source | `data-sources/<source>/mapping/`, `data/` (and its `DECISIONS.md`) | build |
 | A newer version of a source | `config/config.yaml` | build; update the hand-written figures of the source in `website/sources.md` |
-| The ontologies | their commit in `config/config.yaml` (`ontologies.version`) | build |
+| The ontologies | their commits in `config/config.yaml` (`ontologies.<name>.version`) | build |
 | A consolidation update | `consolidation/`, listed in `consolidation_updates.csv` | build |
 | The shapes | `shapes/*.ttl` | build |
 | A new named graph | `graph_names.csv`, and its description in `metadata/kg.ttl` | build |

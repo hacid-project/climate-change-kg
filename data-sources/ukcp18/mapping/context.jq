@@ -8,9 +8,12 @@ def context:
     {
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        ccso: "https://w3id.org/hacid/onto/ccso/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
+        cliso: "https://w3id.org/cliso/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         index: "https://w3id.org/climate-change-kg/data/climdex/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",
@@ -25,17 +28,17 @@ def context:
         # is for the labels in English)
         id_label: "rdfs:label",
         # (an acronym is an identifier too)
-        acronym: "top:acronym",
+        acronym: "skos:notation",
         ensemble: {
-            "@reverse": "top:hasComponent"
+            "@reverse": "dul:hasComponent"
         },
         # a dataset that is part of another one
         is_part_of: {
-            "@reverse": "top:hasComponent"
+            "@reverse": "dul:hasComponent"
         },
         # a rescaled version of a dataset (a dataset is a variable)
         is_rescaled_version_of: {
-            "@reverse": "data:hasRescaledVersion",
+            "@reverse": "vds:hasRescaledVersion",
             "@type": "@id"
         }
     } +
@@ -43,43 +46,43 @@ def context:
         {
             "@type": {
                 "@id": {
-                    has_output: "data:hasOutput",
-                    sub_dataset: "top:hasComponent",
-                    dependent_variable: "data:holdsSpecializationOfVariable",
-                    single_dependent_variable: "data:isSpecializationOfVariable",
-                    independent_variable: "data:dependsOnVariable",
-                    downscaling_of: "ccso:isDownscalingOf", 
-                    model: "ccso:usesModel", 
-                    scenario: "ccso:refersToScenario", 
-                    gwl: "ccso:refersToGlobalWarmingLevel", 
-                    maintained_by: "ccso:isMaintainedBy",
-                    specialization_criterion: "data:isSpecializedAccordingTo",
-                    specialization_on: "data:isSpecializationOn",
-                    selected_region: "data:hasSelectedRegion",
-                    based_on_ds: "data:basedOnDimensionalSpace",
-                    discretization: "data:adoptsQuantization",
-                    exact_bounding_region: "data:hasExactBoundingRegion",
-                    is_member_of: "top:isMemberOf",
-                    is_anomaly_of: "data:isAnomalyOf",
-                    has_baseline_region: "data:hasBaselineRegion",
-                    is_probabilistic_representation_of: "data:isProbabilisticRepresentationOf",
-                    derived_from_variable: "data:derivedFromVariable",
+                    has_output: "vds:hasOutput",
+                    sub_dataset: "dul:hasComponent",
+                    dependent_variable: "vds:holdsSpecializationOfVariable",
+                    single_dependent_variable: "vds:isSpecializationOfVariable",
+                    independent_variable: "vds:dependsOnVariable",
+                    downscaling_of: "cliso:isDownscalingOf", 
+                    model: "cliso:usesModel", 
+                    scenario: "cliso:refersToScenario", 
+                    gwl: "cliso:refersToGlobalWarmingLevel", 
+                    maintained_by: "cliso:isMaintainedBy",
+                    specialization_criterion: "vds:isSpecializedAccordingTo",
+                    specialization_on: "vds:isSpecializationOn",
+                    selected_region: "vds:hasSelectedRegion",
+                    based_on_ds: "vds:basedOnDimensionalSpace",
+                    discretization: "vds:adoptsQuantization",
+                    exact_bounding_region: "vds:hasExactBoundingRegion",
+                    is_member_of: "dul:isMemberOf",
+                    is_anomaly_of: "vds:isAnomalyOf",
+                    has_baseline_region: "vds:hasBaselineRegion",
+                    is_probabilistic_representation_of: "vds:isProbabilisticRepresentationOf",
+                    derived_from_variable: "vds:derivedFromVariable",
                     # a dataset derived from another one (a dataset is a variable)
-                    derived_from: "data:derivedFromVariable",
-                    input: "data:hasInput",
-                    is_linear_transformation_of: "data:isLinearTransformationOf",
-                    is_equivalent_to: "data:isEquivalentTo",
-                    has_unit_of_measure: "top:hasUnitOfMeasure",
-                    has_values_on: "data:hasValuesOn",
+                    derived_from: "vds:derivedFromVariable",
+                    input: "vds:hasInput",
+                    is_linear_transformation_of: "vds:isLinearTransformationOf",
+                    is_equivalent_to: "vds:isEquivalentTo",
+                    has_unit_of_measure: "vds:hasUnitOfMeasure",
+                    has_values_on: "vds:hasValuesOn",
                 },
                 "http://www.w3.org/2001/XMLSchema#dateTime": {
-                    start_datetime: "data:hasStartDateTime",
-                    end_datetime: "data:hasEndDateTime"
+                    start_datetime: "vds:hasStartDateTime",
+                    end_datetime: "vds:hasEndDateTime"
                 },
                 "http://www.w3.org/2001/XMLSchema#duration": {
-                    resolution_value: "data:hasResolutionValue",
-                    period_value: "data:hasPeriodValue",
-                    in_period_resolution_value: "data:hasInPeriodResolutionValue"
+                    resolution_value: "vds:hasResolutionValue",
+                    period_value: "vds:hasPeriodValue",
+                    in_period_resolution_value: "vds:hasInPeriodResolutionValue"
                 }
             },
             "@language": {

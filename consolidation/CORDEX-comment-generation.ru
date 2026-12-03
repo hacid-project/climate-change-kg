@@ -1,10 +1,12 @@
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/>
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX mips: <https://w3id.org/climate-change-kg/data/mips/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
 PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 PREFIX georeference: <https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/>
 
@@ -72,23 +74,23 @@ WHERE {
                         # data-sources/cordex-cmip5/DECISIONS.md)
                         GRAPH ?rcm_simulation_graph {
                             {
-                                ?rcm_simulation a ccso:DynamicalDownscaling, ccso:SingleSimulation
+                                ?rcm_simulation a cliso:DynamicalDownscaling, cliso:SingleSimulation
                                 BIND("RCM simulation" AS ?run_descr)
                                 BIND("RCM" AS ?model_descr)
                             }
                             UNION
                             {
-                                ?rcm_simulation a ccso:StatisticalDownscaling, ccso:SingleProjectionProduction
+                                ?rcm_simulation a cliso:StatisticalDownscaling, cliso:SingleProjectionProduction
                                 BIND("Statistical downscaling" AS ?run_descr)
                                 BIND("statistical downscaling model" AS ?model_descr)
                             }
                         }
-                        ?rcm_simulation ^top:hasComponent+ mips:cordex-cmip5;
-                            ccso:usesModel|top:hasParticipant ?rcm.
+                        ?rcm_simulation ^dul:hasComponent+ mips:cordex-cmip5;
+                            cliso:usesModel|dul:hasParticipant ?rcm.
                     
                         ?rcm rdfs:label ?rcm_label;
-                            ccso:isMaintainedBy ?rcm_inst .
-                        ?rcm_inst top:acronym ?rcm_inst_code .
+                            cliso:isMaintainedBy ?rcm_inst .
+                        ?rcm_inst skos:notation ?rcm_inst_code .
                         OPTIONAL {
                         ?rcm_inst rdfs:label ?rcm_inst_label .
                         }
@@ -99,13 +101,13 @@ WHERE {
                     GROUP BY ?rcm_simulation_graph ?rcm_simulation ?rcm_label ?run_descr ?model_descr
                 }
 
-                ?rcm_simulation ccso:isDownscalingOf ?gcm_simulation.
+                ?rcm_simulation cliso:isDownscalingOf ?gcm_simulation.
             
-                ?gcm_simulation a ccso:GlobalClimateSimulation, ccso:SingleSimulation ;
-                    ccso:usesModel ?gcm.
+                ?gcm_simulation a cliso:GlobalClimateSimulation, cliso:SingleSimulation ;
+                    cliso:usesModel ?gcm.
                 ?gcm rdfs:label ?gcm_label;
-                    ccso:isMaintainedBy ?gcm_inst .
-                ?gcm_inst top:acronym ?gcm_inst_code .
+                    cliso:isMaintainedBy ?gcm_inst .
+                ?gcm_inst skos:notation ?gcm_inst_code .
                 OPTIONAL {
                     ?gcm_inst rdfs:label ?gcm_inst_label .
                 }
@@ -114,21 +116,21 @@ WHERE {
             GROUP BY ?rcm_simulation_graph ?rcm_simulation ?rcm_descr ?run_descr ?gcm_simulation ?gcm_label
         }
 
-        mips:cmip5 top:hasComponent ?experiment.
+        mips:cmip5 dul:hasComponent ?experiment.
         ?experiment rdfs:label ?experiment_label;
-            top:hasComponent+ ?gcm_simulation.
+            dul:hasComponent+ ?gcm_simulation.
 
-        ?gcm_simulation a ccso:GlobalClimateSimulation, ccso:SingleSimulation;
-            top:componentIdentifier ?gcm_simulation_member_id.
+        ?gcm_simulation a cliso:GlobalClimateSimulation, cliso:SingleSimulation;
+            dcterms:identifier ?gcm_simulation_member_id.
 
-        ?rcm_simulation data:hasOutput/data:dependsOnVariable ?geodetic_variable.
+        ?rcm_simulation vds:hasOutput/vds:dependsOnVariable ?geodetic_variable.
 
         ?geodetic_variable
-            data:basedOnDimensionalSpace ?geodetic_reference_frame;
-            top:isConstituentOf ?cordex_domain;
-            data:adoptsQuantization/data:hasResolutionValue ?geodetic_resolution.
+            vds:basedOnDimensionalSpace ?geodetic_reference_frame;
+            dul:isConstituentOf ?cordex_domain;
+            vds:adoptsQuantization/vds:hasResolutionValue ?geodetic_resolution.
     
-        ?geodetic_reference_frame data:basedOnDimensionalSpace* dimension:geodetic.
+        ?geodetic_reference_frame vds:basedOnDimensionalSpace* dimension:geodetic.
 
         VALUES (?geodetic_resolution ?geodetic_resolution_km) {
             ("0.125"^^xsd:float 12.5)

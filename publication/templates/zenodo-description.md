@@ -6,7 +6,8 @@ The **Climate Change Knowledge Graph (CCKG)** describes, as linked data, the cli
 - the emissions scenarios and global warming levels;
 - the controlled vocabularies of hazards, methods and operations of climate services.
 
-It is described with the HACID ontologies (top-level, data and CCSO), and it was first developed in the European project
+It is described with the ontologies VDS (Variables and Dimensional Spaces), CliSO (Climate Services Ontology) and DnS
+Workflows, based on DOLCE+DnS Ultralite, and it was first developed in the European project
 HACID (Hybrid Human Artificial Collective Intelligence in Open-Ended Decision Making).
 
 **This record is the knowledge graph.** Its concept DOI, which always resolves to the latest version, identifies the
@@ -75,7 +76,10 @@ Every source is taken at a fixed version, so the release can be rebuilt with the
 
 | Source | Version |
 |:--|:--|
-| HACID ontologies (top-level, data, CCSO) | commit `$ontologies_commit_short` of [hacid-project/knowledge-graph]($ontologies_repo) |
+| VDS ontology | commit `$vds_commit_short` of [hacid-project/vds]($vds_repo) |
+| CliSO ontology | commit `$cliso_commit_short` of [hacid-project/cliso]($cliso_repo) |
+| DnS Workflows ontology | commit `$dnswf_commit_short` of [hacid-project/dnswf]($dnswf_repo) |
+| DOLCE+DnS Ultralite 3.34 | commit `$dul_commit_short` of [hacid-project/vds]($dul_repo) (a copy) |
 | CF Standard Name Table | version $cf_standard_names_version |
 | CMOR tables | $cmor_tables_current, and $cmor_tables_previous_editions earlier editions for the previous variables |
 | Climdex/Climpact indices | table of the Climpact user guide (v3.2/v3.3), sectors of climdex.org |

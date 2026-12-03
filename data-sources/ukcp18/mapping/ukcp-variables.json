@@ -58,8 +58,8 @@
         "distributions": ["cdf"]
     },
     "distributions": {
-        "pdf": {"label": "Probability density", "type": "data:ProbabilityDensityFunction", "inverse_units": true},
-        "cdf": {"label": "Quantile function", "type": "data:QuantileFunction"},
-        "sample": {"label": "Sample", "type": "data:Sample"}
+        "pdf": {"label": "Probability density", "type": "vds:ProbabilityDensityFunction", "inverse_units": true},
+        "cdf": {"label": "Quantile function", "type": "vds:QuantileFunction"},
+        "sample": {"label": "Sample", "type": "vds:Sample"}
     }
 }

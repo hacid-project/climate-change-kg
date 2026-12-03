@@ -213,3 +213,5 @@ website/vendor/
 
 # Copied from /shapes by website/collect-shapes.sh
 /website/shapes/
+# Copied from /ontologies by website/collect-shapes.sh
+/website/onto/

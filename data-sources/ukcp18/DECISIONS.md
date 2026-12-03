@@ -116,32 +116,32 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   data (`cmip5_table_id`).
 - **The local variables** are:
   - **Indices** (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`) and
-    `pr1day`, `pr5day`: derived (`data:derivedFromVariable`) from the MIP
+    `pr1day`, `pr5day`: derived (`vds:derivedFromVariable`) from the MIP
     variables `ua`, `psl` and `pr`; `beta` (soil moisture stress factor) is
     defined without links.
   - **Anomalies** (`<variable>Anom`): one variable per baseline period,
-    `.../ukcp/<variable>Anom/<start year>-<end year>`, a `data:AbsoluteAnomaly`
-    or, for a percentage change, a `data:RelativeAnomaly` of the MIP variable
-    (`data:isAnomalyOf`). The baseline period is linked with the shortcut
-    `data:hasBaselineRegion` (the baseline variable, `data:hasBaseline`, is not
+    `.../ukcp/<variable>Anom/<start year>-<end year>`, a `vds:AbsoluteAnomaly`
+    or, for a percentage change, a `vds:RelativeAnomaly` of the MIP variable
+    (`vds:isAnomalyOf`). The baseline period is linked with the shortcut
+    `vds:hasBaselineRegion` (the baseline variable, `vds:hasBaseline`, is not
     represented), as an interval of calendar years (UKCP18 climatologies may use
     years from December to November). The baseline ids `b<start><end>` give the
     last two digits of the years (e.g. `b8100` is 1981-2000).
   - **Other units.** A variable whose units differ from those of the MIP
     variable (e.g. `tas` in degC) has a local version,
-    `.../ukcp/<variable>/<units>`, linked by `data:isLinearTransformationOf` if
+    `.../ukcp/<variable>/<units>`, linked by `vds:isLinearTransformationOf` if
     the units are convertible (assuming the density of water for precipitation
     and snow, e.g. mm/day and kg m-2 s-1).
   - **Return levels** (land-prob, `rpN`): `.../ukcp/<variable>/rpN`, derived
-    from the base variable (`data:derivedFromVariable`). A return level is a
+    from the base variable (`vds:derivedFromVariable`). A return level is a
     form of aggregation and, as the others (min, max, mean, ...), is not
     represented in more detail (no specific class or return period property).
   - **Probabilistic datasets** (land-prob): the variable of a dataset is a
     distribution representation of the previous variable
-    (`data:isProbabilisticRepresentationOf`, without modelling the random
+    (`vds:isProbabilisticRepresentationOf`, without modelling the random
     version), `.../pdf`, `.../cdf` or `.../sample`. The UKCP18 "cdf" datasets
     give the values of the variable at percentiles (in the units of the
-    variable), i.e. its quantile function: they are `data:QuantileFunction`
+    variable), i.e. its quantile function: they are `vds:QuantileFunction`
     (the IRI keeps `/cdf`). The datasets have the same type as their variable.
 - **Labels.** The labels of the specification are the most common long names
   among the datasets of each variable, as previously chosen by the mapping
@@ -158,18 +158,18 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   datasets on the UK grids and regional splits (rescaled versions of an
   output) were not linked to the output they come from, and the derived
   projections and indices were not linked to their inputs. They are now terms
-  of the context: `derived_from` as `data:derivedFromVariable`, `input` as
-  `data:hasInput`, `is_rescaled_version_of` as the reverse of
-  `data:hasRescaledVersion` and `is_part_of` as the reverse of
-  `top:hasComponent` (a dataset is a variable, so the properties of the
+  of the context: `derived_from` as `vds:derivedFromVariable`, `input` as
+  `vds:hasInput`, `is_rescaled_version_of` as the reverse of
+  `vds:hasRescaledVersion` and `is_part_of` as the reverse of
+  `dul:hasComponent` (a dataset is a variable, so the properties of the
   variables relate also datasets). The IRIs of the rescaled ensemble outputs
   (`is_part_of`) now have a `/` between the output and the grid (e.g.
   `.../ukcp18.global.rcp85/output/ukcp18/regional-splits/region`), and the
   inputs of the derived projections and indices are the outputs of the
-  simulations (`data:hasInput` relates a process to a dataset), not the
+  simulations (`vds:hasInput` relates a process to a dataset), not the
   simulations.
 - **Scenario based projections.** An output is a
-  `ccso:ScenarioBasedProjection` if and only if it is of an emission scenario
+  `cliso:ScenarioBasedProjection` if and only if it is of an emission scenario
   (`projection_types` in `mapping/simulations.jq`), to which it refers: the
   outputs of the global and regional simulations and of the global ensemble,
   scenario based, had no scenario; the derived projections of a scenario
@@ -178,7 +178,7 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   not scenario based, its part of the scenario refers to it.
 - **Global warming level based projections.** The derived projections of a
   global warming level (`gwl2`, `gwl4`), which refer to it, are
-  `ccso:GlobalWarmingLevelBasedProjection`s (`projection_types`), and so are
+  `cliso:GlobalWarmingLevelBasedProjection`s (`projection_types`), and so are
   their datasets (the land-derived datasets of `gwl2` and `gwl4`,
   `mapping/datasets.jq`), which refer to the level too.
   The land-prob datasets of a level in a scenario (`gwl1.5` to `gwl4.0` in place
@@ -202,10 +202,10 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   join the historical run (from 1899) to the run of the scenario (from 2006).
   The output of a member is a UKCP18 dataset
   (`.../ukcp18/land-gcm/datasets/<scenario>.<member>`), output of a rescaling
-  (`ccso:Rescaling`, `ccso:StatisticalProjectionTransformation`:
+  (`cliso:Rescaling`, `cliso:StatisticalProjectionTransformation`:
   `.../ukcp18/land-gcm/processing/<scenario>.<member>`) whose inputs are the
   outputs (product `output1`) of the CMIP5 historical run and of the run of
-  the scenario, of which it is a rescaled version (`data:hasRescaledVersion`).
+  the scenario, of which it is a rescaled version (`vds:hasRescaledVersion`).
   It is a rescaling rather than an aggregation, as most CMIP5 grids are coarser
   than the 60 km grid of UKCP18; the means over time (monthly, seasonal,
   annual, 20 and 30 years) are aggregations, but the output of a member holds
@@ -247,23 +247,23 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   datasets cover 1980 to 2080; product `output`), part of the output of the
   UKCP18 ensemble, of which the CORDEX-CMIP5 simulations are members:
   - the variables computed by UKCP18 (`rls`, `rss`, the net longwave and
-    shortwave radiation): output of a `ccso:StatisticalProjectionTransformation`
-    (also a `ccso:Aggregation` for the frequencies other than `day` and
+    shortwave radiation): output of a `cliso:StatisticalProjectionTransformation`
+    (also a `cliso:Aggregation` for the frequencies other than `day` and
     `mon`,
     `.../ukcp18/EuroCORDEX/processing/<that id>`) whose inputs are the outputs
     of the simulations, from which they are derived
-    (`data:derivedFromVariable`);
+    (`vds:derivedFromVariable`);
   - the other variables, of the frequencies `ann` and `seas` and of the
-    climatologies (`ann-20y`, `mon-30y`, ...): output of a `ccso:Aggregation`
-    (also a `ccso:StatisticalProjectionTransformation`) whose inputs are the
+    climatologies (`ann-20y`, `mon-30y`, ...): output of a `cliso:Aggregation`
+    (also a `cliso:StatisticalProjectionTransformation`) whose inputs are the
     outputs of the simulations, of which they are a rescaled version
-    (`data:hasRescaledVersion`);
+    (`vds:hasRescaledVersion`);
   - the other variables, `day` and `mon`: made of a part for each period
     (`<that dataset>/historical`, `<that dataset>/rcp85`), each a linear
-    transformation (`data:isLinearTransformationOf`) of the CORDEX-CMIP5
+    transformation (`vds:isLinearTransformationOf`) of the CORDEX-CMIP5
     dataset of its period, for the variables in other units (`tas`, `tasmax`,
     `tasmin` in `degC`, `pr`, `prsn` in `mm/day`, `psl` in `hPa`), or
-    equivalent to it (`data:isEquivalentTo`: `clt`, `hurs`, `huss`,
+    equivalent to it (`vds:isEquivalentTo`: `clt`, `hurs`, `huss`,
     `sfcWind`, `uas`, `vas`, and `snw` in `mm`, with the values of `kg m-2`).
     Not a component of the CORDEX-CMIP5 datasets, whose values are in other
     units. The CORDEX-CMIP5 datasets are given from their parts
@@ -309,6 +309,6 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   (`.../WGS84/regions/rectangle/-9.01,49.75:2.01,61.01`, named as the rectangles
   of the CORDEX domains), and as OSGB36 is defined on another projection it
   bounds the reference frame and its grids only approximately
-  (`data:hasApproximateBoundingRegion`, not `data:hasExactBoundingRegion`). It
+  (`vds:hasApproximateBoundingRegion`, not `vds:hasExactBoundingRegion`). It
   is the area where the reference frame is valid, not the extent of the UKCP18
   grids, which is not in the metadata of the datasets.

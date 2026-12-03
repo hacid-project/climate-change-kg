@@ -10,7 +10,7 @@
 # - datasets: the datasets of the records of each source, in its named graph
 #   (for UKCP18, those of .../data/ukcp18/datasets/): the projections that
 #   have no components (the outputs of simulations, ensembles and experiments
-#   group them) and that are not the output of a process (data:hasOutput, as
+#   group them) and that are not the output of a process (vds:hasOutput, as
 #   the projections derived by the transformations of UKCP18). The CMIP5 and
 #   CORDEX-CMIP5 datasets described only in the UKCP18 graph (as inputs of its
 #   transformations, missing from the snapshots) are not counted;
@@ -30,27 +30,28 @@
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX top:  <https://w3id.org/hacid/onto/top-level/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
+PREFIX dnswf: <https://w3id.org/dnswf/>
 
 SELECT * WHERE {
   {
     SELECT (COUNT(DISTINCT ?model) AS ?models) WHERE {
-      ?simulation a ccso:SingleSimulation ; ccso:usesModel ?model .
+      ?simulation a cliso:SingleSimulation ; cliso:usesModel ?model .
     }
   }
   {
     SELECT (COUNT(DISTINCT ?simulation) AS ?simulations)
            (COUNT(DISTINCT ?global) AS ?global_simulations)
            (COUNT(DISTINCT ?downscaling) AS ?downscalings) WHERE {
-      ?simulation a ccso:SingleSimulation .
+      ?simulation a cliso:SingleSimulation .
       OPTIONAL {
-        ?simulation a/rdfs:subClassOf* ccso:GlobalClimateSimulation .
+        ?simulation a/rdfs:subClassOf* cliso:GlobalClimateSimulation .
         BIND(?simulation AS ?global)
       }
       OPTIONAL {
-        ?simulation a/rdfs:subClassOf* ccso:DynamicalDownscaling .
+        ?simulation a/rdfs:subClassOf* cliso:DynamicalDownscaling .
         BIND(?simulation AS ?downscaling)
       }
     }
@@ -60,7 +61,7 @@ SELECT * WHERE {
            (COUNT(DISTINCT ?cmip5) AS ?cmip5_datasets)
            (COUNT(DISTINCT ?cordex) AS ?cordex_cmip5_datasets)
            (COUNT(DISTINCT ?ukcp18) AS ?ukcp18_datasets) WHERE {
-      VALUES ?type { ccso:SingleProjection ccso:ProbabilisticProjection }
+      VALUES ?type { cliso:SingleProjection cliso:ProbabilisticProjection }
       {
         GRAPH <https://w3id.org/climate-change-kg/data/cmip5/datasets> { ?dataset a ?type }
         BIND(?dataset AS ?cmip5)
@@ -72,41 +73,41 @@ SELECT * WHERE {
         FILTER(STRSTARTS(STR(?dataset), "https://w3id.org/climate-change-kg/data/ukcp18/datasets/"))
         BIND(?dataset AS ?ukcp18)
       }
-      FILTER NOT EXISTS { ?dataset top:hasComponent ?component }
-      FILTER NOT EXISTS { ?process data:hasOutput ?dataset }
+      FILTER NOT EXISTS { ?dataset dul:hasComponent ?component }
+      FILTER NOT EXISTS { ?process vds:hasOutput ?dataset }
     }
   }
   {
     SELECT (COUNT(DISTINCT ?variable) AS ?variables) WHERE {
-      { ?collection top:hasMember ?variable } UNION { ?variable top:isMemberOf ?collection }
+      { ?collection dul:hasMember ?variable } UNION { ?variable dul:isMemberOf ?collection }
       FILTER(STRSTARTS(STR(?collection), "https://w3id.org/climate-change-kg/data/variables/"))
     }
   }
   {
     SELECT (COUNT(DISTINCT ?catalogue) AS ?index_catalogues) (COUNT(DISTINCT ?index) AS ?indices) WHERE {
-      { ?catalogue top:hasMember ?index } UNION { ?index top:isMemberOf ?catalogue }
+      { ?catalogue dul:hasMember ?index } UNION { ?index dul:isMemberOf ?catalogue }
       FILTER(REGEX(STR(?catalogue), "^https://w3id.org/climate-change-kg/data/[^/]+/indices$"))
       # Not an anomaly of another index of the catalogue
       FILTER NOT EXISTS {
-        { ?catalogue top:hasMember ?other } UNION { ?other top:isMemberOf ?catalogue }
-        ?index data:derivedFromVariable ?other .
+        { ?catalogue dul:hasMember ?other } UNION { ?other dul:isMemberOf ?catalogue }
+        ?index vds:derivedFromVariable ?other .
         FILTER(STRSTARTS(STR(?index), CONCAT(STR(?other), "/")))
       }
     }
   }
   {
     SELECT (COUNT(DISTINCT ?hazard) AS ?hazard_types) WHERE {
-      ?hazard a/rdfs:subClassOf* ccso:HazardType .
+      ?hazard a/rdfs:subClassOf* cliso:HazardType .
     }
   }
   {
     SELECT (COUNT(DISTINCT ?operation) AS ?operations) WHERE {
-      ?operation a/rdfs:subClassOf* top:Operation .
+      ?operation a/rdfs:subClassOf* dnswf:Operation .
     }
   }
   {
     SELECT (COUNT(DISTINCT ?method) AS ?methods) WHERE {
-      ?method a/rdfs:subClassOf* top:Method .
+      ?method a/rdfs:subClassOf* dul:Method .
     }
   }
 }

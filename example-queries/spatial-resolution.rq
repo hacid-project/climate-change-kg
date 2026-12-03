@@ -1,16 +1,16 @@
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
 PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 
 # Get geodetic (spatial) resolutions for simulations
 
 SELECT DISTINCT ?simulation ?geodeticDiscretization ?geodeticResolution
 WHERE {
-    ?simulation a ccso:ClimateSimulation;
-        data:hasOutput/data:dependsOnVariable ?geodeticVariable.
+    ?simulation a cliso:ClimateSimulation;
+        vds:hasOutput/vds:dependsOnVariable ?geodeticVariable.
     ?geodeticVariable
-        data:holdsSpecializationOfVariable* dimension:geodetic;
-        data:adoptsQuantization ?geodeticDiscretization.
-    OPTIONAL {?geodeticDiscretization data:hasResolutionValue ?geodeticResolution}
+        vds:holdsSpecializationOfVariable* dimension:geodetic;
+        vds:adoptsQuantization ?geodeticDiscretization.
+    OPTIONAL {?geodeticDiscretization vds:hasResolutionValue ?geodeticResolution}
 }
 LIMIT 100

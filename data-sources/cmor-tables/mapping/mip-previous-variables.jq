@@ -10,8 +10,8 @@
 # - its quantity is the new_quantity of the entry, if any;
 # - for a sign_change or unit_change entry, it is related to the variables that
 #   follow it (the resolution of the variable after the entry, usually the
-#   current variable with the same name) by data:hasOppositeValueOf or
-#   data:isLinearTransformationOf (data ontology).
+#   current variable with the same name) by vds:hasOppositeValueOf or
+#   vds:isLinearTransformationOf (VDS).
 #
 # Input: the array of the tables of the edition (see variables-jsonld.jq).
 # Arguments: --arg era <era> --arg version <version> (the edition, as in
@@ -45,7 +45,7 @@ include "./mip-variables";
         iri: ({era: $era.era, version: $match.version, id: .out_name} | mip_variable_resolution_iri),
         era_version: ([($era.era | ascii_upcase), $match.version | values] | join(" ")),
         relation: (
-            {sign_change: "data:hasOppositeValueOf", unit_change: "data:isLinearTransformationOf"}[$match.kind] //
+            {sign_change: "vds:hasOppositeValueOf", unit_change: "vds:isLinearTransformationOf"}[$match.kind] //
             null
         ),
         follower: (

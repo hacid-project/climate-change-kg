@@ -18,7 +18,7 @@
         "scheme": "https://w3id.org/climate-change-kg/data/climdex/sectors"
     },
     "Hazard": {
-        "class": "ccso:HazardType"
+        "class": "cliso:HazardType"
     },
     "Risk rating": {
         "scheme": {
@@ -41,13 +41,13 @@
         ]
     },
     "Global warming level": {
-        "class": "ccso:GlobalWarmingLevel"
+        "class": "cliso:GlobalWarmingLevel"
     },
     "Method": {
-        "class": "top:Method"
+        "class": "dul:Method"
     },
     "Emission scenario": {
-        "class": "ccso:EmissionScenario"
+        "class": "cliso:EmissionScenario"
     },
     "Observation type": {
         "scheme": {
@@ -64,16 +64,16 @@
         }
     },
     "Climate simulations":  {
-        "class": "ccso:ClimateSimulation"
+        "class": "cliso:ClimateSimulation"
     },
     "Climate projections":  {
-        "class": "ccso:Projection"
+        "class": "cliso:Projection"
     },
     "Climate models":  {
-        "class": "ccso:ClimateModel"
+        "class": "cliso:ClimateModel"
     },
     "Observation datasets": {
-        "class": "data:Dataset"
+        "class": "vds:Dataset"
     },
     "Confidence level": {
         "scheme": {

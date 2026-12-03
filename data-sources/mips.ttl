@@ -4,38 +4,37 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix gml: <http://www.opengis.net/ont/gml#> .
-@prefix top: <https://w3id.org/hacid/onto/top-level/> .
-@prefix ccso: <https://w3id.org/hacid/onto/ccso/> .
-@prefix data: <https://w3id.org/hacid/onto/data/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix vds: <https://w3id.org/vds/> .
 @prefix dimension: <https://w3id.org/climate-change-kg/data/dimensions/> .
 @prefix time: <https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/> .
 @prefix geodetic: <https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/> .
 @base <https://w3id.org/climate-change-kg/data/> .
 
-<mips/cmip> a top:Action ;
+<mips/cmip> a dul:Action ;
     rdfs:label "CMIP";
     rdfs:comment "Coupled Model Intercomparison Project (CMIP)."@en ;
-    top:hasComponent <mips/cmip5>.
+    dul:hasComponent <mips/cmip5>.
 
-<mips/cmip5> a top:Action, data:DataGeneratingProcess ;
+<mips/cmip5> a dul:Action, vds:DataGeneratingProcess ;
     rdfs:label "CMIP5";
     rdfs:comment "5th phase of the Coupled Model Intercomparison Project (CMIP)."@en ;
-    data:hasOutput <mips/cmip5/output> .
+    vds:hasOutput <mips/cmip5/output> .
 
-<mips/cmip5/output> a data:Dataset ;
+<mips/cmip5/output> a vds:Dataset ;
     rdfs:label "CMIP5 output"@en;
     rdfs:comment "Comprehensive output of 5th phase of the Coupled Model Intercomparison Project (CMIP5), composed of the outputs of each participating simulation to each of the experiments."@en .
 
-<mips/cordex> a top:Action ;
+<mips/cordex> a dul:Action ;
     rdfs:label "CORDEX";
     rdfs:comment "Coordinated Regional Climate Downscaling Experiment (CORDEX)."@en;
-    top:hasComponent <mips/cordex-cmip5>.
+    dul:hasComponent <mips/cordex-cmip5>.
 
-<mips/cordex-cmip5> a top:Action, data:DataGeneratingProcess ;
+<mips/cordex-cmip5> a dul:Action, vds:DataGeneratingProcess ;
     rdfs:label "CORDEX-CMIP5";
     rdfs:comment "1st Edition of the Coordinated Regional Climate Downscaling Experiment (CORDEX), using as input CMIP5."@en ;
-    data:hasOutput <mips/cordex-cmip5/output> .
+    vds:hasOutput <mips/cordex-cmip5/output> .
 
-<mips/cordex-cmip5/output> a data:Dataset ;
+<mips/cordex-cmip5/output> a vds:Dataset ;
     rdfs:label "CORDEX-CMIP5 output"@en;
     rdfs:comment "Comprehensive output of the 1st Edition of the Coordinated Regional Climate Downscaling Experiment (CORDEX), using as input CMIP5."@en .

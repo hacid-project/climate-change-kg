@@ -1,16 +1,17 @@
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/> 
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX dnswf: <https://w3id.org/dnswf/>
 
 SELECT 
 	?instance ?instance_label
 WHERE {
-    $role top:hasExpectedType/(
+    $role dnswf:hasExpectedType/(
         (owl:unionOf|owl:intersectionOf)/rdf:rest*/rdf:first |
         owl:allValuesFrom
     )* ?item_class.
-    FILTER(?item_class NOT IN (top:Interval)).
+    FILTER(?item_class NOT IN (vds:Interval)).
     {
         ?instance a ?item_class
     } UNION {

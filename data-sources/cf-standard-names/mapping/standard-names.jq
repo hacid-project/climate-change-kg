@@ -17,15 +17,19 @@ def present: select(. != null and . != "");
     "@context": {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
         owl: "http://www.w3.org/2002/07/owl#",
-        top: "https://w3id.org/hacid/onto/top-level/",
-        data: "https://w3id.org/hacid/onto/data/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        vds: "https://w3id.org/vds/",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        cliso: "https://w3id.org/cliso/",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         label: "rdfs:label",
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        isMemberOf: {"@id": "top:isMemberOf", "@type": "@id"},
-        hasUnitOfMeasure: {"@id": "top:hasUnitOfMeasure", "@type": "@id"},
-        hasValuesOn: {"@id": "data:hasValuesOn", "@type": "@id"},
+        isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
+        hasUnitOfMeasure: {"@id": "vds:hasUnitOfMeasure", "@type": "@id"},
+        hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"},
         sameAs: {"@id": "owl:sameAs", "@type": "@id"},
-        altLabel: "top:altLabel"
+        altLabel: "skos:altLabel"
     },
     "@graph": [
         # Variables
@@ -34,7 +38,7 @@ def present: select(. != null and . != "");
             ((.canonical_units | present | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") // null) as $unit |
             {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/variables/cf/\(."@id")",
-                "@type": "data:DeterministicVariable",
+                "@type": "vds:DeterministicVariable",
                 isMemberOf: "https://w3id.org/climate-change-kg/data/variables/cf",
                 label: ."@id",
                 comment: ((.description | present) // null),
@@ -48,7 +52,7 @@ def present: select(. != null and . != "");
             [$entries[].canonical_units | present] | unique | .[] |
             {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)",
-                "@type": ["top:UnitOfMeasure", "data:DimensionalSpace"],
+                "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
                 "rdfs:label": .
             }
         ),

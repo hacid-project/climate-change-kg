@@ -103,7 +103,7 @@ Decisions taken in mapping the CMIP5 experiments and institutions to the KG.
 ## Models of the institutions (`mapping/institutions.jq`)
 
 - **Models.** The institutions are given with their models, which they maintain
-  (`ccso:isMaintainedBy`): all the CMIP5 models of the ESGF configuration, named
+  (`cliso:isMaintainedBy`): all the CMIP5 models of the ESGF configuration, named
   as in the datasets (`cmip5_model_name`), also those without CMIP5 datasets in
   the KG, as other sources refer to them (the driving models of CORDEX-CMIP5
   and UKCP18 had no maintainer, found by the validation,

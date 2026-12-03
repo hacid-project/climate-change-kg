@@ -14,8 +14,9 @@ abstract: >-
   climate models and the simulations of CMIP5 and CORDEX-CMIP5 with their
   datasets, the UKCP18 datasets, the emissions scenarios and global warming
   levels, and the controlled vocabularies of hazards, methods and operations
-  of climate services, described with the HACID ontologies (top-level, data
-  and CCSO). Every source is taken at a fixed version, so that each release
+  of climate services, described with the ontologies VDS (Variables and
+  Dimensional Spaces), CliSO (Climate Services Ontology) and DnS Workflows,
+  based on DOLCE+DnS Ultralite. Every source is taken at a fixed version, so that each release
   of the KG can be rebuilt from the same inputs. It was first developed in
   the European project HACID (Hybrid Human Artificial Collective Intelligence
   in Open-Ended Decision Making, Horizon Europe grant 101070588).

@@ -94,7 +94,7 @@ def _generated_variables:
             $anomalies.baselines | to_entries[] |
             {
                 path: [$id, .key],
-                types: [{absolute: "data:AbsoluteAnomaly", relative: "data:RelativeAnomaly"}[$anomaly.type] // "data:Anomaly"],
+                types: [{absolute: "vds:AbsoluteAnomaly", relative: "vds:RelativeAnomaly"}[$anomaly.type] // "vds:Anomaly"],
                 text: "\($anomaly.label) \(if $anomaly.type == "relative" then "relative anomaly" else "anomaly" end) with respect to \(.value.label)",
                 tags: [$id, .key],
                 units: $anomaly.units,
@@ -162,13 +162,13 @@ def mip_index: mip_mapping_index(mip_mapping);
 # Distribution representations (data ontology) of the probabilistic (land-prob)
 # datasets, by their prob_data_type. The "cdf" datasets give the values of the
 # variable at percentiles (in the units of the variable), i.e. its quantile
-# function (data:QuantileFunction), not its cumulative distribution function
+# function (vds:QuantileFunction), not its cumulative distribution function
 # (whose values are probabilities)
 def _probability_representations:
     {
-        pdf: "data:ProbabilityDensityFunction",
-        cdf: "data:QuantileFunction",
-        sample: "data:Sample"
+        pdf: "vds:ProbabilityDensityFunction",
+        cdf: "vds:QuantileFunction",
+        sample: "vds:Sample"
     };
 
 # Type of distribution representation of a dataset (input: its metadata), if
@@ -254,7 +254,7 @@ def ukcp_variable_nodes:
         (.baseline | if . then UKCP18_TIME::str_to_interval else null end) as $baseline |
         {
             "@id": .iri,
-            "@type": (["data:DeterministicVariable"] + (.types // [])),
+            "@type": (["vds:DeterministicVariable"] + (.types // [])),
             is_member_of: _ukcp_variables_collection,
             label: "\(.text) (\(.tags | join(", ")))",
             acronym: .tags[0],
@@ -274,7 +274,7 @@ def ukcp_variable_nodes:
         [.[].has_unit_of_measure | values] | unique |
         map({
             "@id": .,
-            "@type": ["top:UnitOfMeasure", "data:DimensionalSpace"],
+            "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
             "rdfs:label": (ltrimstr("https://w3id.org/climate-change-kg/data/unitsofmeasure/") | @urid)
         })
     );

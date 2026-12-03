@@ -13,7 +13,7 @@
     $indices_to_sectors | values | flatten | unique | .[] |
     {
         "@id": @uri "sector:\(.)",
-        "@type": "top:Concept",
+        "@type": "dul:Concept",
         label: .,
         isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/climdex/sectors"}
     }
@@ -23,21 +23,26 @@
     "@context": {
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
-        top: "https://w3id.org/hacid/onto/top-level/",
+        dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+        skos: "http://www.w3.org/2004/02/skos/core#",
+        vds: "https://w3id.org/vds/",
+        cliso: "https://w3id.org/cliso/",
+        dnswf: "https://w3id.org/dnswf/",
+        dcterms: "http://purl.org/dc/terms/",
         index: "https://w3id.org/climate-change-kg/data/climdex/indices/",
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         label: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        acronym: "top:acronym",
-        definition: {"@id": "top:definition", "@language": "en"},
+        acronym: "skos:notation",
+        definition: {"@id": "skos:definition", "@language": "en"},
         isMemberOf:  {
-            "@reverse": "top:hasMember"
+            "@reverse": "dul:hasMember"
         },
         isClassifiedBy: {
-            "@reverse": "top:classifies"
+            "@reverse": "dul:classifies"
         },
         isDefinedIn: {
-            "@reverse": "top:defines"
+            "@reverse": "dul:defines"
         }
     },
     "@graph": [
@@ -45,7 +50,7 @@
         $sectors.[],
         {
             "@id": "https://w3id.org/climate-change-kg/data/climdex/sectors",
-            "@type": "top:Description",
+            "@type": "dul:Description",
             label: "Sectors according to climdex.org",
             comment: "Economic sectors defined to classify climate indices according to climdex.org"
         }

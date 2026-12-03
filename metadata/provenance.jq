@@ -136,7 +136,7 @@ def git_source($id; $repo; $ref):
         "foaf:page": {"@id": "https://doi.org/\(.doi)"}
       })
     )),
-    git_source("sources/ontologies"; $config.ontologies.repo; $config.ontologies.version),
+    ($config.ontologies | to_entries[] | git_source("sources/ontologies/\(.key)"; .value.repo; .value.version)),
     git_source("sources/esgf-config"; $config.cmip5_cvs.esgf_config_repo; $config.cmip5_cvs.esgf_config_version),
     git_source("sources/cordex-domains"; $config.cordex_domains.repo; $config.cordex_domains.version),
     git_source("sources/cordex-rcms"; $config.cordex_cmip5_cvs.repo; $config.cordex_cmip5_cvs.version),

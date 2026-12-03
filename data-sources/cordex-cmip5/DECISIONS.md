@@ -44,7 +44,7 @@ variables (`analysis/variables-check.json`, see the end of this document).
   those of `evaluation` (e.g.
   `.../simulations/cordex.AUS-44i.ECMWF-ERAINT.evaluation.CCAM-2008.v1.r1i1p1`),
   without a driving CMIP5 simulation: the ontologies have no class for a
-  reanalysis, and `ccso:isDownscalingOf` is for projection productions.
+  reanalysis, and `cliso:isDownscalingOf` is for projection productions.
 - **Statistical downscalings** (`mapping/data-issues.json`,
   `statistical_downscaling_models`; decided on 2026-11-26). Two of the
   models of the facet `rcm_name` are not regional climate models but
@@ -57,24 +57,24 @@ variables (`analysis/variables-check.json`, see the end of this document).
   `EUR-44i`, 16 runs of 8 driving models, 32 datasets). The other 43 models
   are regional climate models. The runs of the two statistical models were
   typed as dynamical downscalings, i.e. climate simulations of a
-  `ccso:RegionalClimateModel`, up to release 1.1.1. They are kept, as
-  statistical downscalings: a run is a `ccso:SingleProjectionProduction` and a
-  `ccso:StatisticalDownscaling`, its driving ensemble and its ensemble are a
-  `ccso:EnsembleProjectionProduction` and a `ccso:StatisticalDownscaling`
-  (none of them a `ccso:Simulation`), and a run is still linked to the CMIP5
-  simulation it downscales (`ccso:isDownscalingOf`). Their model is a
-  participant (`top:hasParticipant`), not linked by `ccso:usesModel`, whose
-  domain is `ccso:ClimateSimulation` and range `ccso:ClimateModel`; the model
-  is a `top:Description` with a comment and a reference (`rdfs:seeAlso`), as
+  `cliso:RegionalClimateModel`, up to release 1.1.1. They are kept, as
+  statistical downscalings: a run is a `cliso:SingleProjectionProduction` and a
+  `cliso:StatisticalDownscaling`, its driving ensemble and its ensemble are a
+  `cliso:EnsembleProjectionProduction` and a `cliso:StatisticalDownscaling`
+  (none of them a `cliso:Simulation`), and a run is still linked to the CMIP5
+  simulation it downscales (`cliso:isDownscalingOf`). Their model is a
+  participant (`dul:hasParticipant`), not linked by `cliso:usesModel`, whose
+  domain is `cliso:ClimateSimulation` and range `cliso:ClimateModel`; the model
+  is a `dul:Description` with a comment and a reference (`rdfs:seeAlso`), as
   the ontologies have no class for a statistical model. The node of an
   experiment (a domain and an experiment) given by the records of a
-  statistical model is a `ccso:EnsembleProjectionProduction` and a
-  `ccso:Downscaling`; as each page of the search results is mapped on its
+  statistical model is a `cliso:EnsembleProjectionProduction` and a
+  `cliso:Downscaling`; as each page of the search results is mapped on its
   own, an experiment with both kinds (`EUR-44i`, historical and rcp85) gets
   its types once the KG is loaded
   (`consolidation/CORDEX-statistical-experiments.ru`): the types of the
   dynamical downscalings are removed, and an experiment with statistical
-  downscalings only (`AUS`) is a `ccso:StatisticalDownscaling`. Excluding the
+  downscalings only (`AUS`) is a `cliso:StatisticalDownscaling`. Excluding the
   runs, as for the datasets that do not fit, was the alternative: rejected, as
   they are genuine CORDEX-CMIP5 data and the ontologies have the class. The
   check by domain (`AUS` has no resolution) found only `BOM-SDM`; `DeepESD-EE`
@@ -131,8 +131,8 @@ variables (`analysis/variables-check.json`, see the end of this document).
   variable of its own, `.../variables/cordex/BOM-SDM/pr/mm` and
   `.../variables/cordex/BOM-SDM/pr/mm%2Fmonth`, member of the CORDEX variables
   and of the variables of the model (`.../variables/cordex/BOM-SDM`, associated
-  with the model by `top:associatedWith`), derived from the MIP `pr`
-  (`data:derivedFromVariable`; no linear transformation, as a monthly total
+  with the model by `dul:associatedWith`), derived from the MIP `pr`
+  (`vds:derivedFromVariable`; no linear transformation, as a monthly total
   depends on the length of the month).
 
   The same is done for the other units taken as legitimate alternative units,
@@ -209,7 +209,7 @@ documented with each function.
 
 - **Scenario based projections.** As for CMIP5 (`projection_types` in
   `data-sources/cmip5/mapping/esgf.jq`), a dataset or an output is a
-  `ccso:ScenarioBasedProjection` only if it refers to an emission scenario: not
+  `cliso:ScenarioBasedProjection` only if it refers to an emission scenario: not
   those of the historical and evaluation experiments, nor the output of a
   domain, which is of all its experiments.
 
@@ -278,7 +278,7 @@ documented with each function.
   - **Defined locally** (`local`, `.../variables/cordex/<name>`, as the
     variables requested), with the CF standard name of the quantity where one
     fits and, for a variant of a MIP variable (`derived_from`), derived from
-    it (`data:derivedFromVariable`): the bias-corrected `pr-bc`, `tasmax-bc`,
+    it (`vds:derivedFromVariable`): the bias-corrected `pr-bc`, `tasmax-bc`,
     `tasmin-bc` and the `pr-fl` of NARCliM (from `pr`, `tasmax`, `tasmin`),
     the monthly or seasonal maximum of the daily maximum wind speed
     `sfcWindmaxmax` (from `sfcWindmax`), `tasmaxts` and `tasmints` (from

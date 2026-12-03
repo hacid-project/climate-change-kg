@@ -1,8 +1,6 @@
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/> 
+PREFIX vds: <https://w3id.org/vds/>
 
 DELETE {
     GRAPH ?g {
@@ -10,7 +8,7 @@ DELETE {
     }
 }
 WHERE {
-    ?region a data:Region
+    ?region a vds:Region
     GRAPH ?g {
         ?region ?p ?o
     }
@@ -25,7 +23,7 @@ DELETE {
     }
 }
 WHERE {
-    ?point a data:Point
+    ?point a vds:Point
     GRAPH ?g {
         ?point ?p ?o
     }

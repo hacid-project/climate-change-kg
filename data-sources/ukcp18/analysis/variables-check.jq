@@ -37,7 +37,7 @@ reduce (
         iri: VARIABLES::variable_iri($mip_index)
     })
 ] as $keys |
-([VARIABLES::ukcp_variable_nodes[] | select(."@type" | index("data:DeterministicVariable")?) | ."@id"]) as $local |
+([VARIABLES::ukcp_variable_nodes[] | select(."@type" | index("vds:DeterministicVariable")?) | ."@id"]) as $local |
 (
     [$keys[] | .count as $count | .local[] | {iri: ., count: $count}] |
     group_by(.iri) | map({key: .[0].iri, value: (map(.count) | add)}) | from_entries

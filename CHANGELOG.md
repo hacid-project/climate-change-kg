@@ -7,6 +7,83 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+To be released as **2.0.0**: the IRIs of the ontology terms change (see "Versions" in the README).
+
+### Knowledge graph
+
+- **The ontologies are decoupled from the HACID project.** The KG no longer uses the HACID ontologies of
+  `hacid-project/knowledge-graph` (top-level, data, CCSO), but:
+  - **VDS: Variables and Dimensional Spaces** (`https://w3id.org/vds`, prefix `vds:`, version 2.0.2,
+    [hacid-project/vds](https://github.com/hacid-project/vds)), formerly the HACID data module (`data:`);
+  - **CliSO: Climate Services Ontology** (`https://w3id.org/cliso`, prefix `cliso:`, version 3.0.2,
+    [hacid-project/cliso](https://github.com/hacid-project/cliso)), formerly CCSO (`ccso:`), renamed because
+    `https://w3id.org/ccso/` and the prefix `ccso:` belong to an unrelated ontology;
+  - **DnS Workflows** (`https://w3id.org/dnswf`, prefix `dnswf:`, version 1.0.2,
+    [hacid-project/dnswf](https://github.com/hacid-project/dnswf)), the workflow pattern of the HACID top-level;
+  - **DOLCE+DnS Ultralite 3.34** (DUL, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, prefix `dul:`),
+    on which the three are based, in place of the HACID top-level, whose terms used by the KG replicated DUL terms.
+
+  Each is loaded in the named graph of its IRI (`graph_names.csv`), in place of the graphs
+  `https://w3id.org/hacid/onto/{top-level,data,ccso}`, from its repository at the commit of `config/config.yaml`
+  (`ontologies.<name>`).
+- **The SKOS and Dublin Core terms used by the KG are declared and aligned to DUL** by a new module of the workflow,
+  `ontologies/vocabularies-dul.ttl` (`https://w3id.org/climate-change-kg/onto/vocabularies-dul`, loaded in the named
+  graph of its IRI): `skos:ConceptScheme` is a `dul:Description` and `skos:inScheme` a sub-property of
+  `dul:isConceptUsedIn`; `skos:altLabel` and `skos:definition` are declared as annotation properties (and `dcterms:title`), `skos:notation`
+  and `dcterms:identifier` as datatype properties (they hold strings: DUL has no lexical terms). Only the terms of
+  the KG are covered, and SKOS and Dublin Core are not imported (they are not OWL 2 DL). On the endpoint, the members
+  of the schemes are therefore also linked to them by `dul:isConceptUsedIn` (they were by `top:associatedWith`). The
+  website publishes the modules of `ontologies/` at `onto/<name>.ttl` (`website/collect-shapes.sh`), where
+  `https://w3id.org/climate-change-kg/onto/<name>` will redirect (a w3id.org pull request). CliSO declares no SKOS
+  or Dublin Core term (pinned at `1ccf207`).
+- **The IRIs of the terms change** in all the data, the shapes and the queries: `data:` becomes `vds:` and `ccso:`
+  becomes `cliso:` with the same local names; the `top:` terms become the DUL terms they replicated (e.g.
+  `top:hasComponent` becomes `dul:hasComponent`, `top:Organization` becomes `dul:Organization`), and the others:
+  `top:altLabel`, `top:definition`, `top:ConceptScheme` and `top:inScheme` become the SKOS terms
+  (`skos:altLabel`, ...); `top:acronym` becomes `skos:notation` (the codes of variables, indices,
+  institutions, experiments and scenarios in their vocabularies); `top:componentIdentifier` becomes
+  `dcterms:identifier` on the simulations (their ensemble members, identifiers within the ensemble), and is dropped
+  from the 102 CMIP5 experiments, where it repeated their code (`skos:notation`); the shapes on these values are
+  renamed (`shape:Resource-notation`, `shape:Organization-notation`, `shape:EmissionScenario-notation`,
+  `shape:MIPVariable-notation`, were `...-acronym`); `top:hasUnitOfMeasure` and `top:Interval` (with its
+  boundaries) become `vds:` terms; `top:Operation`, `top:InformationRole` and `top:hasExpectedType` become
+  `dnswf:` terms. The full table is `legacy/renamed-terms.tsv` in each ontology repository.
+- **`data-sources/people.ttl` is dropped**, with its 6 triples in the graph of the common entities: it typed two of
+  the creators of the KG (`top:Person`) and gave their names (`rdfs:label`, `top:name`). The creators are described
+  only in the metadata of the KG (graph `https://w3id.org/climate-change-kg/data/kg`), as before: all nine as
+  `foaf:Person` with `foaf:name` and their ORCID; the two no longer have an `rdfs:label` there, as the other seven.
+- **The old IRIs keep resolving**: `https://w3id.org/hacid/onto/data` and `.../ccso` serve bridges that declare each
+  old term deprecated and equivalent to its new term, and the HACID top-level stays published with its alignment to
+  DUL. The bridges are not loaded in the KG.
+- Some terms were never declared by the ontologies, and are still not declared (unchanged, with the new prefixes):
+  in the KG, `vds:AnnuallyRecurringInterval` (2 occurrences in release 1.2.1: an expected type of the MOHC operations,
+  `data-sources/mohc-cvs/mapping/operations.jq`); in the workflow only, with no triple in release 1.2.1,
+  `vds:relatedTo` (`data-sources/cordex-cmip5/mapping/variables.jq`), `cliso:permitsTemporalResolution`
+  (`data-sources/climdex/mapping/climdex.jq`), `vds:PeriodicRegularGrid` and `vds:RollingRegularGrid`
+  (`consolidation/simTimeCoverage*.ru`).
+- The example queries for the HACID decision support system (`example-queries/for-presentation/`,
+  `example-queries/tasks-for-app.rq`), which use the HACID judgement module and terms that are not in the
+  ontologies, keep the HACID IRIs: they are not queries on the KG.
+- The VoID descriptions of the ontology graphs are `<https://w3id.org/vds#graph>`, `<https://w3id.org/cliso#graph>`,
+  `<https://w3id.org/dnswf#graph>` and `<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#graph>`, as for every
+  named graph (`<graph>#graph`), and the provenance has a source for each ontology (`sources/ontologies/<name>`).
+
+### Workflow
+
+- `config/config.yaml`: `ontologies` gives, for each ontology, its repository, commit and path in the repository
+  (it was one repository and commit for all); `workflow/rules/ontologies.smk`, `metadata/provenance.jq`,
+  `workflow/scripts/release.py` and the release templates follow. The release metadata cite each ontology repository
+  (`requires`).
+- The ontology graphs have 3,720 triples in the KG (`website/sources.md`; it was 3,197): 3,844 in the files, 28 of
+  them the module `vocabularies-dul`, less the 124 axioms that make `dul:associatedWith` the parent of most properties,
+  and symmetric and transitive, removed by `consolidation/limitAssociatedWith.ru` to keep the closure of the endpoint
+  small (VDS 43, CliSO 8, DnS Workflows 12, DUL 61). Checked by a build of this branch (3,718) and by replaying the load
+  and the updates on the ontology graphs alone with Jena 6.2.0 (3,720 with the fix below).
+- `consolidation/unify-labels.ru` keeps or deletes only English or untagged labels. A label in another language could
+  be taken as the common one (its comparison with an English label is an error, which passes the test), so the
+  update deleted both English labels of `dul:Classification` and kept the Italian one. The data have only English and
+  untagged labels: no change for them.
+
 ## 1.2.1 - 2026-11-27
 
 ### Knowledge graph

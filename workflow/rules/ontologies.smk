@@ -1,19 +1,21 @@
-# The HACID ontologies used by the KG, from their git repository
-# (hacid-project/knowledge-graph, ontologies/{name}/{name}.owl), at the commit
-# of config.yaml (ontologies).
+# The ontologies used by the KG (VDS, CliSO, DnS Workflows and DUL), each from
+# its git repository at the commit of config.yaml (ontologies.{name}: repo,
+# version, path of the file in the repository).
 
 
 rule ontologies:
     input:
-        expand("data-sources/ontologies/{name}.owl", name=config["ontologies"]["names"]),
+        expand("data-sources/ontologies/{name}.owl", name=config["ontologies"]),
 
 
 rule ontologies_owl:
     input:
-        checkout=storage.git("{repo}#{version}".format(**config["ontologies"])),
+        checkout=lambda wc: storage.git("{repo}#{version}".format(**config["ontologies"][wc.name])),
     output:
         "data-sources/ontologies/{name}.owl",
     wildcard_constraints:
-        name="|".join(config["ontologies"]["names"]),
+        name="|".join(config["ontologies"]),
+    params:
+        path=lambda wc: config["ontologies"][wc.name]["path"],
     shell:
-        "cp {input.checkout:q}/ontologies/{wildcards.name}/{wildcards.name}.owl {output:q}"
+        "cp {input.checkout:q}/{params.path:q} {output:q}"

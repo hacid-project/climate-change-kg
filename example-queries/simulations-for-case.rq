@@ -1,9 +1,8 @@
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX ccso: <https://w3id.org/hacid/onto/ccso/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/> 
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX cliso: <https://w3id.org/cliso/>
 PREFIX wf: <https://w3id.org/climate-change-kg/data/wf/>
 PREFIX ex:  <https://w3id.org/climate-change-kg/data/examples/cases/1/>
 
@@ -14,8 +13,8 @@ WHERE {
     ex:workflow-execution
         wf:SelectedEmissionScenario ?emissionScenario;
         wf:SelectedVariable ?variable .
-    ?simulation a ccso:Simulation;
-        ccso:refersToScenario ?emissionScenario;
-        data:hasOutput/data:holdsSpecializationOfVariable ?variable.
+    ?simulation a cliso:Simulation;
+        cliso:refersToScenario ?emissionScenario;
+        vds:hasOutput/vds:holdsSpecializationOfVariable ?variable.
 }
 LIMIT 100

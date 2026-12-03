@@ -1,6 +1,4 @@
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/>
-PREFIX data: <https://w3id.org/hacid/onto/data/>
 PREFIX sector: <https://w3id.org/climate-change-kg/data/climdex/sectors/>
 
 SELECT ?h_1 ?h_2 (COUNT(1) AS ?items) (COUNT(DISTINCT ?h_3) AS ?subsubdivisions)

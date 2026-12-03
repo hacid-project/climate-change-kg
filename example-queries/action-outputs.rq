@@ -1,6 +1,7 @@
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/> 
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+PREFIX dnswf: <https://w3id.org/dnswf/>
 PREFIX ex:  <https://w3id.org/climate-change-kg/data/examples/cases/1/>
 
 # Show outputs produced by actions
@@ -8,12 +9,12 @@ PREFIX ex:  <https://w3id.org/climate-change-kg/data/examples/cases/1/>
 SELECT DISTINCT ?action ?output ?outputRole ?agent ?agentRole
 WHERE {
     ex:workflow-execution
-        top:includesEvent/top:hasPart* ?action.
-    ?action top:hasOutput ?output.
+        dul:includesEvent/dul:hasPart* ?action.
+    ?action dnswf:hasOutput ?output.
     ex:workflow-execution ?outputRole ?output.
     OPTIONAL {
-        ?action top:hasParticipant ?agent.
-        ?agent rdf:type/rdfs:subClassOf* top:Agent.
+        ?action dul:hasParticipant ?agent.
+        ?agent rdf:type/rdfs:subClassOf* dul:Agent.
         ex:workflow-execution ?agentRole ?agent.
     }
 }

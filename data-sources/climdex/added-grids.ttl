@@ -1,11 +1,11 @@
-@prefix data: <https://w3id.org/hacid/onto/data/> .
+@prefix vds: <https://w3id.org/vds/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/regular/P3M> a data:SimpleRegularBinning;
-    data:basedOnDimensionalSpace <https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian> ;
-    data:hasResolutionValue "P3M"^^xsd:duration .
+<https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/regular/P3M> a vds:SimpleRegularBinning;
+    vds:basedOnDimensionalSpace <https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian> ;
+    vds:hasResolutionValue "P3M"^^xsd:duration .
 
-<https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/regular/P6M> a data:SimpleRegularBinning;
-    data:basedOnDimensionalSpace <https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian> ;
-    data:hasResolutionValue "P6M"^^xsd:duration .
+<https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/regular/P6M> a vds:SimpleRegularBinning;
+    vds:basedOnDimensionalSpace <https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian> ;
+    vds:hasResolutionValue "P6M"^^xsd:duration .

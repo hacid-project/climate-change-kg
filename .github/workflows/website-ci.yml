@@ -3,9 +3,9 @@ name: Website CI
 on:
   push:
     branches: ["main"]
-    paths: ["website/**", "shapes/*.ttl", ".github/workflows/website-*.yml"]
+    paths: ["website/**", "shapes/*.ttl", "ontologies/*.ttl", ".github/workflows/website-*.yml"]
   pull_request:
-    paths: ["website/**", "shapes/*.ttl", ".github/workflows/website-ci.yml"]
+    paths: ["website/**", "shapes/*.ttl", "ontologies/*.ttl", ".github/workflows/website-ci.yml"]
 
 jobs:
   # Build job

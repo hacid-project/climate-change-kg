@@ -66,7 +66,7 @@ def variable($interval; $grid):
 
     {
         "@id": "\($interval."@id")/quantized/\($grid_type_id)",
-        "@type": "data:DimensionalSpace",
+        "@type": "vds:DimensionalSpace",
         based_on_ds: {
             "@id": "time:gregorian"
         },
@@ -76,7 +76,7 @@ def variable($interval; $grid):
             based_on_ds: {
                 "@id": "dimension:time" # xsd:duration
             },
-            "@type":  @uri "https://w3id.org/hacid/onto/data/\($grid.class)",
+            "@type":  @uri "https://w3id.org/vds/\($grid.class)",
             resolution_value: $grid.step,
             period_value: $grid.period,
             in_period_resolution_value: $grid.in_period_step
@@ -87,7 +87,7 @@ def variable($interval; $grid):
 def interval($start_datetime; $end_datetime):
     {
         "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/regions/\($start_datetime)-\($end_datetime)",
-        "@type": "data:TemporalRegion",
+        "@type": "vds:TemporalRegion",
         $start_datetime,
         $end_datetime,
         label: "Time interval \($start_datetime) - \($end_datetime)",
@@ -104,7 +104,7 @@ def mobile_interval($duration):
     ) as $end_datetime |
     {
         "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/mobile-regions/\($duration)",
-        "@type": "data:TemporalRegion",
+        "@type": "vds:TemporalRegion",
         start_datetime: "0000-01-01T00:00:00Z",
         $end_datetime,
         label: "Mobile temporal interval with duration \($duration)",
@@ -114,7 +114,7 @@ def mobile_interval($duration):
 def specialization:
     {
         "@id": "\(."@id")/specialization",
-        "@type": "data:VariableSpecialization",
+        "@type": "vds:VariableSpecialization",
         specialization_on: {
             "@id": "dimension:time"
         },

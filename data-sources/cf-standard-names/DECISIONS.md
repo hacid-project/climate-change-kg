@@ -55,7 +55,7 @@ applied.
   names were taken as one, giving a variable with a malformed IRI and no type,
   found by the validation, `shape:Resource`). A variable with this standard
   name would be linked to a CF variable that is not described: none has it.
-- **Class.** The variables are `data:DeterministicVariable`s, as those of the
+- **Class.** The variables are `vds:DeterministicVariable`s, as those of the
   CMOR tables.
 
 ## Validation of the port from RML
@@ -65,5 +65,5 @@ The jq mapping reproduces the triples of the former RML mapping
 `ws-data-rml.py`) as committed (`rdf/data.ttl`, 29,510 triples) and of the
 former jq mapping of the aliases (`mapping/aliases.jq`, `rdf/aliases.jsonld`,
 1,144 triples), now merged in the same mapping, but for the class of the variables, then
-`data:Variable` (the RML mapping had been changed to
-`data:DeterministicVariable` without regenerating the output).
+`vds:Variable` (the RML mapping had been changed to
+`vds:DeterministicVariable` without regenerating the output).

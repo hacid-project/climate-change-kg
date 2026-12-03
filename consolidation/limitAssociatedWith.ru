@@ -1,4 +1,4 @@
-# top:associatedWith is the catch-all property of the top-level ontology: most
+# dul:associatedWith is the catch-all property of the top-level ontology: most
 # of the object properties of the ontologies are its sub-properties, and it is
 # symmetric and transitive. With the inference of the published KG (GraphDB,
 # RDFS-Plus) every triple of a sub-property would be an association too, and
@@ -12,28 +12,28 @@
 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX top: <https://w3id.org/hacid/onto/top-level/>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 
 DELETE WHERE {
     GRAPH ?g {
-        ?property rdfs:subPropertyOf top:associatedWith
+        ?property rdfs:subPropertyOf dul:associatedWith
     }
 };
 
 DELETE WHERE {
     GRAPH ?g {
-        top:associatedWith a owl:TransitiveProperty
+        dul:associatedWith a owl:TransitiveProperty
     }
 };
 
 DELETE WHERE {
     GRAPH ?g {
-        top:associatedWith a owl:SymmetricProperty
+        dul:associatedWith a owl:SymmetricProperty
     }
 };
 
 DELETE WHERE {
     GRAPH ?g {
-        top:associatedWith owl:inverseOf top:associatedWith
+        dul:associatedWith owl:inverseOf dul:associatedWith
     }
 };
