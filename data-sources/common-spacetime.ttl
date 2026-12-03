@@ -32,7 +32,7 @@ dimension:geodetic-long a vds:Continuum;
     rdfs:comment "The abstract dimensional space corresponding to one of the two angular coordinates of some geodetic system: the longitude."@en.
 
 dimension:geodetic-lat a vds:Continuum;
-    rdfs:label "Latititude"@en ;
+    rdfs:label "Latitude"@en ;
     rdfs:comment "The abstract dimensional space corresponding to one of the two angular coordinates of some geodetic system: the latitude."@en.
 
 dimension:elevation a vds:Continuum;

@@ -50,6 +50,8 @@ To be released as **3.0.0**: the IRIs of the units of measure change, and the va
   `.../value/m/{60000,25000,12000,5000,2200}` (resolutions of the OSGB grids and of the 2.2 km grid) get
   `dul:hasDataValue` (`xsd:decimal`) and `vds:isMeasuredIn` (`.../unitsofmeasure/m`), which the mapping wrote but
   its context dropped (`data-sources/ukcp18/mapping/spatial-grids.jq`): 10 triples more.
+- **Label of the latitude** (`dimensions/geodetic-lat`, `data-sources/common-spacetime.ttl`): "Latitude", it was
+  "Latititude".
 
 ### Validation
 
