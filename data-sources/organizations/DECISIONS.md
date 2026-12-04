@@ -20,10 +20,17 @@ the KG.
 
 ## Links (`mapping/ror.jq`)
 
-- **`owl:sameAs` for the same organisation** (`same`, 51 organisations). Used
-  only when the organisation of the KG is the organisation of the ROR record,
-  possibly under an older name (e.g. CSIRO-BOM, the CAWCR, whose record has
-  the newer name).
+- **`skos:exactMatch` for the same organisation** (`same`, 51 organisations).
+  Used only when the organisation of the KG is the organisation of the ROR
+  record, possibly under an older name (e.g. CSIRO-BOM, the CAWCR, whose
+  record has the newer name). The same property links the CF variables to the
+  NERC Vocabulary Server and the units to QUDT.
+- **Not `owl:sameAs`** (decision of M. Ceriani, 2026-12-04, after a first
+  build): the consolidation takes `owl:sameAs` as an alias within the KG
+  (`consolidation/replace-URI-aliases.ru` moves every statement of the subject
+  to the object and drops the link), so the organisations would have been
+  renamed to their ROR IRIs. With the inference of the endpoint, `owl:sameAs`
+  could also duplicate the organisations in the results of queries.
 - **`dul:associatedWith` for the others** (`related`, 35 organisations), a
   weaker link that does not merge the two identities:
   - **units** with no ROR record of their own: linked to their parent

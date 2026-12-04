@@ -1,5 +1,5 @@
 {
-  "description": "ROR records of the organisations of the KG (organizations/<id>), curated: match 'same' (the organisation is the ROR organisation: owl:sameAs), 'related' (a unit of, or a collaboration of, the ROR organisations: dul:associatedWith), 'none' (no ROR record). See data-sources/organizations/DECISIONS.md.",
+  "description": "ROR records of the organisations of the KG (organizations/<id>), curated: match 'same' (the organisation is the ROR organisation: skos:exactMatch), 'related' (a unit of, or a collaboration of, the ROR organisations: dul:associatedWith), 'none' (no ROR record). See data-sources/organizations/DECISIONS.md.",
   "source": "ROR API v2, https://api.ror.org/v2/organizations (affiliation matching, then query and record lookups; names, countries and statuses as returned)",
   "last_checked": "2026-12-04",
   "organizations": [

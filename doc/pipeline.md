@@ -366,6 +366,6 @@ their values, are kept in the repository as source (`data-sources/mohc-cvs/data/
 The links of the organisations of the KG (`organizations/<id>`, from the CMIP5 institutions, the CORDEX institutes
 and the Met Office Hadley Centre) to the [Research Organization Registry](https://ror.org/) are kept in the repository
 as source (`data-sources/organizations/data/ror.json`, curated with the ROR API v2) and mapped with jq
-(`mapping/ror.jq`, `snakemake --cores 4 organizations`) to `data-sources/organizations/rdf/ror.jsonld`: `owl:sameAs`
+(`mapping/ror.jq`, `snakemake --cores 4 organizations`) to `data-sources/organizations/rdf/ror.jsonld`: `skos:exactMatch`
 for the same organisation, `dul:associatedWith` for a unit or a collaboration and its ROR organisations. See
 `DECISIONS.md`.

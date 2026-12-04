@@ -191,11 +191,11 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
 - **Organisations linked to ROR** (action 18 of the paper's further actions; new source `data-sources/organizations`,
   `snakemake --cores 4 organizations`; see its `DECISIONS.md`): 86 of the 89 organisations (`organizations/<id>`) are
   linked to the [Research Organization Registry](https://ror.org/), from a table curated with the ROR API v2 (checked
-  2026-12-04, `data/ror.json`). `owl:sameAs` for the same organisation (51 links); `dul:associatedWith` for a unit
-  with no ROR record of its own (to its parent, e.g. MOHC to the Met Office) and for a collaboration (to each of its
-  members with a record, e.g. MIROC, NSF-DOE-NCAR, the CLMcom institutes), 50 links; 86 ROR records, 4 of them
-  inactive (the organisation at the time of the data). Not linked: CLMcom, NCC and NICAM, with no ROR record. In the
-  graph `https://w3id.org/climate-change-kg/data`: 101 triples.
+  2026-12-04, `data/ror.json`). `skos:exactMatch` for the same organisation (51 links; not `owl:sameAs`, an alias for
+  the consolidation); `dul:associatedWith` for a unit with no ROR record of its own (to its parent, e.g. MOHC to the Met
+  Office) and for a collaboration (to each of its members with a record, e.g. MIROC, NSF-DOE-NCAR, the CLMcom
+  institutes), 50 links; 86 ROR records, 4 of them inactive (the organisation at the time of the data). Not linked:
+  CLMcom, NCC and NICAM, with no ROR record. In the graph `https://w3id.org/climate-change-kg/data`: 101 triples.
 - **Competency questions**: CQ19 ("List previous MIP variables") finds the previous variables as those not in the
   current edition, instead of by the pattern of their IRI; the queries of the CF and MIP variables, of the Climdex
   indices and of the indices of a hazard or equivalent ones use the schemes; new CQ23, the editions of a MIP variable

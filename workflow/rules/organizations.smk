@@ -1,6 +1,6 @@
 # The ROR records of the organisations of the KG (the institutes of the
 # controlled vocabularies of CMIP5 and CORDEX): a curated table
-# (data-sources/organizations/data/ror.json), mapped with jq to owl:sameAs and
+# (data-sources/organizations/data/ror.json), mapped with jq to skos:exactMatch and
 # dul:associatedWith links to their ROR IRIs. See
 # data-sources/organizations/DECISIONS.md.
 
