@@ -72,6 +72,41 @@ applied.
   2.0.0 they were members of the collection `.../variables/cf`, removed.
   The aliases (`owl:sameAs` an entry) are not in the scheme.
 
+## Links to the NERC Vocabulary Server (since release 3.0.0)
+
+- **Concepts of P07.** Each CF variable is the same as (`skos:exactMatch`)
+  its concept in the collection P07 ("Climate and Forecast Standard Names") of
+  the NERC Vocabulary Server (NVS, maintained by the British Oceanographic Data
+  Centre for the CF Standard Names Committee), e.g. `air_temperature` and
+  `http://vocab.nerc.ac.uk/collection/P07/current/CFSN0023/`. The identifiers
+  of P07 are opaque codes (`CFSN0023`, `ZM49JDO0`), so the concepts are joined
+  by their label (`skos:prefLabel`, the standard name), among those not
+  deprecated (`owl:deprecated "false"`). Action 15 of the paper notes.
+- **A table in the repository** (`mapping/nvs-p07.json`: standard name to
+  identifier, with the version of P07 and the date of the check), as for the
+  QUDT units (`data-sources/units`): NVS serves only the current version of
+  P07, so the build does not download it. The table is regenerated, when the
+  version of the CF table changes, by `snakemake cf_standard_names_p07_update`
+  (Turtle of the collection, `mapping/nvs-p07.rq` with Jena `sparql`,
+  `mapping/nvs-p07-table.jq`), which fails if P07 is at another version than
+  `config/config.yaml` or if a name has two current concepts; the mapping fails
+  if the table is of another version than the CF table.
+- **Checked on 2026-12-04** (P07 version 95, dated 2026-09-16, as the CF
+  table): P07 has 5,100 current concepts and 613 deprecated ones. Each of the
+  5,095 entries mapped to CF variables has exactly one current concept (5,095
+  distinct links). All 600 aliases are in P07: 597 as deprecated concepts, 3
+  current (`convective_precipitation_rate` and `ocean_volume`, the names that
+  are both an entry and an alias, above, and `vertical_drainage_amount_in_soil`).
+  Two current concepts of P07 are in no version of the table read
+  (`cloud_longwave_emissivity`, `CF12N192`; `atmosphere_mass_content_of_nitrogen_dioxide`,
+  `CF12N82`). Not verified: why NVS keeps these three as current.
+- **Aliases are not linked**: they are the same as (`owl:sameAs`) their entry,
+  which is linked; their deprecated concepts in P07 would add nothing.
+- **The version** of the table has `rdfs:seeAlso` the collection
+  (`http://vocab.nerc.ac.uk/collection/P07/current/`).
+- **Validation:** `shape:CFVariable` (`shapes/variables.ttl`, warning): a CF
+  variable is the same as exactly one concept of P07.
+
 ## Validation of the port from RML
 
 The jq mapping reproduces the triples of the former RML mapping

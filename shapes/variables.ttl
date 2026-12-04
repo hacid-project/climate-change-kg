@@ -194,6 +194,30 @@ shape:MIPVariable-cf a sh:PropertyShape ;
     sh:message "The variable specialized by a MIP variable is not a CF variable."@en .
 
 
+shape:CFVariable a sh:NodeShape ;
+    rdfs:label "CF variable"@en ;
+    rdfs:comment """A variable of the CF standard name table (in the scheme of a version of the table) is the same as
+(skos:exactMatch) exactly one concept of the collection P07 (CF standard names) of the NERC Vocabulary Server, the
+link of the KG to the standard names as linked data (data-sources/cf-standard-names/mapping/nvs-p07.json)."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names>
+            }""" ;
+    ] ;
+    sh:property shape:CFVariable-nvs .
+
+shape:CFVariable-nvs a sh:PropertyShape ;
+    sh:path skos:exactMatch ;
+    sh:qualifiedValueShape [ sh:pattern "^http://vocab\\.nerc\\.ac\\.uk/collection/P07/current/[^/]+/$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedMaxCount 1 ;
+    sh:severity sh:Warning ;
+    sh:message "The CF variable is not linked to exactly one concept of the collection P07 of the NERC Vocabulary Server."@en .
+
+
 shape:Anomaly a sh:NodeShape ;
     rdfs:label "Anomaly"@en ;
     rdfs:comment "An anomaly is the anomaly of exactly one variable, with respect to exactly one baseline region."@en ;

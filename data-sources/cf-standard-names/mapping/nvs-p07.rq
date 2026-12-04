@@ -1,0 +1,15 @@
+# The concepts of the collection P07 (CF standard names) of the NERC Vocabulary
+# Server, with their label (the standard name), whether they are deprecated, and
+# the version of the collection (that of the CF standard name table), see
+# nvs-p07-table.jq.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+SELECT ?version ?concept ?label ?deprecated
+WHERE {
+    <http://vocab.nerc.ac.uk/collection/P07/current/> owl:versionInfo ?version .
+    ?concept a skos:Concept ;
+        skos:prefLabel ?label .
+    OPTIONAL { ?concept owl:deprecated ?deprecated }
+}
+ORDER BY ?label ?concept

@@ -2,8 +2,9 @@
 # converted from the XML of the table by xq, i.e. with the conventions of
 # xmltodict: attributes as "@" keys, empty elements as null) to JSON-LD: a variable for each entry,
 # in the concept scheme of the version of the table (skos:inScheme), with values on its unit of measure (the
-# canonical unit of its canonical units, data-sources/units), and the aliases, the same as (owl:sameAs) their
-# entries, with the alias as alternative label.
+# canonical unit of its canonical units, data-sources/units), the same as (skos:exactMatch) its concept in the NERC
+# Vocabulary Server (collection P07, nvs-p07.json, $p07), and the aliases, the same as (owl:sameAs) their entries,
+# with the alias as alternative label.
 #
 # The version of the table is a concept scheme, a version of the CF standard name table, an abstract resource
 # with the versions of the table in the KG (one, its current version), as the editions of the CMOR tables (DCAT 3
@@ -12,12 +13,19 @@
 # The entries whose name is also an alias (of another entry) are left out, and
 # an alias of several entries is only an alternative label of each of them, see
 # DECISIONS.md. Missing units or descriptions are left out.
+#
+# Arguments: --slurpfile p07 data-sources/cf-standard-names/mapping/nvs-p07.json (rule
+# cf_standard_names_p07_update), which must be of the version of the table.
 
 include "units";
 
 def present: select(. != null and . != "");
 
 .standard_name_table |
+if $p07[0].version != .version_number then
+    error("mapping/nvs-p07.json is of version \($p07[0].version) of P07, not \(.version_number): run snakemake cf_standard_names_p07_update")
+else . end |
+$p07[0].concepts as $p07_concepts |
 "https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names" as $table |
 "\($table)/\(.version_number | @uri)" as $version |
 [.alias[]."@id"] as $aliases |
@@ -46,6 +54,8 @@ def present: select(. != null and . != "");
         landingPage: {"@id": "dcat:landingPage", "@type": "@id"},
         hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"},
         sameAs: {"@id": "owl:sameAs", "@type": "@id"},
+        exactMatch: {"@id": "skos:exactMatch", "@type": "@id"},
+        seeAlso: {"@id": "rdfs:seeAlso", "@type": "@id"},
         altLabel: "skos:altLabel"
     },
     "@graph": [
@@ -68,7 +78,9 @@ def present: select(. != null and . != "");
             version: .version_number,
             issued: (.last_modified | .[:10]),
             isVersionOf: $table,
-            source: "https://cfconventions.org/Data/cf-standard-names/\(.version_number | @uri)/src/cf-standard-name-table.xml"
+            source: "https://cfconventions.org/Data/cf-standard-names/\(.version_number | @uri)/src/cf-standard-name-table.xml",
+            # the same vocabulary in the NERC Vocabulary Server
+            seeAlso: $p07[0].source
         },
         # Variables
         (
@@ -80,7 +92,11 @@ def present: select(. != null and . != "");
                 inScheme: $version,
                 label: ."@id",
                 comment: ((.description | present) // null),
-                hasValuesOn: $unit
+                hasValuesOn: $unit,
+                exactMatch: (
+                    $p07_concepts[."@id"] |
+                    if . != null then "http://vocab.nerc.ac.uk/collection/P07/current/\(.)/" else null end
+                )
             } |
             with_entries(select(.value != null))
         ),
