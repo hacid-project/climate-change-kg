@@ -36,9 +36,11 @@
 # data-sources/cf-standard-names/data/standard-names.json, --slurpfile cf_fixes
 # data-sources/cmor-tables/mapping/cf-standard-name-fixes.json; the modules of this
 # directory, of data-sources/cmip5/mapping and of
-# data-sources/cmor-tables/mapping must be in the library path (-L).
+# data-sources/cmor-tables/mapping (and data-sources/units/mapping) must be in the
+# library path (-L).
 
 include "variables-jsonld";
+include "units";
 include "esgf";
 include "cordex-variables";
 
