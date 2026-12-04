@@ -186,7 +186,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | Temporal grids | `<time interval>/quantized/<type>/<durations>` | `.../regions/<start>-<end>/quantized/regular/P1M` |
 | Specializations | `<region or grid>/specialization` | `cordex/grids/EUR-11/specialization` |
 | CORDEX domains and grids | `cordex/domains/<area>`, `cordex/grids/<domain>/ds` | `cordex/grids/EUR-11/ds` |
-| Quantizations of the spatial grids | `dimensions/<geodetic, geodetic-long or geodetic-lat>/quantizations/regular-<angle or distance>/<degrees or metres>[/approximate]`, with resolution `value/<deg or m>/<n>` | `.../geodetic/quantizations/regular-angle/0.11`, `.../regular-distance/60000/approximate` |
+| Quantizations of the spatial grids | `dimensions/<geodetic, geodetic-long or geodetic-lat>/quantizations/regular-<angle or distance>/<degrees or metres>[/approximate]`, with resolution `value/<deg or m>/<n>` | `.../geodetic/quantizations/regular-angle/0.11`, `.../regular-distance/12200/approximate` |
 | Grid of a CMIP5 simulation | `simulations/<id>/geodetic-grid` | |
 | UKCP18 grids | `dimensions/geodetic/reference-frames/OSGB36/grids/<n>km`, `ukcp18/grids/<name>`, `ukcp18/regional-splits/<kind>` | `ukcp18/grids/N216` |
 | **Controlled vocabularies** | | |

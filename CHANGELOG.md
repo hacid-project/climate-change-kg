@@ -68,8 +68,14 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   `ukcp18/grids/rotated-WGS84/2.2km/discretization` are now `.../regular-distance/<metres>`, approximate for the
   N216, global 60 km and 2.2 km grids (N216 was stated as an exact 60 km grid). A grid with different steps on its
   axes adopts an approximate quantization of the space and one of each axis, on `dimensions/geodetic-long` and
-  `dimensions/geodetic-lat` (N216: 0.8333° × 0.5556°, approximate). CQ11 and CQ15 query the new resolutions (same
-  results on the dump of release 2.0.0 with the new CORDEX grids).
+  `dimensions/geodetic-lat` (N216: 0.8333° × 0.5556°, approximate). **Every grid has a resolution in metres:** a quantization in
+  degrees comes with an approximate one in metres, the length of the step along a great circle of the mean radius of
+  the Earth, rounded to three significant figures (EUR-11: `.../regular-angle/0.11` and
+  `.../regular-distance/12200/approximate`). CQ15 queries the new resolutions (same results on the dump of release
+  2.0.0 with the new grids). **CQ11 filters on metres** (less than 20 km), on the grid of the output or of its
+  datasets, and on `tas` or a linear transformation of it: on the dump of release 2.0.0 with the new grids, the same
+  30 simulations with RCP4.5; with RCP8.5, the 73 CORDEX simulations and 32 of UKCP18 (16 regional, on the 12 km and
+  EUR-11 grids; 16 local, on the 2.2 km grid or rescaled to 5 km), none of which it returned before.
 - **Resolutions of the CMIP5 simulation grids** (`data-sources/cmip5/mapping/model-grids.json`, used by
   `cmip5_simulation_jsonld`; see `data-sources/cmip5/DECISIONS.md`): the grids of the CMIP5 simulations
   (`simulations/<id>/geodetic-grid`), which had no resolution, adopt the quantizations of the atmospheric grid of

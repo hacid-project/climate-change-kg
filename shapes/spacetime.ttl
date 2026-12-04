@@ -151,11 +151,11 @@ shape:Grid-approximateBoundingRegion a sh:PropertyShape ;
     sh:message "The approximate bounding region of a dimensional space is a vds:Region."@en .
 
 shape:Grid-quantization a sh:PropertyShape ;
-    rdfs:comment "A grid with a different step on each axis adopts three quantizations: an approximate one of the geodetic dimension and an exact one of each axis."@en ;
+    rdfs:comment "A grid in degrees adopts its quantization and an approximate one in metres; a grid with a different step on each axis adopts four quantizations: two approximate ones of the geodetic dimension (in degrees and in metres) and one of each axis."@en ;
     sh:path vds:adoptsQuantization ;
-    sh:maxCount 3 ;
+    sh:maxCount 4 ;
     sh:class vds:Quantization ;
-    sh:message "A dimensional space adopts at most three quantizations (one of the space, one of each axis), vds:Quantization."@en .
+    sh:message "A dimensional space adopts at most four quantizations (two of the space, in degrees and in metres, one of each axis), vds:Quantization."@en .
 
 shape:Grid-referencePoint a sh:PropertyShape ;
     sh:path vds:hasReferencePoint ;

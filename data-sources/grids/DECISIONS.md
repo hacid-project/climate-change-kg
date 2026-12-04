@@ -47,11 +47,23 @@ Since release 3.0.0 (the IRIs of the quantizations of UKCP18 change):
   constant angle, so their size in metres varies with latitude) and the 2.2 km grid on rotated pole coordinates (the
   grid is in degrees, about 0.0198°, of which 2.2 km is the nominal size). The approximate quantization has its own
   IRI (`/approximate`), as it is not the same binning as the exact one of the same number.
+- **A resolution in metres for every grid** (`angle_to_distance`, `geodetic_quantizations`; proposed by M. Ceriani,
+  2026-12-04): a quantization of `geodetic` in degrees, exact or approximate, comes with an approximate quantization
+  of `geodetic` in metres, adopted by the same grids (e.g. EUR-11: `.../regular-angle/0.11` and
+  `.../regular-distance/12200/approximate`), so that a query can filter all the grids on one unit (CQ11). The size in
+  metres of a step is its length along a great circle (the equator, a meridian, or the equator of a rotated grid) of
+  a sphere of the mean radius of the Earth (6,371,008.8 m, IUGG): the longest side a cell can have (on a regular
+  grid, the cells are narrower in longitude away from the equator), rounded to three significant figures (the length
+  of a degree on the ellipsoid varies by about 1%). E.g. 0.11°, 12,200 m; 0.44°, 48,900 m; 1.875°, 208,000 m. The
+  2.2 km grid of UKCP18 (0.0198°) gives the same 2,200 m. The grids given in metres by their source keep their
+  resolution (the nominal 60 km of N216 and of the global grid of UKCP18, the ~200 km of GFDL-CM3), and the
+  quantizations of each axis have none in metres (in longitude it varies with latitude). The approximate quantization
+  in metres is the same node for every grid with that number, whether computed or nominal.
 - **Grids with different steps on the two axes** (`grid_quantizations`, input as an entry of
   `data-sources/cmip5/mapping/model-grids.json`; e.g. N216, 0.8333° × 0.5556°, and most CMIP5 grids, e.g. 1.875° ×
-  1.25°): the grid adopts up to three quantizations, an approximate quantization of `geodetic` (by the nominal
-  resolution, if given, otherwise by the coarser step, so that the queries on the resolution of a grid find it), and
-  a quantization of each axis with a step, on `dimensions/geodetic-long` and `dimensions/geodetic-lat`, exact unless
+  1.25°): the grid adopts up to four quantizations, an approximate quantization of `geodetic` (by the nominal
+  resolution, if given, otherwise by the coarser step, so that the queries on the resolution of a grid find it; with
+  its approximate quantization in metres if in degrees), and a quantization of each axis with a step, on `dimensions/geodetic-long` and `dimensions/geodetic-lat`, exact unless
   the step is approximate. A grid with the same exact step on both axes (or the same approximate one) adopts one
   quantization of `geodetic`. `shape:Grid-quantization` allows up to three. To be improved: the exact resolution of
   the geodetic quantization stated directly as a pair of amounts (VDS has no such property yet).
@@ -64,7 +76,8 @@ Since release 3.0.0 (the IRIs of the quantizations of UKCP18 change):
 
 - **CORDEX domains** (`cordex-domains/mapping/domains.jq`): the step of every grid in the domain tables is the same
   on both axes (`dlon` = `dlat`), so one exact quantization of `geodetic`, as before, with the resolution now an
-  amount in degrees.
+  amount in degrees, and its approximate quantization in metres (0.11°, 12,200 m; 0.125°, 13,900 m; 0.22°, 24,500 m;
+  0.44°, 48,900 m; 0.5°, 55,600 m).
 - **UKCP18** (`ukcp18/mapping/spatial-grids.jq`): OSGB 60, 25, 12 and 5 km grids exact in metres; N216, global 60 km,
   2.2 km approximate in metres. N216 also has the steps of its axes, approximate: 432 longitudes and 324 intervals
   of latitude (the Met Office N*n* grids have 2*n* longitudes and 1.5*n* intervals of latitude, as N96, 192 × 145 points,

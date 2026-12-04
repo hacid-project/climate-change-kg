@@ -11,7 +11,9 @@
 # (dul:hasDataValue) and its unit (vds:isMeasuredIn), and is exact or
 # approximate: a grid whose cells are only approximately of that size (e.g.
 # the nominal 60 km of N216) adopts an approximate quantization, whose IRI ends
-# with /approximate.
+# with /approximate. A quantization of the geodetic dimension by angle comes
+# with an approximate quantization by distance (geodetic_quantizations), so
+# that every grid has a resolution in metres.
 
 def _kg: "https://w3id.org/climate-change-kg/data/";
 def _vds: "https://w3id.org/vds/";
@@ -69,15 +71,39 @@ def quantization($dimension; $kind; $approximate):
             resolution_amount($kind)
     };
 
+# Approximate size in metres of an angle in degrees (input: a number, or its
+# string): its length along a great circle (the equator, a meridian, or the
+# equator of a rotated grid) of a sphere of the mean radius of the Earth
+# (6,371,008.8 m, IUGG), i.e. the longest side that a cell of that angle can
+# have, rounded to three significant figures (the length of a degree on the
+# ellipsoid varies by about 1%): e.g. 0.11 degrees, 12,200 m
+def angle_to_distance:
+    (tonumber * 6371008.8 * 3.141592653589793 / 180) as $m |
+    ($m | log10 | floor) as $e |
+    if $e >= 3 then (pow(10; $e - 2)) as $u | (($m / $u | round) * $u | round)
+    else $m | round
+    end;
+
+# The quantizations of the geodetic dimension of a grid (input: its
+# resolution, a number or its string, by angle or distance, $kind, approximate
+# or not, $approximate), as an array: the quantization, and, if by angle, the
+# approximate quantization by distance of the same cells (angle_to_distance)
+def geodetic_quantizations($kind; $approximate):
+    [
+        quantization("geodetic"; $kind; $approximate),
+        (select($kind == "angle") | angle_to_distance | quantization("geodetic"; "distance"; true))
+    ];
+
 # The quantizations of a grid (input: {lon, lat, lon_approximate,
 # lat_approximate, nominal}, as an entry of data-sources/cmip5/mapping/
 # model-grids.json: the steps in degrees, numbers or strings, each optional,
 # and the nominal resolution {kind, value}, optional), as an array:
 # - the same step on both axes, both exact or both approximate, and no nominal
-#   resolution: one quantization of the geodetic dimension;
-# - otherwise: an approximate quantization of the geodetic dimension (by the
-#   nominal resolution, or by the coarser step), and a quantization of each
-#   axis with a step (exact unless approximate);
+#   resolution: the quantizations of the geodetic dimension by that step
+#   (geodetic_quantizations);
+# - otherwise: the approximate quantizations of the geodetic dimension (by the
+#   nominal resolution, or by the coarser step; geodetic_quantizations), and a
+#   quantization of each axis with a step (exact unless approximate);
 # - nothing given: none.
 def grid_quantizations:
     . as {$lon, $lat, $nominal} |
@@ -85,14 +111,14 @@ def grid_quantizations:
     (.lat_approximate // false) as $lat_approximate |
     if $lon != null and $lat != null and $nominal == null and
         ($lon | tonumber) == ($lat | tonumber) and $lon_approximate == $lat_approximate then
-        [$lon | quantization("geodetic"; "angle"; $lon_approximate)]
+        ($lon | geodetic_quantizations("angle"; $lon_approximate))
     else
         [
             (
                 if $nominal != null then
-                    $nominal.value | quantization("geodetic"; $nominal.kind; true)
+                    $nominal.value | geodetic_quantizations($nominal.kind; true)[]
                 else
-                    ([$lon, $lat] | map(values | tonumber) | max | values | quantization("geodetic"; "angle"; true))
+                    ([$lon, $lat] | map(values | tonumber) | max | values | geodetic_quantizations("angle"; true)[])
                 end
             ),
             ($lon | values | quantization("geodetic-long"; "angle"; $lon_approximate)),

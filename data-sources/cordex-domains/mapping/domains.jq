@@ -26,7 +26,7 @@ def region:
     else "\(wgs84)/regions/rectangle/\(rectangle)"
     end;
 # (the steps of the CORDEX grids are the same on both axes, dlon = dlat)
-def grid_quantization: .dlon | quantization_iri("geodetic"; "angle"; false);
+def grid_quantizations: [.dlon | geodetic_quantizations("angle"; false)[] | .["@id"]];
 def grid: "\(cs)cordex/grids/\(.CORDEX_domain)";
 def domain: "\(cs)cordex/domains/\(.area_id)";
 
@@ -75,7 +75,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             name: "CORDEX:\(.CORDEX_domain)",
             comment: "CORDEX geographic grid for \(.area_id), with \(.type) coordinates and a resolution of \(.dlon)° degrees (\(.CORDEX_domain)).",
             basedOnDimensionalSpace: (if .type == "rotated" then rotated_space else wgs84 end),
-            adoptsQuantization: grid_quantization,
+            adoptsQuantization: grid_quantizations,
             hasExactBoundingRegion: region
         },
         {
@@ -84,8 +84,9 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             isSpecializationOn: geodetic,
             hasSelectedRegion: region
         },
-        # Discretization: cells of dlon degrees on both axes
-        (.dlon | quantization("geodetic"; "angle"; false)),
+        # Discretization: cells of dlon degrees on both axes, and approximately
+        # of their size in metres
+        (.dlon | geodetic_quantizations("angle"; false)[]),
         # Bounding region
         if .type == "rotated" then
             {
