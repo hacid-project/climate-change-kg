@@ -24,6 +24,7 @@ shape:prefixes a owl:Ontology ;
         [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
         [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
         [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+        [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] ,
         [ sh:prefix "dul" ; sh:namespace "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"^^xsd:anyURI ] ,
         [ sh:prefix "vds" ; sh:namespace "https://w3id.org/vds/"^^xsd:anyURI ] ,
         [ sh:prefix "cliso" ; sh:namespace "https://w3id.org/cliso/"^^xsd:anyURI ] ,
