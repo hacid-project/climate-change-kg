@@ -46,7 +46,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         name: "rdfs:label",
         comment: {"@id": "rdfs:comment", "@language": "en"},
         asWKT: "geo:asWKT",
-        isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
+        inScheme: {"@id": "skos:inScheme", "@type": "@id"},
         isConstituentOf: {"@id": "dul:isConstituentOf", "@type": "@id"},
         basedOnDimensionalSpace: {"@id": "vds:basedOnDimensionalSpace", "@type": "@id"},
         adoptsQuantization: {"@id": "vds:adoptsQuantization", "@type": "@id"},
@@ -58,12 +58,20 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         isRegionOf: {"@id": "vds:isRegionOf", "@type": "@id"}
     },
     "@graph": ([
+        # The scheme of the domains (until release 2.0.0, a collection)
+        {
+            "@id": "\(cs)cordex/domains",
+            "@type": "skos:ConceptScheme",
+            label: "CORDEX domains",
+            comment: "The geographic domains of CORDEX."
+        }
+    ] + [
         $grids[] |
         # Domain
         {
             "@id": domain,
             "@type": "dul:Concept",
-            isMemberOf: "\(cs)cordex/domains",
+            inScheme: "\(cs)cordex/domains",
             name: "CORDEX:\(.area_id)",
             comment: "CORDEX geographic domain for \(.domain) (\(.area_id))."
         },

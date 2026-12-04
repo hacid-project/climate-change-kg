@@ -254,7 +254,7 @@ def convert_parameter:
 #        "@type": [(if (.parametric | not) then ["cliso:Index"] else [] end).[] , "cliso:ParametricIndex" ],
         "@type": "vds:DependentVariable",
         # (all the indices, also those of no sector, see by_sector.jq)
-        isMemberOf: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"},
+        inScheme: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"},
         acronym: .shortName,
         label: (.longName + " (" + .shortName + ")"),
         definition: .definition,
@@ -326,12 +326,17 @@ def convert_parameter:
         generated: {
             "@reverse": "vds:holdsSpecializationOfVariable"
         },
-        isMemberOf: {
-            "@reverse": "dul:hasMember"
-        }
+        inScheme: {"@id": "skos:inScheme", "@type": "@id"}
     },
     "@graph": [
         $indices.[],
+        # The scheme of the indices (until release 2.0.0, a collection)
+        {
+            "@id": "https://w3id.org/climate-change-kg/data/climdex/indices",
+            "@type": "skos:ConceptScheme",
+            "rdfs:label": {"@value": "Climdex indices", "@language": "en"},
+            "rdfs:comment": {"@value": "The climate indices described in climdex.org.", "@language": "en"}
+        },
         # Units of measure not in the table of data-sources/units
         (
             [

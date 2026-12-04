@@ -79,17 +79,31 @@ SELECT * WHERE {
   }
   {
     SELECT (COUNT(DISTINCT ?variable) AS ?variables) WHERE {
-      { ?collection dul:hasMember ?variable } UNION { ?variable dul:isMemberOf ?collection }
-      FILTER(STRSTARTS(STR(?collection), "https://w3id.org/climate-change-kg/data/variables/"))
+      # The variables of the versions of the CF standard name table and of the
+      # CMOR tables (all editions: current and previous MIP variables), and the
+      # members of the collections of local variables (CMIP5, CORDEX, UKCP18)
+      {
+        VALUES ?vocabulary {
+          <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names>
+          <https://w3id.org/climate-change-kg/data/vocabularies/cmor-tables>
+        }
+        ?vocabulary <http://www.w3.org/ns/dcat#hasVersion> ?scheme .
+        ?variable <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme
+      } UNION {
+        { ?collection dul:hasMember ?variable } UNION { ?variable dul:isMemberOf ?collection }
+        FILTER(STRSTARTS(STR(?collection), "https://w3id.org/climate-change-kg/data/variables/"))
+      }
     }
   }
   {
     SELECT (COUNT(DISTINCT ?catalogue) AS ?index_catalogues) (COUNT(DISTINCT ?index) AS ?indices) WHERE {
-      { ?catalogue dul:hasMember ?index } UNION { ?index dul:isMemberOf ?catalogue }
-      FILTER(REGEX(STR(?catalogue), "^https://w3id.org/climate-change-kg/data/[^/]+/indices$"))
+      # The catalogues: the schemes of the standard indices (Climdex, the MOHC
+      # index groups)
+      <https://w3id.org/climate-change-kg/data/indices> dul:hasMember ?index .
+      ?index <http://www.w3.org/2004/02/skos/core#inScheme> ?catalogue .
       # Not an anomaly of another index of the catalogue
       FILTER NOT EXISTS {
-        { ?catalogue dul:hasMember ?other } UNION { ?other dul:isMemberOf ?catalogue }
+        ?other <http://www.w3.org/2004/02/skos/core#inScheme> ?catalogue .
         ?index vds:derivedFromVariable ?other .
         FILTER(STRSTARTS(STR(?index), CONCAT(STR(?other), "/")))
       }

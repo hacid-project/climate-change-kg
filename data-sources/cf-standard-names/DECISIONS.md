@@ -58,6 +58,20 @@ applied.
 - **Class.** The variables are `vds:DeterministicVariable`s, as those of the
   CMOR tables.
 
+## Scheme of the version (since release 3.0.0)
+
+- The CF variables are in the concept scheme of the version of the table
+  they come from (`.../data/vocabularies/cf-standard-names/<version>`,
+  `skos:inScheme`), with its version (`dcat:version`), date
+  (`dcterms:issued`, the date of `last_modified`) and file
+  (`dcterms:source`); the table is an abstract resource
+  (`.../vocabularies/cf-standard-names`, `dcat:Resource`) with that version
+  as its only and current version (`dcat:hasVersion`,
+  `dcat:hasCurrentVersion`), as the editions of the CMOR tables (DCAT 3
+  versioning, see `data-sources/cmor-tables/DECISIONS.md`). Until release
+  2.0.0 they were members of the collection `.../variables/cf`, removed.
+  The aliases (`owl:sameAs` an entry) are not in the scheme.
+
 ## Validation of the port from RML
 
 The jq mapping reproduces the triples of the former RML mapping

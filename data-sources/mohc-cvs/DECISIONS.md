@@ -58,6 +58,20 @@ methods, operations) to the KG.
   `CreateCase`, without description in the source, have one
   (`mapping/operations.jq`).
 
+## Schemes of the indices (since release 3.0.0)
+
+- The indices of a group (ETCCDI, Climate-ADAPT, Copernicus-CCS, UK-CRI) are
+  in its concept scheme (`.../<group>`, `skos:inScheme`). Until release
+  2.0.0 they were also members of a collection with the same members
+  (`.../<group>/indices`), removed: a vocabulary published by a source is a
+  concept scheme, a grouping made by the KG a collection (see
+  `data-sources/cmor-tables/DECISIONS.md`). The collection of the standard
+  indices (`.../indices`, consolidation) has the indices of the four schemes
+  and of the Climdex scheme.
+- The MOHC sectors are in their scheme (`.../mohc/sectors`, `skos:inScheme`),
+  besides being defined by it (`dul:defines`), as the values of the other
+  schemes.
+
 ## Methods (`mapping/methods.jq`)
 
 - **Operations a method applies to** (`ApplicableToOperations`, since the next

@@ -124,6 +124,7 @@ rule mapping:
 rule sources_analysis:
     input:
         rules.cmor_tables_analysis.output,
+        rules.cmor_tables_edition_members_excluded.output,
         rules.ukcp18_unmapped_variables.output,
         rules.ukcp18_variables_check.output,
         rules.cordex_cmip5_variables_check.output,

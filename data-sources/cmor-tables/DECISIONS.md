@@ -29,13 +29,92 @@ The evolution of the definitions across all the editions is analysed in
 
 ## Editions
 
-- Only the editions needed by the KG are retrieved and mapped: the current
-  one and those of the previous variables (`mapping/mip-editions.jq`); the
-  analysis uses all the editions in `config/config.yaml`.
+- All the editions in `config/config.yaml` (`cmor_tables.editions`) are
+  retrieved and mapped as versions of the CMOR tables (below); the variables
+  are mapped from the current edition and from those of the previous
+  variables only (`mapping/mip-editions.jq`). Until release 2.0.0 only these
+  editions were retrieved, and the others only by the analysis.
 - The editions are identified as `<era>/<version>` (e.g. `cmip6/6.0.19`), also
   in the paths and IRIs, not by the repositories of the tables.
 - The legacy plain-text CMOR 2 tables of CMIP5 are converted to JSON
   (`mapping/cmor2-tables.jq`).
+
+## Editions as versions of a vocabulary (since release 3.0.0)
+
+Decided on 2026-12-04 (plan and options in the notes of the paper,
+`notes/vocabulary-structure/README.md` of CCKG-NatureScientificData).
+
+- **Each edition is a concept scheme** of the variables it defines
+  (`skos:inScheme`): `.../data/vocabularies/cmor-tables/<era>/<version>`
+  (`mapping/editions.jq`). The variables stay shared between editions (one
+  IRI per variable, as before); the previous variables are in the editions
+  that define them with their old meaning.
+- **Versions: DCAT 3** (W3C Recommendation, 22 August 2024), whose versioning
+  terms are sub-properties of the Dublin Core and PROV ones
+  (`dcat:hasVersion` of `dcterms:hasVersion`, `dcat:previousVersion` of
+  `prov:wasRevisionOf`) and add the current version, which Dublin Core and
+  PROV lack (checked on https://www.w3.org/ns/dcat3.ttl, 2026-12-04). The KG
+  uses the same terms for its own releases (`metadata/provenance.jq`). XKOS
+  was considered: less adopted, without a current version, and its additions
+  (correspondences between versions) are not needed.
+  - The CMOR tables (`.../vocabularies/cmor-tables`) and each era
+    (`.../cmor-tables/cmip6`) are abstract resources (`dcat:Resource`, with
+    `dcterms:type skos:ConceptScheme`, as DCAT suggests for resources that are
+    not datasets), with their editions as versions (`dcat:hasVersion`, and
+    `dcterms:isVersionOf` back) and one current version
+    (`dcat:hasCurrentVersion`): for the CMOR tables, the edition of the
+    current era of `config/cmor-tables-eras.json` (the edition of the MIP
+    variables, CMIP6Plus v6.5.0.4); for an era, its version in that file or,
+    if none (CMIP6), its latest edition by date (6.9.33). The eras are parts of
+    the CMOR tables (`dcterms:hasPart`).
+  - Each edition has its version (`dcat:version`), the date of its commit
+    (`dcterms:issued`), the tree of its commit (`dcterms:source`) and the
+    previous edition of its era (`dcat:previousVersion`): the latest edition
+    of the era that its commit descends from, as in the analysis (the same
+    30 predecessors as `analysis/summary.json`). No link across eras: whether
+    CMIP6Plus derives from CMIP6 6.9.33 is not verified, and "latest" does not
+    need it.
+- **Membership by resolution** (`mapping/edition-members.jq`): each variable
+  entry of an edition is resolved as a variable of a dataset of its era
+  (`mip_variable_resolution`, with its table, dimensions, standard name and
+  units), giving a current or a previous variable. Nothing is curated by
+  hand. On the editions of 2026-12-04: 38,833 memberships of 1,469 variables
+  (every MIP and previous variable is in at least one edition), 1,323 in the
+  current edition (the MIP variables), 146 only in earlier ones (the previous
+  variables).
+- **Entries that are not variables.** The CMIP5 and CMIP6 tables list formula
+  terms and coordinates as variables (`a`, `ap`, `b`, `p0`, `ptop`, `sigma`,
+  `depth_c`, `eta`, `href`, `lat`, `lon`, `lat_vertices`, `vertices_latitude`,
+  ..., 30 names, in the formula-terms and grids tables and in `CFsubhr`); they
+  resolve to no variable of the KG (the current edition has none of them) and
+  are not members. Listed by edition in
+  `data/edition-members-excluded.json` (rule
+  `cmor_tables_edition_members_excluded`).
+- **Names in an edition.** The code of a variable (`skos:notation`, untyped)
+  is its name in the KG: its `out_name` in the current edition, or in the
+  edition of a previous variable. Where its `out_name` in an edition differs
+  (a rename), it also has that name as a `skos:notation` typed by the datatype
+  of the edition (`.../cmor-tables/<era>/<version>/out-name`, an
+  `rdfs:Datatype` defined by the edition, `rdfs:isDefinedBy`): the SKOS
+  pattern for codes of several notation systems. 1,843 typed names on
+  2026-12-04 (e.g. `"hus"` for `hus19` in the CMIP5 and CMIP6 editions). The
+  datatype is per edition, not per era, as renames also happen within an era
+  (CMIP6 `3hr.tso` became `3hr.tos` in 6.0.14, `analysis/deletions.csv`). The
+  names are `out_name`s, the `variable_id` of the datasets, not the keys of
+  the table entries.
+  - Limit: the name does not say the table, and two variables can have the
+    same name in an edition in different tables (CMIP5 `hfls` is `hfls` in
+    `Amon` and `hflso` in `Omon`): the names are unique by edition and table,
+    not by edition.
+- **No collection of the MIP variables.** The collection
+  `.../variables/mip` (current and previous variables together) is dropped:
+  the current MIP variables are the members of the current edition, the
+  previous ones those of earlier editions only (`shape:CurrentMIPVariables`
+  checks this against the IRIs). The collection of the standard variables
+  (`.../variables`, made by the consolidation) has the variables of the
+  current versions of the CF standard name table and of the CMOR tables only,
+  without the previous variables (until release 2.0.0, all the members of the
+  collections of the CF and MIP variables).
 
 ## Variables (`mapping/variables-jsonld.jq`)
 

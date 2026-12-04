@@ -12,12 +12,14 @@
 # current edition, mapped with jq to rdf/current/{era}/{version}.jsonld, and
 # the previous variables kept separate from them (mapping/mip-mapping.md), i.e.
 # only the variables of the keep/sign_change/unit_change entries of an edition,
-# mapped to rdf/previous/{era}/{version}.jsonld. Only those editions are
-# retrieved.
+# mapped to rdf/previous/{era}/{version}.jsonld. It also has all the editions
+# listed in config/config.yaml (cmor_tables.editions) as versions of the CMOR
+# tables (rdf/vocabulary.jsonld: each edition a concept scheme, DCAT 3
+# versioning) and, for each edition, the variables that it defines as members
+# of its scheme (rdf/members/{era}/{version}.jsonld), see ../DECISIONS.md.
 #
-# The evolution of the variable definitions across all the editions listed in
-# config/config.yaml is analysed in analysis/ (rule cmor_tables_analysis, see
-# analysis/README.md).
+# The evolution of the variable definitions across the same editions is
+# analysed in analysis/ (rule cmor_tables_analysis, see analysis/README.md).
 
 
 wildcard_constraints:
@@ -80,15 +82,23 @@ MIP_EDITIONS = json.loads(
 )
 
 
+# The MIP and previous variables
+MIP_VARIABLE_FILES = expand(
+    "data-sources/cmor-tables/rdf/current/{edition}.jsonld",
+    edition=MIP_EDITIONS["current"],
+) + expand(
+    "data-sources/cmor-tables/rdf/previous/{edition}.jsonld",
+    edition=MIP_EDITIONS["previous"],
+)
+
+
 rule cmor_tables:
     input:
+        MIP_VARIABLE_FILES,
+        "data-sources/cmor-tables/rdf/vocabulary.jsonld",
         expand(
-            "data-sources/cmor-tables/rdf/current/{edition}.jsonld",
-            edition=MIP_EDITIONS["current"],
-        ),
-        expand(
-            "data-sources/cmor-tables/rdf/previous/{edition}.jsonld",
-            edition=MIP_EDITIONS["previous"],
+            "data-sources/cmor-tables/rdf/members/{edition}.jsonld",
+            edition=config["cmor_tables"]["editions"],
         ),
 
 
@@ -96,7 +106,7 @@ rule cmor_tables:
 # variables of the datasets that are not variables of the KG
 rule cmor_tables_variable_iris:
     input:
-        rules.cmor_tables.input,
+        MIP_VARIABLE_FILES,
     output:
         "data-sources/cmor-tables/data/variable-iris.json",
     log:
@@ -150,6 +160,78 @@ rule cmor_tables_map_previous_variables:
         " --slurpfile eras {input.eras:q}"
         " --slurpfile cf_names {input.cf_names:q} --slurpfile cf_fixes {input.cf_fixes:q}"
         " -f {input.mapping:q} {input.tables:q} > {output:q} 2> {log:q}"
+
+
+# The editions as versions of the CMOR tables (mapping/editions.jq)
+rule cmor_tables_map_editions:
+    input:
+        info=expand(
+            "data-sources/cmor-tables/data/{edition}/info.json",
+            edition=config["cmor_tables"]["editions"],
+        ),
+        mapping="data-sources/cmor-tables/mapping/editions.jq",
+        modules="data-sources/cmor-tables/mapping/edition-iris.jq",
+        eras="config/cmor-tables-eras.json",
+    output:
+        "data-sources/cmor-tables/rdf/vocabulary.jsonld",
+    log:
+        "logs/cmor_tables/map_editions.log",
+    shell:
+        "jq -n -L data-sources/cmor-tables/mapping --slurpfile eras {input.eras:q}"
+        " -f {input.mapping:q} {input.info:q} > {output:q} 2> {log:q}"
+
+
+# The members of an edition: the variables of the KG that it defines
+# (mapping/edition-members.jq)
+rule cmor_tables_map_edition_members:
+    input:
+        UNITS_MODULE,
+        tables="data-sources/cmor-tables/data/{era}/{version}.json",
+        kg_variables=rules.cmor_tables_variable_iris.output,
+        mapping="data-sources/cmor-tables/mapping/edition-members.jq",
+        modules=[
+            "data-sources/cmor-tables/mapping/edition-iris.jq",
+            "data-sources/cmor-tables/mapping/variables-jsonld.jq",
+            "data-sources/cmor-tables/mapping/mip-variables.jq",
+            "data-sources/cmor-tables/mapping/mip-mapping.json",
+        ],
+    output:
+        "data-sources/cmor-tables/rdf/members/{era}/{version}.jsonld",
+    log:
+        "logs/cmor_tables/map_edition_members/{era}/{version}.log",
+    shell:
+        "jq -L data-sources/cmor-tables/mapping -L data-sources/units/mapping"
+        " --arg era {wildcards.era:q} --arg version {wildcards.version:q}"
+        " --slurpfile kg_variables {input.kg_variables:q}"
+        " -f {input.mapping:q} {input.tables:q} > {output:q} 2> {log:q}"
+
+
+# The entries of the editions that are not members (they resolve to no variable
+# of the KG: formula terms and coordinates, see ../DECISIONS.md), as
+# {edition: [{table, out_name, iri}]}, for the check of the mapping
+rule cmor_tables_edition_members_excluded:
+    input:
+        UNITS_MODULE,
+        tables=expand(
+            "data-sources/cmor-tables/data/{edition}.json",
+            edition=config["cmor_tables"]["editions"],
+        ),
+        kg_variables=rules.cmor_tables_variable_iris.output,
+        mapping="data-sources/cmor-tables/mapping/edition-members.jq",
+        modules=rules.cmor_tables_map_edition_members.input.modules,
+    output:
+        "data-sources/cmor-tables/data/edition-members-excluded.json",
+    params:
+        editions=config["cmor_tables"]["editions"],
+    log:
+        "logs/cmor_tables/edition_members_excluded.log",
+    shell:
+        "for e in {params.editions}; do"
+        " jq -c -L data-sources/cmor-tables/mapping -L data-sources/units/mapping"
+        " --arg era ${{e%%/*}} --arg version ${{e#*/}} --arg excluded true"
+        " --slurpfile kg_variables {input.kg_variables:q}"
+        " -f {input.mapping:q} data-sources/cmor-tables/data/$e.json | jq -c --arg e $e '{{($e): .}}';"
+        " done 2> {log:q} | jq -s add > {output:q}"
 
 
 # --- Analysis of the evolution of the variable definitions

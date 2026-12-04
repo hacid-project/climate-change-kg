@@ -1,9 +1,13 @@
 # Mapping of the CF standard name table (data/cf-standard-name-table.json,
 # converted from the XML of the table by xq, i.e. with the conventions of
 # xmltodict: attributes as "@" keys, empty elements as null) to JSON-LD: a variable for each entry,
-# member of the CF variables, with values on its unit of measure (the canonical
-# unit of its canonical units, data-sources/units), and the aliases, the same as
-# (owl:sameAs) their entries, with the alias as alternative label.
+# in the concept scheme of the version of the table (skos:inScheme), with values on its unit of measure (the
+# canonical unit of its canonical units, data-sources/units), and the aliases, the same as (owl:sameAs) their
+# entries, with the alias as alternative label.
+#
+# The version of the table is a concept scheme, a version of the CF standard name table, an abstract resource
+# with the versions of the table in the KG (one, its current version), as the editions of the CMOR tables (DCAT 3
+# versioning, see DECISIONS.md and data-sources/cmor-tables/DECISIONS.md).
 #
 # The entries whose name is also an alias (of another entry) are left out, and
 # an alias of several entries is only an alternative label of each of them, see
@@ -14,6 +18,8 @@ include "units";
 def present: select(. != null and . != "");
 
 .standard_name_table |
+"https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names" as $table |
+"\($table)/\(.version_number | @uri)" as $version |
 [.alias[]."@id"] as $aliases |
 [.entry[] | select(."@id" | IN($aliases[]) | not)] as $entries |
 {
@@ -26,14 +32,44 @@ def present: select(. != null and . != "");
         cliso: "https://w3id.org/cliso/",
         dnswf: "https://w3id.org/dnswf/",
         dcterms: "http://purl.org/dc/terms/",
+        dcat: "http://www.w3.org/ns/dcat#",
+        xsd: "http://www.w3.org/2001/XMLSchema#",
         label: "rdfs:label",
         comment: {"@id": "rdfs:comment", "@language": "en"},
-        isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
+        inScheme: {"@id": "skos:inScheme", "@type": "@id"},
+        hasVersion: {"@id": "dcat:hasVersion", "@type": "@id"},
+        hasCurrentVersion: {"@id": "dcat:hasCurrentVersion", "@type": "@id"},
+        isVersionOf: {"@id": "dcterms:isVersionOf", "@type": "@id"},
+        version: "dcat:version",
+        issued: {"@id": "dcterms:issued", "@type": "xsd:date"},
+        source: {"@id": "dcterms:source", "@type": "@id"},
+        landingPage: {"@id": "dcat:landingPage", "@type": "@id"},
         hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"},
         sameAs: {"@id": "owl:sameAs", "@type": "@id"},
         altLabel: "skos:altLabel"
     },
     "@graph": [
+        # The table and its version
+        {
+            "@id": $table,
+            "@type": "dcat:Resource",
+            "dcterms:type": {"@id": "skos:ConceptScheme"},
+            label: {"@value": "CF standard name table", "@language": "en"},
+            comment: "The standard names of the CF Metadata Conventions, a vocabulary with many versions: each version is a concept scheme of the CF variables it defines (the knowledge graph has one, its current version).",
+            hasVersion: $version,
+            hasCurrentVersion: $version,
+            landingPage: "https://cfconventions.org/Data/cf-standard-names/current/build/cf-standard-name-table.html"
+        },
+        {
+            "@id": $version,
+            "@type": "skos:ConceptScheme",
+            label: {"@value": "CF standard name table, version \(.version_number)", "@language": "en"},
+            comment: "The CF variables (standard names) of the version \(.version_number) of the CF standard name table.",
+            version: .version_number,
+            issued: (.last_modified | .[:10]),
+            isVersionOf: $table,
+            source: "https://cfconventions.org/Data/cf-standard-names/\(.version_number | @uri)/src/cf-standard-name-table.xml"
+        },
         # Variables
         (
             $entries[] |
@@ -41,7 +77,7 @@ def present: select(. != null and . != "");
             {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/variables/cf/\(."@id")",
                 "@type": "vds:DeterministicVariable",
-                isMemberOf: "https://w3id.org/climate-change-kg/data/variables/cf",
+                inScheme: $version,
                 label: ."@id",
                 comment: ((.description | present) // null),
                 hasValuesOn: $unit

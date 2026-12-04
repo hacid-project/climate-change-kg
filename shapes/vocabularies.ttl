@@ -1,6 +1,8 @@
 # Shapes of the controlled vocabularies: hazard types, operations (tasks) with
 # their roles, methods, concepts and their schemes (Met Office Hadley Centre),
-# and the time aggregations of the climate indices (Climdex).
+# the time aggregations of the climate indices (Climdex), and the vocabularies
+# with versions (the editions of the CMOR tables, the versions of the CF
+# standard name table: DCAT 3 versioning).
 
 @prefix sh:    <http://www.w3.org/ns/shacl#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -11,6 +13,8 @@
 @prefix cliso: <https://w3id.org/cliso/> .
 @prefix dnswf: <https://w3id.org/dnswf/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
@@ -192,3 +196,132 @@ shape:IndexAggregation-quantization a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:class vds:Quantization ;
     sh:message "An aggregation suggests at least a quantization, a vds:Quantization."@en .
+
+
+shape:VersionedVocabulary a sh:NodeShape ;
+    rdfs:label "Vocabulary with versions"@en ;
+    rdfs:comment """A vocabulary with versions (the CMOR tables, an era of the CMOR tables, the CF standard name table) is an
+abstract resource (dcat:Resource) with a label, whose versions (dcat:hasVersion) are concept schemes, each a version
+of it (dcterms:isVersionOf), and exactly one current version (dcat:hasCurrentVersion), one of its versions and the
+previous version of none of them."""@en ;
+    sh:targetSubjectsOf dcat:hasVersion , dcat:hasCurrentVersion ;
+    sh:class dcat:Resource ;
+    sh:property shape:VersionedVocabulary-label , shape:VersionedVocabulary-version ,
+        shape:VersionedVocabulary-current ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The version {?version} of the vocabulary is not described as a version of it (dcterms:isVersionOf)."@en ;
+        sh:select """
+            SELECT $this ?version WHERE {
+                $this dcat:hasVersion ?version .
+                FILTER NOT EXISTS { ?version dcterms:isVersionOf $this }
+            }""" ;
+    ] , [
+        sh:prefixes shape:prefixes ;
+        sh:message "The current version {?current} of the vocabulary is not among its versions, or is the previous version of {?next}."@en ;
+        sh:select """
+            SELECT $this ?current ?next WHERE {
+                $this dcat:hasCurrentVersion ?current .
+                {
+                    FILTER NOT EXISTS { $this dcat:hasVersion ?current }
+                } UNION {
+                    $this dcat:hasVersion ?next .
+                    ?next dcat:previousVersion ?current .
+                }
+            }""" ;
+    ] .
+
+shape:VersionedVocabulary-label a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:minCount 1 ;
+    sh:message "The vocabulary has no label."@en .
+
+shape:VersionedVocabulary-version a sh:PropertyShape ;
+    sh:path dcat:hasVersion ;
+    sh:minCount 1 ;
+    sh:class skos:ConceptScheme ;
+    sh:message "The versions of a vocabulary are concept schemes (at least one)."@en .
+
+shape:VersionedVocabulary-current a sh:PropertyShape ;
+    sh:path dcat:hasCurrentVersion ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "A vocabulary has exactly one current version."@en .
+
+
+shape:VocabularyVersion a sh:NodeShape ;
+    rdfs:label "Version of a vocabulary"@en ;
+    rdfs:comment """A version of a vocabulary (an edition of the CMOR tables, a version of the CF standard name table) is
+a concept scheme with exactly one version indicator (dcat:version), its date (dcterms:issued), at most one previous
+version, a version of the same vocabulary, and its source."""@en ;
+    sh:targetSubjectsOf dcterms:isVersionOf , dcat:previousVersion ;
+    sh:targetObjectsOf dcat:hasVersion ;
+    sh:class skos:ConceptScheme ;
+    sh:property shape:VocabularyVersion-version , shape:VocabularyVersion-issued , shape:VocabularyVersion-previous ,
+        shape:VocabularyVersion-source ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The previous version {?previous} is not a version of the same vocabulary."@en ;
+        sh:select """
+            SELECT $this ?previous WHERE {
+                $this dcat:previousVersion ?previous .
+                FILTER NOT EXISTS {
+                    $this dcterms:isVersionOf ?vocabulary .
+                    ?previous dcterms:isVersionOf ?vocabulary .
+                }
+            }""" ;
+    ] .
+
+shape:VocabularyVersion-version a sh:PropertyShape ;
+    sh:path dcat:version ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "A version of a vocabulary has exactly one version indicator (dcat:version), a string."@en .
+
+shape:VocabularyVersion-issued a sh:PropertyShape ;
+    sh:path dcterms:issued ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:date ;
+    sh:message "A version of a vocabulary has exactly one date (dcterms:issued, xsd:date)."@en .
+
+shape:VocabularyVersion-previous a sh:PropertyShape ;
+    sh:path dcat:previousVersion ;
+    sh:maxCount 1 ;
+    sh:class skos:ConceptScheme ;
+    sh:message "A version of a vocabulary has at most one previous version, a concept scheme."@en .
+
+shape:VocabularyVersion-source a sh:PropertyShape ;
+    sh:path dcterms:source ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:severity sh:Warning ;
+    sh:message "The version of the vocabulary has no source (dcterms:source)."@en .
+
+
+shape:CurrentMIPVariables a sh:NodeShape ;
+    rdfs:label "Current and previous MIP variables"@en ;
+    rdfs:comment """The current MIP variables (variables/mip/<name>, one per out_name of the current edition) are exactly
+the variables in the current version of the CMOR tables (its current edition); the previous MIP variables
+(variables/mip/<era>[/<version>]/<name>) are in editions of the CMOR tables, but not in the current one."""@en ;
+    sh:targetNode <https://w3id.org/climate-change-kg/data/vocabularies/cmor-tables> ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The MIP variable {?value} is {?problem}."@en ;
+        sh:select """
+            SELECT $this ?value ?problem WHERE {
+                $this dcat:hasCurrentVersion ?current .
+                {
+                    ?value skos:inScheme ?current .
+                    FILTER (CONTAINS(STRAFTER(STR(?value), "/data/variables/mip/"), "/"))
+                    BIND ("a previous variable (by its IRI) in the current edition" AS ?problem)
+                } UNION {
+                    $this dcat:hasVersion ?edition .
+                    ?value skos:inScheme ?edition .
+                    FILTER (!CONTAINS(STRAFTER(STR(?value), "/data/variables/mip/"), "/"))
+                    FILTER NOT EXISTS { ?value skos:inScheme ?current }
+                    BIND ("a current variable (by its IRI) not in the current edition" AS ?problem)
+                }
+            }""" ;
+    ] .

@@ -28,7 +28,9 @@ shape:prefixes a owl:Ontology ;
         [ sh:prefix "vds" ; sh:namespace "https://w3id.org/vds/"^^xsd:anyURI ] ,
         [ sh:prefix "cliso" ; sh:namespace "https://w3id.org/cliso/"^^xsd:anyURI ] ,
         [ sh:prefix "dnswf" ; sh:namespace "https://w3id.org/dnswf/"^^xsd:anyURI ] ,
-        [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+        [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+        [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+        [ sh:prefix "dcat" ; sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ] .
 
 
 shape:Resource a sh:NodeShape ;
@@ -64,10 +66,27 @@ are text. No other language is used."""@en ;
 
 
 shape:Resource-notation a sh:PropertyShape ;
-    rdfs:comment "A code (skos:notation) is an identifier (the name of a variable in the tables, the id of an institute or of an experiment): a string without language."@en ;
+    rdfs:comment """A code (skos:notation) is an identifier (the name of a variable in the tables, the id of an institute
+or of an experiment): a string without language, or a literal typed by the datatype of the codes of a concept scheme
+(an rdfs:Datatype defined by the scheme, rdfs:isDefinedBy), e.g. the name of a MIP variable in an edition of the CMOR
+tables."""@en ;
     sh:path skos:notation ;
-    sh:datatype xsd:string ;
-    sh:message "The code (skos:notation) is not a string without language."@en .
+    sh:nodeKind sh:Literal ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The code (skos:notation) {?value} is neither a string without language nor typed by the datatype of a concept scheme."@en ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this $PATH ?value .
+                FILTER (isLiteral(?value) && DATATYPE(?value) != xsd:string)
+                FILTER NOT EXISTS {
+                    ?datatype a rdfs:Datatype ; rdfs:isDefinedBy ?scheme .
+                    ?scheme a skos:ConceptScheme .
+                    FILTER (DATATYPE(?value) = ?datatype)
+                }
+            }""" ;
+    ] ;
+    sh:message "The code (skos:notation) is not a literal."@en .
 
 shape:Resource-comment a sh:PropertyShape ;
     rdfs:comment "A comment is text: in English."@en ;

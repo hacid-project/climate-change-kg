@@ -160,7 +160,7 @@ def _one_label:
 # JSON-LD document of variable entries (as given by variable_entries), with the
 # IRI and the label of each variable given by iri_of and label_of (applied to
 # the entry; the label only if the entry has a long_name), members of the
-# collection $collection (and of their realms), specializations of the CF
+# collection $collection, if not null, and of their realms, specializations of the CF
 # variables of their standard names ($cf, see cf_standard_names and
 # cf_standard_name)
 def variables_jsonld(iri_of; label_of; $collection; $cf):
@@ -194,7 +194,7 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                         "@id": iri_of,
                         "@type": "vds:DeterministicVariable",
                         isMemberOf: [
-                            $collection,
+                            ($collection | values),
                             (_realms | @uri "https://w3id.org/climate-change-kg/data/realms/\(.)")
                         ],
                         label: (((.long_name | present) as $long_name | label_of) // null),
@@ -231,7 +231,7 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
         ]
     };
 
-# JSON-LD document of variable entries of the CMOR tables, members of the
-# collection of the MIP variables
+# JSON-LD document of variable entries of the CMOR tables: members of their
+# realms only, their editions being concept schemes (edition-members.jq)
 def variables_jsonld(iri_of; label_of; $cf):
-    variables_jsonld(iri_of; label_of; "https://w3id.org/climate-change-kg/data/variables/mip"; $cf);
+    variables_jsonld(iri_of; label_of; null; $cf);

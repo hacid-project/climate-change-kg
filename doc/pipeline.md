@@ -131,8 +131,9 @@ The [CF standard name table](https://cfconventions.org/Data/cf-standard-names/),
 (`data-sources/cf-standard-names/data/cf-standard-name-table.xml`), converted to JSON by `xq` (of the Python
 package `yq`, with the conventions of [xmltodict](https://github.com/martinblech/xmltodict)) and mapped with jq (`mapping/standard-names.jq`,
 `snakemake --cores 4 cf_standard_names`) to `data-sources/cf-standard-names/rdf/standard-names.jsonld`: a
-variable for each entry, member of the CF variables, with its units of measure, and the aliases, the same as
-(`owl:sameAs`) their entries, with the alias as alternative label. The names of the table (entries and aliases) are also listed in
+variable for each entry, in the concept scheme of the version of the table (`.../vocabularies/cf-standard-names/<version>`,
+the current version of `.../vocabularies/cf-standard-names`, as for the editions of the CMOR tables below), with its
+units of measure, and the aliases, the same as (`owl:sameAs`) their entries, with the alias as alternative label. The names of the table (entries and aliases) are also listed in
 `data-sources/cf-standard-names/data/standard-names.json`: the variables of the CMOR tables and the indices of the MOHC
 controlled vocabularies are linked to CF variables only by names of the table (the standard names of the CMOR tables
 that are not, are corrected when obvious, `data-sources/cmor-tables/mapping/cf-standard-name-fixes.json`, or not
@@ -151,16 +152,28 @@ each edition `{era}/{version}` checked out through the git storage plugin (in `.
 and its tables collected in `data-sources/cmor-tables/data/{era}/{version}.json` (legacy CMOR 2
 plain-text tables of CMIP5 being converted to JSON by `mapping/cmor2-tables.jq`).
 
-The KG has the MIP variables, i.e. the variables of the current edition, and the previous
-variables kept separate from them (see `data-sources/cmor-tables/mapping/mip-mapping.md`), so only
-the current edition and the editions with previous variables are retrieved
-(`snakemake --cores 4 cmor_tables`):
+The KG has the MIP variables, i.e. the variables of the current edition, the previous
+variables kept separate from them (see `data-sources/cmor-tables/mapping/mip-mapping.md`), and all the editions listed
+in `config/config.yaml` (`cmor_tables.editions`) as versions of the CMOR tables, each a concept scheme of the variables
+it defines (`snakemake --cores 4 cmor_tables`, see `data-sources/cmor-tables/DECISIONS.md`):
 
 1. `data-sources/cmor-tables/rdf/current/{era}/{version}.jsonld`: all the variables of the
    current edition (`mapping/variables.jq`);
 2. `data-sources/cmor-tables/rdf/previous/{era}/{version}.jsonld`: only the variables of the
    `keep`, `sign_change` and `unit_change` entries of each previous edition
-   (`mapping/mip-previous-variables.jq`).
+   (`mapping/mip-previous-variables.jq`);
+3. `data-sources/cmor-tables/rdf/vocabulary.jsonld`: the CMOR tables (`.../vocabularies/cmor-tables`), their eras
+   (`.../cmor-tables/cmip6`) and their editions (`.../cmor-tables/cmip6/6.9.33`), related by the versioning terms of
+   DCAT 3: the versions of the tables and of each era (`dcat:hasVersion`), the current one (`dcat:hasCurrentVersion`:
+   the edition of the MIP variables, and the latest edition of each era), the previous edition of the same era
+   (`dcat:previousVersion`), with the version, date and commit of each edition (from its `info.json`,
+   `mapping/editions.jq`);
+4. `data-sources/cmor-tables/rdf/members/{era}/{version}.jsonld`: the variables that each edition defines
+   (`skos:inScheme` the edition), its entries resolved as the variables of the datasets (current or previous
+   variables), with their name in the edition where it differs from their code (a `skos:notation` typed by the
+   datatype of the edition, `.../cmor-tables/cmip6/6.9.33/out-name`); the entries that resolve to no variable of the
+   KG (formula terms and coordinates) are listed in `data-sources/cmor-tables/data/edition-members-excluded.json`
+   (rule `cmor_tables_edition_members_excluded`, part of `sources_analysis`) (`mapping/edition-members.jq`).
 
 Changing a mapping reruns only the affected steps.
 

@@ -71,9 +71,12 @@ Other open cases:
 ### `skos:notation`
 
 The code of a resource in the controlled vocabulary it comes from, without language (until release 1.2.1,
-`top:acronym`; in the mappings, still the JSON field `acronym`). The resources are not in SKOS concept schemes: the
-same code is shared by the versions of a variable in the editions of the CMOR tables, and by a UKCP18 variable and its
-probabilistic representations.
+`top:acronym`; in the mappings, still the JSON field `acronym`). Codes are not unique within a concept scheme: in an
+edition of the CMOR tables two variables can have the same name in different tables (CMIP5 `hfls`, in `Amon` and
+`Omon`), and a UKCP18 variable shares its code with its probabilistic representations. The name of a MIP variable in
+an edition of the CMOR tables, where it differs from its code, is a code typed by the datatype of the edition (e.g.
+`"hus"^^<.../vocabularies/cmor-tables/cmip6/6.9.33/out-name>` for `hus19`, see
+`data-sources/cmor-tables/DECISIONS.md`).
 
 | Resources | Code | Source |
 | --- | --- | --- |
@@ -154,7 +157,9 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | MOHC indices | `<scheme>/indices/<Name in camel case>`, then `/<variant>[/<reference period>]` | `Climate-ADAPT/indices/HighSnowDays/change-absolute` |
 | Units of measure | `unitsofmeasure/<UCUM code>` | `unitsofmeasure/K.m.s-1`, `unitsofmeasure/%25` |
 | Physical dimensions of the units | `dimensions/physical/<QUDT dimension vector>` | `dimensions/physical/A0E0L1I0M0H0T-1D0` |
-| Collections of variables | the IRI the variables are under | `variables/mip`, `climdex/indices`, `variables/cordex/<model>`, `realms/<realm>` |
+| Collections of variables | the IRI the variables are under | `variables/cordex`, `variables/cordex/<model>`, `realms/<realm>` |
+| Vocabularies with versions, their eras and versions (concept schemes) | `vocabularies/<vocabulary>[/<era>]/<version>` | `vocabularies/cmor-tables`, `vocabularies/cmor-tables/cmip6/6.9.33`, `vocabularies/cf-standard-names/95` |
+| Names of the variables in an edition of the CMOR tables (datatypes) | `<edition>/out-name` | `vocabularies/cmor-tables/cmip6/6.9.33/out-name` |
 | **Datasets and outputs** | | |
 | CMIP5 and CORDEX-CMIP5 datasets | `datasets/<id>` | `datasets/cmip5.output1.MOHC.HadGEM2-ES.rcp85.mon.atmos.Amon.r1i1p1` |
 | Outputs of their simulations, ensembles | `datasets/<simulation id>.<product>`, `datasets/<ensemble id>[.<product>]` | `datasets/cmip5.HadGEM2-ES.rcp85.r1i1p1.output1` |
@@ -192,7 +197,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | **Controlled vocabularies** | | |
 | Hazard types | `hazard-types/<Name in camel case>` | `hazard-types/CoastalErosion` |
 | Operations, their roles, methods | `wf/ops/<Name>`, `wf/ops/<Name>/associated-data`, `wf/methods/<Name>` | `wf/ops/AddCaseTitle` |
-| Schemes and their values | `wf/schemes/<Scheme>[/<value>]`, `mohc/sectors[/<name>]`, `<scheme of indices>` | `wf/schemes/RiskRating/high` |
+| Schemes and their values | `wf/schemes/<Scheme>[/<value>]`, `mohc/sectors[/<name>]`, `climdex/sectors[/<name>]`, `<scheme of indices>`, `climdex/indices`, `cordex/domains` | `wf/schemes/RiskRating/high` |
 | **Named graphs** | `<source>[/<part>]`, the namespace itself for the common entities | `cmip5/datasets`, `cordex/cvs`, `ukcp18` |
 
 ### Variations and open cases

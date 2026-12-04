@@ -106,6 +106,47 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
 - **Grid of the EuroCORDEX datasets of UKCP18** (`data-sources/ukcp18/mapping/simulations.jq`): the datasets taken
   from CORDEX-CMIP5, and their historical and scenario parts (12,578 datasets in release 2.0.0), had no spatial grid:
   they now depend on `cordex/grids/EUR-11/ds`.
+- **Editions of the CMOR tables as concept schemes** (action 16; `data-sources/cmor-tables/DECISIONS.md`, new mappings
+  `mapping/editions.jq` and `mapping/edition-members.jq`). All the 30 editions of `config/config.yaml` (CMIP5 5.0,
+  CMIP6 6.0.11 to 6.9.33, CMIP6Plus v6.5.0.0 to v6.5.0.4) are now in the KG, each a `skos:ConceptScheme`
+  (`.../data/vocabularies/cmor-tables/<era>/<version>`) of the variables it defines (`skos:inScheme`, 38,833 links):
+  its entries resolved as the variables of the datasets, current or previous. The editions are versions (DCAT 3:
+  `dcat:hasVersion`, `dcterms:isVersionOf`, `dcat:previousVersion`, `dcat:version`, `dcterms:issued`,
+  `dcterms:source`) of the CMOR tables (`.../vocabularies/cmor-tables`) and of their era (`.../cmor-tables/cmip6`),
+  abstract `dcat:Resource`s whose current version (`dcat:hasCurrentVersion`) is the edition of the MIP variables
+  (CMIP6Plus v6.5.0.4) and the latest edition of each era. Where the name of a variable in an edition differs from
+  its code (a rename), it has that name as a `skos:notation` typed by the datatype of the edition
+  (`.../cmor-tables/<era>/<version>/out-name`, 1,843 names, e.g. `"hus"` for `hus19` in CMIP5 and CMIP6). The
+  formula terms and coordinates that the CMIP5 and CMIP6 tables list as variables (30 names) are not members
+  (`data/edition-members-excluded.json`). **Breaking:** the collection `.../variables/mip` is removed: the current MIP
+  variables are those of the current edition, the previous ones (146) those of earlier editions only.
+- **Vocabularies as concept schemes, groupings as collections** (same decision). A vocabulary published by a source is
+  a concept scheme, a grouping made by the KG a collection (`dul:Collection`):
+  - **CF standard name table**: the CF variables are in the scheme of the version of the table
+    (`.../vocabularies/cf-standard-names/95`), the current version of `.../vocabularies/cf-standard-names` (as for the
+    CMOR tables); **breaking:** the collection `.../variables/cf` is removed.
+  - **Climdex indices**: `.../climdex/indices` is a concept scheme (it was a collection), its indices in it
+    (`skos:inScheme`, they were `dul:isMemberOf` it); the Climdex sectors (`.../climdex/sectors`, a `dul:Description`)
+    are a concept scheme too, with their sectors in it (besides `dul:defines`).
+  - **MOHC index groups** (ETCCDI, Climate-ADAPT, Copernicus-CCS, UK-CRI): the duplicate collections
+    `.../<group>/indices`, with the same members as the schemes `.../<group>`, are removed; the MOHC sectors are in
+    their scheme (`skos:inScheme`, besides `dul:defines`).
+  - **CORDEX domains**: `.../cordex/domains` is a concept scheme (it was a collection), its domains in it.
+  - **Standard variables** (`.../variables`, consolidation): the variables of the current versions of the CF standard
+    name table and of the CMOR tables, without components (they were the collections of the CF and MIP variables) and
+    without the previous MIP variables. **Standard indices** (`.../indices`): the indices of the five schemes, without
+    components.
+  - Unchanged: the collections of the realms, of the local variables of CMIP5, CORDEX and UKCP18, and of the variables
+    of a model; the schemes of the MOHC controlled vocabularies.
+  - `ontologies/vocabularies-dul.ttl` 1.2: declares the DCAT and Dublin Core terms of the versions (`dcat:Resource`,
+    `dcat:hasVersion`, `dcat:hasCurrentVersion`, `dcat:previousVersion`, `dcat:version`, `dcat:landingPage`,
+    `dcterms:isVersionOf`, `dcterms:issued`, `dcterms:source`, `dcterms:type`, and `dcterms:hasPart`/`isPartOf` as
+    sub-properties of `dul:hasPart`/`isPartOf`).
+- **Competency questions**: CQ19 ("List previous MIP variables") finds the previous variables as those not in the
+  current edition, instead of by the pattern of their IRI; the queries of the CF and MIP variables, of the Climdex
+  indices and of the indices of a hazard or equivalent ones use the schemes; new CQ23, the editions of a MIP variable
+  and its name in each. `metadata/figures.rq` counts the variables in the schemes and collections, and the indices by
+  scheme.
 
 ### Validation
 
@@ -134,6 +175,14 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   mappings of the MIP, CORDEX-CMIP5 and UKCP18 variables and of the MOHC indices (with VDS, DUL and the dimensions):
   no result; on the dump of release 2.0.0 it would give 285 warnings (the UKCP18, CORDEX-CMIP5 and MOHC variables
   above).
+- **Concept schemes and versions** (`shapes/vocabularies.ttl`, `shapes/variables.ttl`, `shapes/generic.ttl`): new
+  `shape:VersionedVocabulary` (a `dcat:Resource` with a label, versions that are concept schemes and versions of it,
+  exactly one current version, among them and the previous version of none), `shape:VocabularyVersion` (one
+  `dcat:version`, one `dcterms:issued` date, at most one previous version, of the same vocabulary, a source) and
+  `shape:CurrentMIPVariables` (the current MIP variables, by their IRI, are exactly the members of the current edition);
+  `shape:Resource-notation` accepts a code typed by the datatype of a concept scheme; `shape:MIPVariable` targets the
+  variables of the editions, with exactly one untyped code; `shape:Variable` accepts a variable in a scheme instead of
+  a collection; the CF variables are told by their scheme.
 
 ## 2.0.0 - 2026-12-03
 

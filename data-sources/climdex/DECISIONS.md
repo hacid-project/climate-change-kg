@@ -47,6 +47,20 @@ kept in the repository as source, with the online sources they come from:
   (base temperature in °C, minimum length in days, minimum precipitation in
   mm), but for the method identifying the heatwaves.
 
+## Schemes (since release 3.0.0)
+
+- The indices are in the concept scheme `.../climdex/indices`
+  (`skos:inScheme`): a vocabulary published by a source is a concept scheme,
+  a grouping made by the KG a collection (see
+  `data-sources/cmor-tables/DECISIONS.md`). Until release 2.0.0 it was a
+  collection (`dul:hasMember`), defined in `data-sources/collections.ttl`; the
+  scheme is now made by `mapping/climdex.jq`.
+- The sectors (`.../climdex/sectors`) are a concept scheme too (they were a
+  `dul:Description`, which a scheme is), with their sectors in it
+  (`skos:inScheme`, besides `dul:defines`), so that the restriction of the
+  operations on the sectors (`skos:inScheme` the scheme,
+  `data-sources/mohc-cvs/data/cv-map.json`) is satisfied by them.
+
 ## Validation
 
 The Snakemake rules give byte-identical outputs to the JSON-LD previously kept

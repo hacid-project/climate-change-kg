@@ -74,10 +74,6 @@ def to_camel_case:
             "@id": "dul:isClassifiedBy",
             "@type": "@id"
         },
-        members: {
-            "@id": "dul:hasMember",
-            "@type": "@id"
-        },
         inScheme: {
             "@id": "skos:inScheme",
             "@type": "@id"
@@ -98,7 +94,8 @@ def to_camel_case:
                 "@id": @uri "mohcsector:\(.)",
                 "@type": "dul:Concept",
                 label: .,
-                isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/mohc/sectors"}
+                isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/mohc/sectors"},
+                inScheme: "https://w3id.org/climate-change-kg/data/mohc/sectors"
             }
         ),
         (
@@ -109,11 +106,9 @@ def to_camel_case:
                 "@type": "skos:ConceptScheme",
                 label: .key
             },
-            {
-                "@id": @uri "cs:\($group_id)/indices",
-                "@type": "dul:Collection",
-                label: "\(.key) indices",
-                members: [
+            # the indices of the group, in its scheme (until release 2.0.0, also members of a collection
+            # cs:<group>/indices, with the same members)
+            (
                     .value | to_entries | .[] |
                     .key as $index_name |
                     .value as $index_body |
@@ -233,8 +228,7 @@ def to_camel_case:
                     del(.AssociatedVariables) |
                     del(.LinkToCLIMDEX) | del(.CLIMDEXRelation) |
                     del(.LinkedIndicators) | del(.LinkedIndicatorRelation)
-                ]
-            }
+            )
         )
     ]
 }

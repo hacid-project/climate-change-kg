@@ -65,3 +65,11 @@ tables of WCRP-CORDEX) to the KG, with the place where each one is applied.
 - **Domains.** A domain is identified by the first 3 characters of the ids of
   its grids (e.g. `EUR`), and described by the name of the domain in the
   tables (e.g. "Europe").
+
+## Scheme of the domains (since release 3.0.0)
+
+- The domains are in the concept scheme `.../cordex/domains`
+  (`skos:inScheme`), made by `mapping/domains.jq`: a vocabulary published by a
+  source (CORDEX) is a concept scheme, a grouping made by the KG a collection
+  (see `data-sources/cmor-tables/DECISIONS.md`). Until release 2.0.0 it was a
+  collection (`dul:isMemberOf`), defined in `data-sources/collections.ttl`.
