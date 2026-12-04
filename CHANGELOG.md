@@ -194,6 +194,8 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   variables of the editions, with exactly one untyped code; `shape:Variable` accepts a variable in a scheme instead of
   a collection; the CF variables are told by their scheme. New `shape:CFVariable` (warning): a CF variable is the
   same as exactly one concept of the collection P07 of the NERC Vocabulary Server.
+- **Checked on a local build** (2026-12-04, with the changes above): 0 violations, 43 warnings and 11 infos, the same
+  54 results as release 2.0.0; the new shapes give none. 59 node shapes and 121 property shapes (52 and 107 in 2.0.0).
 
 ## 2.0.0 - 2026-12-03
 
