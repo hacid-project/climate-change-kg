@@ -195,7 +195,8 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   the consolidation); `dul:associatedWith` for a unit with no ROR record of its own (to its parent, e.g. MOHC to the Met
   Office) and for a collaboration (to each of its members with a record, e.g. MIROC, NSF-DOE-NCAR, the CLMcom
   institutes), 50 links; 86 ROR records, 4 of them inactive (the organisation at the time of the data). Not linked:
-  CLMcom, NCC and NICAM, with no ROR record. In the graph `https://w3id.org/climate-change-kg/data`: 101 triples.
+  CLMcom, NCC and NICAM, with no ROR record. The publisher, CNR-ISTC, is linked in the metadata of the KG
+  (`metadata/kg.ttl`). In the graph `https://w3id.org/climate-change-kg/data`: 101 triples.
 - **Competency questions**: CQ19 ("List previous MIP variables") finds the previous variables as those not in the
   current edition, instead of by the pattern of their IRI; the queries of the CF and MIP variables, of the Climdex
   indices and of the indices of a hazard or equivalent ones use the schemes; new CQ23, the editions of a MIP variable

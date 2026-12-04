@@ -42,7 +42,10 @@ the KG.
     The CLM-Community itself has no ROR record.
 - **No link** (`none`, 3 organisations): CLMcom, NCC (the Norwegian Climate
   Centre, a consortium) and NICAM (a model development group). Their entries
-  are kept in the file, so that it covers every organisation of the KG.
+  are kept in the file, so that it covers every organisation of the sources.
+- **The publisher of the KG**, CNR-ISTC (`organizations/CNR-ISTC`), is
+  described in the metadata of the KG (`metadata/kg.ttl`), with its ROR record
+  (`skos:exactMatch` https://ror.org/05w9g2j85, checked 2026-12-04).
 - **Inactive ROR records** are linked anyway (4 records: CRP-GL, ZAMG, Uni
   Research of BCCR and QCCCE): they are the organisations that produced the
   data, at the time. ROR links each to its successor.
