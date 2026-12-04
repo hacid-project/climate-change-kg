@@ -15,7 +15,7 @@
 #                                               # cf_standard_names, cmor_tables, cmip5_cvs,
 #                                               # esgf_harvest, cmip5, cordex_domains,
 #                                               # cordex_cmip5_cvs, cordex_cmip5, ukcp18,
-#                                               # climdex, mohc_cvs
+#                                               # climdex, mohc_cvs, organizations
 #   snakemake --cores 4 cmor_tables_analysis    # analysis of all the CMOR tables editions
 
 import csv
@@ -95,6 +95,9 @@ include: "rules/climdex.smk"
 include: "rules/mohc_cvs.smk"
 
 
+include: "rules/organizations.smk"
+
+
 # The whole KG: mapped, consolidated, validated (rule validate fails on
 # violations), described (with its key figures) and exported
 rule build:
@@ -123,6 +126,7 @@ rule mapping:
         rules.ukcp18.input,
         rules.climdex.input,
         rules.mohc_cvs.input,
+        rules.organizations.input,
 
 
 # Analyses of the sources

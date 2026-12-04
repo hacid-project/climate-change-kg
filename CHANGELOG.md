@@ -185,9 +185,17 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   both the current time series and climatology (e.g. `mip/ch4` and `mip/ch4Clim`), which so became linear
   transformations of each other; they are now previous variables of their own, `mip/cmip5/ch4Clim` (and `co2Clim`,
   `n2oClim`, `tro3Clim`), each linked to its climatology (`previous_id` in `mapping/mip-mapping.json`; 4 variables
-  more, with one link each in place of two). The closures of the other transitive properties were checked the same way: the parts
-  (`dul:hasPart`, about 0.92 million inferred from 0.58 million stated, as intended), `dul:isSpecializedBy` (221
-  inferred) and `dul:follows` (21). Described in `website/data-model.md` ("Inference").
+  more, with one link each in place of two). The closures of the other transitive properties were checked the same
+  way: the parts (`dul:hasPart`, about 0.92 million inferred from 0.58 million stated, as intended),
+  `dul:isSpecializedBy` (221 inferred) and `dul:follows` (21). Described in `website/data-model.md` ("Inference").
+- **Organisations linked to ROR** (action 18 of the paper's further actions; new source `data-sources/organizations`,
+  `snakemake --cores 4 organizations`; see its `DECISIONS.md`): 86 of the 89 organisations (`organizations/<id>`) are
+  linked to the [Research Organization Registry](https://ror.org/), from a table curated with the ROR API v2 (checked
+  2026-12-04, `data/ror.json`). `owl:sameAs` for the same organisation (51 links); `dul:associatedWith` for a unit
+  with no ROR record of its own (to its parent, e.g. MOHC to the Met Office) and for a collaboration (to each of its
+  members with a record, e.g. MIROC, NSF-DOE-NCAR, the CLMcom institutes), 50 links; 86 ROR records, 4 of them
+  inactive (the organisation at the time of the data). Not linked: CLMcom, NCC and NICAM, with no ROR record. In the
+  graph `https://w3id.org/climate-change-kg/data`: 101 triples.
 - **Competency questions**: CQ19 ("List previous MIP variables") finds the previous variables as those not in the
   current edition, instead of by the pattern of their IRI; the queries of the CF and MIP variables, of the Climdex
   indices and of the indices of a hazard or equivalent ones use the schemes; new CQ23, the editions of a MIP variable

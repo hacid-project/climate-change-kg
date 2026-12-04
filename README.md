@@ -158,7 +158,8 @@ The outputs:
 
 Parts of the build can be run on their own: `mapping` (all the mappings), a single source (`ontologies`, `gwls`,
 `units`, `cf_standard_names`, `cmor_tables`, `cmip5_cvs`, `cmip5`, `cordex_domains`, `cordex_cmip5_cvs`, `cordex_cmip5`,
-`ukcp18`, `climdex`, `mohc_cvs`), `consolidate` (load, updates, metadata, export), `validate`, `metadata`. For example:
+`ukcp18`, `climdex`, `mohc_cvs`, `organizations`), `consolidate` (load, updates, metadata, export), `validate`,
+`metadata`. For example:
 
 ```bash
 snakemake --cores 4 cmor_tables

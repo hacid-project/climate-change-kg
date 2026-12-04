@@ -360,3 +360,12 @@ their values, are kept in the repository as source (`data-sources/mohc-cvs/data/
 (`mapping/{name}.jq`, `snakemake --cores 4 mohc_cvs`) to `data-sources/mohc-cvs/rdf/{name}.jsonld`
 (`indices`, `hazards`, `methods`, `operations`, `cvs`). The operations are also the input of
 `for-hacid-dss/add-metadata.sh`.
+
+## Organisations in ROR
+
+The links of the organisations of the KG (`organizations/<id>`, from the CMIP5 institutions, the CORDEX institutes
+and the Met Office Hadley Centre) to the [Research Organization Registry](https://ror.org/) are kept in the repository
+as source (`data-sources/organizations/data/ror.json`, curated with the ROR API v2) and mapped with jq
+(`mapping/ror.jq`, `snakemake --cores 4 organizations`) to `data-sources/organizations/rdf/ror.jsonld`: `owl:sameAs`
+for the same organisation, `dul:associatedWith` for a unit or a collaboration and its ROR organisations. See
+`DECISIONS.md`.
