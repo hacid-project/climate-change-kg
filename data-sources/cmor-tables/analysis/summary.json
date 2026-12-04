@@ -1,5 +1,5 @@
 {
- "cf_standard_name_table_version": "86",
+ "cf_standard_name_table_version": "95",
  "editions": {
   "cmip5/5.0": {
    "date": "2014-05-14",
@@ -159,8 +159,8 @@
   "removed, re-added later": 24
  },
  "standard_name_change_kinds": {
-  "fix of name not in CF table": 475,
-  "different CF quantity": 26,
+  "fix of name not in CF table": 474,
+  "different CF quantity": 27,
   "to name not in CF table": 2,
   "sign convention (minus_)": 22
  },
@@ -778,14 +778,14 @@
    "different CF quantities": 9
   },
   "cmip6 (all editions)": {
-   "naming fix only (name not in CF table replaced)": 313,
+   "naming fix only (name not in CF table replaced)": 312,
    "sign convention (minus_)": 24,
-   "different CF quantities": 18
+   "different CF quantities": 19
   },
   "cmip6plus (all editions)": {},
   "all repositories": {
-   "different CF quantities": 33,
-   "naming fix only (name not in CF table replaced)": 314,
+   "different CF quantities": 34,
+   "naming fix only (name not in CF table replaced)": 313,
    "sign convention (minus_)": 23
   }
  },
