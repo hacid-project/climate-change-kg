@@ -128,6 +128,8 @@ Two models were written as N-Triples for samples of 200,000 file records of each
 the file triples hold incompressible values, checksums, tracking ids and long URLs. The TDB2 store of the KG is
 3.0 GB for 7.2 million triples: F1 would take tens of GB.)
 
+**Decision (M. Ceriani, 2026-12-04): the files are not mapped, for their size.** The evaluation follows.
+
 **Conclusion: feasible in principle, too large for the KG as it is published.** The files would make the KG 9 to
 15 times larger, for metadata that answers no competency question of the KG (which is about variables, simulations
 and datasets, not files), would be stale as soon as a data node moves its files, and is already served by the THREDDS

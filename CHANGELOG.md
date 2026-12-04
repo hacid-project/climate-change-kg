@@ -169,8 +169,9 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   the data nodes (`rdf/data-nodes.jsonld`, from the probes) are in the graph `https://w3id.org/climate-change-kg/data`;
   `ontologies/vocabularies-dul.ttl` (version 1.3) declares `adms:status`, `dcat:DataService`, `dcat:accessService` and
   `dcat:byteSize`. The file records of the harvest are not mapped: about 6.3 million files, 61 to 101 million triples
-  (8 to 14 times the KG), evaluated in the `DECISIONS.md` of the source. The release metadata cite the harvest
-  (`isDerivedFrom`, in place of the two snapshots; `metadata/kg.ttl`, `workflow/scripts/release.py`).
+  (8 to 14 times the KG), evaluated in the `DECISIONS.md` of the source (decision of M. Ceriani, 2026-12-04, for their
+  size). The release metadata cite the harvest (`isDerivedFrom`, in place of the two snapshots; `metadata/kg.ttl`,
+  `workflow/scripts/release.py`).
 - **Competency questions**: CQ19 ("List previous MIP variables") finds the previous variables as those not in the
   current edition, instead of by the pattern of their IRI; the queries of the CF and MIP variables, of the Climdex
   indices and of the indices of a hazard or equivalent ones use the schemes; new CQ23, the editions of a MIP variable
