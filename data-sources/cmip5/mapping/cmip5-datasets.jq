@@ -11,7 +11,7 @@
 # function; the optional keys can be missing or null.
 #
 # The nodes are JSON-LD nodes, without empty values, using the prefixes of
-# esgf_context (rdfs, xsd, dul, vds, cliso, skos, dcterms); the same node can be given more
+# esgf_context (rdfs, xsd, dul, vds, cliso, skos, dcterms, dcat, adms); the same node can be given more
 # than once (e.g. for each dataset of a simulation) and must be merged, e.g.
 # with unique or by a JSON-LD processor.
 #
@@ -38,10 +38,10 @@ def _id_or_null($iri): if $iri != null then id($iri) else null end;
 
 # CMIP5 models whose name (the ESGF facet model) is not their model id (as in
 # the dataset ids of the DRS and in the IRIs of the simulations): {<name>:
-# <id>}. Those of the CMIP5 search results (data/cmip5.json), and those not in
-# the search results referred to by other sources (BCC-CSM1.1, BCC-CSM1.1(m),
-# CESM1(BGC), from the CMIP5 conventions). For the other models the name and
-# the id are the same.
+# <id>}: those of the CMIP5 records of the ESGF metadata harvest
+# (data/cmip5.json; BCC-CSM1.1, BCC-CSM1.1(m), CESM1(BGC) were already referred
+# to by other sources before the harvest added their datasets). For the other
+# models the name and the id are the same.
 def _cmip5_model_ids:
     {
         "ACCESS1.0": "ACCESS1-0",
@@ -49,7 +49,12 @@ def _cmip5_model_ids:
         "BCC-CSM1.1": "bcc-csm1-1",
         "BCC-CSM1.1(m)": "bcc-csm1-1-m",
         "CESM1(BGC)": "CESM1-BGC",
+        "CESM1(CAM5)": "CESM1-CAM5",
+        "CESM1(CAM5.1,FV2)": "CESM1-CAM5-1-FV2",
+        "CESM1(FASTCHEM)": "CESM1-FASTCHEM",
+        "CESM1(WACCM)": "CESM1-WACCM",
         "CSIRO-Mk3.6.0": "CSIRO-Mk3-6-0",
+        "FIO-ESM": "fio-esm",
         "GFDL-CM2.1": "GFDL-CM2p1",
         "INM-CM4": "inmcm4"
     };
@@ -295,7 +300,9 @@ def cmip5_dataset_jsonld($variables):
                 id(ns + "dimensions/geodetic/all/specialization")
             ],
             "cliso:refersToScenario": $refers_to_scenario
-        },
+        } + esgf_dataset_properties($dataset),
+        # Copies on the data nodes of ESGF, and their services
+        esgf_copies_jsonld($dataset; "cmip5"),
         # Simulation
         (
             $simulation + {

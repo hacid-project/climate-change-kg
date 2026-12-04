@@ -52,6 +52,13 @@
         "CanCM4": {"ar5_name": "CanCM4", "ar5_grid": "Spectral T63"},
         "CanESM2": {"ar5_name": "CanESM2", "ar5_grid": "Spectral T63"},
         "CNRM-CM5": {"ar5_name": "CNRM-CM5", "ar5_grid": "TL127"},
-        "CNRM-CM5-2": {"ar5_name": "CNRM-CM5", "ar5_grid": "TL127 (CNRM-CM5-2 only differs from CNRM-CM5 in the treatment of volcanoes, note of the table)"}
+        "CNRM-CM5-2": {"ar5_name": "CNRM-CM5", "ar5_grid": "TL127 (CNRM-CM5-2 only differs from CNRM-CM5 in the treatment of volcanoes, note of the table)"},
+        "bcc-csm1-1-m": {"ar5_name": "BCC-CSM1.1(m)", "ar5_grid": "T106"},
+        "BNU-ESM": {"ar5_name": "BNU-ESM", "ar5_grid": "T42"},
+        "CESM1-CAM5": {"ar5_name": "CESM1(CAM5)", "ar5_grid": "0.9º × 1.25º", "lon": "1.25", "lat": "0.9", "lat_approximate": true},
+        "CESM1-CAM5-1-FV2": {"ar5_name": "CESM1(CAM5.1.FV2)", "ar5_grid": "1.9º × 2.0º", "lon": "2.0", "lat": "1.9", "lat_approximate": true},
+        "CESM1-FASTCHEM": {"ar5_name": "CESM1(FASTCHEM)", "ar5_grid": "0.9º × 1.25º", "lon": "1.25", "lat": "0.9", "lat_approximate": true},
+        "CESM1-WACCM": {"ar5_name": "CESM1(WACCM)", "ar5_grid": "1.9o × 2.5o", "lon": "2.5", "lat": "1.9", "lat_approximate": true},
+        "fio-esm": {"ar5_name": "FIO-ESM v1.0", "ar5_grid": "T42"}
     }
 }

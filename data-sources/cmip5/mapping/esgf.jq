@@ -284,6 +284,78 @@ def temporal_iris:
         }
     end;
 
+# --- Versions and copies of the datasets on ESGF (the key _esgf of the records
+# of the ESGF metadata harvest, see workflow/scripts/esgf_harvest_records.py and
+# data-sources/esgf-harvest/DECISIONS.md)
+
+# IRI of a data node of ESGF (input: its host name)
+def esgf_data_node_iri: ns + "esgf/data-nodes/" + quote;
+
+# IRI of the service of the files of a project ($project: cmip5, cordex-cmip5)
+# by a data node (input: its host name)
+def esgf_data_node_service_iri($project): esgf_data_node_iri + "/" + $project;
+
+# Label of a project in the labels of the services
+def esgf_project_label: {cmip5: "CMIP5", "cordex-cmip5": "CORDEX-CMIP5"}[.] // .;
+
+# IRI of the status at the last harvest (input: {listed, latest, retracted}):
+# retracted; listed as the latest version; or no longer listed
+def esgf_status_iri:
+    ns + "esgf/statuses/" + (if .retracted then "retracted" elif .listed and .latest then "listed" else "unlisted" end);
+
+# IRI of a copy of a dataset ($dataset, its IRI; input: the data node)
+def esgf_copy_iri($dataset): "\($dataset)/copies/\(quote)";
+
+# Properties of the node of a dataset (input: a record of the harvest, with the
+# key _esgf; none without): the version mapped (dcat:version), its status at the
+# last harvest (adms:status) and its copies (vds:hasDataSerialization)
+def esgf_dataset_properties($dataset):
+    if ._esgf == null then {}
+    else
+        ._esgf as $esgf |
+        {
+            "dcat:version": $esgf.version,
+            "adms:status": id($esgf | esgf_status_iri),
+            "vds:hasDataSerialization": [$esgf.copies[] | id(.data_node | esgf_copy_iri($dataset))]
+        }
+    end;
+
+# Nodes of the copies of a dataset ($dataset, its IRI; $project, cmip5 or
+# cordex-cmip5; input: a record of the harvest, with the key _esgf; none
+# without), one per data node (vds:DataSource): its role (original or replica),
+# its status at the last harvest, the service of the data node, its THREDDS
+# catalogue (vds:hasURL) and its size in bytes (of its last observation); and
+# the nodes of the services (dcat:DataService) of the data nodes
+def esgf_copies_jsonld($dataset; $project):
+    ._esgf | values |
+    {latest, retracted} as $version |
+    .copies[] |
+    (.data_node | esgf_data_node_iri) as $node |
+    (.data_node | esgf_data_node_service_iri($project)) as $service |
+    (
+        {
+            "@id": (.data_node | esgf_copy_iri($dataset)),
+            "@type": "vds:DataSource",
+            "dcterms:type": id(ns + "esgf/copy-roles/" + (if .replica then "replica" else "original" end)),
+            "adms:status": id($version + {listed} | esgf_status_iri),
+            "dcat:accessService": id($service),
+            "vds:hasURL": (.thredds | typed("xsd:anyURI")),
+            "dcat:byteSize": (.size | if . == null then null else tostring end | typed("xsd:nonNegativeInteger"))
+        } |
+        with_entries(select(.value != null))
+    ),
+    {
+        "@id": $service,
+        "@type": "dcat:DataService",
+        "rdfs:label": "\(.data_node), \($project | esgf_project_label)",
+        "dcterms:isPartOf": id($node)
+    },
+    {
+        "@id": $node,
+        "@type": "dcat:DataService",
+        "rdfs:label": .data_node
+    };
+
 # JSON-LD context of the nodes of the mappings of the ESGF search results
 def esgf_context:
     {
@@ -294,5 +366,7 @@ def esgf_context:
         cliso: "https://w3id.org/cliso/",
         skos: "http://www.w3.org/2004/02/skos/core#",
         dcterms: "http://purl.org/dc/terms/",
-        dnswf: "https://w3id.org/dnswf/"
+        dnswf: "https://w3id.org/dnswf/",
+        dcat: "http://www.w3.org/ns/dcat#",
+        adms: "http://www.w3.org/ns/adms#"
     };

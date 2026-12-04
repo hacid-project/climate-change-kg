@@ -125,7 +125,8 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 <https://w3id.org/climate-change-kg/data#graph> a void:Dataset ;
     dcterms:title "Common entities"@en ;
-    dcterms:description "Entities shared by the sources, written by hand: space and time dimensions and their reference frames, collections, model intercomparison projects, emission scenarios (RCP, SSP) and global warming levels."@en .
+    dcterms:description "Entities shared by the sources, written by hand: space and time dimensions and their reference frames, collections, model intercomparison projects, emission scenarios (RCP, SSP) and global warming levels; and the data nodes of ESGF with the availability of their files, from the ESGF metadata harvest."@en ;
+    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.24832104> .
 
 <cf#graph> a void:Dataset ;
     dcterms:title "CF variables"@en ;
@@ -149,8 +150,8 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 <cmip5/datasets#graph> a void:Dataset ;
     dcterms:title "CMIP5 datasets"@en ;
-    dcterms:description "The CMIP5 datasets found on ESGF, with their simulations, ensembles, models and grids."@en ;
-    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.23363413> , <sources/cmor-tables/cmip5> .
+    dcterms:description "The CMIP5 datasets found on ESGF, with their simulations, ensembles, models and grids, and their copies on the data nodes of ESGF."@en ;
+    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.24832104> , <sources/cmor-tables/cmip5> .
 
 <cordex/cvs#graph> a void:Dataset ;
     dcterms:title "CORDEX controlled vocabularies"@en ;
@@ -159,8 +160,8 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 <cordex-cmip5/datasets#graph> a void:Dataset ;
     dcterms:title "CORDEX-CMIP5 datasets"@en ;
-    dcterms:description "The CORDEX-CMIP5 datasets found on ESGF, with their simulations (downscalings of the CMIP5 simulations), ensembles, models and grids, and the variables requested by CORDEX that are not MIP variables."@en ;
-    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.23477951> , <sources/cmor-tables/cmip5> .
+    dcterms:description "The CORDEX-CMIP5 datasets found on ESGF, with their simulations (downscalings of the CMIP5 simulations), ensembles, models and grids, their copies on the data nodes of ESGF, and the variables requested by CORDEX that are not MIP variables."@en ;
+    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.24832104> , <sources/cmor-tables/cmip5> .
 
 <ukcp18#graph> a void:Dataset ;
     dcterms:title "UKCP18 datasets"@en ;
@@ -221,6 +222,13 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 <sources/climpact-user-guide> a prov:Entity ;
     dcterms:title "Tables of the Climpact indices (Climpact user guide)"@en ;
     foaf:page <https://github.com/ARCCSS-extremes/climpact/blob/master/www/user_guide/Climpact_user_guide.md> .
+
+<https://doi.org/10.5281/zenodo.24832104> a prov:Entity , dcat:Dataset ;
+    dcterms:title "ESGF metadata harvest: CMIP5 and CORDEX-CMIP5 dataset and file records"@en ;
+    dcterms:identifier "10.5281/zenodo.24832104" ;
+    dcat:version "2026-12-04" ;
+    rdfs:comment "Since release 3.0.0. Its first harvests of CMIP5 and of CORDEX-CMIP5 are the snapshots used by the earlier releases."@en ;
+    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.23363413> , <https://doi.org/10.5281/zenodo.23477951> .
 
 <https://doi.org/10.5281/zenodo.23363413> a prov:Entity , dcat:Dataset ;
     dcterms:title "Metadata of the CMIP5 datasets on ESGF"@en ;

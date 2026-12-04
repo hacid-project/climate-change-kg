@@ -1,6 +1,5 @@
-# Mapping of the CORDEX-CMIP5 datasets (ESGF search results, see
-# data-sources/cordex-cmip5/download-data.sh, published on Zenodo) to JSON-LD
-# with jq.
+# Mapping of the CORDEX-CMIP5 datasets (the records of the ESGF metadata
+# harvest, see config.yaml esgf_harvest) to JSON-LD with jq.
 
 
 rule cordex_cmip5:
@@ -9,16 +8,20 @@ rule cordex_cmip5:
         "data-sources/cordex-cmip5/rdf/variables.jsonld",
 
 
-# Metadata of the CORDEX-CMIP5 datasets (Zenodo record of config.yaml,
-# cordex_cmip5.snapshot): the pages of the ESGF search results, data/cordex-<n>.json
+# Metadata of the CORDEX-CMIP5 datasets, from the ESGF metadata harvest (script
+# workflow/scripts/esgf_harvest_records.py, inputs of esgf_harvest_inputs in
+# workflow/rules/esgf_harvest.smk): pages of 10,000 records, data/cordex-<n>.json
 rule cordex_cmip5_metadata:
     input:
-        storage.zenodo(f"zenodo://record/{config['cordex_cmip5']['snapshot']}/cordex-cmip5.tar.gz"),
+        **esgf_harvest_inputs("cordex-cmip5"),
     output:
-        directory("data-sources/cordex-cmip5/data"),
-    shell:
-        "mkdir -p {output:q} &&"
-        " tar -xzf {input:q} -C {output:q} --no-same-owner"
+        data=directory("data-sources/cordex-cmip5/data"),
+        summary="logs/cordex_cmip5/metadata-summary.json",
+    params:
+        project="cordex-cmip5",
+        page_size=10000,
+    script:
+        "../scripts/esgf_harvest_records.py"
 
 
 # Modules of the mapping and of the analysis of the variables

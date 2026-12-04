@@ -40,10 +40,9 @@ Every source is taken at a fixed version, given by the configuration of the work
 | CMOR tables | $cmor_tables_current, and $cmor_tables_previous_editions earlier editions for the previous variables |
 | Climdex/Climpact indices | table of the Climpact user guide (v3.2/v3.3), sectors of climdex.org |
 | ESGF publisher configuration (CMIP5 experiments and institutions) | commit `$esgf_config_commit` |
-| CMIP5 datasets (ESGF search) | snapshot [$cmip5_snapshot_doi](https://doi.org/$cmip5_snapshot_doi) |
+| CMIP5 and CORDEX-CMIP5 datasets (ESGF metadata harvest) | version $esgf_harvest_version, [$esgf_harvest_doi](https://doi.org/$esgf_harvest_doi) |
 | CORDEX domain tables | commit `$cordex_domains_commit` |
 | CORDEX regional models (IS-ENES Data) | commit `$cordex_rcms_commit` |
-| CORDEX-CMIP5 datasets (ESGF search) | snapshot [$cordex_cmip5_snapshot_doi](https://doi.org/$cordex_cmip5_snapshot_doi) |
 | UKCP18 datasets (CEDA) | snapshot [$ukcp18_snapshot_doi](https://doi.org/$ukcp18_snapshot_doi) |
 | Indices, hazards, operations, methods, scenarios and global warming levels | curated in HACID, in this repository |
 

@@ -1,13 +1,22 @@
 # CMIP5: decisions on issues and inconsistencies
 
-Decisions taken in mapping the CMIP5 datasets (the ESGF search results,
-`data/cmip5.json`) to the KG, with the place where each one is applied.
+Decisions taken in mapping the CMIP5 datasets (the dataset records chosen from
+the ESGF metadata harvest, `data/cmip5.json`) to the KG, with the place where
+each one is applied.
 
 ## Source data
 
-- The search results are published on Zenodo
-  ([10.5281/zenodo.23363413](https://doi.org/10.5281/zenodo.23363413)),
-  identical to the file previously kept in the repository.
+- **Since release 3.0.0**: the ESGF metadata harvest
+  ([10.5281/zenodo.24832104](https://doi.org/10.5281/zenodo.24832104), version
+  2026-12-04), all its harvests (the union): 7,683 datasets, one version and one
+  record of each chosen by `workflow/scripts/esgf_harvest_records.py`, with
+  their copies on the data nodes; see `data-sources/esgf-harvest/DECISIONS.md`.
+  Its first CMIP5 harvest is the snapshot below, so the datasets of the snapshot
+  are mapped from the same records (but the 28 whose newer version is listed).
+- **Up to release 2.0.0**: the search results published on Zenodo
+  ([10.5281/zenodo.23363413](https://doi.org/10.5281/zenodo.23363413), the query
+  of `query.txt`, CEDA index, 2024-09-18, 6,445 records), identical to the file
+  previously kept in the repository.
 
 ## Datasets (`mapping/datasets.jq`)
 
@@ -38,14 +47,21 @@ Decisions taken in mapping the CMIP5 datasets (the ESGF search results,
     GISS-E2-R-CC, MPI-ESM-LR/MR/P, GFDL-CM3 in km). EC-EARTH: only its longitude step (1.125°) is stated, with a
     nominal 1.125° for the space. FGOALS-g2 (`2.8125° × 2.8125°`) is taken as stated, one exact step.
   - **Without quantization** (the steps are not in the table): the models given only by their spectral truncation,
-    `bcc-csm1-1` (T42), `CanCM4` and `CanESM2` (T63), `CNRM-CM5` and `CNRM-CM5-2` (TL127; CNRM-CM5-2 is the same
+    `bcc-csm1-1`, `BNU-ESM` and `fio-esm` (T42), `bcc-csm1-1-m` (T106), `CanCM4` and `CanESM2` (T63), `CNRM-CM5` and
+    `CNRM-CM5-2` (TL127; CNRM-CM5-2 is the same
     model as CNRM-CM5 but for the volcanoes, note of the table), whose Gaussian grid depends on the model (linear or
     quadratic), so that it cannot be derived from the truncation alone; and `CSIRO-Mk3L-1-2`, not in the table. Their
     grids could be read from the output files (the `lon` and `lat` of a dataset), but the KG takes no metadata from
     the data files of any source: decision of M. Ceriani (2026-12-03), left for after the submission of the data
     paper (no such step in release 3.0.0 or before), as a possible future step, which could also check the steps
     taken from AR5. On the snapshot: 564 of the 641 grids of the CMIP5 simulations have quantizations, 77 not (CanESM2 24,
-    CanCM4 22, CNRM-CM5 21, CSIRO-Mk3L-1-2 8, CNRM-CM5-2 2).
+    CanCM4 22, CNRM-CM5 21, CSIRO-Mk3L-1-2 8, CNRM-CM5-2 2). On the ESGF metadata harvest (since 3.0.0): 659 of 775,
+    116 not (also fio-esm 15, bcc-csm1-1 12, bcc-csm1-1-m 7, BNU-ESM 5, whose datasets the harvest added).
+  - **Models added by the harvest** (2026-12-04, same table, same rules): `bcc-csm1-1-m` (`T106`), `BNU-ESM` (`T42`),
+    `fio-esm` (`T42`, AR5 name `FIO-ESM v1.0`), `CESM1-CAM5` and `CESM1-FASTCHEM` (`0.9º × 1.25º`, as CCSM4),
+    `CESM1-WACCM` (`1.9o × 2.5o`: 1.9° approximate in latitude, 2.5° in longitude) and `CESM1-CAM5-1-FV2` (AR5 name
+    `CESM1(CAM5.1.FV2)`, `1.9º × 2.0º`: taken as stated, 2.0° in longitude; **unverified**: the 2° finite-volume grid
+    of CAM is usually 1.9° × 2.5°, so the table may be wrong; to check against the output files with the other steps).
   - The grids of the CMIP5 simulations driving CORDEX-CMIP5 or part of UKCP18 are made by the same function, so they
     get the same quantizations.
 

@@ -12,7 +12,7 @@
 # missing or null.
 #
 # The nodes are JSON-LD nodes, without empty values, using the prefixes of
-# esgf_context (rdfs, xsd, dul, vds, cliso, skos, dcterms, see esgf.jq); the same node can be
+# esgf_context (rdfs, xsd, dul, vds, cliso, skos, dcterms, dcat, adms, see esgf.jq); the same node can be
 # given more than once (e.g. for each dataset of a simulation) and must be
 # merged, e.g. with unique or by a JSON-LD processor.
 #
@@ -415,7 +415,9 @@ def cordex_dataset_jsonld($variables; $grids):
                 ($time_iris.specialization | values | id(.))
             ],
             "cliso:refersToScenario": $refers_to_scenario
-        },
+        } + esgf_dataset_properties($dataset),
+        # Copies on the data nodes of ESGF, and their services
+        esgf_copies_jsonld($dataset; "cordex-cmip5"),
         # Simulation
         (
             {

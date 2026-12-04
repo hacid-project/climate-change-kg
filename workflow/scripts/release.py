@@ -292,8 +292,13 @@ def sources(cfg, cmor_previous_editions):
         "cordex_domains_commit": short(cfg["cordex_domains"]["version"]),
         "cordex_rcms_repo": page(cfg["cordex_cmip5_cvs"]["repo"]),
         "cordex_rcms_commit": short(cfg["cordex_cmip5_cvs"]["version"]),
-        "cmip5_snapshot_doi": f"10.5281/zenodo.{cfg['cmip5']['snapshot']}",
-        "cordex_cmip5_snapshot_doi": f"10.5281/zenodo.{cfg['cordex_cmip5']['snapshot']}",
+        # The CMIP5 and CORDEX-CMIP5 datasets come from the ESGF metadata harvest
+        # (since 3.0.0); the keys of the snapshots are kept, with its DOI, for
+        # the pages of the website that read them
+        "esgf_harvest_doi": f"10.5281/zenodo.{cfg['esgf_harvest']['record']}",
+        "esgf_harvest_version": str(cfg["esgf_harvest"]["version"]),
+        "cmip5_snapshot_doi": f"10.5281/zenodo.{cfg['esgf_harvest']['record']}",
+        "cordex_cmip5_snapshot_doi": f"10.5281/zenodo.{cfg['esgf_harvest']['record']}",
         "ukcp18_snapshot_doi": f"10.5281/zenodo.{cfg['ukcp18']['snapshot']}",
     }
 
@@ -399,12 +404,12 @@ def zenodo_metadata(cfg, f, reserve=False):
     )
     related = [
         {
-            "identifier": f["sources"][f"{name}_snapshot_doi"],
+            "identifier": f["sources"][key],
             "relation": "isDerivedFrom",
             "resource_type": "dataset",
             "scheme": "doi",
         }
-        for name in ("cmip5", "cordex_cmip5", "ukcp18")
+        for key in ("esgf_harvest_doi", "ukcp18_snapshot_doi")
     ]
     for name, ontology in cfg["ontologies"].items():
         if name == "dul":  # a copy kept in the repository of VDS

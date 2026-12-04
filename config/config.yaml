@@ -45,15 +45,21 @@ cmip5:
   # (as in cmor_tables.editions), used to resolve their MIP variables (also of
   # the CORDEX-CMIP5 datasets)
   cmor_tables: cmip5/5.0
-  # Zenodo record of the snapshot of the metadata of the CMIP5 datasets found
-  # on ESGF (data-sources/cmip5/query.txt), file cmip5.json.gz
-  snapshot: 23363413
 
-cordex_cmip5:
-  # Zenodo record of the snapshot of the metadata of the CORDEX-CMIP5 datasets
-  # found on ESGF (data-sources/cordex-cmip5/download-data.sh), file
-  # cordex-cmip5.tar.gz
-  snapshot: 23477951
+esgf_harvest:
+  # Zenodo record of the ESGF metadata harvest (CMIP5 and CORDEX-CMIP5, dataset
+  # and file records), 10.5281/zenodo.24832104, version 2026-12-04: the
+  # datasets of the two projects are mapped from its ledgers and dataset
+  # records (workflow/scripts/esgf_harvest_records.py, the union of the
+  # harvests). The first harvest of each project is the snapshot used by the
+  # earlier releases (10.5281/zenodo.23363413 and 10.5281/zenodo.23477951).
+  record: 24832104
+  version: "2026-12-04"
+  # The dataset harvests of each project, <date>_<index node>
+  # (harvest_<date>_<project>_<index>_datasets.jsonl.gz)
+  harvests:
+    cmip5: [2024-09-18_ceda, 2026-12-04_nci, 2026-12-04_us]
+    cordex-cmip5: [2025-05-08_ceda, 2026-12-04_nci]
 
 cf_standard_names:
   # Version of the CF standard name table, downloaded from

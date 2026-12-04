@@ -1,13 +1,24 @@
 # CORDEX-CMIP5: decisions on issues and inconsistencies
 
-Decisions taken in mapping the CORDEX-CMIP5 datasets (the ESGF search results,
-`data/cordex-<n>.json`) to the KG, with the place where each one is applied.
+Decisions taken in mapping the CORDEX-CMIP5 datasets (the dataset records
+chosen from the ESGF metadata harvest, `data/cordex-<n>.json`) to the KG, with
+the place where each one is applied.
 The open cases, left for further analysis, are listed by the check of the
 variables (`analysis/variables-check.json`, see the end of this document).
 
 ## Source data
 
-- **Pages of the search results.** The datasets are published on Zenodo
+- **Since release 3.0.0**: the ESGF metadata harvest
+  ([10.5281/zenodo.24832104](https://doi.org/10.5281/zenodo.24832104), version
+  2026-12-04), all its harvests (the union): 146,413 datasets (145,433 of the
+  snapshot below, 980 new), one version and one record of each chosen by
+  `workflow/scripts/esgf_harvest_records.py`, written in pages of 10,000
+  distinct datasets (`data/cordex-<n>.json`, so no dataset is repeated across
+  pages any more), with their copies on the data nodes; see
+  `data-sources/esgf-harvest/DECISIONS.md`. The 980 records of the 2026-12-04
+  harvest without `rcm_name` take it from the dataset id. The two points below
+  are about the snapshot, the first harvest of the record.
+- **Pages of the search results (up to release 2.0.0).** The datasets are published on Zenodo
   ([10.5281/zenodo.23477951](https://doi.org/10.5281/zenodo.23477951)) as the
   pages of the ESGF search (`download-data.sh`). The first version of the
   record (10.5281/zenodo.23364077) also held macOS metadata files (`._*`),

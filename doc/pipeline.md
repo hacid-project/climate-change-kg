@@ -190,11 +190,28 @@ The CMIP5 experiments and institutions are taken from the configuration of the E
 (`mapping/institution-fixes.json`). They are mapped to `data-sources/cmip5-cvs/rdf/experiments.jsonld` and
 `institutions.jsonld` (`snakemake --cores 4 cmip5_cvs`). See `DECISIONS.md`.
 
+## ESGF metadata harvest
+
+The CMIP5 and CORDEX-CMIP5 datasets come, since release 3.0.0, from the ESGF metadata harvest
+(`config/config.yaml`, `esgf_harvest`: [10.5281/zenodo.24832104](https://doi.org/10.5281/zenodo.24832104), version
+2026-12-04), whose files are read through the Zenodo storage plugin: for each project, its ledger of dataset
+versions and its dataset harvests, the first of which is the snapshot used by the earlier releases
+([10.5281/zenodo.23363413](https://doi.org/10.5281/zenodo.23363413) for CMIP5,
+[10.5281/zenodo.23477951](https://doi.org/10.5281/zenodo.23477951) for CORDEX-CMIP5). The script
+`workflow/scripts/esgf_harvest_records.py` (rules `cmip5_metadata` and `cordex_cmip5_metadata`) chooses the datasets
+(every dataset that was the latest version, not retracted, in some harvest), one version of each (the one listed at
+the last harvest, if any) and one record of it (the one of the snapshot if the version is in it), and writes them as
+search results, with the facts of the ledger on the version and its copies on the data nodes in the key `_esgf`. The
+mappings of the datasets map the copies (`esgf_copies_jsonld` in `data-sources/cmip5/mapping/esgf.jq`: data sources
+with their role, status, size, THREDDS catalogue and data node), and `data-sources/esgf-harvest/mapping/data-nodes.jq`
+the availability of the data nodes from the probes of the record (`snakemake --cores 4 esgf_harvest`), with the
+concepts of `data-sources/esgf-harvest/esgf.ttl`. The file records are not mapped. See
+`data-sources/esgf-harvest/DECISIONS.md`.
+
 ## CMIP5 datasets
 
-The metadata of the CMIP5 datasets found on ESGF (see `query.txt`) is downloaded from Zenodo
-(`config/config.yaml`, `cmip5.snapshot`: [10.5281/zenodo.23363413](https://doi.org/10.5281/zenodo.23363413)) through the Zenodo storage plugin
-to `data-sources/cmip5/data/cmip5.json` and mapped by `data-sources/cmip5/mapping/datasets.jq` to `data-sources/cmip5/rdf/datasets.jsonld`
+The metadata of the CMIP5 datasets, chosen from the ESGF metadata harvest (see above), is written to
+`data-sources/cmip5/data/cmip5.json` and mapped by `data-sources/cmip5/mapping/datasets.jq` to `data-sources/cmip5/rdf/datasets.jsonld`
 (`snakemake --cores 4 cmip5`): datasets, simulation, ensemble and experiment outputs, simulations,
 models and their spatial and temporal grids. The variables of the datasets are the MIP variables
 resolved through `data-sources/cmor-tables/mapping/mip-mapping.json` from their definitions in the
@@ -226,9 +243,8 @@ the git storage plugin), parsed in jq (`data-sources/cordex-cmip5-cvs/mapping/rc
 
 ## CORDEX-CMIP5 datasets
 
-The metadata of the CORDEX-CMIP5 datasets found on ESGF (see `download-data.sh`), in pages of the search results, is
-downloaded from Zenodo (`cordex_cmip5.snapshot`: [10.5281/zenodo.23477951](https://doi.org/10.5281/zenodo.23477951)) through the Zenodo
-storage plugin to `data-sources/cordex-cmip5/data/cordex-<n>.json` and mapped by
+The metadata of the CORDEX-CMIP5 datasets, chosen from the ESGF metadata harvest (see above), is written in pages of
+10,000 records to `data-sources/cordex-cmip5/data/cordex-<n>.json` and mapped by
 `data-sources/cordex-cmip5/mapping/datasets.jq`, each page on its own, to `data-sources/cordex-cmip5/rdf/datasets/cordex-<n>.jsonld`
 (`snakemake --cores 4 cordex_cmip5`; small documents, to load them with less memory): datasets, the outputs of their simulations, driving ensembles, ensembles,
 experiments and domains, the simulations (downscalings of the CMIP5 simulations of the driving models), the regional

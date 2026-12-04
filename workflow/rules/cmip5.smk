@@ -1,5 +1,5 @@
-# Mapping of the CMIP5 datasets (ESGF search results, see
-# data-sources/cmip5/query.txt, published on Zenodo) to JSON-LD with jq.
+# Mapping of the CMIP5 datasets (the records of the ESGF metadata harvest, see
+# config.yaml esgf_harvest) to JSON-LD with jq.
 #
 # The variables of the datasets are resolved to the MIP variables
 # (data-sources/cmor-tables/mapping/mip-mapping.md) from their definitions in
@@ -12,14 +12,20 @@ rule cmip5:
         "data-sources/cmip5/rdf/variables.jsonld",
 
 
-# Metadata of the CMIP5 datasets (Zenodo record of config.yaml, cmip5.snapshot)
+# Metadata of the CMIP5 datasets, from the ESGF metadata harvest (script
+# workflow/scripts/esgf_harvest_records.py, inputs of esgf_harvest_inputs in
+# workflow/rules/esgf_harvest.smk)
 rule cmip5_metadata:
     input:
-        storage.zenodo(f"zenodo://record/{config['cmip5']['snapshot']}/cmip5.json.gz"),
+        **esgf_harvest_inputs("cmip5"),
     output:
-        "data-sources/cmip5/data/cmip5.json",
-    shell:
-        "gunzip -c {input:q} > {output:q}"
+        data="data-sources/cmip5/data/cmip5.json",
+        summary="logs/cmip5/metadata-summary.json",
+    params:
+        project="cmip5",
+        page_size=0,
+    script:
+        "../scripts/esgf_harvest_records.py"
 
 
 rule cmip5_map_datasets:

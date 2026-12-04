@@ -10,6 +10,8 @@ data-sources/mips.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/scenarios.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/gwls/rdf/gwls.jsonld,https://w3id.org/climate-change-kg/data,n
 data-sources/units/rdf/units.jsonld,https://w3id.org/climate-change-kg/data,n
+data-sources/esgf-harvest/esgf.ttl,https://w3id.org/climate-change-kg/data,n
+data-sources/esgf-harvest/rdf/data-nodes.jsonld,https://w3id.org/climate-change-kg/data,n
 data-sources/cmor-tables/rdf/current/*/*.jsonld,https://w3id.org/climate-change-kg/data/cmor-tables,n
 data-sources/cmor-tables/rdf/previous/*/*.jsonld,https://w3id.org/climate-change-kg/data/cmor-tables,n
 data-sources/cmor-tables/rdf/vocabulary.jsonld,https://w3id.org/climate-change-kg/data/cmor-tables,n

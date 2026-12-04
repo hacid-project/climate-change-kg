@@ -12,8 +12,9 @@
 #   snakemake --cores 4 validate                # the consolidated KG validated with its SHACL shapes (shapes/)
 #   snakemake --cores 4 metadata                # the metadata of the KG (VoID, DCAT, PROV), loaded in it
 #   snakemake --cores 4 <source>                # the mapping of one source: ontologies, gwls, units,
-#                                               # cf_standard_names, cmor_tables, cmip5_cvs, cmip5,
-#                                               # cordex_domains, cordex_cmip5_cvs, cordex_cmip5, ukcp18,
+#                                               # cf_standard_names, cmor_tables, cmip5_cvs,
+#                                               # esgf_harvest, cmip5, cordex_domains,
+#                                               # cordex_cmip5_cvs, cordex_cmip5, ukcp18,
 #                                               # climdex, mohc_cvs
 #   snakemake --cores 4 cmor_tables_analysis    # analysis of all the CMOR tables editions
 
@@ -70,6 +71,9 @@ include: "rules/cmor_tables.smk"
 include: "rules/cmip5_cvs.smk"
 
 
+include: "rules/esgf_harvest.smk"
+
+
 include: "rules/cmip5.smk"
 
 
@@ -111,6 +115,7 @@ rule mapping:
         rules.cf_standard_names.input,
         rules.cmor_tables.input,
         rules.cmip5_cvs.input,
+        rules.esgf_harvest.input,
         rules.cmip5.input,
         rules.cordex_domains.input,
         rules.cordex_cmip5_cvs.input,
