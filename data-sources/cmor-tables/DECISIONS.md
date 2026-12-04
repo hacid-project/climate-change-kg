@@ -18,7 +18,14 @@ detail in `mapping/mip-mapping.md`:
   `unit_change` in `mapping/mip-mapping.json`), linked to the variables that
   follow it by `vds:hasOppositeValueOf` (sign change) or
   `vds:isLinearTransformationOf` (unit change; the factor and offset are not
-  represented);
+  represented). Since release 3.0.0, entries of the same `out_name` that are
+  different variables are different previous variables: the CMIP5 `Amon`
+  climatologies `.../cmip5/ch4Clim`, `co2Clim`, `n2oClim` and `tro3Clim` (named
+  after their table entries; `previous_id` in `mapping/mip-mapping.md`), which
+  were mapped with the time series of the same `out_name`, so that, through the
+  symmetric and transitive `vds:isLinearTransformationOf`, the current time
+  series and climatology (e.g. `.../mip/ch4` and `.../mip/ch4Clim`) were linear
+  transformations of each other;
 - the renames of the eras identify variables with different names
   (`rename`);
 - the variables of the datasets of all the sources are resolved with these

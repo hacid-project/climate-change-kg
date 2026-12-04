@@ -91,3 +91,9 @@ An operation can define roles (`dul:definesRole`) for the information it is asso
 
 Many relations are declared in one direction and inferred in the other (e.g., `dul:isMemberOf` and `dul:hasMember`), and classes and properties are organised in hierarchies (e.g., a `cliso:GlobalClimateSimulation` is a `cliso:ClimateSimulation`).
 The [example queries](example-queries) rely on such inferences (subclasses, subproperties, inverse and equivalent properties), which the public SPARQL endpoint provides.
+
+Some properties are also symmetric or transitive, and the endpoint infers their closure:
+
+- the parts of a resource (`dul:hasPart`, of which `dul:hasComponent` is a subproperty, and its inverse `dul:isPartOf`) are transitive: the datasets of the outputs of the simulations of an ensemble are parts of the output of the ensemble. This is the largest closure: about 0.9 million `dul:hasPart` statements are inferred from the 0.58 million stated ones (and as many `dul:isPartOf` ones);
+- `vds:isLinearTransformationOf` (and its subproperty `vds:isEquivalentTo`) is symmetric and transitive, as the inverse and the composition of linear transformations are linear transformations. Its closure relates every such variable to itself (the identity is a linear transformation; about 6,500 statements) and the variables that are linear transformations of the same one to each other (e.g. precipitation in mm/day and in mm/hour). To see only the stated links, query the named graphs of the sources;
+- `dul:isSpecializedBy` and `dul:follows` (of which `cliso:isDownscalingOf` is a subproperty) are transitive, with a few hundred inferred statements.

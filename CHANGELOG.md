@@ -172,6 +172,22 @@ and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the R
   (8 to 14 times the KG), evaluated in the `DECISIONS.md` of the source (decision of M. Ceriani, 2026-12-04, for their
   size). The release metadata cite the harvest (`isDerivedFrom`, in place of the two snapshots; `metadata/kg.ttl`,
   `workflow/scripts/release.py`).
+- **Linear transformations without wrong closures** (action 17 of the paper's further actions):
+  `vds:isLinearTransformationOf` (and its subproperty `vds:isEquivalentTo`) is symmetric and transitive, and the
+  endpoint infers its closure (about 6,600 statements: each such variable a linear transformation of itself, and
+  about 20 links between variables that are linear transformations of the same one). Two sources gave links whose
+  closure is wrong, now fixed. MOHC: the UK-CRI River Flood indices with return periods of 2, 5 and 10 years were
+  each `vds:isEquivalentTo` the Climate-ADAPT River Flood, so that they were linear transformations of each other;
+  identities given by several indices of a group with different definitions to the same index are now mapped as
+  `dul:isRelatedToConcept` (`data-sources/mohc-cvs`, 3 links; Frost Days and Road Accident Risk, with the same
+  definition, stay equivalent to Climdex `FD`). CMOR tables: the CMIP5 `Amon` climatologies of `ch4`, `co2`, `n2o`
+  and `tro3` (dimension `time2`) were the same previous variable as the time series of the same `out_name`, linked to
+  both the current time series and climatology (e.g. `mip/ch4` and `mip/ch4Clim`), which so became linear
+  transformations of each other; they are now previous variables of their own, `mip/cmip5/ch4Clim` (and `co2Clim`,
+  `n2oClim`, `tro3Clim`), each linked to its climatology (`previous_id` in `mapping/mip-mapping.json`; 4 variables
+  more, with one link each in place of two). The closures of the other transitive properties were checked the same way: the parts
+  (`dul:hasPart`, about 0.92 million inferred from 0.58 million stated, as intended), `dul:isSpecializedBy` (221
+  inferred) and `dul:follows` (21). Described in `website/data-model.md` ("Inference").
 - **Competency questions**: CQ19 ("List previous MIP variables") finds the previous variables as those not in the
   current edition, instead of by the pattern of their IRI; the queries of the CF and MIP variables, of the Climdex
   indices and of the indices of a hazard or equivalent ones use the schemes; new CQ23, the editions of a MIP variable

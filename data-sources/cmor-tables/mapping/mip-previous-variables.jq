@@ -5,7 +5,9 @@
 #
 # Each variable is mapped as in variables.jq, except that:
 # - its IRI is the one of a previous variable (see mip-variables.jq), e.g.
-#   https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.19/tos;
+#   https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.19/tos, or
+#   .../cmip5/ch4Clim for an entry with a previous_id (the CMIP5 climatology of
+#   out_name ch4, a different variable than the time series .../cmip5/ch4);
 # - its label names the era and version, e.g. "Sea Surface Temperature (tos, CMIP6 6.0.19)";
 # - its quantity is the new_quantity of the entry, if any;
 # - for a sign_change or unit_change entry, it is related to the variables that
@@ -42,8 +44,10 @@ include "./mip-variables";
     ) as $variable |
     first($entries[] | select(.entry.id == $variable.id and (.entry | _applies_to($variable)))) as $match |
     . + {
-        iri: ({era: $era.era, version: $match.version, id: .out_name} | mip_variable_resolution_iri),
+        iri: ({era: $era.era, version: $match.version, id: .out_name, entry: $match.entry} | mip_variable_resolution_iri),
         era_version: ([($era.era | ascii_upcase), $match.version | values] | join(" ")),
+        # the name of the previous variable, if not its out_name (e.g. ch4Clim, the climatology of out_name ch4)
+        name: ($match.entry.previous_id // .out_name),
         relation: (
             {sign_change: "vds:hasOppositeValueOf", unit_change: "vds:isLinearTransformationOf"}[$match.kind] //
             null
@@ -63,5 +67,5 @@ include "./mip-variables";
     map({key: .[0].iri, value: {(.[0].relation): (map(.follower) | unique | map({"@id": .}))}}) |
     from_entries
 ) as $relations |
-variables_jsonld(.iri; "\(.long_name) (\(.out_name), \(.era_version))"; cf_standard_names($cf_names[0]; $cf_fixes[0])) |
+variables_jsonld(.iri; "\(.long_name) (\(.name), \(.era_version))"; cf_standard_names($cf_names[0]; $cf_fixes[0])) |
 .["@graph"] |= map(. + ($relations[.["@id"]] // {}))

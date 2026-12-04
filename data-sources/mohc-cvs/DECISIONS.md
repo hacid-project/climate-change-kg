@@ -33,6 +33,16 @@ methods, operations) to the KG.
   and `tmax` (the minimum and maximum temperature indices) are the MIP
   variables `tasmin` and `tasmax`. The original text of the sources
   (`_AssociatedVariable`) is kept.
+- **Links to other indices** (`LinkToCLIMDEX` with `CLIMDEXRelation`, `LinkedIndicators` with
+  `LinkedIndicatorRelation`): `identicalTo` is `vds:isEquivalentTo`, `relatedTo` is `dul:isRelatedToConcept`,
+  `derivedFrom` is `vds:derivedFromVariable`. **Shared identities** (since release 3.0.0, action 17 of the
+  paper's further actions): when several indices of a group with different definitions are each `identicalTo` the
+  same index, they are mapped as `relatedTo`. `vds:isEquivalentTo` is a subproperty of
+  `vds:isLinearTransformationOf`, which is symmetric and transitive, so the indices of the group would become
+  linear transformations of each other, which they are not. This is the case of the UK-CRI River Flood indices
+  with return periods of 2, 5 and 10 years, each `identicalTo` the Climate-ADAPT River Flood (3 links). The UK-CRI
+  Frost Days and Road Accident Risk are both `identicalTo` Climdex `FD` with the same definition ("Days with Tmin
+  below 0°C"), and stay equivalences: they are equivalent to each other too.
 
 - **Variants.** Each variant of an index (`Variants`: absolute, change, relative change, each with its
   reference periods) is a variable, derived from the previous variant (`vds:derivedFromVariable`); the first one

@@ -294,8 +294,38 @@
             },
             {
                 "id": "ch4",
+                "for_tables": [
+                    "Amon"
+                ],
+                "dimensions": [
+                    "longitude",
+                    "latitude",
+                    "plevs",
+                    "time2"
+                ],
+                "units": "1e-9",
+                "factor": 1e-09,
+                "previous_id": "ch4Clim"
+            },
+            {
+                "id": "ch4",
                 "units": "1e-9",
                 "factor": 1e-09
+            },
+            {
+                "id": "n2o",
+                "for_tables": [
+                    "Amon"
+                ],
+                "dimensions": [
+                    "longitude",
+                    "latitude",
+                    "plevs",
+                    "time2"
+                ],
+                "units": "1e-9",
+                "factor": 1e-09,
+                "previous_id": "n2oClim"
             },
             {
                 "id": "n2o",
@@ -304,8 +334,38 @@
             },
             {
                 "id": "tro3",
+                "for_tables": [
+                    "Amon"
+                ],
+                "dimensions": [
+                    "longitude",
+                    "latitude",
+                    "plevs",
+                    "time2"
+                ],
+                "units": "1e-9",
+                "factor": 1e-09,
+                "previous_id": "tro3Clim"
+            },
+            {
+                "id": "tro3",
                 "units": "1e-9",
                 "factor": 1e-09
+            },
+            {
+                "id": "co2",
+                "for_tables": [
+                    "Amon"
+                ],
+                "dimensions": [
+                    "longitude",
+                    "latitude",
+                    "plevs",
+                    "time2"
+                ],
+                "units": "1e-6",
+                "factor": 1e-06,
+                "previous_id": "co2Clim"
             },
             {
                 "id": "co2",

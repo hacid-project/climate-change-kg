@@ -175,9 +175,12 @@ def mip_mapping: $MIP_MAPPING::MIP_MAPPING[0];
 def mip_variable_resolution: mip_variable_resolution(mip_mapping);
 
 # IRI of a resolution: <base><out_name> for a variable of the last version,
-# <base><era>/<version>/<out_name> for a variable of a previous version
+# <base><era>/<version>/<out_name> for a variable of a previous version, or
+# <base><era>/<version>/<previous_id> if its entry gives a previous_id (the
+# entries of the same out_name that are different variables, e.g. the CMIP5
+# time series ch4 and climatology ch4Clim of Amon, both with out_name ch4)
 def mip_variable_resolution_iri:
-    _mip_variables_base + ([.era, .version, .id] | map(select(. != null) | @uri) | join("/"));
+    _mip_variables_base + ([.era, .version, (.entry.previous_id // .id)] | map(select(. != null) | @uri) | join("/"));
 
 def mip_variable_iri($mapping): mip_variable_resolution($mapping) | mip_variable_resolution_iri;
 

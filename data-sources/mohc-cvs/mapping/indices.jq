@@ -23,6 +23,42 @@ def to_camel_case:
     map((.[:1] | ascii_upcase) + (.[1:] | ascii_downcase)) |
     join("");
 
+# The links of an index (an entry of a group) to Climdex and to the indices of the other groups, as
+# {type, related}: type is the relation given by the source (identicalTo, relatedTo, derivedFrom)
+def index_links:
+    if .LinkToCLIMDEX then
+        {type: .CLIMDEXRelation, related: @uri "climdex:\(.LinkToCLIMDEX)"}
+    else
+        empty
+    end,
+    if .LinkedIndicators then
+        .LinkedIndicatorRelation as $type |
+        .LinkedIndicators | to_entries | .[] |
+        (.key | sub(" ";"-")) as $group_id |
+        .value[] |
+        {type: $type, related: "cs:\($group_id)/indices/\(. | to_camel_case)"}
+    else
+        empty
+    end;
+
+# The identities that the source gives from several indices of a group, with different definitions, to the same
+# index (UK CRI River Flood with return periods of 2, 5 and 10 years, each "identicalTo" Climate ADAPT River
+# Flood): they cannot all be equivalences, as vds:isEquivalentTo is a vds:isLinearTransformationOf, symmetric and
+# transitive, and those indices would become linear transformations of each other. They are mapped as related
+# (dul:isRelatedToConcept), as "relatedTo" (data-sources/mohc-cvs/DECISIONS.md). Indices with the same
+# definition (UK CRI Frost Days and Road Accident Risk, both identical to Climdex FD) keep their identities.
+# Keys "<group> <related>".
+(
+    [
+        to_entries[] | (.key | sub(" ";"-")) as $group_id |
+        .value | to_entries[] | .value | .Definition as $definition |
+        index_links | select(.type == "identicalTo") |
+        {key: "\($group_id) \(.related)", definition: $definition}
+    ] |
+    group_by(.key) | map(select((map(.definition) | unique | length) > 1) | {key: .[0].key, value: true}) |
+    from_entries
+) as $shared_identities |
+
 
 
 {
@@ -189,26 +225,9 @@ def to_camel_case:
                                 else
                                     empty
                                 end,
-                                if .LinkToCLIMDEX then
-                                    .CLIMDEXRelation as $type |
-                                    {
-                                        type: $type,
-                                        related: @uri "climdex:\(.LinkToCLIMDEX)"
-                                    }
-                                else
-                                    empty
-                                end,
-                                if .LinkedIndicators then
-                                    .LinkedIndicatorRelation as $type |
-                                    .LinkedIndicators | to_entries | .[] |
-                                    (.key | sub(" ";"-")) as $group_id |
-                                    .value[] |
-                                    {
-                                        type: $type,
-                                        related: "cs:\($group_id)/indices/\(. | to_camel_case)"
-                                    }
-                                else
-                                    empty
+                                index_links |
+                                if .type == "identicalTo" and $shared_identities["\($group_id) \(.related)"] then
+                                    .type = "relatedTo"
                                 end
                             ] |
                             group_by(.type) |
