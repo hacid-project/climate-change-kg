@@ -110,6 +110,17 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   (`sources_analysis`) reports the datasets of each local variable, the local
   variables of no dataset, and the datasets without a local variable whose
   units are not those of their MIP variable (a local variable may be missing).
+- **Dimensions of the local variables** (`vds:dependsOnVariable`, since
+  release 3.0.0; none up to release 2.0.0). The datasets of 119 of the 160
+  local variables are on a spatial grid or a regional split and over time
+  (the other 41 are the bases of distributions, whose datasets are), so the
+  variables depend on `dimensions/geodetic` and `dimensions/time`, unless the
+  specification gives their `dimensions`: the circulation indices (`jetlat`,
+  `jetstr`, `naodjf`, `wtype8`, `wtype30`), one value for the North Atlantic
+  and Europe at each time, depend on the time only. Anomalies, return levels
+  and distributions have the dimensions of their base. **To check:** the
+  datasets of the circulation indices are on the global 60 km grid (as the
+  resolution in their metadata), which they do not vary on.
 - **Resolution to the MIP variables.** The other datasets have the MIP
   variable of their variable name in the CMIP5 era (UKCP18 is based on CMIP5
   models), units and, for the land-gcm datasets, the CMIP5 table of the source
@@ -299,6 +310,25 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
 
 
 ## Spatial grids (`mapping/spatial-grids.jq`)
+
+- **Resolutions in metres.** The resolutions of the OSGB grids (60, 25, 12 and 5 km) and of the 2.2 km grid on rotated
+  pole coordinates are amounts (`dul:Amount`, `.../value/m/<metres>`) with their number (`dul:hasDataValue`, an
+  `xsd:decimal`) and unit (`vds:isMeasuredIn`, `.../unitsofmeasure/m`, the property of VDS 2.2.0 for the unit of a
+  region). The mapping wrote both, but its context did not map them, so they were dropped and the number was only in
+  the IRI (up to release 2.0.0). Checked by `shape:Amount` (`shapes/spacetime.ttl`).
+- **Quantizations shared with the other grids** (since release 3.0.0). The quantizations are made by
+  `data-sources/grids/mapping/quantizations.jq` (see `data-sources/grids/DECISIONS.md`):
+  `dimensions/geodetic/quantizations/regular-distance/<metres>` in place of `geodeticgrid/km/<n>` and of
+  `ukcp18/grids/rotated-WGS84/2.2km/discretization`. The resolution of the OSGB grids is exact
+  (`vds:hasExactResolution`); those of the N216 and global 60 km grids (grids of constant angle, 60 km is their
+  nominal size) and of the 2.2 km grid on rotated pole coordinates are approximate (`vds:hasApproximateResolution`,
+  quantizations `.../regular-distance/<metres>/approximate`): N216 was stated as an exact 60 km grid. N216 also
+  adopts approximate quantizations of the longitude and the latitude, 0.8333° and 0.5556° (432 longitudes and 324
+  intervals of latitude, see `data-sources/grids/DECISIONS.md`).
+- **Grid of the EuroCORDEX datasets.** The datasets taken from CORDEX-CMIP5 (`dataset_to_cordex_simulation` in
+  `mapping/simulations.jq`), and their historical and scenario parts, had no spatial grid (12,578 datasets in release
+  2.0.0): they now depend on the CORDEX grid `cordex/grids/EUR-11/ds`, the grid of the CORDEX-CMIP5 datasets they come
+  from. The datasets rescaled to the UK grids keep the grid of their files.
 
 - **Region covered by OSGB.** The OSGB36 reference frame and its grids had as
   exact bounding region a region without geometry (found by the validation,

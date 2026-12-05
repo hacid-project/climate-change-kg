@@ -5,7 +5,7 @@
     {
         "@id": @uri "index:\(.key)",
         isClassifiedBy: [.value.[] | {"@id": @uri "sector:\(.)"} ],
-        isMemberOf: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"}
+        inScheme: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"}
     }
 ] as $indices |
 
@@ -15,7 +15,8 @@
         "@id": @uri "sector:\(.)",
         "@type": "dul:Concept",
         label: .,
-        isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/climdex/sectors"}
+        isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/climdex/sectors"},
+        inScheme: {"@id": "https://w3id.org/climate-change-kg/data/climdex/sectors"}
     }
 ] as $sectors |
 
@@ -35,9 +36,7 @@
         comment: {"@id": "rdfs:comment", "@language": "en"},
         acronym: "skos:notation",
         definition: {"@id": "skos:definition", "@language": "en"},
-        isMemberOf:  {
-            "@reverse": "dul:hasMember"
-        },
+        inScheme: {"@id": "skos:inScheme", "@type": "@id"},
         isClassifiedBy: {
             "@reverse": "dul:classifies"
         },
@@ -50,7 +49,7 @@
         $sectors.[],
         {
             "@id": "https://w3id.org/climate-change-kg/data/climdex/sectors",
-            "@type": "dul:Description",
+            "@type": "skos:ConceptScheme",
             label: "Sectors according to climdex.org",
             comment: "Economic sectors defined to classify climate indices according to climdex.org"
         }

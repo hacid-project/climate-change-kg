@@ -4,12 +4,15 @@
 # dimensional space, part of the domain (area_id, e.g. EUR), with its
 # discretization (the resolution), its bounding region and its specialization
 # (to the region), and the rotated dimensional spaces (by their pole) of the
-# rotated grids.
+# rotated grids. The quantizations (with their resolution, an amount in
+# degrees) are those of data-sources/grids/mapping/quantizations.jq (in the
+# library path, -L).
+
+include "quantizations";
 
 def cs: "https://w3id.org/climate-change-kg/data/";
 def geodetic: cs + "dimensions/geodetic";
 def wgs84: geodetic + "/reference-frames/WGS84";
-def float: {"@value": ., "@type": "xsd:float"};
 def wkt: {"@value": ., "@type": "geo:wktLiteral"};
 
 def rotated_space: "\(geodetic)/reference-frames/rotated-WGS84/\(.pollon),\(.pollat)";
@@ -22,7 +25,8 @@ def region:
     then "\(rotated_space)/regions/rectangle/\(rectangle)"
     else "\(wgs84)/regions/rectangle/\(rectangle)"
     end;
-def quantization: "\(geodetic)/quantizations/regular-angle/\(.dlon)";
+# (the steps of the CORDEX grids are the same on both axes, dlon = dlat)
+def grid_quantizations: [.dlon | geodetic_quantizations("angle"; false)[] | .["@id"]];
 def grid: "\(cs)cordex/grids/\(.CORDEX_domain)";
 def domain: "\(cs)cordex/domains/\(.area_id)";
 
@@ -42,7 +46,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         name: "rdfs:label",
         comment: {"@id": "rdfs:comment", "@language": "en"},
         asWKT: "geo:asWKT",
-        isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
+        inScheme: {"@id": "skos:inScheme", "@type": "@id"},
         isConstituentOf: {"@id": "dul:isConstituentOf", "@type": "@id"},
         basedOnDimensionalSpace: {"@id": "vds:basedOnDimensionalSpace", "@type": "@id"},
         adoptsQuantization: {"@id": "vds:adoptsQuantization", "@type": "@id"},
@@ -51,16 +55,23 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         isSpecializationOn: {"@id": "vds:isSpecializationOn", "@type": "@id"},
         hasReferencePoint: {"@id": "vds:hasReferencePoint", "@type": "@id"},
         isPointOf: {"@id": "vds:isPointOf", "@type": "@id"},
-        isRegionOf: {"@id": "vds:isRegionOf", "@type": "@id"},
-        hasResolutionValue: "vds:hasResolutionValue"
+        isRegionOf: {"@id": "vds:isRegionOf", "@type": "@id"}
     },
     "@graph": ([
+        # The scheme of the domains (until release 2.0.0, a collection)
+        {
+            "@id": "\(cs)cordex/domains",
+            "@type": "skos:ConceptScheme",
+            label: "CORDEX domains",
+            comment: "The geographic domains of CORDEX."
+        }
+    ] + [
         $grids[] |
         # Domain
         {
             "@id": domain,
             "@type": "dul:Concept",
-            isMemberOf: "\(cs)cordex/domains",
+            inScheme: "\(cs)cordex/domains",
             name: "CORDEX:\(.area_id)",
             comment: "CORDEX geographic domain for \(.domain) (\(.area_id))."
         },
@@ -72,7 +83,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             name: "CORDEX:\(.CORDEX_domain)",
             comment: "CORDEX geographic grid for \(.area_id), with \(.type) coordinates and a resolution of \(.dlon)° degrees (\(.CORDEX_domain)).",
             basedOnDimensionalSpace: (if .type == "rotated" then rotated_space else wgs84 end),
-            adoptsQuantization: quantization,
+            adoptsQuantization: grid_quantizations,
             hasExactBoundingRegion: region
         },
         {
@@ -81,15 +92,9 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             isSpecializationOn: geodetic,
             hasSelectedRegion: region
         },
-        # Discretization
-        {
-            "@id": quantization,
-            "@type": "vds:SimpleRegularBinning",
-            basedOnDimensionalSpace: geodetic,
-            hasResolutionValue: (.dlon | float),
-            label: "\(.dlon)° geodetic grid",
-            comment: "Geodetic grid composed of regions encompassing \(.dlon) degrees on both angular axes."
-        },
+        # Discretization: cells of dlon degrees on both axes, and approximately
+        # of their size in metres
+        (.dlon | geodetic_quantizations("angle"; false)[]),
         # Bounding region
         if .type == "rotated" then
             {

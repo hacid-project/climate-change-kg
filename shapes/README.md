@@ -64,13 +64,17 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `PropertyDatatype` | The literals of a datatype property have the datatype of its `rdfs:range` (one result per property). The domains and ranges of the object properties are not checked: the published KG is served with RDFS inference, which gives their types to the subjects and objects |
 | | `LabelLanguage` | The labels of the instances of a class are all without language (identifiers, standard names) or all in English (text); one result per class with both, expected where a class has both kinds of label |
 | `variables.ttl` | `Variable` | The variables of the catalogues (CF, MIP, local variables, indices): label, unit of measure, collection, links to other variables |
+| | `VariableDependence` | A variable is dependent (`vds:dependsOnVariable`) or independent (`vds:IndependentVariable`), but for the CF variables (warning) |
 | | `MeasuredVariable` | A variable has a unit of measure, but for the CF variables (the standard names of categories and identifiers have no canonical unit) |
 | | `MIPVariable`, `Anomaly`, `DistributionRepresentation` | Acronym and CF variable of a MIP variable; variable and baseline of an anomaly; variable of a distribution representation |
-| | `UnitOfMeasure`, `Collection`, `Membership` | One label per unit; labels and components of the collections; what has members is a collection |
+| | `Derivation` | No variable is derived from itself |
+| | `UnitOfMeasure`, `Collection`, `Membership` | One label and one UCUM code per unit (a warning for a unit string not in `data-sources/units`), at most one physical dimension; labels and components of the collections; what has members is a collection |
 | `spacetime.ttl` | `TemporalRegion`, `GeodeticRegion`, `GeodeticPoint` | Start before end, as `xsd:dateTime`; geometries as WKT, with closed polygons |
-| | `Grid`, `Quantization`, `PeriodicBinning`, `VariableSpecialization` | What a grid is based on, its bounding region and quantization; resolutions and periods; region and dimension of a specialization |
+| | `Grid`, `Quantization`, `PeriodicBinning`, `VariableSpecialization` | What a grid is based on, its bounding region and quantizations (at most four: of the space, in degrees and in metres, and of each axis); resolutions (exact or approximate amounts) and periods; region and dimension of a specialization |
+| | `Amount` | An amount (e.g. a resolution in metres) has exactly one number and is measured in exactly one unit of measure (`vds:isMeasuredIn`) |
 | `datasets.ttl` | `Dataset`, `Projection` | Components, variables, grids and specializations of a dataset; no unattached dataset; label, scenario and global warming level of a projection |
 | | `VariableDataset`, `EnsembleProjection`, `ScenarioBasedProjection`, `ScenarioReference`, `GlobalWarmingLevelBasedProjection`, `DistributionDataset` | A dataset of a variable has a grid; an ensemble has components; a projection is scenario based if and only if it refers to a scenario (so not the historical ones), and likewise for a global warming level; a probabilistic dataset has the representation of its variable |
+| | `EsgfDataset`, `EsgfStatus`, `DataSource`, `DataService`, `EsgfAvailability` | A dataset with copies on ESGF has one version and one status; a copy (`vds:DataSource`) is of one dataset, with one role (original or replica), status and data service, at most one size and URL; a data service (data node) has one label, is part of at most one data service, and has at most one availability |
 | `simulations.ttl` | `DataGeneratingProcess`, `ScenarioConsistency` | Label, inputs, outputs and components of any process; a process and its output, components and driving simulation agree on the scenario |
 | | `ProcessOutput`, `EnsembleComponents` | A process has an output and an ensemble has components, but for the experiments known only from a controlled vocabulary (the CMIP5 experiments without datasets in the sources) |
 | | `SingleSimulation`, `EnsembleSimulation`, `ClimateSimulation`, `GlobalClimateSimulation`, `DynamicalDownscaling`, `DownscalingRun`, `StatisticalDownscaling`, `ProjectionTransformation` | The model of each kind of simulation, its components and the kind of its outputs; the driving simulation of a downscaling; no climate model for a statistical downscaling; inputs and output of a transformation |
@@ -93,5 +97,5 @@ needs SHACL-SPARQL and SHACL-AF targets.
 - Give each property shape an IRI and a `sh:message`, and choose its severity as above. A constraint with thousands of
   expected results is better written as a SPARQL-based constraint grouping them (see `shape:LabelLanguage`).
 - A constraint that needs a required value and a constraint on the values present are better kept apart (e.g.
-  `shape:Variable-unit`, a violation if the unit is not a unit, and `shape:Variable-unitRequired`, a warning if there is
-  none), so that each has its severity.
+  `shape:Variable-valuesOn`, a violation if the values are on more than one space or not on a dimensional space, and
+  `shape:Variable-unitRequired`, a warning if none of them is a unit of measure), so that each has its severity.

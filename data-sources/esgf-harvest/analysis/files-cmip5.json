@@ -1,0 +1,37 @@
+{
+ "project": "cmip5",
+ "file_records_all_harvests": 3599834,
+ "file_records_of_kg_versions": 2891961,
+ "kg_dataset_versions": 7683,
+ "kg_dataset_copies": 21301,
+ "kg_versions_with_files": 7619,
+ "kg_copies_with_files": 20694,
+ "files": 1103402,
+ "file_copies": 2721479,
+ "files_with_checksum": 1103087,
+ "files_with_tracking_id": 1103402,
+ "files_with_size": 1103402,
+ "total_size_bytes": 663627156602248,
+ "checksum_types": {
+  "SHA256": 921372,
+  "MD5": 181715,
+  "none": 315
+ },
+ "urls_by_service": {
+  "HTTPServer": 2721479,
+  "OPENDAP": 2186247,
+  "GridFTP": 1252869,
+  "Globus": 1354719
+ },
+ "url_bytes_by_service": {
+  "HTTPServer": 507612518,
+  "OPENDAP": 408410043,
+  "GridFTP": 217397056,
+  "Globus": 251283200
+ },
+ "file_name_bytes": 60484160,
+ "http_url_ends_with_file_name": {
+  "ends_with_title": 2720073,
+  "http": 2721479
+ }
+}

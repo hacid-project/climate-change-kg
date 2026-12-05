@@ -13,7 +13,7 @@ The following ontologies are used in the graph:
 - [CliSO: Climate Services Ontology](https://w3id.org/cliso), containing terms that are specific to the climate domain;
 - [DnS Workflows](https://w3id.org/dnswf), for the operations of climate services and the information they are associated with;
 - [DOLCE+DnS Ultralite](http://www.ontologydesignpatterns.org/ont/dul/DUL.owl) (DUL), the foundational ontology on which the other three are based, for broad terms such as collections, concepts, components and participants;
-- [SKOS](http://www.w3.org/2004/02/skos/core) and [Dublin Core](http://purl.org/dc/terms/) for alternative labels, definitions, codes (`skos:notation`), concept schemes and identifiers (`dcterms:identifier`), declared and aligned to DUL by a small module of the knowledge graph, [`https://w3id.org/climate-change-kg/onto/vocabularies-dul`](https://w3id.org/climate-change-kg/onto/vocabularies-dul): a concept scheme is a `dul:Description`, and `skos:inScheme` a sub-property of `dul:isConceptUsedIn`.
+- [SKOS](http://www.w3.org/2004/02/skos/core), [Dublin Core](http://purl.org/dc/terms/) and [DCAT](https://www.w3.org/TR/vocab-dcat-3/) for alternative labels, definitions, codes (`skos:notation`), concept schemes and their versions (`dcat:hasVersion`, `dcat:hasCurrentVersion`) and identifiers (`dcterms:identifier`), declared and aligned to DUL by a small module of the knowledge graph, [`https://w3id.org/climate-change-kg/onto/vocabularies-dul`](https://w3id.org/climate-change-kg/onto/vocabularies-dul): a concept scheme is a `dul:Description`, and `skos:inScheme` a sub-property of `dul:isConceptUsedIn`.
 
 VDS, CliSO and DnS Workflows were first developed in the [HACID project](https://www.hacid-project.eu/), on a top-level ontology that replicated the terms of DUL. Until release 1.2.1 the knowledge graph used them under the namespaces of the project (`https://w3id.org/hacid/onto/`), as the data module, the Core Climate Services Ontology (CCSO) and part of the top-level: the old IRIs still resolve, and declare their terms equivalent to the new ones.
 
@@ -28,6 +28,7 @@ Each ontology is developed in its own repository ([vds](https://github.com/hacid
 | `dnswf:` | `https://w3id.org/dnswf/` | DnS Workflows: operations and information roles |
 | `dul:` | `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#` | DOLCE+DnS Ultralite |
 | `skos:` | `http://www.w3.org/2004/02/skos/core#` | alternative labels, definitions, concept schemes |
+| `dcat:` | `http://www.w3.org/ns/dcat#` | versions of the vocabularies (CMOR tables, CF standard name table) |
 | | `https://w3id.org/climate-change-kg/data/` | all the instances |
 | `cf:` | `https://w3id.org/climate-change-kg/data/variables/cf/` | CF standard variables |
 | `mip:` | `https://w3id.org/climate-change-kg/data/variables/mip/` | MIP variables (and, below `mip/<era>/<version>/`, previous variables) |
@@ -50,7 +51,7 @@ Other relations among variables are:
 - `vds:isAnomalyOf`, for an anomaly with respect to a baseline period (`vds:hasBaselineRegion`), either a `vds:AbsoluteAnomaly` or a `vds:RelativeAnomaly` (a percentage change);
 - `vds:isProbabilisticRepresentationOf`, for the representation of the probability distribution of a variable, as a `vds:ProbabilityDensityFunction`, a `vds:QuantileFunction` (the values at given percentiles) or a `vds:Sample`.
 
-Variables are grouped in collections (`dul:isMemberOf`), e.g., `https://w3id.org/climate-change-kg/data/variables/cf`, `.../variables/mip`, `.../climdex/indices`.
+The variables and indices of a vocabulary published by a source are in its concept scheme (`skos:inScheme`): a version of the CF standard name table (`https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names/95`), each edition of the CMOR tables (`.../vocabularies/cmor-tables/cmip6/6.9.33`), the Climdex indices (`.../climdex/indices`), a MOHC index group (`.../ETCCDI`). A vocabulary with versions (`.../vocabularies/cmor-tables`, `.../vocabularies/cf-standard-names`) has them as versions (`dcat:hasVersion`, DCAT 3) and one current version (`dcat:hasCurrentVersion`): the MIP variables are the variables of the current edition of the CMOR tables, the previous MIP variables those of earlier editions only. Groupings made by the knowledge graph are collections (`dul:isMemberOf`): the standard variables (`.../variables`, the current CF and MIP variables) and indices (`.../indices`), the realms (`.../realms/atmos`), the local variables of a source (`.../variables/cordex`) or of a model.
 
 ### Dimensional spaces and quantisations
 
@@ -90,3 +91,9 @@ An operation can define roles (`dul:definesRole`) for the information it is asso
 
 Many relations are declared in one direction and inferred in the other (e.g., `dul:isMemberOf` and `dul:hasMember`), and classes and properties are organised in hierarchies (e.g., a `cliso:GlobalClimateSimulation` is a `cliso:ClimateSimulation`).
 The [example queries](example-queries) rely on such inferences (subclasses, subproperties, inverse and equivalent properties), which the public SPARQL endpoint provides.
+
+Some properties are also symmetric or transitive, and the endpoint infers their closure:
+
+- the parts of a resource (`dul:hasPart`, of which `dul:hasComponent` is a subproperty, and its inverse `dul:isPartOf`) are transitive: the datasets of the outputs of the simulations of an ensemble are parts of the output of the ensemble. This is the largest closure: about 0.9 million `dul:hasPart` statements are inferred from the 0.58 million stated ones (and as many `dul:isPartOf` ones);
+- `vds:isLinearTransformationOf` (and its subproperty `vds:isEquivalentTo`) is symmetric and transitive, as the inverse and the composition of linear transformations are linear transformations. Its closure relates every such variable to itself (the identity is a linear transformation; about 6,500 statements) and the variables that are linear transformations of the same one to each other (e.g. precipitation in mm/day and in mm/hour). To see only the stated links, query the named graphs of the sources;
+- `dul:isSpecializedBy` and `dul:follows` (of which `cliso:isDownscalingOf` is a subproperty) are transitive, with a few hundred inferred statements.

@@ -1,6 +1,6 @@
-# The terms of SKOS and Dublin Core used by the Climate Change Knowledge Graph,
-# declared and aligned to DOLCE+DnS Ultralite (DUL), the foundational ontology
-# of VDS, CliSO and DnS Workflows. Loaded in the KG as the named graph of its
+# The terms of SKOS, Dublin Core and QUDT used by the Climate Change Knowledge
+# Graph, declared and aligned to DOLCE+DnS Ultralite (DUL), the foundational
+# ontology of VDS, CliSO and DnS Workflows. Loaded in the KG as the named graph of its
 # IRI (graph_names.csv), and published on the website as onto/vocabularies-dul.ttl.
 #
 # Only the terms that the KG uses are covered (counted on release 1.2.1
@@ -15,40 +15,97 @@
 #                            (formerly top:componentIdentifier)
 #   dcterms:title          5 values: the titles of the shared socioeconomic
 #                            pathways
-# The metadata graph of the KG uses other Dublin Core terms, on the description
-# of the KG as a dataset: it is not described by the ontologies of the KG.
-# SKOS and Dublin Core are not imported (they are not OWL 2 DL): the terms are
-# declared here, with the kind of entity that the KG needs.
+# and, since version 1.1, the terms of the units of measure (data-sources/units,
+# 2026-12-03):
+#   skos:exactMatch      186 links: 120 units of measure to the same units of
+#                            QUDT, 66 physical dimensions to the dimension
+#                            vectors of QUDT
+#   qudt:ucumCode        134 values: the UCUM codes of the units of measure
+#   skos:notation        (also) the unit strings of the sources that denote a
+#                            unit of measure
+# and, since version 1.2, the terms of the versions of the vocabularies (the
+# editions of the CMOR tables and the versions of the CF standard name table
+# as concept schemes, DCAT 3 versioning, 2026-12-04):
+#   dcat:Resource          2 vocabularies with versions (CMOR tables, CF
+#                            standard name table) and 3 eras of the CMOR
+#                            tables, abstract resources
+#   dcat:hasVersion,       their versions (concept schemes), and the current
+#   dcat:hasCurrentVersion   one
+#   dcterms:isVersionOf    from a version to the vocabulary (and era)
+#   dcat:previousVersion   the previous edition of the same era
+#   dcat:version           the version indicator (6.9.33, 95)
+#   dcterms:issued         the date of a version
+#   dcterms:source         the source of a version (the tree of its commit)
+#   dcterms:hasPart,       from the CMOR tables to their eras, and back
+#   dcterms:isPartOf
+#   dcterms:type           the kind of the versions of a vocabulary
+#                            (skos:ConceptScheme)
+#   dcat:landingPage       the page of a vocabulary
+#   skos:notation          (also) the name of a variable in an edition of the
+#                            CMOR tables, typed by a datatype of the edition
+# and, since version 1.3, the terms of the copies of the CMIP5 and CORDEX-CMIP5
+# datasets on the data nodes of ESGF (from the ESGF metadata harvest,
+# data-sources/esgf-harvest, 2026-12-04):
+#   dcat:version           (also) the ESGF version of a dataset (20130331)
+#   adms:status            the status of a dataset and of its copies at the
+#                            last harvest (listed, no longer listed, retracted),
+#                            and the availability of a data node
+#   dcterms:type           (also) the role of a copy (original or replica)
+#   dcat:DataService       the data nodes, and their services of the files of
+#                            a project
+#   dcat:accessService     from a copy (a vds:DataSource) to the service of its
+#                            data node
+#   dcterms:isPartOf       (also) from the service of a project to the data node
+#   dcat:byteSize          the size of a copy in bytes
+# The metadata graph of the KG uses other Dublin Core and DCAT terms, on the
+# description of the KG as a dataset: it is not described by the ontologies of
+# the KG. SKOS, Dublin Core, DCAT and QUDT are not imported (they are not OWL 2
+# DL): the terms are declared here, with the kind of entity that the KG needs.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 
 <https://w3id.org/climate-change-kg/onto/vocabularies-dul> a owl:Ontology ;
-    rdfs:label "SKOS and Dublin Core terms of the CCKG, aligned to DOLCE+DnS Ultralite"@en ;
-    dcterms:title "SKOS and Dublin Core terms of the Climate Change Knowledge Graph, aligned to DOLCE+DnS Ultralite"@en ;
-    rdfs:comment """Declares the terms of SKOS and Dublin Core used by the Climate Change Knowledge Graph, and places
+    rdfs:label "SKOS, Dublin Core, DCAT and QUDT terms of the CCKG, aligned to DOLCE+DnS Ultralite"@en ;
+    dcterms:title "SKOS, Dublin Core, DCAT and QUDT terms of the Climate Change Knowledge Graph, aligned to DOLCE+DnS Ultralite"@en ;
+    rdfs:comment """Declares the terms of SKOS, Dublin Core, DCAT and QUDT used by the Climate Change Knowledge Graph, and places
 them in DOLCE+DnS Ultralite (DUL), on which its other ontologies (VDS, CliSO, DnS Workflows) are based. Only the terms
 that the KG uses are covered. A concept scheme is a description, and a resource in a scheme is a concept used in that
 description (dul:Description, dul:isConceptUsedIn). The lexical properties (alternative labels, definitions) are
-annotation properties, and the codes and identifiers (skos:notation, dcterms:identifier) datatype properties: they
-hold strings, outside the logical scope of DUL, and are only declared. SKOS and Dublin Core are not imported (they are
-not OWL 2 DL): the terms are declared here."""@en ;
+annotation properties, and the codes and identifiers (skos:notation, dcterms:identifier, qudt:ucumCode) datatype
+properties: they hold strings, outside the logical scope of DUL, and are only declared. The links of the units of
+measure and of the physical dimensions to the same resources of QUDT (skos:exactMatch) are an object property, as in
+SKOS, without a place in DUL. The versions of a vocabulary (the editions of the CMOR tables, the versions of the CF
+standard name table) are concept schemes, related to the vocabulary and to each other by the versioning terms of DCAT 3
+(sub-properties of the Dublin Core and PROV ones): relations between descriptions, without a place in DUL, except the
+parts of a vocabulary (dcterms:hasPart, a dul:hasPart). The copies of a dataset on the data nodes of ESGF are data
+sources of VDS (vds:DataSource), with their size, role and status (DCAT, ADMS), and accessed through the services of the
+data nodes (dcat:DataService). SKOS, Dublin Core, DCAT, ADMS and QUDT are not imported (they are not OWL 2 DL): the
+terms are declared here."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:versionInfo "1.0" ;
+    owl:versionInfo "1.3" ;
     dcterms:creator <https://orcid.org/0000-0002-5074-2112> ;
     dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    rdfs:seeAlso <https://w3id.org/climate-change-kg> , <http://www.w3.org/2004/02/skos/core> , <http://purl.org/dc/terms/> .
+    rdfs:seeAlso <https://w3id.org/climate-change-kg> , <http://www.w3.org/2004/02/skos/core> , <http://purl.org/dc/terms/> ,
+        <http://www.w3.org/ns/dcat#> , <http://www.w3.org/ns/adms#> , <http://qudt.org/schema/qudt/> .
 
 skos:ConceptScheme a owl:Class ;
     rdfs:subClassOf dul:Description ;
     rdfs:comment """A concept scheme is a description (a conceptualization) that uses the concepts in it. In the KG,
-the schemes of the MOHC controlled vocabularies, used in the expected types of the information roles of the
-operations."""@en .
+the vocabularies published by a source: each edition of the CMOR tables and the version of the CF standard name table
+(the variables they define), the Climdex indices and sectors, the MOHC index groups and sectors, the CORDEX domains,
+and the schemes of the MOHC controlled vocabularies, used in the expected types of the information roles of the
+operations. The groupings made by the KG (the standard variables and indices, the realms, the variables of a model)
+are collections (dul:Collection)."""@en .
 
 skos:inScheme a owl:ObjectProperty ;
     rdfs:subPropertyOf dul:isConceptUsedIn ;
@@ -66,13 +123,31 @@ keeps the alternative labels apart from the labels."""@en .
 skos:definition a owl:AnnotationProperty ;
     rdfs:comment "An annotation property, as in SKOS: DUL has no lexical terms."@en .
 
+skos:exactMatch a owl:ObjectProperty ;
+    rdfs:comment """An object property, as SKOS declares it (where it is also symmetric and transitive, which is not
+stated here: the KG only links its resources to external ones). In the KG, a unit of measure is the same as a unit of
+QUDT (e.g. .../unitsofmeasure/kg.m-2.s-1 and http://qudt.org/vocab/unit/KiloGM-PER-M2-SEC), and a physical dimension
+the same as a dimension vector of QUDT (http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H0T-1D0): the resources of
+QUDT are not described in the KG. Not placed in DUL: a mapping relation between resources of different
+vocabularies."""@en .
+
+qudt:ucumCode a owl:DatatypeProperty ;
+    rdfs:comment """A datatype property, as QUDT declares it. In the KG, the UCUM code of a unit of measure (e.g.
+kg.m-2.s-1, Cel, %), a string without language (QUDT types it as qudt:UCUMcs, a datatype that is not declared here):
+the code that identifies the canonical unit, also its label and the last segment of its IRI. A unit of measure has
+one UCUM code, while QUDT may give several equivalent codes for a unit."""@en .
+
 skos:notation a owl:DatatypeProperty ;
     rdfs:comment """A datatype property, as SKOS declares it. In the KG, the code of a resource in the controlled
-vocabulary it comes from, a string without language: the name of a variable in the CMOR tables or in UKCP18
-(tasmax), the code of a climate index (TNlt2), the id of an institution (MOHC) or of an experiment (rcp45) in the
-ESGF vocabularies, the short name of a scenario (RCP 4.5). The resources are not in SKOS concept schemes, so the
-uniqueness of notations within a scheme does not apply: the code is shared by the versions of a variable in the
-editions of the CMOR tables, and by a UKCP18 variable and its probabilistic representations."""@en .
+vocabulary it comes from, a string without language: the name of a variable in the CMOR tables or in UKCP18 (tasmax),
+the code of a climate index (TNlt2), the id of an institution (MOHC) or of an experiment (rcp45) in the ESGF
+vocabularies, the short name of a scenario (RCP 4.5), a unit string of a source denoting a unit of measure (kg m-2 s-1,
+degC). Untyped, the code of the resource in the KG; typed by a datatype of an edition of the CMOR tables (e.g.
+.../vocabularies/cmor-tables/cmip6/6.0.13/out-name, an rdfs:Datatype defined by the edition), the name of a MIP
+variable in that edition where it differs from its code (a rename). Codes are not unique within a scheme: in an
+edition of the CMOR tables, two variables can have the same name in different tables (in CMIP5, hfls is both the MIP
+variable hfls, in Amon, and hflso, in Omon); a UKCP18 variable shares its code with its probabilistic
+representations."""@en .
 
 dcterms:identifier a owl:DatatypeProperty ;
     rdfs:comment """A datatype property (Dublin Core recommends a literal). In the KG, the identifier of a component
@@ -82,3 +157,80 @@ of a simulation (r1i1p1) within its ensemble."""@en .
 dcterms:title a owl:AnnotationProperty ;
     rdfs:comment """An annotation property, as in the headers of VDS and CliSO. In the KG, the titles of the shared
 socioeconomic pathways (e.g. "SSP2: Middle of the road")."""@en .
+
+dcterms:type a owl:ObjectProperty ;
+    rdfs:comment """An object property. In the KG, the kind of the versions of a vocabulary with versions (a dcat:Resource):
+skos:ConceptScheme, as DCAT recommends for resources that are not datasets or services; and the role of a copy of a
+dataset on a data node of ESGF (.../esgf/copy-roles/original or replica, concepts of a scheme)."""@en .
+
+dcterms:hasPart a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:hasPart ;
+    owl:inverseOf dcterms:isPartOf ;
+    rdfs:comment "In the KG, from the CMOR tables to their eras (CMIP5, CMIP6, CMIP6Plus): parts of a description."@en .
+
+dcterms:isPartOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:isPartOf ;
+    rdfs:comment """In the KG, from an era of the CMOR tables to the CMOR tables; from the service of the files of a
+project by a data node of ESGF to the data node (dcat:DataService)."""@en .
+
+dcterms:isVersionOf a owl:ObjectProperty ;
+    rdfs:comment """In the KG, from a version of a vocabulary (a concept scheme: an edition of the CMOR tables, a version of
+the CF standard name table) to the vocabulary, an abstract resource (and, for an edition, to its era), the inverse of
+dcat:hasVersion, as for the releases of the KG in its metadata."""@en .
+
+dcterms:issued a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:comment "In the KG, the date of a version of a vocabulary (of the commit of an edition of the CMOR tables)."@en .
+
+dcterms:source a owl:ObjectProperty ;
+    rdfs:comment """In the KG, the source of a version of a vocabulary: the tree of the commit of an edition of the CMOR
+tables in its git repository, the file of a version of the CF standard name table."""@en .
+
+dcat:Resource a owl:Class ;
+    rdfs:comment """A resource of a catalogue (DCAT). In the KG, the vocabularies with versions, as abstract resources:
+the CMOR tables and their eras (CMIP5, CMIP6, CMIP6Plus), the CF standard name table. Their versions are concept
+schemes (dcterms:type)."""@en .
+
+dcat:hasVersion a owl:ObjectProperty ;
+    owl:inverseOf dcterms:isVersionOf ;
+    rdfs:comment """DCAT 3: "This resource has a more specific, versioned resource", a sub-property of dcterms:hasVersion
+and prov:generalizationOf. In the KG, from a vocabulary (or an era of the CMOR tables) to its versions, concept
+schemes."""@en .
+
+dcat:hasCurrentVersion a owl:ObjectProperty ;
+    rdfs:comment """DCAT 3: "This resource has a more specific, versioned resource with equivalent content". In the KG,
+the current version of a vocabulary: the edition of the CMOR tables of the MIP variables (and the latest edition of
+each era), the version of the CF standard name table of the CF variables."""@en .
+
+dcat:previousVersion a owl:ObjectProperty ;
+    rdfs:comment """DCAT 3: "The previous version of a resource in a lineage", a sub-property of prov:wasRevisionOf. In
+the KG, the previous edition of the same era of the CMOR tables (the latest one that its commit descends from)."""@en .
+
+dcat:version a owl:DatatypeProperty ;
+    rdfs:comment """DCAT 3: the version indicator of a resource. In the KG, the version of an edition or table (6.9.33, 95);
+the version on ESGF of a CMIP5 or CORDEX-CMIP5 dataset (20130331): the dataset (its master id, without version) is
+described as that version (its instance id is the master id followed by .v and the version)."""@en .
+
+dcat:landingPage a owl:ObjectProperty ;
+    rdfs:comment "In the KG, the page of a vocabulary with versions (the repository of an era of the CMOR tables)."@en .
+
+adms:status a owl:ObjectProperty ;
+    rdfs:comment """ADMS: the status of a resource, a concept. In the KG, the status of a CMIP5 or CORDEX-CMIP5 dataset (of
+its version) and of its copies at the last harvest of the ESGF metadata harvest (.../esgf/statuses/listed, unlisted,
+retracted), and the availability of the files of a project on a data node of ESGF (.../esgf/availability/serving,
+partly-serving, not-serving), concepts of schemes. Not placed in DUL."""@en .
+
+dcat:DataService a owl:Class ;
+    rdfs:comment """DCAT: a collection of operations accessible through an interface. In the KG, a data node of ESGF (its
+host name as label) and the service of the files of a project by a data node (.../esgf/data-nodes/<host>/<project>),
+part of the data node (dcterms:isPartOf), with the availability of the files (adms:status). Not placed in DUL."""@en .
+
+dcat:accessService a owl:ObjectProperty ;
+    rdfs:comment """DCAT: a data service that gives access to a distribution. In the KG, from a copy of a dataset on a data
+node of ESGF (a vds:DataSource, rather than a dcat:Distribution) to the service of the files of its project by the data
+node. Not placed in DUL."""@en .
+
+dcat:byteSize a owl:DatatypeProperty ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment """DCAT: the size of a distribution in bytes. In the KG, the size of a copy of a dataset on a data node of
+ESGF (a vds:DataSource), as listed by ESGF at its last observation (the sum of the sizes of its files)."""@en .

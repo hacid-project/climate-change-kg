@@ -1,6 +1,5 @@
-# Mapping of the CORDEX-CMIP5 datasets (ESGF search results, see
-# data-sources/cordex-cmip5/download-data.sh, published on Zenodo) to JSON-LD
-# with jq.
+# Mapping of the CORDEX-CMIP5 datasets (the records of the ESGF metadata
+# harvest, see config.yaml esgf_harvest) to JSON-LD with jq.
 
 
 rule cordex_cmip5:
@@ -9,16 +8,20 @@ rule cordex_cmip5:
         "data-sources/cordex-cmip5/rdf/variables.jsonld",
 
 
-# Metadata of the CORDEX-CMIP5 datasets (Zenodo record of config.yaml,
-# cordex_cmip5.snapshot): the pages of the ESGF search results, data/cordex-<n>.json
+# Metadata of the CORDEX-CMIP5 datasets, from the ESGF metadata harvest (script
+# workflow/scripts/esgf_harvest_records.py, inputs of esgf_harvest_inputs in
+# workflow/rules/esgf_harvest.smk): pages of 10,000 records, data/cordex-<n>.json
 rule cordex_cmip5_metadata:
     input:
-        storage.zenodo(f"zenodo://record/{config['cordex_cmip5']['snapshot']}/cordex-cmip5.tar.gz"),
+        **esgf_harvest_inputs("cordex-cmip5"),
     output:
-        directory("data-sources/cordex-cmip5/data"),
-    shell:
-        "mkdir -p {output:q} &&"
-        " tar -xzf {input:q} -C {output:q} --no-same-owner"
+        data=directory("data-sources/cordex-cmip5/data"),
+        summary="logs/cordex_cmip5/metadata-summary.json",
+    params:
+        project="cordex-cmip5",
+        page_size=10000,
+    script:
+        "../scripts/esgf_harvest_records.py"
 
 
 # Modules of the mapping and of the analysis of the variables
@@ -27,6 +30,8 @@ CORDEX_CMIP5_MODULES = [
     "data-sources/cordex-cmip5/mapping/cordex-datasets.jq",
     "data-sources/cmip5/mapping/esgf.jq",
     "data-sources/cmip5/mapping/cmip5-datasets.jq",
+    "data-sources/cmip5/mapping/model-grids.json",
+    *GRIDS_MODULE,
     "data-sources/cmor-tables/mapping/mip-variables.jq",
     "data-sources/cmor-tables/mapping/mip-mapping.json",
 ]
@@ -38,6 +43,7 @@ CORDEX_CMIP5_MODULES = [
 # of them, with the same triples)
 rule cordex_cmip5_map_datasets:
     input:
+        UNITS_MODULE,
         data="data-sources/cordex-cmip5/data",
         mapping="data-sources/cordex-cmip5/mapping/datasets.jq",
         model_synonyms="data-sources/cordex-cmip5/mapping/cmip5-model-synonyms.json",
@@ -60,7 +66,7 @@ rule cordex_cmip5_map_datasets:
     shell:
         "mkdir -p {output:q}; : > {log:q};"
         " for page in {input.data:q}/cordex-*.json; do"
-        " jq -n -L data-sources/cordex-cmip5/mapping -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping"
+        " jq -n -L data-sources/cordex-cmip5/mapping -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping -L data-sources/units/mapping -L data-sources/grids/mapping"
         " --slurpfile model_synonyms {input.model_synonyms:q}"
         " --slurpfile cmor_tables {input.cmor_tables:q}"
         " --slurpfile standard_output {input.standard_output:q}"
@@ -80,6 +86,7 @@ rule cordex_cmip5_map_datasets:
 # the MIP variables)
 rule cordex_cmip5_map_variables:
     input:
+        UNITS_MODULE,
         mapping="data-sources/cordex-cmip5/mapping/variables.jq",
         standard_output="data-sources/cordex-cmip5/CORDEX_standard_output.json",
         cmor_tables=expand(
@@ -103,7 +110,7 @@ rule cordex_cmip5_map_variables:
     log:
         "logs/cordex_cmip5/map_variables.log",
     shell:
-        "jq -n -L data-sources/cordex-cmip5/mapping -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping"
+        "jq -n -L data-sources/cordex-cmip5/mapping -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping -L data-sources/units/mapping -L data-sources/grids/mapping"
         " --slurpfile standard_output {input.standard_output:q}"
         " --slurpfile cmor_tables {input.cmor_tables:q}"
         " --slurpfile kg_variables {input.kg_variables:q}"
@@ -136,6 +143,7 @@ rule cordex_cmip5_standard_output:
 # variables) and CSV (variables)
 rule cordex_cmip5_variables_check:
     input:
+        UNITS_MODULE,
         data="data-sources/cordex-cmip5/data",
         standard_output="data-sources/cordex-cmip5/CORDEX_standard_output.json",
         check="data-sources/cordex-cmip5/analysis/variables-check.jq",
@@ -154,7 +162,7 @@ rule cordex_cmip5_variables_check:
     log:
         "logs/cordex_cmip5/variables_check.log",
     shell:
-        "jq -n -L data-sources/cordex-cmip5/mapping -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping"
+        "jq -n -L data-sources/cordex-cmip5/mapping -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping -L data-sources/units/mapping -L data-sources/grids/mapping"
         " --slurpfile standard_output {input.standard_output:q}"
         " --slurpfile cmor_tables {input.cmor_tables:q}"
         " --slurpfile kg_variables {input.kg_variables:q}"

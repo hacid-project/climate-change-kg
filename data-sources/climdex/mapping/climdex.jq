@@ -1,3 +1,6 @@
+# The units of measure (data-sources/units)
+include "units";
+
 # Headers to map input table to JSON
 ["shortName", "longName", "definition", "description", "units", "timeScales", "sectors"] as $headers |
 
@@ -122,7 +125,8 @@ def trim:
     "PR": "pr"
 } as $base_vars_to_cmor |
 
-# Conversion to unit standard names
+# Conversion of the units of the table to the unit strings of the other
+# sources (canonical units of data-sources/units)
 {
     "days": "day",
     "unitless": "1",
@@ -159,8 +163,7 @@ def convert_parameter:
         "label": .shortName,
         "acronym": .varLabel,
         # (the method of a heatwave has no units)
-        hasUnitOfMeasure: (.units | if . then @uri "unit:\(.)" else [] end),
-        hasValuesOn: (.units | if . then @uri "unit:\(.)" else [] end)
+        hasValuesOn: (.units | if . then unit_iri else [] end)
     };
 
 (
@@ -251,13 +254,12 @@ def convert_parameter:
 #        "@type": [(if (.parametric | not) then ["cliso:Index"] else [] end).[] , "cliso:ParametricIndex" ],
         "@type": "vds:DependentVariable",
         # (all the indices, also those of no sector, see by_sector.jq)
-        isMemberOf: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"},
+        inScheme: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"},
         acronym: .shortName,
         label: (.longName + " (" + .shortName + ")"),
         definition: .definition,
         comment: .description,
-        hasUnitOfMeasure: (.units | if . then @uri "unit:\(convert_unit)" else [] end),
-        hasValuesOn: (.units | if . then @uri "unit:\(convert_unit)" else [] end),
+        hasValuesOn: (.units | if . then (convert_unit | unit_iri) else [] end),
         generated: [if .generated then .generated else [] end | .[] | {"@id": @uri "index:\(.)"}],
         basedOnVariable: [.baseVars.[] | @uri "variable:\($base_vars_to_cmor[.])"],
         dependsOnVariable: ["dimension:geodetic", "dimension:time", if .parameters then (.parameters | .[] | convert_parameter) else empty end],
@@ -286,7 +288,6 @@ def convert_parameter:
         sector: "https://w3id.org/climate-change-kg/data/climdex/sectors/",
         parameter: "https://w3id.org/climate-change-kg/data/climdex/parameters/",
         variable: "https://w3id.org/climate-change-kg/data/variables/mip/",
-        unit: "https://w3id.org/climate-change-kg/data/unitsofmeasure/",
         dimension: "https://w3id.org/climate-change-kg/data/dimensions/",
         aggregation: "https://w3id.org/climate-change-kg/data/climdex/index-time-aggregations/",
         temporalgrid: "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/regular/",
@@ -294,10 +295,6 @@ def convert_parameter:
         comment: {"@id": "rdfs:comment", "@language": "en"},
         acronym: "skos:notation",
         definition: {"@id": "skos:definition", "@language": "en"},
-        hasUnitOfMeasure: {
-            "@id": "vds:hasUnitOfMeasure",
-            "@type": "@id"
-        },
         hasValuesOn: {
             "@id": "vds:hasValuesOn",
             "@type": "@id"
@@ -329,11 +326,25 @@ def convert_parameter:
         generated: {
             "@reverse": "vds:holdsSpecializationOfVariable"
         },
-        isMemberOf: {
-            "@reverse": "dul:hasMember"
-        }
+        inScheme: {"@id": "skos:inScheme", "@type": "@id"}
     },
     "@graph": [
-        $indices.[]
+        $indices.[],
+        # The scheme of the indices (until release 2.0.0, a collection)
+        {
+            "@id": "https://w3id.org/climate-change-kg/data/climdex/indices",
+            "@type": "skos:ConceptScheme",
+            "rdfs:label": {"@value": "Climdex indices", "@language": "en"},
+            "rdfs:comment": {"@value": "The climate indices described in climdex.org.", "@language": "en"}
+        },
+        # Units of measure not in the table of data-sources/units
+        (
+            [
+                $input_as_json_extended[] |
+                (.units | select(.) | convert_unit),
+                (.parameters // [] | .[].units | select(.))
+            ] |
+            unique | .[] | unknown_unit_node
+        )
     ]
 }

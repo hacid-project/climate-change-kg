@@ -1,0 +1,1276 @@
+{
+  "description": "ROR records of the organisations of the KG (organizations/<id>), curated: match 'same' (the organisation is the ROR organisation: skos:exactMatch), 'related' (a unit of, or a collaboration of, the ROR organisations: dul:associatedWith), 'none' (no ROR record). See data-sources/organizations/DECISIONS.md.",
+  "source": "ROR API v2, https://api.ror.org/v2/organizations (affiliation matching, then query and record lookups; names, countries and statuses as returned)",
+  "last_checked": "2026-12-04",
+  "organizations": [
+    {
+      "id": "AUTH-MC",
+      "label": "Aristotle University of Thessaloniki, Department of Meteorology & Climatology",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/02j61yw88",
+          "name": "Aristotle University of Thessaloniki",
+          "country": "GR",
+          "status": "active"
+        }
+      ],
+      "note": "Department of Meteorology and Climatology of the university"
+    },
+    {
+      "id": "AWI",
+      "label": "Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/032e6b942",
+          "name": "Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung",
+          "country": "DE",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "BCC",
+      "label": "Beijing Climate Center, China Meteorological Administration",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03kb2jw75",
+          "name": "Beijing Climate Center",
+          "country": "CN",
+          "status": "active"
+        }
+      ],
+      "note": "Beijing Climate Center, of the China Meteorological Administration"
+    },
+    {
+      "id": "BCCR",
+      "label": "Uni Research and the Bjerknes Centre for Climate Research",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/016tr2j79",
+          "name": "Uni Research (Norway)",
+          "country": "NO",
+          "status": "inactive"
+        },
+        {
+          "ror": "https://ror.org/011n96f14",
+          "name": "Bjerknes Centre for Climate Research",
+          "country": "NO",
+          "status": "active"
+        }
+      ],
+      "note": "Uni Research (inactive in ROR, now NORCE) and the Bjerknes Centre"
+    },
+    {
+      "id": "BNU",
+      "label": "College of Global Change and Earth System Science, Beijing Normal University",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/022k4wk35",
+          "name": "Beijing Normal University",
+          "country": "CN",
+          "status": "active"
+        }
+      ],
+      "note": "College of Global Change and Earth System Science of the university"
+    },
+    {
+      "id": "BOM",
+      "label": "Bureau of Meteorology, Australia",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/04dkp1p98",
+          "name": "Bureau of Meteorology",
+          "country": "AU",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "BOUN",
+      "label": "Bogazici University, Turkey",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03z9tma90",
+          "name": "Boğaziçi University",
+          "country": "TR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "CCCMA",
+      "label": "Canadian Centre for Climate Modelling and Analysis",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/026ny0e17",
+          "name": "Environment and Climate Change Canada",
+          "country": "CA",
+          "status": "active"
+        }
+      ],
+      "note": "CCCma, a division of Environment and Climate Change Canada, has no ROR record"
+    },
+    {
+      "id": "CCCma",
+      "label": "CCCma (Canadian Centre for Climate Modelling and Analysis, Victoria, BC, Canada)",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/026ny0e17",
+          "name": "Environment and Climate Change Canada",
+          "country": "CA",
+          "status": "active"
+        }
+      ],
+      "note": "as CCCMA"
+    },
+    {
+      "id": "CHMI",
+      "label": "Czech Hydrometeorological Institute",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/00xbsaf62",
+          "name": "Czech Hydrometeorological Institute",
+          "country": "CZ",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "CLMcom",
+      "label": "Climate Limited-area Modelling Community (CLM-Community)",
+      "match": "none",
+      "ror": [],
+      "note": "the CLM-Community has no ROR record"
+    },
+    {
+      "id": "CLMcom-BTU",
+      "label": "BTU, Cottbus, Germany,in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/02wxx3e24",
+          "name": "Brandenburg University of Technology Cottbus-Senftenberg",
+          "country": "DE,DE",
+          "status": "active"
+        }
+      ],
+      "note": "BTU in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-CMCC",
+      "label": "CMCC, REMHI division, Italy in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/01tf11a61",
+          "name": "CMCC Foundation - Euro-Mediterranean Center on Climate Change",
+          "country": "IT",
+          "status": "active"
+        }
+      ],
+      "note": "CMCC (REMHI division) in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-DWD",
+      "label": "DWD, Offenbach, Germany in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/02nrqs528",
+          "name": "Deutscher Wetterdienst",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "DWD in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-ETH",
+      "label": "ETH Zurich, Zurich, Switzerland in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich",
+          "country": "CH",
+          "status": "active"
+        }
+      ],
+      "note": "ETH Zurich in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-GUF",
+      "label": "Institute for Atmospheric and Environmental Sciences, Goethe University Frankfurt",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/04cvxnb49",
+          "name": "Goethe University Frankfurt",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "Institute for Atmospheric and Environmental Sciences of the university, in the CLM-Community"
+    },
+    {
+      "id": "CLMcom-HZG",
+      "label": "HZG, Geesthacht, Germany in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/03qjp1d79",
+          "name": "Helmholtz-Zentrum Hereon",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "HZG (now Helmholtz-Zentrum Hereon) in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-JLU",
+      "label": "JLU, Giessen, Germany in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/033eqas34",
+          "name": "Justus-Liebig-Universität Gießen",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "JLU in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-KIT",
+      "label": "KIT, Karlsruhe, Germany in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/04t3en479",
+          "name": "Karlsruhe Institute of Technology",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "KIT in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-WEGC",
+      "label": "WEGC, Graz, Austria in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/01faaaf77",
+          "name": "University of Graz",
+          "country": "AT",
+          "status": "active"
+        }
+      ],
+      "note": "Wegener Center of the University of Graz in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CLMcom-ZAMG",
+      "label": "ZAMG, Vienna, Austria, in collaboration with the CLM-Community",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/048dqgk17",
+          "name": "Central Institution for Meteorology and Geodynamics",
+          "country": "AT",
+          "status": "inactive"
+        }
+      ],
+      "note": "ZAMG (inactive in ROR, now GeoSphere Austria) in collaboration with the CLM-Community (no ROR record)"
+    },
+    {
+      "id": "CMCC",
+      "label": "Centro Euro-Mediterraneo per I Cambiamenti Climatici",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/01tf11a61",
+          "name": "CMCC Foundation - Euro-Mediterranean Center on Climate Change",
+          "country": "IT",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "CNRM",
+      "label": "Météo-France / Centre National de Recherches Météorologiques",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/004rej139",
+          "name": "Centre National de Recherches Météorologiques",
+          "country": "FR",
+          "status": "active"
+        }
+      ],
+      "note": "CNRM, the research centre of Météo-France (and CNRS)"
+    },
+    {
+      "id": "CNRM-CERFACS",
+      "label": "Centre National de Recherches Meteorologiques / Centre Europeen de Recherche et Formation Avancees en Calcul Scientifique (CNRM/CERFACS)",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/004rej139",
+          "name": "Centre National de Recherches Météorologiques",
+          "country": "FR",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/02dzbc556",
+          "name": "Centre Européen de Recherche et de Formation Avancée en Calcul Scientifique",
+          "country": "FR",
+          "status": "active"
+        }
+      ],
+      "note": "CNRM and CERFACS"
+    },
+    {
+      "id": "CRC-BGS",
+      "label": "Centre de Recherches de Climatologie, Biogéoscience, Université de Bourgogne Franche-Comté",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/04mzqjs78",
+          "name": "Biogéosciences",
+          "country": "FR",
+          "status": "active"
+        }
+      ],
+      "note": "Centre de Recherches de Climatologie, part of the Biogéosciences laboratory"
+    },
+    {
+      "id": "CRP-GL",
+      "label": "Public Research Centre - Gabriel Lippmann, Luxembourg",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/04f391x22",
+          "name": "Centre de recherche public Gabriel-Lippmann",
+          "country": "LU",
+          "status": "inactive"
+        }
+      ],
+      "note": "inactive in ROR (now LIST)"
+    },
+    {
+      "id": "CSIRO",
+      "label": "Commonwealth Scientific and Industrial Research Organisation",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03qn8fb07",
+          "name": "Commonwealth Scientific and Industrial Research Organisation",
+          "country": "AU",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "CSIRO-BOM",
+      "label": "Centre for Australian Weather and Climate Research (CAWCR)",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/01ew37b76",
+          "name": "Collaboration for Australian Weather and Climate Research",
+          "country": "AU",
+          "status": "active"
+        }
+      ],
+      "note": "CAWCR, renamed Collaboration for Australian Weather and Climate Research"
+    },
+    {
+      "id": "CSIRO-QCCCE",
+      "label": "Commonwealth Scientific and Industrial Research Organization/Queensland Climate Change Centre of Excellence (CSIRO-QCCCE)",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/03qn8fb07",
+          "name": "Commonwealth Scientific and Industrial Research Organisation",
+          "country": "AU",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/01sxj8p89",
+          "name": "Queensland Climate Change Centre of Excellence",
+          "country": "AU",
+          "status": "inactive"
+        }
+      ],
+      "note": "CSIRO and QCCCE (inactive in ROR)"
+    },
+    {
+      "id": "CUNI",
+      "label": "Charles University",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/024d6js02",
+          "name": "Charles University",
+          "country": "CZ",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "CYI",
+      "label": "The Cyprus Institute",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/01q8k8p90",
+          "name": "Cyprus Institute",
+          "country": "CY",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "DHMZ",
+      "label": "Meteorological and Hydrological Service of Croatia",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/02w95hf30",
+          "name": "Croatian Meteorological and Hydrological Service",
+          "country": "HR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "DMI",
+      "label": "Danish Meteorological Institute",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/020m6x732",
+          "name": "Danish Meteorological Institute",
+          "country": "DK",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "ENEA",
+      "label": "Italian National Agency for New Technologies, Energy and Sustainable Economic Development",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/02an8es95",
+          "name": "National Agency for New Technologies, Energy and Sustainable Economic Development",
+          "country": "IT",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "ETH",
+      "label": "ETH Zurich",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich",
+          "country": "CH",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "FIO",
+      "label": "First Institute of Oceanography, SOA, China",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/01y34t753",
+          "name": "First Institute of Oceanography",
+          "country": "CN",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "GERICS",
+      "label": "Helmholtz-Zentrum Geesthacht, Climate Service Center Germany",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/022rwzq94",
+          "name": "Climate Service Center",
+          "country": "DE",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "GERICS-AWI",
+      "label": "Helmholtz-Zentrum Geesthacht, Climate Service Center Germany, Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/022rwzq94",
+          "name": "Climate Service Center",
+          "country": "DE",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/032e6b942",
+          "name": "Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "GERICS and AWI"
+    },
+    {
+      "id": "HMS",
+      "label": "Hungarian Meteorological Service",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/05jc7nb82",
+          "name": "Hungarian Meteorological Service",
+          "country": "HU",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "ICHEC",
+      "label": "Irish Centre for High-End Computing",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/04te6a418",
+          "name": "Irish Centre for High-End Computing",
+          "country": "IE",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "ICTP",
+      "label": "Abdus Salam International Centre for Theoretical Physics",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/009gyvm78",
+          "name": "The Abdus Salam International Centre for Theoretical Physics (ICTP)",
+          "country": "IT",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "IDL",
+      "label": "Instituto Dom Luiz, University of Lisbon",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/046ggxs83",
+          "name": "Instituto Dom Luiz",
+          "country": "PT",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "IITM",
+      "label": "Indian Institute of Tropical Meteorology",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03jf2m686",
+          "name": "Indian Institute of Tropical Meteorology",
+          "country": "IN",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "INM",
+      "label": "Institute for Numerical Mathematics",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/00520ey40",
+          "name": "Institute of Numerical Mathematics",
+          "country": "RU",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "INPE",
+      "label": "National Institute for Space Research, Brazil",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/04xbn6x09",
+          "name": "Instituto Nacional de Pesquisas Espaciais",
+          "country": "BR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "IPSL",
+      "label": "Institut Pierre-Simon Laplace",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/02haar591",
+          "name": "Institut Pierre-Simon Laplace",
+          "country": "FR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "IPSL-INERIS",
+      "label": "Institut Pierre-Simon Laplace",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/02haar591",
+          "name": "Institut Pierre-Simon Laplace",
+          "country": "FR",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/034yrjf77",
+          "name": "Institut national de l'environnement industriel et des risques",
+          "country": "FR",
+          "status": "active"
+        }
+      ],
+      "note": "IPSL and INERIS (the label names only IPSL)"
+    },
+    {
+      "id": "ISU",
+      "label": "Iowa State University",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/04rswrd78",
+          "name": "Iowa State University",
+          "country": "US",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "KNMI",
+      "label": "Royal Netherlands Meteorological Institute, De Bilt, The Netherlands",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/05dfgh554",
+          "name": "Royal Netherlands Meteorological Institute",
+          "country": "NL",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "KNU",
+      "label": "Kongju National University, S. Korea",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/0373nm262",
+          "name": "Kongju National University",
+          "country": "KR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "LASG-CESS",
+      "label": "LASG, Institute of Atmospheric Physics, Chinese Academy of Sciences and CESS, Tsinghua University",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/0424h4e32",
+          "name": "Institute of Atmospheric Physics",
+          "country": "CN",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/03cve4549",
+          "name": "Tsinghua University",
+          "country": "CN",
+          "status": "active"
+        }
+      ],
+      "note": "LASG of the Institute of Atmospheric Physics (CAS) and CESS of Tsinghua University"
+    },
+    {
+      "id": "LASG-IAP",
+      "label": "LASG, Institute of Atmospheric Physics, Chinese Academy of Sciences",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/0424h4e32",
+          "name": "Institute of Atmospheric Physics",
+          "country": "CN",
+          "status": "active"
+        }
+      ],
+      "note": "LASG, a laboratory of the Institute of Atmospheric Physics (CAS)"
+    },
+    {
+      "id": "MGO",
+      "label": "Main Geophysical Observatory, St. Petersburg",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/035684d86",
+          "name": "Voeikov Main Geophysical Observatory",
+          "country": "RU",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "MIROC",
+      "label": "Atmosphere and Ocean Research Institute (The University of Tokyo), National Institute for Environmental Studies, and Japan Agency for Marine-Earth Science and Technology",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/05npta519",
+          "name": "Atmosphere and Ocean Research Institute, The University of Tokyo",
+          "country": "JP",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/02hw5fp67",
+          "name": "National Institute for Environmental Studies",
+          "country": "JP",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/059qg2m13",
+          "name": "Japan Agency for Marine-Earth Science and Technology",
+          "country": "JP",
+          "status": "active"
+        }
+      ],
+      "note": "AORI (University of Tokyo), NIES and JAMSTEC"
+    },
+    {
+      "id": "MIUB",
+      "label": "Meteorological Institute, Bonn University",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/041nas322",
+          "name": "University of Bonn",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "Meteorological Institute of the university"
+    },
+    {
+      "id": "MOHC",
+      "label": "Met Office Hadley Centre",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/01ch2yn61",
+          "name": "Met Office",
+          "country": "GB",
+          "status": "active"
+        }
+      ],
+      "note": "the Met Office Hadley Centre, part of the Met Office, has no ROR record"
+    },
+    {
+      "id": "MPI-CSC",
+      "label": "Helmholtz-Zentrum Geesthacht, Climate Service Center, Max Planck Institute for Meteorology",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/022rwzq94",
+          "name": "Climate Service Center",
+          "country": "DE",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/05esem239",
+          "name": "Max Planck Institute for Meteorology",
+          "country": "DE",
+          "status": "active"
+        }
+      ],
+      "note": "Climate Service Center (now GERICS) and MPI-M"
+    },
+    {
+      "id": "MPI-M",
+      "label": "Max Planck Institute for Meteorology (MPI-M)",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/05esem239",
+          "name": "Max Planck Institute for Meteorology",
+          "country": "DE",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "MRI",
+      "label": "Meteorological Research Institute",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/031gqrq04",
+          "name": "Meteorological Research Institute",
+          "country": "JP",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "MU",
+      "label": "Murdoch University",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/00r4sry34",
+          "name": "Murdoch University",
+          "country": "AU",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "NASA-GISS",
+      "label": "NASA Goddard Institute for Space Studies",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/01cyfxe35",
+          "name": "Goddard Institute for Space Studies",
+          "country": "US",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "NASA-GMAO",
+      "label": "NASA Global Modeling and Assimilation Office",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/0171mag52",
+          "name": "Goddard Space Flight Center",
+          "country": "US",
+          "status": "active"
+        }
+      ],
+      "note": "GMAO, part of the NASA Goddard Space Flight Center, has no ROR record"
+    },
+    {
+      "id": "NCAR",
+      "label": "National Center for Atmospheric Research",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/05cvfcr44",
+          "name": "NSF National Center for Atmospheric Research",
+          "country": "US",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "NCC",
+      "label": "Norwegian Climate Centre (NorClim)",
+      "match": "none",
+      "ror": [],
+      "note": "the Norwegian Climate Centre (NorClim), a consortium, has no ROR record"
+    },
+    {
+      "id": "NICAM",
+      "label": "Nonhydrostatic Icosahedral Atmospheric Model Group",
+      "match": "none",
+      "ror": [],
+      "note": "a model development group, without ROR record"
+    },
+    {
+      "id": "NIMR-KMA",
+      "label": "National Institute of Meteorological Research/Korea Meteorological Administration",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/04m2hj141",
+          "name": "National Institute of Meteorological Sciences",
+          "country": "KR",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/04nrmrg07",
+          "name": "Korea Meteorological Administration",
+          "country": "KR",
+          "status": "active"
+        }
+      ],
+      "note": "NIMR (renamed NIMS in 2015) and KMA"
+    },
+    {
+      "id": "NIMS-KMA",
+      "label": "National Institute of Meteorological Sciences-Korea Meteorological Administration",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/04m2hj141",
+          "name": "National Institute of Meteorological Sciences",
+          "country": "KR",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/04nrmrg07",
+          "name": "Korea Meteorological Administration",
+          "country": "KR",
+          "status": "active"
+        }
+      ],
+      "note": "NIMS and KMA"
+    },
+    {
+      "id": "NOAA-GFDL",
+      "label": "Geophysical Fluid Dynamics Laboratory",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03vmn1898",
+          "name": "NOAA Geophysical Fluid Dynamics Laboratory",
+          "country": "US",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "NSF-DOE-NCAR",
+      "label": "National Science Foundation, Department of Energy, National Center for Atmospheric Research",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/021nxhr62",
+          "name": "U.S. National Science Foundation",
+          "country": "US",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/01bj3aw27",
+          "name": "United States Department of Energy",
+          "country": "US",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/05cvfcr44",
+          "name": "NSF National Center for Atmospheric Research",
+          "country": "US",
+          "status": "active"
+        }
+      ],
+      "note": "NSF, DOE and NCAR"
+    },
+    {
+      "id": "NUIM",
+      "label": "National University of Ireland Maynooth",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/048nfjm95",
+          "name": "National University of Ireland, Maynooth",
+          "country": "IE",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "ORNL",
+      "label": "Oak Ridge National Laboratory",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/01qz5mb56",
+          "name": "Oak Ridge National Laboratory",
+          "country": "US",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "OURANOS",
+      "label": "Ouranos Consortium on climate change",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/0565gth98",
+          "name": "Ouranos",
+          "country": "CA",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "PNU",
+      "label": "Pusan National University, S. Korea",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/01an57a31",
+          "name": "Pusan National University",
+          "country": "KR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "POSTECH",
+      "label": "Pohang University of Science and Technology, S. Korea",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/04xysgw12",
+          "name": "Pohang University of Science and Technology",
+          "country": "KR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "RMIB-UGent",
+      "label": "Royal Meteorological Institute of Belgium and Ghent University",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/058qm9p63",
+          "name": "Royal Meteorological Institute of Belgium",
+          "country": "BE",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/00cv9y106",
+          "name": "Ghent University",
+          "country": "BE",
+          "status": "active"
+        }
+      ],
+      "note": "RMIB and Ghent University"
+    },
+    {
+      "id": "RU-CORE",
+      "label": "Ramkhamhaeng University Center of Regional Climate Change and Renewable Energy",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/00mrw8k38",
+          "name": "Ramkhamhaeng University",
+          "country": "TH",
+          "status": "active"
+        }
+      ],
+      "note": "Center of Regional Climate Change and Renewable Energy of the university"
+    },
+    {
+      "id": "SMHI",
+      "label": "Swedish Meteorological and Hydrological Institute, Rossby Centre",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/00hgzve81",
+          "name": "Swedish Meteorological and Hydrological Institute",
+          "country": "SE",
+          "status": "active"
+        }
+      ],
+      "note": "the label also names the Rossby Centre, the research unit of SMHI"
+    },
+    {
+      "id": "UA",
+      "label": "University of Arizona",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03m2x1q45",
+          "name": "University of Arizona",
+          "country": "US,US",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "UCAN",
+      "label": "University of Cantabria",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/046ffzj20",
+          "name": "Universidad de Cantabria",
+          "country": "ES",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "UCLM",
+      "label": "University of Castilla-La Mancha, Toledo, Spain",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/05r78ng12",
+          "name": "University of Castilla-La Mancha",
+          "country": "ES",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "UHOH",
+      "label": "University of Hohenheim",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/00b1c9541",
+          "name": "University of Hohenheim",
+          "country": "DE",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "ULg",
+      "label": "Dpt. Of Geography, University of Liège, Belgium",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/00afp2z80",
+          "name": "University of Liège",
+          "country": "BE",
+          "status": "active"
+        }
+      ],
+      "note": "Department of Geography of the university"
+    },
+    {
+      "id": "UM",
+      "label": "Universidad de Murcia",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03p3aeb86",
+          "name": "Universidad de Murcia",
+          "country": "ES",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "UMICH",
+      "label": "University of Michigan",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/00jmfr291",
+          "name": "University of Michigan",
+          "country": "US",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "UNIBELGRADE",
+      "label": "University of Belgrade, South East European Virtual Climate Change Center and University of Novi Sad",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/02qsmb048",
+          "name": "University of Belgrade",
+          "country": "RS",
+          "status": "active"
+        },
+        {
+          "ror": "https://ror.org/00xa57a59",
+          "name": "University of Novi Sad",
+          "country": "RS",
+          "status": "active"
+        }
+      ],
+      "note": "University of Belgrade, SEEVCCC (no ROR record) and University of Novi Sad"
+    },
+    {
+      "id": "UNIST",
+      "label": "Ulsan National Institute of Science and Technology, S. Korea",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/017cjz748",
+          "name": "Ulsan National Institute of Science and Technology",
+          "country": "KR",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "UNSW",
+      "label": "University of New South Wales",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/03r8z3t63",
+          "name": "UNSW Sydney",
+          "country": "AU",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "UQAM",
+      "label": "Universite du Quebec a Montreal",
+      "match": "same",
+      "ror": [
+        {
+          "ror": "https://ror.org/002rjbv21",
+          "name": "Université du Québec à Montréal",
+          "country": "CA",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "WEGC",
+      "label": "Wegener Center for Climate and Global Change, University of Graz",
+      "match": "related",
+      "ror": [
+        {
+          "ror": "https://ror.org/01faaaf77",
+          "name": "University of Graz",
+          "country": "AT",
+          "status": "active"
+        }
+      ],
+      "note": "Wegener Center of the university"
+    }
+  ]
+}

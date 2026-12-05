@@ -86,8 +86,7 @@ Every source is taken at a fixed version, so the release can be rebuilt with the
 | ESGF publisher configuration (CMIP5 experiments and institutions) | commit `$esgf_config_commit` of [ESGF/config]($esgf_config_repo) |
 | CORDEX domain tables | commit `$cordex_domains_commit` of [WCRP-CORDEX/domain-tables]($cordex_domains_repo) |
 | CORDEX regional models (IS-ENES Data) | commit `$cordex_rcms_commit` of [IS-ENES-Data/IS-ENES-Data.github.io]($cordex_rcms_repo) |
-| CMIP5 datasets (ESGF search) | snapshot [$cmip5_snapshot_doi](https://doi.org/$cmip5_snapshot_doi) |
-| CORDEX-CMIP5 datasets (ESGF search) | snapshot [$cordex_cmip5_snapshot_doi](https://doi.org/$cordex_cmip5_snapshot_doi) |
+| CMIP5 and CORDEX-CMIP5 datasets (ESGF metadata harvest) | version $esgf_harvest_version, [$esgf_harvest_doi](https://doi.org/$esgf_harvest_doi) |
 | UKCP18 datasets (CEDA) | snapshot [$ukcp18_snapshot_doi](https://doi.org/$ukcp18_snapshot_doi) |
 | Indices, hazards, operations, methods and scenarios | curated in HACID with the Met Office |
 

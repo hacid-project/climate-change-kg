@@ -3,9 +3,11 @@
 # specification in mapping/ukcp-variables.json (see DECISIONS.md), and
 # otherwise the MIP variables resolved through
 # data-sources/cmor-tables/mapping/mip-mapping.json (the modules of
-# data-sources/cmor-tables/mapping must be in the library path, -L).
+# data-sources/cmor-tables/mapping must be in the library path, -L), with values
+# on the canonical units of data-sources/units (also in the library path).
 
 include "mip-variables";
+include "units";
 
 import "./mapping/ukcp-variables" as $UKCP_VARIABLES;
 import "./mapping/ukcp18-time" as UKCP18_TIME;
@@ -20,6 +22,13 @@ def _local_iri: _ukcp_variables_base + (map(@uri) | join("/"));
 def _mip_variable_iri_of($name): {out_name: $name, era: "cmip5"} | mip_variable_iri;
 
 def _lcfirst: (.[0:1] | ascii_downcase) + .[1:];
+
+# Dimensions the local variables depend on, unless given (dimensions in the
+# specification, e.g. ["time"] for the circulation indices, one value for the
+# North Atlantic at each time) or taken from the variable they come from: the
+# UKCP18 variables are fields on the grids (or regions) of the UK, Europe or
+# the world over time, as their datasets (see DECISIONS.md)
+def _default_dimensions: ["geodetic", "time"];
 
 # Inverse of units (input: units, e.g. "W m-2" -> "W-1 m2"), for the
 # probability densities
@@ -60,6 +69,7 @@ def _generated_variables:
             text: "\($d.label) of \($base.text | _lcfirst)",
             tags: ($base.tags + [$name]),
             units: ($base.units | if . and $d.inverse_units then _inverse_units else . end),
+            dimensions: $base.dimensions,
             probabilistic_representation_of: ($base.path | _local_iri)
         };
     [
@@ -70,6 +80,7 @@ def _generated_variables:
                 text: .value.label,
                 tags: [.key],
                 units: .value.units,
+                dimensions: (.value.dimensions // _default_dimensions),
                 derived_from: [.value.derived_from[]? | _mip_variable_iri_of(.)]
             }
         ),
@@ -83,6 +94,7 @@ def _generated_variables:
                 text: $label,
                 tags: [$variable, .key],
                 units: .key,
+                dimensions: _default_dimensions,
                 local_version_of: $mip,
                 linear_transformation_of: (if .value.linear then $mip else null end)
             }
@@ -98,6 +110,7 @@ def _generated_variables:
                 text: "\($anomaly.label) \(if $anomaly.type == "relative" then "relative anomaly" else "anomaly" end) with respect to \(.value.label)",
                 tags: [$id, .key],
                 units: $anomaly.units,
+                dimensions: _default_dimensions,
                 anomaly_of: _mip_variable_iri_of($anomaly.anomaly_of),
                 baseline: "\(.value.start)-\(.value.end)"
             } |
@@ -113,6 +126,7 @@ def _generated_variables:
                 text: (.value.label // $local.label),
                 tags: [$variable],
                 units: (.value.units // $local.units),
+                dimensions: ($local.dimensions // _default_dimensions),
                 iri: (if $spec.variables[$variable] then [$variable] | _local_iri else _mip_variable_iri_of($variable) end)
             } as $base |
             $levels.periods | to_entries[] |
@@ -121,6 +135,7 @@ def _generated_variables:
                 text: "\($base.text) \(.value.years)-year return level",
                 tags: [$variable, .key],
                 units: $base.units,
+                dimensions: $base.dimensions,
                 derived_from: [$base.iri]
             } |
             ., distributions($levels.distributions)
@@ -246,9 +261,9 @@ def variable_iri: .variable_iri // variable_iri(mip_index);
 def variable_key: [.variable, .units, .cmip5_table_id, .collection, .return_period, .prob_data_type, .anomaly_type, .baseline_period] | tojson;
 
 # Nodes of the local variables (generated from mapping/ukcp-variables.json), with the terms of
-# the context of variables.jq; and the nodes of their units and baseline periods
+# the context of variables.jq; and the nodes of their baseline periods and of
+# their units that are not in the table of data-sources/units
 def ukcp_variable_nodes:
-    def unit: "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(@uri)";
     [
         _local_variables[] |
         (.baseline | if . then UKCP18_TIME::str_to_interval else null end) as $baseline |
@@ -258,23 +273,17 @@ def ukcp_variable_nodes:
             is_member_of: _ukcp_variables_collection,
             label: "\(.text) (\(.tags | join(", ")))",
             acronym: .tags[0],
+            independent_variable: [.dimensions[] | "https://w3id.org/climate-change-kg/data/dimensions/\(.)"],
             is_anomaly_of: .anomaly_of,
             has_baseline_region: $baseline."@id",
             baseline: $baseline,
             derived_from_variable: .derived_from,
             is_linear_transformation_of: .linear_transformation_of,
             is_probabilistic_representation_of: .probabilistic_representation_of,
-            has_unit_of_measure: (.units | if . then unit else null end),
-            has_values_on: (.units | if . then unit else null end)
+            has_values_on: (.units | if . then unit_iri else null end)
         }
     ] |
     ([.[].baseline | values] | unique_by(."@id")) as $baselines |
     map(del(.baseline)) +
-    $baselines + (
-        [.[].has_unit_of_measure | values] | unique |
-        map({
-            "@id": .,
-            "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-            "rdfs:label": (ltrimstr("https://w3id.org/climate-change-kg/data/unitsofmeasure/") | @urid)
-        })
-    );
+    $baselines +
+    ([_local_variables[].units | values] | unique | map(unknown_unit_node));

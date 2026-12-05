@@ -24,10 +24,13 @@ kept in the repository as source, with the online sources they come from:
   sectors of the indices, but incompletely: the classification is taken from
   the Climdex page of the indices by sector
   (https://www.climdex.org/learn/indices/sector/), curated manually.
-- **Units and time grids** (`added-units.ttl`, `added-grids.ttl`). Written by
-  hand: the unit `°C2` (of the indices defined on the Excess Heat Factor) and
-  the time grids of 3 and 6 months, used by the mapping and defined nowhere
-  else in the KG.
+- **Time grids** (`added-grids.ttl`). Written by hand: the time grids of 3 and
+  6 months, used by the mapping and defined nowhere else in the KG. The unit
+  `°C2` (of the indices defined on the Excess Heat Factor) was also written by
+  hand (`added-units.ttl`, up to release 2.0.0): it is now the canonical unit
+  `K2` of `data-sources/units`, like all the units of the indices
+  (`convert_unit` gives the strings of the table, e.g. `degree-days` is `°C-days`,
+  the unit `K.d`).
 
 ## Mapping (`mapping/climdex.jq`)
 
@@ -43,6 +46,20 @@ kept in the repository as source, with the online sources they come from:
 - **Units of the parameters.** The parameters of the indices have their units
   (base temperature in °C, minimum length in days, minimum precipitation in
   mm), but for the method identifying the heatwaves.
+
+## Schemes (since release 3.0.0)
+
+- The indices are in the concept scheme `.../climdex/indices`
+  (`skos:inScheme`): a vocabulary published by a source is a concept scheme,
+  a grouping made by the KG a collection (see
+  `data-sources/cmor-tables/DECISIONS.md`). Until release 2.0.0 it was a
+  collection (`dul:hasMember`), defined in `data-sources/collections.ttl`; the
+  scheme is now made by `mapping/climdex.jq`.
+- The sectors (`.../climdex/sectors`) are a concept scheme too (they were a
+  `dul:Description`, which a scheme is), with their sectors in it
+  (`skos:inScheme`, besides `dul:defines`), so that the restriction of the
+  operations on the sectors (`skos:inScheme` the scheme,
+  `data-sources/mohc-cvs/data/cv-map.json`) is satisfied by them.
 
 ## Validation
 

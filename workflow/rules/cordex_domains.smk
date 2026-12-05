@@ -39,6 +39,7 @@ rule cordex_domains_grids:
 
 rule cordex_domains_map:
     input:
+        GRIDS_MODULE,
         grids="data-sources/cordex-domains/data/CORDEX-CMIP5.json",
         mapping="data-sources/cordex-domains/mapping/domains.jq",
     output:
@@ -46,4 +47,4 @@ rule cordex_domains_map:
     log:
         "logs/cordex_domains/map.log",
     shell:
-        "jq -f {input.mapping:q} {input.grids:q} > {output:q} 2> {log:q}"
+        "jq -L data-sources/grids/mapping -f {input.mapping:q} {input.grids:q} > {output:q} 2> {log:q}"

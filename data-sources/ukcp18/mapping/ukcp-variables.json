@@ -1,13 +1,13 @@
 {
     "variables": {
         "beta": {"label": "Soil moisture stress factor", "units": "1"},
-        "jetlat": {"label": "Latitude of eddy-driven jet", "units": "degrees", "derived_from": ["ua"]},
-        "jetstr": {"label": "Strength of eddy-driven jet", "units": "m s-1", "derived_from": ["ua"]},
-        "naodjf": {"label": "Winter atlantic pressure gradient", "units": "hPa", "derived_from": ["psl"]},
+        "jetlat": {"label": "Latitude of eddy-driven jet", "units": "degrees", "derived_from": ["ua"], "dimensions": ["time"]},
+        "jetstr": {"label": "Strength of eddy-driven jet", "units": "m s-1", "derived_from": ["ua"], "dimensions": ["time"]},
+        "naodjf": {"label": "Winter atlantic pressure gradient", "units": "hPa", "derived_from": ["psl"], "dimensions": ["time"]},
         "pr1day": {"label": "1-day total precipitation", "units": "mm", "derived_from": ["pr"]},
         "pr5day": {"label": "5-day total precipitation", "units": "mm", "derived_from": ["pr"]},
-        "wtype30": {"label": "Weather type of 30", "units": "1", "derived_from": ["psl"]},
-        "wtype8": {"label": "Weather type of 8", "units": "1", "derived_from": ["psl"]}
+        "wtype30": {"label": "Weather type of 30", "units": "1", "derived_from": ["psl"], "dimensions": ["time"]},
+        "wtype8": {"label": "Weather type of 8", "units": "1", "derived_from": ["psl"], "dimensions": ["time"]}
     },
     "other_units": {
         "evspsbl": {"label": "Evaporation rate", "units": {"mm/day": {"linear": true}}},

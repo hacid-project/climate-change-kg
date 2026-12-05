@@ -33,9 +33,33 @@ methods, operations) to the KG.
   and `tmax` (the minimum and maximum temperature indices) are the MIP
   variables `tasmin` and `tasmax`. The original text of the sources
   (`_AssociatedVariable`) is kept.
+- **Links to other indices** (`LinkToCLIMDEX` with `CLIMDEXRelation`, `LinkedIndicators` with
+  `LinkedIndicatorRelation`): `identicalTo` is `vds:isEquivalentTo`, `relatedTo` is `dul:isRelatedToConcept`,
+  `derivedFrom` is `vds:derivedFromVariable`. **Shared identities** (since release 3.0.0, action 17 of the
+  paper's further actions): when several indices of a group with different definitions are each `identicalTo` the
+  same index, they are mapped as `relatedTo`. `vds:isEquivalentTo` is a subproperty of
+  `vds:isLinearTransformationOf`, which is symmetric and transitive, so the indices of the group would become
+  linear transformations of each other, which they are not. This is the case of the UK-CRI River Flood indices
+  with return periods of 2, 5 and 10 years, each `identicalTo` the Climate-ADAPT River Flood (3 links). The UK-CRI
+  Frost Days and Road Accident Risk are both `identicalTo` Climdex `FD` with the same definition ("Days with Tmin
+  below 0°C"), and stay equivalences: they are equivalent to each other too.
+
+- **Variants.** Each variant of an index (`Variants`: absolute, change, relative change, each with its
+  reference periods) is a variable, derived from the previous variant (`vds:derivedFromVariable`); the first one
+  has the IRI of the index. Some indices repeat the same variant (two or three `absolute` variants without
+  reference, e.g. `Tropical Nights`, `Cold Weather Alert`: 9 indices of UK-CRI), which got the same IRI, so that the
+  index was derived from itself; the repeated variants are now mapped once (by IRI). Checked by
+  `shape:Derivation` (`shapes/variables.ttl`).
 
 - **Space of the values.** An index with a unit of measure has its values on
   it (`vds:hasValuesOn`), as the CF and MIP variables and the Climdex indices.
+- **Dimensions.** The indices (and their variants) were typed
+  `vds:DependentVariable` without saying what they depend on (114 indices up
+  to release 2.0.0). They now depend on `dimensions/geodetic` and
+  `dimensions/time`, as the Climdex indices: all are values at a place (a
+  cell, a station, a river reach, a coast) over a period (a year, a season, a
+  return period); the depth of the ocean indices (dissolved oxygen, pH) is
+  fixed.
 
 - **Labels of schemes and collections.** The schemes of the indices and their
   collections are labelled with the name of the scheme (`mapping/indices.jq`),
@@ -43,6 +67,39 @@ methods, operations) to the KG.
   operations grouping the others (`CaseOperation`, `HandleCase`) and
   `CreateCase`, without description in the source, have one
   (`mapping/operations.jq`).
+
+## Schemes of the indices (since release 3.0.0)
+
+- The indices of a group (ETCCDI, Climate-ADAPT, Copernicus-CCS, UK-CRI) are
+  in its concept scheme (`.../<group>`, `skos:inScheme`). Until release
+  2.0.0 they were also members of a collection with the same members
+  (`.../<group>/indices`), removed: a vocabulary published by a source is a
+  concept scheme, a grouping made by the KG a collection (see
+  `data-sources/cmor-tables/DECISIONS.md`). The collection of the standard
+  indices (`.../indices`, consolidation) has the indices of the four schemes
+  and of the Climdex scheme.
+- The MOHC sectors are in their scheme (`.../mohc/sectors`, `skos:inScheme`),
+  besides being defined by it (`dul:defines`), as the values of the other
+  schemes.
+
+## Methods (`mapping/methods.jq`)
+
+- **Operations a method applies to** (`ApplicableToOperations`, since the next
+  release, 3.0.0; before, the key was not in the JSON-LD context and the link
+  was dropped): `dul:associatedWith` from the method (`dul:Method`) to the
+  operation (`dnswf:Operation`), 102 links of 58 methods to 15 operations.
+  Not `dul:isRelatedToConcept` (domain and range `dul:Concept`: the methods
+  would be inferred concepts) nor `dul:usesConcept` (a method can apply to a
+  task it does not itself use or know of): the generic association, until a
+  more precise property is defined (e.g. in DnS Workflows). The operation names
+  are turned into IRIs as in `mapping/operations.jq` (also splitting on `-` and
+  `/`, e.g. `ApplyAdditionalSpatialAndOrTemporalDownscaling`); the IRIs of the
+  methods are unchanged.
+- **Names fixed in the data** (`data/methods.json`): `Apply data
+  preprocessingn` (Bias correction) is `Apply data preprocessing`;
+  `Uncertainty quantification application` (Standard deviation), which is not
+  an operation, is `Quantify uncertainty` (the operation of that name;
+  inferred, to confirm with the Met Office co-authors).
 
 ## Validation
 

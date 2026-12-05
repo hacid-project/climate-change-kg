@@ -1,3 +1,6 @@
+# The units of measure (data-sources/units)
+include "units";
+
 [
     "Transport",
     "Biodiversity/Ecosystems",
@@ -20,6 +23,42 @@ def to_camel_case:
     map((.[:1] | ascii_upcase) + (.[1:] | ascii_downcase)) |
     join("");
 
+# The links of an index (an entry of a group) to Climdex and to the indices of the other groups, as
+# {type, related}: type is the relation given by the source (identicalTo, relatedTo, derivedFrom)
+def index_links:
+    if .LinkToCLIMDEX then
+        {type: .CLIMDEXRelation, related: @uri "climdex:\(.LinkToCLIMDEX)"}
+    else
+        empty
+    end,
+    if .LinkedIndicators then
+        .LinkedIndicatorRelation as $type |
+        .LinkedIndicators | to_entries | .[] |
+        (.key | sub(" ";"-")) as $group_id |
+        .value[] |
+        {type: $type, related: "cs:\($group_id)/indices/\(. | to_camel_case)"}
+    else
+        empty
+    end;
+
+# The identities that the source gives from several indices of a group, with different definitions, to the same
+# index (UK CRI River Flood with return periods of 2, 5 and 10 years, each "identicalTo" Climate ADAPT River
+# Flood): they cannot all be equivalences, as vds:isEquivalentTo is a vds:isLinearTransformationOf, symmetric and
+# transitive, and those indices would become linear transformations of each other. They are mapped as related
+# (dul:isRelatedToConcept), as "relatedTo" (data-sources/mohc-cvs/DECISIONS.md). Indices with the same
+# definition (UK CRI Frost Days and Road Accident Risk, both identical to Climdex FD) keep their identities.
+# Keys "<group> <related>".
+(
+    [
+        to_entries[] | (.key | sub(" ";"-")) as $group_id |
+        .value | to_entries[] | .value | .Definition as $definition |
+        index_links | select(.type == "identicalTo") |
+        {key: "\($group_id) \(.related)", definition: $definition}
+    ] |
+    group_by(.key) | map(select((map(.definition) | unique | length) > 1) | {key: .[0].key, value: true}) |
+    from_entries
+) as $shared_identities |
+
 
 
 {
@@ -38,16 +77,11 @@ def to_camel_case:
         climdex: "https://w3id.org/climate-change-kg/data/climdex/indices/",
         variable: "https://w3id.org/climate-change-kg/data/variables/mip/",
         cfvariable: "https://w3id.org/climate-change-kg/data/variables/cf/",
-        unit: "https://w3id.org/climate-change-kg/data/unitsofmeasure/",
         dimension: "https://w3id.org/climate-change-kg/data/dimensions/",
         label: {"@id": "rdfs:label", "@language": "en"},
         comment: {"@id": "rdfs:comment", "@language": "en"},
         acronym: "skos:notation",
         Definition: {"@id": "skos:definition", "@language": "en"},
-        Unit: {
-            "@id": "vds:hasUnitOfMeasure",
-            "@type": "@id"
-        },
         hasValuesOn: {
             "@id": "vds:hasValuesOn",
             "@type": "@id"
@@ -76,10 +110,6 @@ def to_camel_case:
             "@id": "dul:isClassifiedBy",
             "@type": "@id"
         },
-        members: {
-            "@id": "dul:hasMember",
-            "@type": "@id"
-        },
         inScheme: {
             "@id": "skos:inScheme",
             "@type": "@id"
@@ -100,7 +130,8 @@ def to_camel_case:
                 "@id": @uri "mohcsector:\(.)",
                 "@type": "dul:Concept",
                 label: .,
-                isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/mohc/sectors"}
+                isDefinedIn: {"@id": "https://w3id.org/climate-change-kg/data/mohc/sectors"},
+                inScheme: "https://w3id.org/climate-change-kg/data/mohc/sectors"
             }
         ),
         (
@@ -111,11 +142,9 @@ def to_camel_case:
                 "@type": "skos:ConceptScheme",
                 label: .key
             },
-            {
-                "@id": @uri "cs:\($group_id)/indices",
-                "@type": "dul:Collection",
-                label: "\(.key) indices",
-                members: [
+            # the indices of the group, in its scheme (until release 2.0.0, also members of a collection
+            # cs:<group>/indices, with the same members)
+            (
                     .value | to_entries | .[] |
                     .key as $index_name |
                     .value as $index_body |
@@ -127,6 +156,9 @@ def to_camel_case:
                         $index_body |
                         (.inScheme = @uri "cs:\($group_id)") |
                         (."@type" = "vds:DependentVariable") |
+                        # values at a place over a period (a year, a season, ...), as the
+                        # Climdex indices (the depth of the ocean indices is fixed)
+                        (.dependsOnVariable = ["dimension:geodetic", "dimension:time"]) |
                         (."@id" = "cs:\($group_id)/indices/\($index_name | to_camel_case)\(
                             if $variant_type == "absolute" then
                                 ""
@@ -163,17 +195,16 @@ def to_camel_case:
                             .Unit = "%"
                         end |
                         if .Unit then
-                            .Unit |= {
-                                "@id": @uri "unit:\(.)",
-                                "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-                                # (a symbol: without language)
-                                "rdfs:label": .
-                            } |
-                            # (the values of the index are in the space of its unit)
-                            .hasValuesOn = .Unit."@id"
+                            # (the values of the index are in the space of its unit: the
+                            # canonical unit of data-sources/units, or its node if not there)
+                            .hasValuesOn = (.Unit | first(unknown_unit_node, unit_iri))
                         end |
+                        del(.Unit) |
                         del(.Variants)
                     ] |
+                    # (the source repeats some variants, e.g. three "absolute" variants of Cold Weather Alert:
+                    # one node per IRI, so that no variant is derived from itself)
+                    reduce .[] as $variant ([]; if any(.[]; ."@id" == $variant."@id") then . else . + [$variant] end) |
                     . as $variants |
                     range(. | length) |
                     (if . > 0 then $variants[. - 1] else null end) as $prev_variant |
@@ -194,26 +225,9 @@ def to_camel_case:
                                 else
                                     empty
                                 end,
-                                if .LinkToCLIMDEX then
-                                    .CLIMDEXRelation as $type |
-                                    {
-                                        type: $type,
-                                        related: @uri "climdex:\(.LinkToCLIMDEX)"
-                                    }
-                                else
-                                    empty
-                                end,
-                                if .LinkedIndicators then
-                                    .LinkedIndicatorRelation as $type |
-                                    .LinkedIndicators | to_entries | .[] |
-                                    (.key | sub(" ";"-")) as $group_id |
-                                    .value[] |
-                                    {
-                                        type: $type,
-                                        related: "cs:\($group_id)/indices/\(. | to_camel_case)"
-                                    }
-                                else
-                                    empty
+                                index_links |
+                                if .type == "identicalTo" and $shared_identities["\($group_id) \(.related)"] then
+                                    .type = "relatedTo"
                                 end
                             ] |
                             group_by(.type) |
@@ -233,8 +247,7 @@ def to_camel_case:
                     del(.AssociatedVariables) |
                     del(.LinkToCLIMDEX) | del(.CLIMDEXRelation) |
                     del(.LinkedIndicators) | del(.LinkedIndicatorRelation)
-                ]
-            }
+            )
         )
     ]
 }

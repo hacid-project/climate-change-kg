@@ -7,6 +7,258 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+To be released as **3.0.0**: the IRIs of the units of measure and of the quantizations of the UKCP18 grids change,
+and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the README).
+
+### Knowledge graph
+
+- **VDS 2.2.0** ([10.5281/zenodo.24785293](https://doi.org/10.5281/zenodo.24785293)) in place of 2.0.2, in the graph
+  `https://w3id.org/vds` (`config/config.yaml`, `ontologies.vds`; the copy of DUL 3.34 is pinned to the same commit and
+  is unchanged). From VDS 2.1.0: `vds:Region` is equivalent to `dul:Region` (it was a sub-class of it), VDS uses it as
+  domain and range in place of `dul:Region`, and its label is "Region" again; with inference, every `dul:Region` is
+  also a `vds:Region` (in release 2.0.0: 13 geodetic points and 5 amounts more). From VDS 2.2.0: the resolutions,
+  periods and offsets of the quantizations have range `dul:Amount`; a unit of measure is a dimensional space
+  (`vds:UnitOfMeasure`), adopted by the spaces measured in it (`vds:adoptsUnitOfMeasure`), while a region (e.g. an
+  amount) is measured in it (`vds:isMeasuredIn`); `vds:hasUnitOfMeasure` is the parent of both. VDS 2.1.0 alone,
+  checked on the dump of release 2.0.0 with the VDS graph replaced, gave the same 54 results of the SHACL shapes.
+- **Units of measure: one for each UCUM code**, with their QUDT units and physical dimensions (new source
+  `data-sources/units`, `snakemake --cores 4 units`; see its `DECISIONS.md`). The 159 units of release 2.0.0, minted by
+  each source from its unit strings (`unitsofmeasure/kg%20m-2%20s-1`, `unitsofmeasure/degC`,
+  `unitsofmeasure/degree_C`, `unitsofmeasure/%C2%B0C`, ...), are now 134 canonical units, one for each
+  [UCUM](https://ucum.org/) code (`unitsofmeasure/kg.m-2.s-1`, `unitsofmeasure/Cel`), from a table curated in the
+  repository (`data-sources/units/mapping/unit-table.json`). Each unit is a `vds:UnitOfMeasure`, labelled by its UCUM
+  code, with the code (`qudt:ucumCode`), the unit strings of the sources that denote it (`skos:notation`), the same
+  unit of [QUDT](https://qudt.org/) 3.5.4 (`skos:exactMatch`, 120 units) and the physical dimension of the quantities
+  it measures (`vds:basedOnDimensionalSpace`), one of 66 new dimensional spaces
+  `dimensions/physical/<QUDT dimension vector>`, the same as the dimension vectors of QUDT. The units are described
+  once, in the graph `https://w3id.org/climate-change-kg/data`, instead of in the graph of each source that uses them;
+  the strings that are not units (e.g. `proportion of time`, `events/year`, `day of year (1 = January 1st)`) are
+  mapped to the unit they imply (`1`, `a-1`, `d`), and the degrees Celsius in products and powers to kelvin
+  (`°C-days` is `K.d`), as UCUM requires. The climdex unit `°C2` written by hand (`added-units.ttl`) is removed: it is
+  `K2`.
+- **No `vds:hasUnitOfMeasure` on the variables**: the unit of measure of a variable is the space of its values
+  (`vds:hasValuesOn`), which had the same value on all the 7,028 variables with a unit (all the mappings of variables).
+  Queries for the unit of a variable use `vds:hasValuesOn` (e.g. `?variable vds:hasValuesOn/qudt:ucumCode ?ucum`; the
+  query `list-previous-variables` of the website is updated).
+- **The SKOS, Dublin Core and QUDT terms** used by the KG are declared in `ontologies/vocabularies-dul.ttl` (version
+  1.1): `skos:exactMatch` (an object property) and `qudt:ucumCode` (a datatype property) are added.
+- **No UK-CRI index is derived from itself.** 9 indices of UK-CRI (e.g. Tropical Nights, Very Hot Days, Cold Weather
+  Alert) repeat the same variant in the source (two or three `absolute` variants), which were mapped to the same IRI,
+  each derived from the previous one: the index was `vds:derivedFromVariable` of itself. The repeated variants are now
+  mapped once (`data-sources/mohc-cvs/mapping/indices.jq`): 9 triples less, nothing else changes.
+- **The resolutions of the UKCP18 grids in metres have their number and unit.** The 5 amounts
+  `.../value/m/{60000,25000,12000,5000,2200}` (resolutions of the OSGB grids and of the 2.2 km grid) get
+  `dul:hasDataValue` (`xsd:decimal`) and `vds:isMeasuredIn` (`.../unitsofmeasure/m`), which the mapping wrote but
+  its context dropped (`data-sources/ukcp18/mapping/spatial-grids.jq`): 10 triples more.
+- **Methods linked to the operations they apply to** (`data-sources/mohc-cvs/mapping/methods.jq`): the
+  `ApplicableToOperations` of the methods, built by the mapping but dropped by its JSON-LD context, are now
+  `dul:associatedWith` links from the method to the operation (102 links, 58 methods, 15 operations). The operation
+  names are turned into IRIs as in `operations.jq`, and two names are fixed in `data/methods.json` (`Apply data
+  preprocessingn`; `Uncertainty quantification application`, now `Quantify uncertainty`); see the `DECISIONS.md` of
+  the source. CQ17 has a second query, the methods applicable to an operation.
+- **Label of the latitude** (`dimensions/geodetic-lat`, `data-sources/common-spacetime.ttl`): "Latitude", it was
+  "Latititude".
+- **Quantizations of the spatial grids in one form** (new module `data-sources/grids/mapping/quantizations.jq`,
+  shared by the mappings of the CORDEX domains and of UKCP18; see `data-sources/grids/DECISIONS.md`). A quantization
+  is `dimensions/<geodetic, geodetic-long or geodetic-lat>/quantizations/regular-<angle or distance>/<n>[/approximate]`,
+  a `vds:SimpleRegularBinning` with its resolution as an amount with its unit (`value/deg/<n>` or `value/m/<n>`,
+  measured in `unitsofmeasure/deg` or `unitsofmeasure/m`), exact (`vds:hasExactResolution`) or approximate
+  (`vds:hasApproximateResolution`). The CORDEX grids keep the IRIs of their quantizations, whose resolution was a bare
+  `xsd:float` in degrees (`vds:hasResolutionValue`); the UKCP18 quantizations `geodeticgrid/km/<n>` and
+  `ukcp18/grids/rotated-WGS84/2.2km/discretization` are now `.../regular-distance/<metres>`, approximate for the
+  N216, global 60 km and 2.2 km grids (N216 was stated as an exact 60 km grid). A grid with different steps on its
+  axes adopts an approximate quantization of the space and one of each axis, on `dimensions/geodetic-long` and
+  `dimensions/geodetic-lat` (N216: 0.8333° × 0.5556°, approximate). **Every grid has a resolution in metres:** a quantization in
+  degrees comes with an approximate one in metres, the length of the step along a great circle of the mean radius of
+  the Earth, rounded to three significant figures (EUR-11: `.../regular-angle/0.11` and
+  `.../regular-distance/12200/approximate`). CQ15 queries the new resolutions (same results on the dump of release
+  2.0.0 with the new grids). **CQ11 filters on metres** (less than 20 km), on the grid of the output or of its
+  datasets, and on `tas` or a linear transformation of it: on the dump of release 2.0.0 with the new grids, the same
+  30 simulations with RCP4.5; with RCP8.5, the 73 CORDEX simulations and 32 of UKCP18 (16 regional, on the 12 km and
+  EUR-11 grids; 16 local, on the 2.2 km grid or rescaled to 5 km), none of which it returned before.
+- **Resolutions of the CMIP5 simulation grids** (`data-sources/cmip5/mapping/model-grids.json`, used by
+  `cmip5_simulation_jsonld`; see `data-sources/cmip5/DECISIONS.md`): the grids of the CMIP5 simulations
+  (`simulations/<id>/geodetic-grid`), which had no resolution, adopt the quantizations of the atmospheric grid of
+  their model, curated from IPCC AR5 WG1 Table 9.A.1 (its entry quoted in the comment of the grid). 38 of the 44
+  models; on the snapshot, 564 of the 641 grids. Without quantization: the models given only by a spectral
+  truncation (bcc-csm1-1, CanCM4, CanESM2, CNRM-CM5, CNRM-CM5-2) and CSIRO-Mk3L-1-2, not in the table. The rules
+  loading `cmip5-datasets.jq` (CMIP5, CMIP5 vocabularies, CORDEX-CMIP5, UKCP18) have `data-sources/grids/mapping` in
+  their library path.
+- **Dependencies of the variables** (`vds:dependsOnVariable`): every variable other than a dataset is now dependent
+  or independent, but for the CF standard names (quantities, not variables on given dimensions). Up to release 2.0.0,
+  5,380 variables were neither: 5,095 CF variables, 160 local variables of UKCP18, 11 of CORDEX-CMIP5, and 114 MOHC
+  indices typed `vds:DependentVariable` without dependencies.
+  - MIP variables (`data-sources/cmor-tables/mapping/variables-jsonld.jq`, `_dimension_map`): also the latitude of
+    the zonal means (`dimensions/geodetic-lat`), the stations (`site`, `location`: `dimensions/geodetic`), the altitude
+    levels and the ocean half levels (`alt16`, `alt40`, `olevhalf`: `dimensions/elevation`), and the pressure levels
+    (`plevs`, `plev3` ... `plev39`) on the new dimension **`dimensions/air-pressure`**
+    (`data-sources/common-spacetime.ttl`): 120 of the 1,323 MIP variables gain dimensions (93 the air pressure, 40
+    the latitude, 8 the elevation), none lose any. The latitude is dropped where the variable also depends on the
+    whole geodetic dimension. Singleton, categorical, soil and density axes are still not mapped.
+  - CORDEX-CMIP5 (`data-sources/cordex-cmip5/mapping/variables.jq`): the variables of a model have the dimensions of
+    the variable they are a version of (10), and the entries of the standard output without dimensions, all
+    near-surface fields, are on the grid of the domain (`wsgsmax`).
+  - UKCP18 (`data-sources/ukcp18/mapping/ukcp18-variables.jq`, `ukcp-variables.json`): `dimensions/geodetic` and
+    `dimensions/time` (155, as their datasets), the time only for the circulation indices (`jetlat`, `jetstr`,
+    `naodjf`, `wtype8`, `wtype30`).
+  - MOHC indices (`data-sources/mohc-cvs/mapping/indices.jq`; Climate-ADAPT, UK-CRI, Copernicus-CCS, ETCCDI):
+    `dimensions/geodetic` and `dimensions/time`, as the Climdex indices (114).
+- **Grid of the EuroCORDEX datasets of UKCP18** (`data-sources/ukcp18/mapping/simulations.jq`): the datasets taken
+  from CORDEX-CMIP5, and their historical and scenario parts (12,578 datasets in release 2.0.0), had no spatial grid:
+  they now depend on `cordex/grids/EUR-11/ds`.
+- **Editions of the CMOR tables as concept schemes** (action 16; `data-sources/cmor-tables/DECISIONS.md`, new mappings
+  `mapping/editions.jq` and `mapping/edition-members.jq`). All the 30 editions of `config/config.yaml` (CMIP5 5.0,
+  CMIP6 6.0.11 to 6.9.33, CMIP6Plus v6.5.0.0 to v6.5.0.4) are now in the KG, each a `skos:ConceptScheme`
+  (`.../data/vocabularies/cmor-tables/<era>/<version>`) of the variables it defines (`skos:inScheme`, 38,833 links):
+  its entries resolved as the variables of the datasets, current or previous. The editions are versions (DCAT 3:
+  `dcat:hasVersion`, `dcterms:isVersionOf`, `dcat:previousVersion`, `dcat:version`, `dcterms:issued`,
+  `dcterms:source`) of the CMOR tables (`.../vocabularies/cmor-tables`) and of their era (`.../cmor-tables/cmip6`),
+  abstract `dcat:Resource`s whose current version (`dcat:hasCurrentVersion`) is the edition of the MIP variables
+  (CMIP6Plus v6.5.0.4) and the latest edition of each era. Where the name of a variable in an edition differs from
+  its code (a rename), it has that name as a `skos:notation` typed by the datatype of the edition
+  (`.../cmor-tables/<era>/<version>/out-name`, 1,843 names, e.g. `"hus"` for `hus19` in CMIP5 and CMIP6). The
+  formula terms and coordinates that the CMIP5 and CMIP6 tables list as variables (30 names) are not members
+  (`data/edition-members-excluded.json`). **Breaking:** the collection `.../variables/mip` is removed: the current MIP
+  variables are those of the current edition, the previous ones (146) those of earlier editions only.
+- **Vocabularies as concept schemes, groupings as collections** (same decision). A vocabulary published by a source is
+  a concept scheme, a grouping made by the KG a collection (`dul:Collection`):
+  - **CF standard name table**: the CF variables are in the scheme of the version of the table
+    (`.../vocabularies/cf-standard-names/95`), the current version of `.../vocabularies/cf-standard-names` (as for the
+    CMOR tables); **breaking:** the collection `.../variables/cf` is removed.
+  - **Climdex indices**: `.../climdex/indices` is a concept scheme (it was a collection), its indices in it
+    (`skos:inScheme`, they were `dul:isMemberOf` it); the Climdex sectors (`.../climdex/sectors`, a `dul:Description`)
+    are a concept scheme too, with their sectors in it (besides `dul:defines`).
+  - **MOHC index groups** (ETCCDI, Climate-ADAPT, Copernicus-CCS, UK-CRI): the duplicate collections
+    `.../<group>/indices`, with the same members as the schemes `.../<group>`, are removed; the MOHC sectors are in
+    their scheme (`skos:inScheme`, besides `dul:defines`).
+  - **CORDEX domains**: `.../cordex/domains` is a concept scheme (it was a collection), its domains in it.
+  - **Standard variables** (`.../variables`, consolidation): the variables of the current versions of the CF standard
+    name table and of the CMOR tables, without components (they were the collections of the CF and MIP variables) and
+    without the previous MIP variables. **Standard indices** (`.../indices`): the indices of the five schemes, without
+    components.
+  - Unchanged: the collections of the realms, of the local variables of CMIP5, CORDEX and UKCP18, and of the variables
+    of a model; the schemes of the MOHC controlled vocabularies.
+  - `ontologies/vocabularies-dul.ttl` 1.2: declares the DCAT and Dublin Core terms of the versions (`dcat:Resource`,
+    `dcat:hasVersion`, `dcat:hasCurrentVersion`, `dcat:previousVersion`, `dcat:version`, `dcat:landingPage`,
+    `dcterms:isVersionOf`, `dcterms:issued`, `dcterms:source`, `dcterms:type`, and `dcterms:hasPart`/`isPartOf` as
+    sub-properties of `dul:hasPart`/`isPartOf`).
+- **CF variables linked to the NERC Vocabulary Server** (action 15 of the paper notes): each of the 5,095 CF
+  variables is the same as (`skos:exactMatch`) its concept in the collection P07 (CF Standard Names) of the
+  [NVS](https://vocab.nerc.ac.uk/collection/P07/current/), joined by the standard name, from a table in the repository
+  (`data-sources/cf-standard-names/mapping/nvs-p07.json`, P07 version 95, checked 2026-12-04), regenerated by
+  `snakemake cf_standard_names_p07_update`; the version of the table has `rdfs:seeAlso` the collection. See the
+  `DECISIONS.md` of the source.
+- **CMIP5 and CORDEX-CMIP5 datasets from the ESGF metadata harvest** (actions 14 and 20 of the paper notes; new source
+  `data-sources/esgf-harvest`, see its `DECISIONS.md`): the datasets are mapped from the harvest published on Zenodo
+  ([10.5281/zenodo.24832104](https://doi.org/10.5281/zenodo.24832104), version 2026-12-04; `config/config.yaml`,
+  `esgf_harvest`, in place of `cmip5.snapshot` and `cordex_cmip5.snapshot`), whose first harvests are the snapshots of
+  the earlier releases. All the harvests are mapped (their union): every dataset that was the latest version, not
+  retracted, in some harvest, one version of each (the one listed at the last harvest, if any), from the record of the
+  snapshot when the version is in it (`workflow/scripts/esgf_harvest_records.py`, rules `cmip5_metadata` and
+  `cordex_cmip5_metadata`). CMIP5: 7,683 datasets (6,365 in 2.0.0: 28 of them with a newer version, and 1,318 new
+  ones, listed only as replicas, of 10 models new to the datasets, among which CCSM4, the CESM1 family, BNU-ESM and
+  FIO-ESM; their ids and AR5 grids added to `cmip5-datasets.jq` and `model-grids.json`). CORDEX-CMIP5: 146,212 datasets
+  (145,232 in 2.0.0, 980 new; 201 still excluded); the 980 new records have no `rcm_name`, taken from the dataset id.
+  **Each dataset has its ESGF version** (`dcat:version`), **its status** at the last harvest (`adms:status`: listed,
+  no longer listed, retracted) **and its copies on the data nodes**: a `vds:DataSource` per data node
+  (`vds:hasDataSerialization`, `<dataset>/copies/<host>`) with its role (`dcterms:type`, original or replica), status,
+  size (`dcat:byteSize`), THREDDS catalogue (`vds:hasURL`) and the service of its data node (`dcat:accessService`), a
+  `dcat:DataService` per data node and project with the availability of its files probed at the harvest
+  (`adms:status`: serving, partly serving, not serving). CMIP5: 21,301 copies (6,739 originals) on 17 data nodes;
+  CORDEX-CMIP5: 146,419 copies on 14 data nodes. The concepts (3 schemes, `data-sources/esgf-harvest/esgf.ttl`) and
+  the data nodes (`rdf/data-nodes.jsonld`, from the probes) are in the graph `https://w3id.org/climate-change-kg/data`;
+  `ontologies/vocabularies-dul.ttl` (version 1.3) declares `adms:status`, `dcat:DataService`, `dcat:accessService` and
+  `dcat:byteSize`. The file records of the harvest are not mapped: about 6.3 million files, 61 to 101 million triples
+  (8 to 14 times the KG), evaluated in the `DECISIONS.md` of the source (decision of M. Ceriani, 2026-12-04, for their
+  size). The release metadata cite the harvest (`isDerivedFrom`, in place of the two snapshots; `metadata/kg.ttl`,
+  `workflow/scripts/release.py`).
+- **Linear transformations without wrong closures** (action 17 of the paper's further actions):
+  `vds:isLinearTransformationOf` (and its subproperty `vds:isEquivalentTo`) is symmetric and transitive, and the
+  endpoint infers its closure (about 6,600 statements: each such variable a linear transformation of itself, and
+  about 20 links between variables that are linear transformations of the same one). Two sources gave links whose
+  closure is wrong, now fixed. MOHC: the UK-CRI River Flood indices with return periods of 2, 5 and 10 years were
+  each `vds:isEquivalentTo` the Climate-ADAPT River Flood, so that they were linear transformations of each other;
+  identities given by several indices of a group with different definitions to the same index are now mapped as
+  `dul:isRelatedToConcept` (`data-sources/mohc-cvs`, 3 links; Frost Days and Road Accident Risk, with the same
+  definition, stay equivalent to Climdex `FD`). CMOR tables: the CMIP5 `Amon` climatologies of `ch4`, `co2`, `n2o`
+  and `tro3` (dimension `time2`) were the same previous variable as the time series of the same `out_name`, linked to
+  both the current time series and climatology (e.g. `mip/ch4` and `mip/ch4Clim`), which so became linear
+  transformations of each other; they are now previous variables of their own, `mip/cmip5/ch4Clim` (and `co2Clim`,
+  `n2oClim`, `tro3Clim`), each linked to its climatology (`previous_id` in `mapping/mip-mapping.json`; 4 variables
+  more, with one link each in place of two). The closures of the other transitive properties were checked the same
+  way: the parts (`dul:hasPart`, about 0.92 million inferred from 0.58 million stated, as intended),
+  `dul:isSpecializedBy` (221 inferred) and `dul:follows` (21). Described in `website/data-model.md` ("Inference").
+- **Organisations linked to ROR** (action 18 of the paper's further actions; new source `data-sources/organizations`,
+  `snakemake --cores 4 organizations`; see its `DECISIONS.md`): 86 of the 89 organisations (`organizations/<id>`) are
+  linked to the [Research Organization Registry](https://ror.org/), from a table curated with the ROR API v2 (checked
+  2026-12-04, `data/ror.json`). `skos:exactMatch` for the same organisation (51 links; not `owl:sameAs`, an alias for
+  the consolidation); `dul:associatedWith` for a unit with no ROR record of its own (to its parent, e.g. MOHC to the Met
+  Office) and for a collaboration (to each of its members with a record, e.g. MIROC, NSF-DOE-NCAR, the CLMcom
+  institutes), 50 links; 86 ROR records, 4 of them inactive (the organisation at the time of the data). Not linked:
+  CLMcom, NCC and NICAM, with no ROR record. The publisher, CNR-ISTC, is linked in the metadata of the KG
+  (`metadata/kg.ttl`). In the graph `https://w3id.org/climate-change-kg/data`: 101 triples.
+- **Competency questions**: CQ19 ("List previous MIP variables") finds the previous variables as those not in the
+  current edition, instead of by the pattern of their IRI; the queries of the CF and MIP variables, of the Climdex
+  indices and of the indices of a hazard or equivalent ones use the schemes; new CQ23, the editions of a MIP variable
+  and its name in each. `metadata/figures.rq` counts the variables in the schemes and collections, and the indices by
+  scheme: the figures are those of release 2.0.0 (6,854 variables, 169 indices in 5 catalogues). Checked on a local
+  build (2026-12-04) with the inference of the endpoint reproduced (sub-classes, sub-properties, inverse properties):
+  every query returns as many rows as on release 2.0.0, except `list-mip-variables` (15, was 16: the previous
+  variable `mip/cmip5/tasAdjust` was a member of `variables/mip` and is not in the current edition); the new
+  `list-variable-editions` returns the 30 editions of `mip:hus19`. With the datasets of the ESGF metadata harvest (see
+  above), checked the same way: CQ1 (models) 108 rows (102), CQ2 (experiments) 580 (573), CQ3 (models of an
+  experiment) 43 (39), the others as before (CQ19, which reads the graph of the CMOR tables, 19 rows on the store with
+  its named graphs).
+
+### Validation
+
+- **New shapes:** `shape:Derivation` (`shapes/variables.ttl`), no variable derived from itself (SHACL-SPARQL); and
+  `shape:Amount` (`shapes/spacetime.ttl`), an amount has exactly one number and one unit of measure (now
+  `vds:isMeasuredIn` a `vds:UnitOfMeasure`, see below). Checked on the dump of release 2.0.0 (with VDS 2.1.0): as it is, they give 19 violations (9
+  self-derivations, 5 amounts without number, 5 without unit); with the two fixes above applied to it, 0 violations,
+  43 warnings and 11 infos, the same 54 results as release 2.0.0.
+- **Shapes of the units of measure** (`shapes/variables.ttl`, `shapes/spacetime.ttl`): `shape:Variable-unit` now
+  requires that a variable has no `vds:hasUnitOfMeasure`; `shape:Variable-valuesOn`, at most one space of the values,
+  a `vds:DimensionalSpace` (it required it to be the unit); `shape:Variable-unitRequired` (warning), the values on a
+  `vds:UnitOfMeasure`; `shape:UnitOfMeasure`, one label and one UCUM code (`shape:UnitOfMeasure-ucum`, a warning for a
+  unit string that is not in the table of `data-sources/units`) and at most one physical dimension
+  (`shape:UnitOfMeasure-dimension`); `shape:Amount-unit`, `vds:isMeasuredIn` a `vds:UnitOfMeasure`. Checked on the
+  dump of release 2.0.0 with all the changes above applied to it (VDS 2.2.0, the fixes, the units: 7,028
+  `vds:hasUnitOfMeasure` removed, 4,971 references to units remapped, the units of `data-sources/units` added): the
+  same 54 results (0 violations, 43 warnings, 11 infos), and on a test graph the expected results of the new
+  constraints. With HermiT (VDS 2.2.0, CliSO 3.0.2, DnS Workflows 1.0.2, DUL and `vocabularies-dul.ttl` 1.1): the
+  data are consistent, and its 314 predicate signatures and all its characteristic sets satisfiable.
+- **Quantizations** (`shapes/spacetime.ttl`): `shape:Quantization` accepts an exact or approximate resolution
+  (`shape:Quantization-exactResolution`, `shape:Quantization-approximateResolution`: at most one, a `dul:Amount`), and
+  a grid adopts at most three quantizations (`shape:Grid-quantization`, it was one). The new CORDEX and UKCP18 grids,
+  with the ontologies, the dimensions and their units, give no result.
+- **New shape `shape:VariableDependence`** (`shapes/variables.ttl`, warning): a variable of a catalogue (not a dataset,
+  not a dimensional space, not a CF variable) depends on some variable or is a `vds:IndependentVariable`. On the new
+  mappings of the MIP, CORDEX-CMIP5 and UKCP18 variables and of the MOHC indices (with VDS, DUL and the dimensions):
+  no result; on the dump of release 2.0.0 it would give 285 warnings (the UKCP18, CORDEX-CMIP5 and MOHC variables
+  above).
+- **Concept schemes and versions** (`shapes/vocabularies.ttl`, `shapes/variables.ttl`, `shapes/generic.ttl`): new
+  `shape:VersionedVocabulary` (a `dcat:Resource` with a label, versions that are concept schemes and versions of it,
+  exactly one current version, among them and the previous version of none), `shape:VocabularyVersion` (one
+  `dcat:version`, one `dcterms:issued` date, at most one previous version, of the same vocabulary, a source) and
+  `shape:CurrentMIPVariables` (the current MIP variables, by their IRI, are exactly the members of the current edition);
+  `shape:Resource-notation` accepts a code typed by the datatype of a concept scheme; `shape:MIPVariable` targets the
+  variables of the editions, with exactly one untyped code; `shape:Variable` accepts a variable in a scheme instead of
+  a collection; the CF variables are told by their scheme. New `shape:CFVariable` (warning): a CF variable is the
+  same as exactly one concept of the collection P07 of the NERC Vocabulary Server.
+- **Copies on ESGF** (`shapes/datasets.ttl`): new `shape:EsgfDataset` (a dataset with copies has one version, digits,
+  and one status of the ESGF statuses; its copies are data sources), `shape:DataSource` (a copy of exactly one
+  dataset, with one role, one status, one service, at most one size and one URL), `shape:DataService` (one label, part
+  of at most one data service, at most one availability), and `shape:EsgfStatus` and `shape:EsgfAvailability` (the
+  concepts of the two schemes): 5 node shapes and 14 property shapes.
+- **Checked on a local build** (2026-12-04, with the changes above): 0 violations, 21 warnings and 10 infos (43 and 11
+  in release 2.0.0); the new shapes give none. `DataGeneratingProcess-outputRequired` gives 2 warnings, 24 before: 22
+  CMIP5 simulations driving CORDEX-CMIP5 downscalings had no dataset in the snapshot and have some in the harvest. The
+  info of `LabelLanguage` on `dul:Description` is gone: the Climdex sectors, its only instance labelled in English, are
+  a concept scheme. 64 node shapes and 135 property shapes (52 and 107 in 2.0.0). The KG has 7,238,249 triples
+  (5,709,724 before the ESGF harvest), 2,820 simulations, 96 models and 615,849 datasets (2,693, 91 and 613,551 in
+  2.0.0).
+
 ## 2.0.0 - 2026-12-03
 
 To be released as **2.0.0**: the IRIs of the ontology terms change (see "Versions" in the README).

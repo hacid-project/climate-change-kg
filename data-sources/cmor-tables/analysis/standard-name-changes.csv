@@ -404,7 +404,7 @@ cmip6/6.1.22,cmip6/6.2.24,SImon.sishevel,maximum_shear_of_sea_ice_velocity,sea_i
 cmip6/6.1.22,cmip6/6.2.24,SImon.sistremax,maximum_shear_stress,sea_ice_second_invariant_of_horizontal_stress_tensor_expressed_as_effective_stress,fix of name not in CF table
 cmip6/6.1.22,cmip6/6.2.24,SImon.sistresave,average_normal_stress,sea_ice_trace_of_horizontal_stress_tensor,fix of name not in CF table
 cmip6/6.1.22,cmip6/6.2.24,SImon.sitempbot,sea_ice_bottom_temperature,sea_ice_basal_temperature,fix of name not in CF table
-cmip6/6.1.22,cmip6/6.2.24,SImon.sndmasssubl,surface_snow_sublimation_flux,surface_snow_and_ice_sublimation_flux,fix of name not in CF table
+cmip6/6.1.22,cmip6/6.2.24,SImon.sndmasssubl,surface_snow_sublimation_flux,surface_snow_and_ice_sublimation_flux,different CF quantity
 cmip6/6.1.22,cmip6/6.2.24,SImon.sndmasswindrif,tendency_of_snow_mass_due_to_drifting_snow,tendency_of_surface_snow_amount_due_to_drifting,fix of name not in CF table
 cmip6/6.1.22,cmip6/6.2.24,SImon.snmassacrossline,snow_mass_transport_across_line,snow_transport_across_line_due_to_sea_ice_dynamics,fix of name not in CF table
 cmip6/6.2.24,cmip6/6.3.27,6hrLev.bs550aer,volume_scattering_function_in_air_due_to_ambient_aerosol_particles,volume_scattering_function_of_radiative_flux_in_air_due_to_ambient_aerosol_particles,fix of name not in CF table

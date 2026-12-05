@@ -23,7 +23,8 @@
 # mapping/data-issues.json), variables/cordex/<model>/<variable>/<units>,
 # related to the MIP variable (or to the variable defined locally, e.g. hur200)
 # as given by their relation (vds:isLinearTransformationOf,
-# vds:derivedFromVariable, or none).
+# vds:derivedFromVariable, or none), and depending on the dimensions of that
+# variable.
 #
 # Arguments (run with -n): --slurpfile data_issues mapping/data-issues.json,
 # --slurpfile standard_output
@@ -35,9 +36,11 @@
 # data-sources/cf-standard-names/data/standard-names.json, --slurpfile cf_fixes
 # data-sources/cmor-tables/mapping/cf-standard-name-fixes.json; the modules of this
 # directory, of data-sources/cmip5/mapping and of
-# data-sources/cmor-tables/mapping must be in the library path (-L).
+# data-sources/cmor-tables/mapping (and data-sources/units/mapping) must be in the
+# library path (-L).
 
 include "variables-jsonld";
+include "units";
 include "esgf";
 include "cordex-variables";
 
@@ -64,9 +67,21 @@ def _single_level_quantities:
     if $name != null and $quantities[$name.base] != null and (.specified | not) then
         .long_name = "\($quantities[$name.base]) at \($name.level)hPa"
     end |
-    del(.specified)
+    del(.specified) |
+    # the entries of the standard output without dimensions (24, all
+    # near-surface fields: hurs, huss, sfcWind, sfcWindmax, uas, vas, wsgsmax)
+    # are on the grid of the domain
+    .dimensions //= "rlon rlat time"
 ] as $variables |
 ($variables | map({key: .out_name, value: true}) | from_entries) as $local_names |
+# The dimensions a variable depends on (input: its name), as IRIs: those of its
+# local definition, or of its entries in the CMIP5 CMOR tables
+def dependencies_of_name:
+    . as $name |
+    (if $local_names[$name] then [$variables[] | select(.out_name == $name)] else $entries_by_name[$name] // [] end) |
+    [.[] | _dependencies[]] | unique | without_geodetic_axes |
+    map("https://w3id.org/climate-change-kg/data/dimensions/\(.)") |
+    if . == [] then null end;
 # the MIP variables the variables are derived from (derived_from), by IRI
 (
     [
@@ -89,13 +104,15 @@ variables_jsonld(
 .["@graph"] += [
     $data_issues[0].model_variables[]? |
     . as $rule |
-    (.units | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") as $unit |
+    (.units | unit_iri) as $unit |
     {
         "@id": model_variable_iri,
         "@type": "vds:DeterministicVariable",
         isMemberOf: [cordex_variables_collection, model_variables_collection(.model)],
         label: "\(.long_name) (\(.variable), \(.units), \(.model))",
         acronym: .variable,
+        # the dimensions of the variable it is a version of
+        dependsOnVariable: (.variable | dependencies_of_name),
         # relation to the MIP variable
         (
             {linear_transformation: "vds:isLinearTransformationOf", derived: "vds:derivedFromVariable"}[.relation // ""] //
@@ -105,7 +122,6 @@ variables_jsonld(
                 {"@id": (if $local_names[$rule.variable] then $rule.variable | cordex_variable_iri else mip_variable_iri_of($rule.variable; ""; $entries_by_name) end)}
             else null end
         ),
-        hasUnitOfMeasure: $unit,
         hasValuesOn: $unit
     },
     {
@@ -115,10 +131,6 @@ variables_jsonld(
         "rdfs:comment": {"@value": "Collection of the variables of the CORDEX-CMIP5 datasets of the model \(.model) used differently from the CORDEX standard (e.g. with other units).", "@language": "en"},
         "dul:associatedWith": {"@id": ("https://w3id.org/climate-change-kg/data/models/" + (.model | @uri))}
     },
-    {
-        "@id": $unit,
-        "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-        "rdfs:label": .units
-    }
+    (.units | unknown_unit_node)
 ] |
 .["@graph"] |= (map(with_entries(select(.value != null))) | unique)

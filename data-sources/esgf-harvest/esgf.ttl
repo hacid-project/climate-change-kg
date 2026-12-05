@@ -1,0 +1,75 @@
+# The concepts that describe the ESGF copies of the CMIP5 and CORDEX-CMIP5
+# datasets, from the ESGF metadata harvest (config.yaml esgf_harvest; see
+# data-sources/esgf-harvest/DECISIONS.md): the status of a dataset version and
+# of its copies at the last harvest, the role of a copy (original or replica)
+# and the availability of the files of a data node (from the probes of the
+# harvest). Written by hand.
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@base <https://w3id.org/climate-change-kg/data/> .
+
+# --- Status of a dataset version and of its copies (adms:status)
+
+<esgf/statuses> a skos:ConceptScheme ;
+    rdfs:label "ESGF publication statuses"@en ;
+    rdfs:comment """The status of a version of a dataset, or of one of its copies, in the ESGF search indices at the last
+harvest of the ESGF metadata harvest from which the datasets of the KG are mapped."""@en .
+
+<esgf/statuses/listed> a dul:Concept ;
+    skos:inScheme <esgf/statuses> ;
+    rdfs:label "Listed"@en ;
+    rdfs:comment """Listed by the ESGF search indices at the last harvest, as the latest version and not retracted. Listed
+is not downloadable: see the availability of the data node."""@en .
+
+<esgf/statuses/unlisted> a dul:Concept ;
+    skos:inScheme <esgf/statuses> ;
+    rdfs:label "No longer listed"@en ;
+    rdfs:comment """Not listed by the ESGF search indices at the last harvest (or listed but no longer as the latest
+version), not retracted: listed as the latest version at an earlier harvest. A data node can still serve its files."""@en .
+
+<esgf/statuses/retracted> a dul:Concept ;
+    skos:inScheme <esgf/statuses> ;
+    rdfs:label "Retracted"@en ;
+    rdfs:comment """Retracted by its publisher (ESGF flag retracted) at the last harvest, after being listed as the latest
+version and not retracted at an earlier harvest."""@en .
+
+# --- Role of a copy (dcterms:type)
+
+<esgf/copy-roles> a skos:ConceptScheme ;
+    rdfs:label "Roles of the ESGF copies of a dataset"@en ;
+    rdfs:comment "Whether a copy of a dataset on a data node of ESGF is the original publication or a replica."@en .
+
+<esgf/copy-roles/original> a dul:Concept ;
+    skos:inScheme <esgf/copy-roles> ;
+    rdfs:label "Original"@en ;
+    rdfs:comment "The copy published by the data node of the modelling centre (or of its delegate), ESGF replica false."@en .
+
+<esgf/copy-roles/replica> a dul:Concept ;
+    skos:inScheme <esgf/copy-roles> ;
+    rdfs:label "Replica"@en ;
+    rdfs:comment "A copy of the original on another data node, ESGF replica true."@en .
+
+# --- Availability of the files of a data node (adms:status of a data service)
+
+<esgf/availability> a skos:ConceptScheme ;
+    rdfs:label "Availability of the files of an ESGF data node"@en ;
+    rdfs:comment """Whether a data node served the files of the datasets of a project at the last harvest: for each data
+node and project, the first file (HTTPServer URL) of ten dataset versions drawn at random among those it listed was
+requested, with a range of bytes."""@en .
+
+<esgf/availability/serving> a dul:Concept ;
+    skos:inScheme <esgf/availability> ;
+    rdfs:label "Serving"@en ;
+    rdfs:comment "At least 8 of the 10 probes got the file (HTTP 200 or 206)."@en .
+
+<esgf/availability/partly-serving> a dul:Concept ;
+    skos:inScheme <esgf/availability> ;
+    rdfs:label "Partly serving"@en ;
+    rdfs:comment "Some of the probes, but fewer than 8 of 10, got the file (HTTP 200 or 206)."@en .
+
+<esgf/availability/not-serving> a dul:Concept ;
+    skos:inScheme <esgf/availability> ;
+    rdfs:label "Not serving"@en ;
+    rdfs:comment "None of the probes got the file (an HTTP error, a timeout, or no file record to probe)."@en .

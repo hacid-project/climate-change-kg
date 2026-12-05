@@ -1,8 +1,0 @@
-@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
-@prefix vds: <https://w3id.org/vds/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix uom: <https://w3id.org/climate-change-kg/data/unitsofmeasure/> .
-
-uom:%C2%B0C2 a dul:UnitOfMeasure, vds:DimensionalSpace;
-    rdfs:label "°C2" .

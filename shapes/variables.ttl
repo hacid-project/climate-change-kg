@@ -1,6 +1,7 @@
 # Shapes of the variables: the variables of the catalogues (CF standard names,
 # MIP variables of the CMOR tables, local variables of CMIP5, CORDEX and
-# UKCP18, climate indices), their units of measure and their collections.
+# UKCP18, climate indices), their units of measure, their collections and
+# concept schemes.
 #
 # In the data ontology the datasets and the dimensional spaces are variables
 # too (vds:Dataset and vds:DimensionalSpace are subclasses of
@@ -14,15 +15,19 @@
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix vds: <https://w3id.org/vds/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
 shape:Variable a sh:NodeShape ;
     rdfs:label "Variable of a catalogue"@en ;
     rdfs:comment """A variable that is neither a dataset nor a dimensional space: a CF standard name, a MIP variable, a
-local variable of a source, a climate index. It has a label (one per language), at most one unit of measure (which
-is also the space of its values), and it belongs to a collection. Its links to other variables point to variables.
-The parameters of the indices (vds:IndependentVariable) belong to no collection."""@en ;
+local variable of a source, a climate index. It has a label (one per language), its values on at most one dimensional
+space (its unit of measure, if it is measured), and it is in the concept scheme of a vocabulary (a version of the CF
+standard name table, an edition of the CMOR tables, the Climdex indices, a MOHC index group) or belongs to a collection
+(the local variables of CMIP5, CORDEX and UKCP18). Its links to other variables point to variables. The parameters of the
+indices (vds:IndependentVariable) are in no scheme or collection."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
@@ -44,12 +49,38 @@ The parameters of the indices (vds:IndependentVariable) belong to no collection.
         shape:Variable-equivalent ,
         shape:Variable-dependsOn ;
     sh:or (
+        [ sh:path skos:inScheme ; sh:minCount 1 ]
         [ sh:path dul:isMemberOf ; sh:minCount 1 ]
         [ sh:path [ sh:inversePath dul:hasMember ] ; sh:minCount 1 ]
         [ sh:class vds:IndependentVariable ]
     ) ;
     sh:severity sh:Warning ;
-    sh:message "The variable belongs to no collection (neither dul:isMemberOf nor dul:hasMember)."@en .
+    sh:message "The variable is in no concept scheme and belongs to no collection (neither skos:inScheme nor dul:isMemberOf nor dul:hasMember)."@en .
+
+shape:VariableDependence a sh:NodeShape ;
+    rdfs:label "Dependence of a variable"@en ;
+    rdfs:comment """A variable of a catalogue (as for shape:Variable) is dependent, depending on the dimensions (and
+parameters) it varies with (vds:dependsOnVariable, e.g. dimensions/geodetic and dimensions/time), or independent
+(vds:IndependentVariable, e.g. the parameters of the indices; the dimensional spaces are independent too, and not
+targeted). The CF standard names are exempt: a standard name is a quantity, not a variable on given dimensions
+(some are coordinates themselves, e.g. latitude, time or air_pressure)."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this rdf:type/rdfs:subClassOf* vds:Variable .
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
+                FILTER NOT EXISTS { ?this skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names> }
+            }""" ;
+    ] ;
+    sh:or (
+        [ sh:path vds:dependsOnVariable ; sh:minCount 1 ]
+        [ sh:class vds:IndependentVariable ]
+    ) ;
+    sh:severity sh:Warning ;
+    sh:message "The variable is neither dependent (it depends on no variable, vds:dependsOnVariable) nor independent (vds:IndependentVariable)."@en .
 
 shape:Variable-label a sh:PropertyShape ;
     sh:path rdfs:label ;
@@ -65,10 +96,12 @@ shape:Variable-uniqueLabel a sh:PropertyShape ;
     sh:message "The variable has more than one label in a language."@en .
 
 shape:Variable-unit a sh:PropertyShape ;
+    rdfs:comment """The unit of measure of a variable is the dimensional space its values are on (vds:hasValuesOn),
+not a property of its own: VDS 2.2.0 keeps vds:hasUnitOfMeasure for its sub-properties, vds:adoptsUnitOfMeasure
+(dimensional spaces) and vds:isMeasuredIn (regions)."""@en ;
     sh:path vds:hasUnitOfMeasure ;
-    sh:maxCount 1 ;
-    sh:class dul:UnitOfMeasure ;
-    sh:message "A variable has at most one unit of measure, a dul:UnitOfMeasure."@en .
+    sh:maxCount 0 ;
+    sh:message "The unit of measure of a variable is the space of its values (vds:hasValuesOn), not vds:hasUnitOfMeasure."@en .
 
 shape:MeasuredVariable a sh:NodeShape ;
     rdfs:label "Variable with a unit of measure"@en ;
@@ -82,24 +115,24 @@ categories and identifiers (e.g. area_type, region, institution) have no canonic
                 ?this rdf:type/rdfs:subClassOf* vds:Variable .
                 FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
                 FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
-                FILTER NOT EXISTS { ?this dul:isMemberOf <https://w3id.org/climate-change-kg/data/variables/cf> }
+                FILTER NOT EXISTS { ?this skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names> }
             }""" ;
     ] ;
     sh:property shape:Variable-unitRequired .
 
 shape:Variable-unitRequired a sh:PropertyShape ;
-    sh:path vds:hasUnitOfMeasure ;
-    sh:minCount 1 ;
+    sh:path vds:hasValuesOn ;
+    sh:qualifiedValueShape [ sh:class vds:UnitOfMeasure ] ;
+    sh:qualifiedMinCount 1 ;
     sh:severity sh:Warning ;
-    sh:message "The variable has no unit of measure."@en .
+    sh:message "The variable has no unit of measure (its values are not on a vds:UnitOfMeasure)."@en .
 
 shape:Variable-valuesOn a sh:PropertyShape ;
-    rdfs:comment "The values of a variable are in the space of its unit of measure: vds:hasValuesOn is the unit."@en ;
+    rdfs:comment "The values of a variable are on at most one dimensional space: for a measured variable, its unit of measure."@en ;
     sh:path vds:hasValuesOn ;
     sh:maxCount 1 ;
-    sh:equals vds:hasUnitOfMeasure ;
-    sh:severity sh:Warning ;
-    sh:message "vds:hasValuesOn of the variable is not its unit of measure (it is missing or different)."@en .
+    sh:class vds:DimensionalSpace ;
+    sh:message "A variable has values on at most one dimensional space (vds:hasValuesOn), a vds:DimensionalSpace."@en .
 
 shape:Variable-specialization a sh:PropertyShape ;
     sh:path vds:isSpecializationOfVariable ;
@@ -130,26 +163,59 @@ shape:Variable-dependsOn a sh:PropertyShape ;
 
 shape:MIPVariable a sh:NodeShape ;
     rdfs:label "MIP variable"@en ;
-    rdfs:comment """A variable of the CMOR tables (member of cs:variables/mip): it has its name in the tables as
-code (skos:notation), and the CF variable it specializes, if any, is a member of cs:variables/cf."""@en ;
+    rdfs:comment """A variable of the CMOR tables, current or previous (in the scheme of an edition of the CMOR
+tables): it has its name in the KG as code (one untyped skos:notation, its name in the current edition or in the
+edition of a previous variable), and its other names in the editions as codes typed by their datatypes; the CF
+variable it specializes, if any, is in the scheme of a version of the CF standard name table."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
-        sh:select "SELECT ?this WHERE { ?this dul:isMemberOf <https://w3id.org/climate-change-kg/data/variables/mip> }" ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cmor-tables>
+            }""" ;
     ] ;
     sh:property shape:MIPVariable-notation , shape:MIPVariable-cf .
 
 shape:MIPVariable-notation a sh:PropertyShape ;
     sh:path skos:notation ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "A MIP variable has exactly one code (skos:notation: its name in the CMOR tables)."@en .
+    sh:qualifiedValueShape [ sh:datatype xsd:string ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedMaxCount 1 ;
+    sh:message "A MIP variable has exactly one untyped code (skos:notation: its name in the KG)."@en .
 
 shape:MIPVariable-cf a sh:PropertyShape ;
     sh:path vds:isSpecializationOfVariable ;
-    sh:node [ sh:property [ sh:path dul:isMemberOf ; sh:hasValue <https://w3id.org/climate-change-kg/data/variables/cf> ] ] ;
+    sh:node [ sh:property [
+        sh:path ( skos:inScheme dcterms:isVersionOf ) ;
+        sh:hasValue <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names>
+    ] ] ;
     sh:severity sh:Warning ;
     sh:message "The variable specialized by a MIP variable is not a CF variable."@en .
+
+
+shape:CFVariable a sh:NodeShape ;
+    rdfs:label "CF variable"@en ;
+    rdfs:comment """A variable of the CF standard name table (in the scheme of a version of the table) is the same as
+(skos:exactMatch) exactly one concept of the collection P07 (CF standard names) of the NERC Vocabulary Server, the
+link of the KG to the standard names as linked data (data-sources/cf-standard-names/mapping/nvs-p07.json)."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names>
+            }""" ;
+    ] ;
+    sh:property shape:CFVariable-nvs .
+
+shape:CFVariable-nvs a sh:PropertyShape ;
+    sh:path skos:exactMatch ;
+    sh:qualifiedValueShape [ sh:pattern "^http://vocab\\.nerc\\.ac\\.uk/collection/P07/current/[^/]+/$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedMaxCount 1 ;
+    sh:severity sh:Warning ;
+    sh:message "The CF variable is not linked to exactly one concept of the collection P07 of the NERC Vocabulary Server."@en .
 
 
 shape:Anomaly a sh:NodeShape ;
@@ -192,16 +258,32 @@ shape:DistributionRepresentation-of a sh:PropertyShape ;
 
 shape:UnitOfMeasure a sh:NodeShape ;
     rdfs:label "Unit of measure"@en ;
-    rdfs:comment """A unit of measure has exactly one label (its symbol). The units are described by each source using
-them, in its own graph: more than one label means that two sources disagree."""@en ;
+    rdfs:comment """A unit of measure is described once, as a canonical unit (data-sources/units): one label and one UCUM
+code (the same: a unit not in the table is labelled by its string), and at most one physical dimension it is based on. A unit without UCUM code is a unit string of a
+source that is not in the table of the canonical units (data-sources/units/mapping/unit-table.json), to be added
+there."""@en ;
     sh:targetClass dul:UnitOfMeasure ;
-    sh:property shape:UnitOfMeasure-label .
+    sh:property shape:UnitOfMeasure-label , shape:UnitOfMeasure-ucum , shape:UnitOfMeasure-dimension .
 
 shape:UnitOfMeasure-label a sh:PropertyShape ;
     sh:path rdfs:label ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "A unit of measure has exactly one label."@en .
+
+shape:UnitOfMeasure-ucum a sh:PropertyShape ;
+    sh:path qudt:ucumCode ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:severity sh:Warning ;
+    sh:message "The unit of measure has no UCUM code (or more than one): a unit string of a source that is not in data-sources/units/mapping/unit-table.json."@en .
+
+shape:UnitOfMeasure-dimension a sh:PropertyShape ;
+    sh:path vds:basedOnDimensionalSpace ;
+    sh:maxCount 1 ;
+    sh:class vds:DimensionalSpace ;
+    sh:message "A unit of measure is based on at most one dimensional space (the physical dimension of the quantities it measures)."@en .
 
 
 shape:Collection a sh:NodeShape ;
@@ -230,3 +312,18 @@ shape:Membership a sh:NodeShape ;
     sh:targetSubjectsOf dul:hasMember ;
     sh:class dul:Collection ;
     sh:message "The resource has members but is not a dul:Collection."@en .
+
+
+shape:Derivation a sh:NodeShape ;
+    rdfs:label "Derivation of a variable"@en ;
+    rdfs:comment """No variable is derived from itself (vds:derivedFromVariable): a variable derived from itself is a
+mapping error, e.g. a variant of an index repeated in the source and mapped to the same IRI."""@en ;
+    sh:targetSubjectsOf vds:derivedFromVariable ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The variable is derived from itself."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this vds:derivedFromVariable $this .
+            }""" ;
+    ] .

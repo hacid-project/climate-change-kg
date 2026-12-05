@@ -11,10 +11,11 @@
 #   snakemake --cores 4 consolidate             # the KG loaded, consolidated, described and exported (kg/)
 #   snakemake --cores 4 validate                # the consolidated KG validated with its SHACL shapes (shapes/)
 #   snakemake --cores 4 metadata                # the metadata of the KG (VoID, DCAT, PROV), loaded in it
-#   snakemake --cores 4 <source>                # the mapping of one source: ontologies, gwls,
-#                                               # cf_standard_names, cmor_tables, cmip5_cvs, cmip5,
-#                                               # cordex_domains, cordex_cmip5_cvs, cordex_cmip5, ukcp18,
-#                                               # climdex, mohc_cvs
+#   snakemake --cores 4 <source>                # the mapping of one source: ontologies, gwls, units,
+#                                               # cf_standard_names, cmor_tables, cmip5_cvs,
+#                                               # esgf_harvest, cmip5, cordex_domains,
+#                                               # cordex_cmip5_cvs, cordex_cmip5, ukcp18,
+#                                               # climdex, mohc_cvs, organizations
 #   snakemake --cores 4 cmor_tables_analysis    # analysis of all the CMOR tables editions
 
 import csv
@@ -55,6 +56,12 @@ include: "rules/ontologies.smk"
 include: "rules/gwls.smk"
 
 
+include: "rules/units.smk"
+
+
+include: "rules/grids.smk"
+
+
 include: "rules/cf_standard_names.smk"
 
 
@@ -62,6 +69,9 @@ include: "rules/cmor_tables.smk"
 
 
 include: "rules/cmip5_cvs.smk"
+
+
+include: "rules/esgf_harvest.smk"
 
 
 include: "rules/cmip5.smk"
@@ -85,6 +95,9 @@ include: "rules/climdex.smk"
 include: "rules/mohc_cvs.smk"
 
 
+include: "rules/organizations.smk"
+
+
 # The whole KG: mapped, consolidated, validated (rule validate fails on
 # violations), described (with its key figures) and exported
 rule build:
@@ -101,9 +114,11 @@ rule mapping:
     input:
         rules.ontologies.input,
         rules.gwls.input,
+        rules.units.input,
         rules.cf_standard_names.input,
         rules.cmor_tables.input,
         rules.cmip5_cvs.input,
+        rules.esgf_harvest.input,
         rules.cmip5.input,
         rules.cordex_domains.input,
         rules.cordex_cmip5_cvs.input,
@@ -111,12 +126,14 @@ rule mapping:
         rules.ukcp18.input,
         rules.climdex.input,
         rules.mohc_cvs.input,
+        rules.organizations.input,
 
 
 # Analyses of the sources
 rule sources_analysis:
     input:
         rules.cmor_tables_analysis.output,
+        rules.cmor_tables_edition_members_excluded.output,
         rules.ukcp18_unmapped_variables.output,
         rules.ukcp18_variables_check.output,
         rules.cordex_cmip5_variables_check.output,

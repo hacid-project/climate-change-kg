@@ -10,6 +10,11 @@
 # Port of the RML mapping in ../rml/variables.ttl (same IRIs and triples), except
 # that a variable in multiple realms (e.g. "atmos atmosChem") is now a member of
 # each of them, instead of a single realm named after the whole string.
+#
+# The units of measure are the canonical units of data-sources/units (jq -L
+# data-sources/units/mapping, or the relative path from where jq runs).
+
+include "units";
 
 # Lists in the tables are either space-separated strings (CMIP5/CMIP6) or arrays (MIP tables)
 def words:
@@ -42,17 +47,73 @@ def _dimension_map:
         "longitude": ["geodetic"],
         "xant": ["geodetic"],
         "xgre": ["geodetic"],
+        # latitude without longitude (zonal means): the latitude only (with
+        # longitude, it is part of geodetic, see _dependencies)
+        "latitude": ["geodetic-lat"],
+        "gridlatitude": ["geodetic-lat"],
+        # stations (CFsubhr, CF3hr, ...; location in the CMIP5 tables): points
+        # of the geodetic space
+        "site": ["geodetic"],
+        "location": ["geodetic"],
         "time": ["time"],
         "time1": ["time"],
         "time2": ["time"],
         "time3": ["time"],
-        "gridlatitude": ["geodetic-lat"],
         # rotated grids of the CORDEX tables (rlon rlat, as longitude latitude)
         "rlon": ["geodetic"],
         "alevel": ["elevation"],
         "alevhalf": ["elevation"],
-        "olevel": ["elevation"]
+        "olevel": ["elevation"],
+        "olevhalf": ["elevation"],
+        # altitude levels (CFMIP: the CALIPSO and CloudSat levels)
+        "alt16": ["elevation"],
+        "alt40": ["elevation"],
+        # pressure levels: the vertical coordinate of air pressure
+        "plevs": ["air-pressure"],
+        "plev3": ["air-pressure"],
+        "plev4": ["air-pressure"],
+        "plev7": ["air-pressure"],
+        "plev7c": ["air-pressure"],
+        "plev7h": ["air-pressure"],
+        "plev8": ["air-pressure"],
+        "plev17": ["air-pressure"],
+        "plev19": ["air-pressure"],
+        "plev23": ["air-pressure"],
+        "plev27": ["air-pressure"],
+        "plev39": ["air-pressure"]
     };
+
+# Dimensions a variable entry depends on (input: the entry): those of its axes
+# (_dimension_map; the singleton axes, e.g. height2m or p850, the categorical
+# ones, e.g. basin or landUse, and the soil and density levels, sdepth and rho,
+# are not mapped)
+def _dependencies:
+    [.dimensions | words | _dimension_map[.] // [] | .[]] | unique;
+
+# Dimensions (input: an array of names of dimensions) without the axes of the
+# geodetic dimension (latitude, of the zonal means) when the geodetic dimension
+# itself is there
+def without_geodetic_axes:
+    if index("geodetic") then map(select(IN("geodetic-lat", "geodetic-long") | not)) end;
+
+# The nodes of the variables (input: an array of nodes) without the
+# dependencies on an axis of the geodetic dimension (latitude, of the zonal
+# means) when a node of the same variable (another entry, e.g. of another
+# table) depends on the geodetic dimension itself
+def _no_geodetic_axes:
+    "https://w3id.org/climate-change-kg/data/dimensions/" as $dim |
+    group_by(."@id") |
+    map(
+        if any(.[]; .dependsOnVariable // [] | index("\($dim)geodetic")) then
+            map(
+                if .dependsOnVariable then
+                    .dependsOnVariable |= map(select(IN("\($dim)geodetic-lat", "\($dim)geodetic-long") | not)) |
+                    if .dependsOnVariable == [] then del(.dependsOnVariable) end
+                end
+            )
+        end |
+        .[]
+    ) | unique;
 
 # Variable entries of all the tables, with their out_name and table
 # (table_id without the "Table " prefix of the CMIP5/CMIP6 tables)
@@ -99,12 +160,11 @@ def _one_label:
 # JSON-LD document of variable entries (as given by variable_entries), with the
 # IRI and the label of each variable given by iri_of and label_of (applied to
 # the entry; the label only if the entry has a long_name), members of the
-# collection $collection (and of their realms), specializations of the CF
+# collection $collection, if not null, and of their realms, specializations of the CF
 # variables of their standard names ($cf, see cf_standard_names and
 # cf_standard_name)
 def variables_jsonld(iri_of; label_of; $collection; $cf):
     . as $entries |
-    _dimension_map as $dimension_map |
     {
         "@context": {
             rdfs: "http://www.w3.org/2000/01/rdf-schema#",
@@ -121,7 +181,6 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
             isMemberOf: {"@id": "dul:isMemberOf", "@type": "@id"},
             isSpecializationOfVariable: {"@id": "vds:isSpecializationOfVariable", "@type": "@id"},
             dependsOnVariable: {"@id": "vds:dependsOnVariable", "@type": "@id"},
-            hasUnitOfMeasure: {"@id": "vds:hasUnitOfMeasure", "@type": "@id"},
             hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"}
         },
         "@graph": [
@@ -130,12 +189,12 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                 [
                     $entries.[] |
                     .out_name as $out_name |
-                    ((.units | present | @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)") // null) as $unit |
+                    ((.units | present | unit_iri) // null) as $unit |
                     {
                         "@id": iri_of,
                         "@type": "vds:DeterministicVariable",
                         isMemberOf: [
-                            $collection,
+                            ($collection | values),
                             (_realms | @uri "https://w3id.org/climate-change-kg/data/realms/\(.)")
                         ],
                         label: (((.long_name | present) as $long_name | label_of) // null),
@@ -146,16 +205,15 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                             ) // null
                         ),
                         dependsOnVariable: [
-                            .dimensions | words | $dimension_map[.] // [] | .[] |
+                            _dependencies | without_geodetic_axes | .[] |
                             @uri "https://w3id.org/climate-change-kg/data/dimensions/\(.)"
-                        ] | unique,
+                        ],
                         comment: ((.comment | present) // null),
                         acronym: $out_name,
-                        hasUnitOfMeasure: $unit,
                         hasValuesOn: $unit
                     } |
                     with_entries(select(.value != null and .value != []))
-                ] | unique | _one_label | .[]
+                ] | unique | _one_label | _no_geodetic_axes | .[]
             ),
             # Realms
             (
@@ -168,19 +226,12 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                     comment: "Collection of the variables of the modeling realm \(.) in the CMOR tables."
                 }
             ),
-            # Units of measure
-            (
-                [$entries.[] | .units | present] | unique | .[] |
-                {
-                    "@id": @uri "https://w3id.org/climate-change-kg/data/unitsofmeasure/\(.)",
-                    "@type": ["dul:UnitOfMeasure", "vds:DimensionalSpace"],
-                    "rdfs:label": .
-                }
-            )
+            # Units of measure not in the table of data-sources/units
+            ([$entries.[] | .units | present] | unique | .[] | unknown_unit_node)
         ]
     };
 
-# JSON-LD document of variable entries of the CMOR tables, members of the
-# collection of the MIP variables
+# JSON-LD document of variable entries of the CMOR tables: members of their
+# realms only, their editions being concept schemes (edition-members.jq)
 def variables_jsonld(iri_of; label_of; $cf):
-    variables_jsonld(iri_of; label_of; "https://w3id.org/climate-change-kg/data/variables/mip"; $cf);
+    variables_jsonld(iri_of; label_of; null; $cf);

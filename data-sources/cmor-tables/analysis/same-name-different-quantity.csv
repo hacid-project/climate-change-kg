@@ -686,9 +686,9 @@ slthick,naming fix only (name not in CF table replaced),cell_thickness,True,cmip
 slthick,naming fix only (name not in CF table replaced),missing,False,cmip6/6.0.11 .. cmip6/6.1.22,13,Efx
 sndmassdyn,naming fix only (name not in CF table replaced),tendency_of_snow_mass_due_to_sea_ice_dynamics,False,cmip6/6.0.11 .. cmip6/6.2.24,15,SImon
 sndmassdyn,naming fix only (name not in CF table replaced),tendency_of_surface_snow_amount_due_to_sea_ice_dynamics,True,cmip6/6.3.27 .. cmip6plus/v6.5.0.4,14,SImon
-sndmasssubl,naming fix only (name not in CF table replaced),surface_snow_and_ice_sublimation_flux,True,cmip6/6.2.24 .. cmip6/6.2.24,1,SImon
-sndmasssubl,naming fix only (name not in CF table replaced),surface_snow_sublimation_flux,False,cmip6/6.0.11 .. cmip6/6.1.23,14,SImon
-sndmasssubl,naming fix only (name not in CF table replaced),tendency_of_atmosphere_mass_content_of_water_vapor_due_to_sublimation_of_surface_snow_and_ice,True,cmip6/6.3.27 .. cmip6plus/v6.5.0.4,14,SImon
+sndmasssubl,different CF quantities,surface_snow_and_ice_sublimation_flux,True,cmip6/6.2.24 .. cmip6/6.2.24,1,SImon
+sndmasssubl,different CF quantities,surface_snow_sublimation_flux,True,cmip6/6.0.11 .. cmip6/6.1.23,14,SImon
+sndmasssubl,different CF quantities,tendency_of_atmosphere_mass_content_of_water_vapor_due_to_sublimation_of_surface_snow_and_ice,True,cmip6/6.3.27 .. cmip6plus/v6.5.0.4,14,SImon
 sndmasswindrif,naming fix only (name not in CF table replaced),tendency_of_snow_mass_due_to_drifting_snow,False,cmip6/6.0.11 .. cmip6/6.1.22,13,SImon
 sndmasswindrif,naming fix only (name not in CF table replaced),tendency_of_surface_snow_amount_due_to_drifting,False,cmip6/6.1.23 .. cmip6/6.2.24,2,SImon
 sndmasswindrif,naming fix only (name not in CF table replaced),tendency_of_surface_snow_amount_due_to_drifting_into_sea,True,cmip6/6.3.27 .. cmip6plus/v6.5.0.4,14,SImon

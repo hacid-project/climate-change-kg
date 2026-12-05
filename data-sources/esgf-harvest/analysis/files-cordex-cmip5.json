@@ -1,0 +1,35 @@
+{
+ "project": "cordex-cmip5",
+ "file_records_all_harvests": 5305476,
+ "file_records_of_kg_versions": 5193514,
+ "kg_dataset_versions": 146413,
+ "kg_dataset_copies": 146419,
+ "kg_versions_with_files": 145237,
+ "kg_copies_with_files": 145237,
+ "files": 5193514,
+ "file_copies": 5193514,
+ "files_with_checksum": 5193514,
+ "files_with_tracking_id": 4334489,
+ "files_with_size": 5193514,
+ "total_size_bytes": 1218050332730854,
+ "checksum_types": {
+  "SHA256": 5193514
+ },
+ "urls_by_service": {
+  "HTTPServer": 5193514,
+  "GridFTP": 5031156,
+  "OPENDAP": 5177478,
+  "Globus": 1717237
+ },
+ "url_bytes_by_service": {
+  "HTTPServer": 1240340887,
+  "GridFTP": 1140684595,
+  "OPENDAP": 1236787721,
+  "Globus": 408828964
+ },
+ "file_name_bytes": 447377719,
+ "http_url_ends_with_file_name": {
+  "ends_with_title": 5193514,
+  "http": 5193514
+ }
+}

@@ -56,6 +56,20 @@ tables of WCRP-CORDEX) to the KG, with the place where each one is applied.
   validation, `shape:GeodeticRegion-closedRing`); likewise the region of the
   whole world in `data-sources/common-spacetime.ttl`. The IRIs of the regions
   are unchanged.
+- **Resolutions.** The quantization of a grid (`.../quantizations/regular-angle/<degrees>`, its step on both axes,
+  `dlon`, equal to `dlat` in all the grids of the tables) had its resolution as a bare `xsd:float`
+  (`vds:hasResolutionValue`, degrees implied). Since release 3.0.0 it is an exact resolution with its unit
+  (`vds:hasExactResolution`, an amount `value/deg/<degrees>` measured in `unitsofmeasure/deg`), from the module
+  shared by the grids of all the sources (`data-sources/grids/mapping/quantizations.jq`, see
+  `data-sources/grids/DECISIONS.md`). The IRIs of the quantizations are unchanged.
 - **Domains.** A domain is identified by the first 3 characters of the ids of
   its grids (e.g. `EUR`), and described by the name of the domain in the
   tables (e.g. "Europe").
+
+## Scheme of the domains (since release 3.0.0)
+
+- The domains are in the concept scheme `.../cordex/domains`
+  (`skos:inScheme`), made by `mapping/domains.jq`: a vocabulary published by a
+  source (CORDEX) is a concept scheme, a grouping made by the KG a collection
+  (see `data-sources/cmor-tables/DECISIONS.md`). Until release 2.0.0 it was a
+  collection (`dul:isMemberOf`), defined in `data-sources/collections.ttl`.

@@ -35,7 +35,7 @@ without language (`shape:Resource-notation`), a comment and a definition are in 
 | CF variables | the standard name | none | `cf-standard-names/mapping/standard-names.jq` |
 | MIP variables, local variables of CMIP5, CORDEX and UKCP18 | `<long name> (<name>[, <qualifier>])` | `en` | `cmor-tables/mapping/variables-jsonld.jq`, `ukcp18/mapping/ukcp18-variables.jq` |
 | Climdex and MOHC indices, parameters of the indices | their name | `en` | `climdex/mapping/climdex.jq`, `mohc-cvs/mapping/indices.jq` |
-| Units of measure | their symbol | none | all the mappings of variables, `climdex/added-units.ttl` |
+| Units of measure | their UCUM code (e.g. `kg.m-2.s-1`) | none | `units/mapping/units-jsonld.jq` (the table of the canonical units) |
 | Sectors, values of the schemes, hazard types, operations, methods | their name | `en` | `climdex/mapping/by_sector.jq`, `mohc-cvs/mapping/*.jq` |
 | CORDEX domains and grids | `CORDEX:<id>` | none | `cordex-domains/mapping/domains.jq` |
 | Dimensions, reference frames, regions, points, time intervals, other grids, quantizations | a description | `en` | `common-spacetime.ttl`, `cordex-domains/mapping/domains.jq`, `ukcp18/mapping/spatial-grids.jq`, `time.jq`, `esgf.jq` |
@@ -71,9 +71,12 @@ Other open cases:
 ### `skos:notation`
 
 The code of a resource in the controlled vocabulary it comes from, without language (until release 1.2.1,
-`top:acronym`; in the mappings, still the JSON field `acronym`). The resources are not in SKOS concept schemes: the
-same code is shared by the versions of a variable in the editions of the CMOR tables, and by a UKCP18 variable and its
-probabilistic representations.
+`top:acronym`; in the mappings, still the JSON field `acronym`). Codes are not unique within a concept scheme: in an
+edition of the CMOR tables two variables can have the same name in different tables (CMIP5 `hfls`, in `Amon` and
+`Omon`), and a UKCP18 variable shares its code with its probabilistic representations. The name of a MIP variable in
+an edition of the CMOR tables, where it differs from its code, is a code typed by the datatype of the edition (e.g.
+`"hus"^^<.../vocabularies/cmor-tables/cmip6/6.9.33/out-name>` for `hus19`, see
+`data-sources/cmor-tables/DECISIONS.md`).
 
 | Resources | Code | Source |
 | --- | --- | --- |
@@ -152,8 +155,11 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | UKCP18 variables | `variables/ukcp/<name>`, then `/<units>`, `/<baseline years>`, `/rp<return period>`, and `/pdf`, `/cdf`, `/sample` | `variables/ukcp/tasAnom/1981-2000/cdf` |
 | Climdex indices, parameters, aggregations, sectors | `climdex/indices/<short name>`, `climdex/parameters/<id>`, `climdex/index-time-aggregations/<short name>`, `climdex/sectors/<name>` | `climdex/indices/FD` |
 | MOHC indices | `<scheme>/indices/<Name in camel case>`, then `/<variant>[/<reference period>]` | `Climate-ADAPT/indices/HighSnowDays/change-absolute` |
-| Units of measure | `unitsofmeasure/<symbol>` | `unitsofmeasure/K%20m%20s-1` |
-| Collections of variables | the IRI the variables are under | `variables/mip`, `climdex/indices`, `variables/cordex/<model>`, `realms/<realm>` |
+| Units of measure | `unitsofmeasure/<UCUM code>` | `unitsofmeasure/K.m.s-1`, `unitsofmeasure/%25` |
+| Physical dimensions of the units | `dimensions/physical/<QUDT dimension vector>` | `dimensions/physical/A0E0L1I0M0H0T-1D0` |
+| Collections of variables | the IRI the variables are under | `variables/cordex`, `variables/cordex/<model>`, `realms/<realm>` |
+| Vocabularies with versions, their eras and versions (concept schemes) | `vocabularies/<vocabulary>[/<era>]/<version>` | `vocabularies/cmor-tables`, `vocabularies/cmor-tables/cmip6/6.9.33`, `vocabularies/cf-standard-names/95` |
+| Names of the variables in an edition of the CMOR tables (datatypes) | `<edition>/out-name` | `vocabularies/cmor-tables/cmip6/6.9.33/out-name` |
 | **Datasets and outputs** | | |
 | CMIP5 and CORDEX-CMIP5 datasets | `datasets/<id>` | `datasets/cmip5.output1.MOHC.HadGEM2-ES.rcp85.mon.atmos.Amon.r1i1p1` |
 | Outputs of their simulations, ensembles | `datasets/<simulation id>.<product>`, `datasets/<ensemble id>[.<product>]` | `datasets/cmip5.HadGEM2-ES.rcp85.r1i1p1.output1` |
@@ -185,23 +191,22 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | Temporal grids | `<time interval>/quantized/<type>/<durations>` | `.../regions/<start>-<end>/quantized/regular/P1M` |
 | Specializations | `<region or grid>/specialization` | `cordex/grids/EUR-11/specialization` |
 | CORDEX domains and grids | `cordex/domains/<area>`, `cordex/grids/<domain>/ds` | `cordex/grids/EUR-11/ds` |
-| Quantizations of the CORDEX grids | `dimensions/geodetic/quantizations/regular-angle/<degrees>` | `.../regular-angle/0.11` |
+| Quantizations of the spatial grids | `dimensions/<geodetic, geodetic-long or geodetic-lat>/quantizations/regular-<angle or distance>/<degrees or metres>[/approximate]`, with resolution `value/<deg or m>/<n>` | `.../geodetic/quantizations/regular-angle/0.11`, `.../regular-distance/12200/approximate` |
 | Grid of a CMIP5 simulation | `simulations/<id>/geodetic-grid` | |
 | UKCP18 grids | `dimensions/geodetic/reference-frames/OSGB36/grids/<n>km`, `ukcp18/grids/<name>`, `ukcp18/regional-splits/<kind>` | `ukcp18/grids/N216` |
-| Quantizations of the UKCP18 grids | `geodeticgrid/km/<n>`, `ukcp18/grids/rotated-WGS84/2.2km/discretization`, with resolution `value/m/<n>` | `geodeticgrid/km/12` |
 | **Controlled vocabularies** | | |
 | Hazard types | `hazard-types/<Name in camel case>` | `hazard-types/CoastalErosion` |
 | Operations, their roles, methods | `wf/ops/<Name>`, `wf/ops/<Name>/associated-data`, `wf/methods/<Name>` | `wf/ops/AddCaseTitle` |
-| Schemes and their values | `wf/schemes/<Scheme>[/<value>]`, `mohc/sectors[/<name>]`, `<scheme of indices>` | `wf/schemes/RiskRating/high` |
+| Schemes and their values | `wf/schemes/<Scheme>[/<value>]`, `mohc/sectors[/<name>]`, `climdex/sectors[/<name>]`, `<scheme of indices>`, `climdex/indices`, `cordex/domains` | `wf/schemes/RiskRating/high` |
 | **Named graphs** | `<source>[/<part>]`, the namespace itself for the common entities | `cmip5/datasets`, `cordex/cvs`, `ukcp18` |
 
 ### Variations and open cases
 
 - **Top-level names.** Most resources are under a plural name for their kind (`datasets`, `simulations`, `models`,
-  `organizations`, `scenarios`), but: `person` is singular; `GWLs` is in upper case; `unitsofmeasure` and
-  `geodeticgrid` are written without separator while `hazard-types` has one; the schemes of the MOHC indices
-  (`Climate-ADAPT`, `Copernicus-CCS`, `ETCCDI`, `UK-CRI`) are directly under the namespace; `value/m/<n>` and
-  `geodeticgrid/km/<n>` are the only resources under `value` and `geodeticgrid`.
+  `organizations`, `scenarios`), but: `person` is singular; `GWLs` is in upper case; `unitsofmeasure` is written
+  without separator while `hazard-types` has one; the schemes of the MOHC indices (`Climate-ADAPT`, `Copernicus-CCS`,
+  `ETCCDI`, `UK-CRI`) are directly under the namespace; the amounts of the resolutions of the grids
+  (`value/<unit>/<n>`) are the only resources under `value`.
 - **By kind or by source.** The CMIP5 and CORDEX-CMIP5 resources are under their kind (`datasets/cmip5...`,
   `simulations/cordex...`, with the source as prefix of the id), while most UKCP18 resources are under their source
   (`ukcp18/datasets/...`, `ukcp18/<collection>/datasets/...`, `ukcp18/<collection>/processing/...`), but for its
@@ -221,8 +226,11 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
   punctuation of the names are kept: encoded in the hazard types and the methods
   (`wf/methods/AiMethods%28experimental%29`), not encoded in the MOHC indices
   (`Copernicus-CCS/indices/ConsecutiveFrostDays(cfd)`, `UK-CRI/indices/12-monthRiverDrought(extreme)`).
-- **Encoded separators.** The units with a slash are encoded in one segment (`unitsofmeasure/m3%2Fm3`,
-  `variables/ukcp/pr/mm%2Fday`), which some servers and clients decode or reject.
+- **Encoded separators.** The UKCP18 variables with a unit with a slash have it encoded in one segment
+  (`variables/ukcp/pr/mm%2Fday`), which some servers and clients decode or reject. The units of measure have their UCUM
+  code, without slashes, but with some characters encoded (`unitsofmeasure/%25`, `unitsofmeasure/10%2A-3`,
+  `unitsofmeasure/%5BpH%5D`, `unitsofmeasure/%7Bpsu%7D`); up to release 2.0.0 they had the unit string of the source
+  (`unitsofmeasure/m3%2Fm3`).
 - **Punctuation in the local names.** Coordinates and intervals use `,` and `:` (`points/-162.0,39.25`,
   `regions/rectangle/<lon>,<lat>:<lon>,<lat>`, `regions/<start>-<end>` with the colons of the times); the pole of a
   rotated frame is a segment of coordinates (`rotated-WGS84/<lon>,<lat>`).
@@ -239,8 +247,8 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
   segments are not resources.
 - **Grids.** The grids are under the dimension and reference frame (`.../OSGB36/grids/12km`), under their source
   (`cordex/grids/<id>/ds`, `ukcp18/grids/N216`) or under a simulation (`simulations/<id>/geodetic-grid`); their
-  quantizations under the dimension (`dimensions/geodetic/quantizations/regular-angle/0.11`), under the grid
-  (`ukcp18/grids/rotated-WGS84/2.2km/discretization`) or on their own (`geodeticgrid/km/12`).
+  quantizations, shared by the grids of every source since release 3.0.0, are all under the dimension they divide
+  (`dimensions/geodetic/quantizations/regular-angle/0.11`, see `data-sources/grids/DECISIONS.md`).
 - **Graphs and resources with the same IRI.** `variables` and `indices` are both a named graph and the collection it
   contains; the graph of the common entities is the namespace without the final slash; the ontologies are in the
   graphs named as themselves.

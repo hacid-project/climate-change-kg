@@ -79,6 +79,19 @@ An entry is either an `out_name` or an object with:
   The entry applies only if the units of the variable are known and the same;
 - `new_quantity` (optional): the CF standard name to use for the variable,
   replacing the one in the tables;
+- `previous_id` (optional, since release 3.0.0): the name of the previous
+  variable in its IRI and label, in place of its `out_name`, for entries of
+  the same `out_name` that are different variables. The CMIP5 table `Amon`
+  has `ch4`, `co2`, `n2o` and `tro3` both as time series (dimension `time`)
+  and as climatologies (`time2`, entries `ch4Clim`, ... of the table), all with
+  the `out_name` of the time series: mapped to the same previous variable,
+  it was a linear transformation of both the time series and the
+  climatology that follow it (`.../mip/ch4` and `.../mip/ch4Clim`), and,
+  `vds:isLinearTransformationOf` being symmetric and transitive, these two
+  became linear transformations of each other. The climatologies have an
+  entry of their own (with their dimensions, before the one of the time
+  series, as the first entry that applies is taken) with the name of their
+  table entry: `.../mip/cmip5/ch4Clim` → `.../mip/ch4Clim`;
 - for `unit_change`: `factor`, `offset`, as above.
 
 ### `rename`
@@ -220,9 +233,12 @@ The editions are retrieved by the same rules as for the analysis
      `.../mip/cmip6/6.0.13/sistryubot` → `.../mip/sistryubot`;
    - `vds:isLinearTransformationOf` for `unit_change`, e.g.
      `.../mip/cmip6/6.0.19/tos` → `.../mip/tos`. A variable in several
-     tables may have several: `.../mip/cmip5/tro3` → `.../mip/o3` (monthly)
-     and `.../mip/o3Clim` (climatology). The factor and offset of the
-     conversion are not represented.
+     tables may have several followers; the CMIP5 climatologies of `Amon`,
+     which had them until release 2.0.0 (`.../mip/cmip5/tro3` → `.../mip/o3`
+     and `.../mip/o3Clim`), are now previous variables of their own
+     (`previous_id`): `.../mip/cmip5/tro3` → `.../mip/o3`,
+     `.../mip/cmip5/tro3Clim` → `.../mip/o3Clim`. The factor and offset of
+     the conversion are not represented.
 
 The previous variables are exactly those the resolution can return.
 

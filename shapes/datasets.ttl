@@ -1,7 +1,9 @@
 # Shapes of the datasets: the projections (outputs of the simulations and of
 # their transformations) of CMIP5, CORDEX-CMIP5 and UKCP18, from the datasets
 # of a single variable to the outputs of ensembles, experiments and projects
-# composed of them (dul:hasComponent).
+# composed of them (dul:hasComponent); and the copies of the CMIP5 and
+# CORDEX-CMIP5 datasets on the data nodes of ESGF (vds:DataSource) with the
+# services of the data nodes (dcat:DataService).
 
 @prefix sh:    <http://www.w3.org/ns/shacl#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -10,6 +12,10 @@
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix vds: <https://w3id.org/vds/> .
 @prefix cliso: <https://w3id.org/cliso/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
 
 
@@ -207,3 +213,123 @@ shape:DistributionDataset a sh:NodeShape ;
                 FILTER NOT EXISTS { $this rdf:type ?representation }
             }""" ;
     ] .
+
+
+# --- Copies of the datasets on ESGF (data-sources/esgf-harvest/DECISIONS.md)
+
+shape:EsgfDataset a sh:NodeShape ;
+    rdfs:label "Dataset on ESGF"@en ;
+    rdfs:comment """A dataset with copies on ESGF (a CMIP5 or CORDEX-CMIP5 dataset, vds:hasDataSerialization): one ESGF
+version (dcat:version, the digits of the version) and one status at the last harvest (adms:status, a concept of
+.../esgf/statuses); its copies are data sources."""@en ;
+    sh:targetSubjectsOf vds:hasDataSerialization ;
+    sh:property shape:EsgfDataset-version , shape:EsgfDataset-status , shape:EsgfDataset-copy .
+
+shape:EsgfDataset-version a sh:PropertyShape ;
+    sh:path dcat:version ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:pattern "^[0-9]+$" ;
+    sh:message "A dataset on ESGF has one version, a string of digits."@en .
+
+shape:EsgfDataset-status a sh:PropertyShape ;
+    sh:path adms:status ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:node shape:EsgfStatus ;
+    sh:message "A dataset on ESGF has one status, a concept of the ESGF publication statuses."@en .
+
+shape:EsgfDataset-copy a sh:PropertyShape ;
+    sh:path vds:hasDataSerialization ;
+    sh:class vds:DataSource ;
+    sh:message "The copies of a dataset are data sources (vds:DataSource)."@en .
+
+shape:EsgfStatus a sh:NodeShape ;
+    rdfs:label "ESGF publication status"@en ;
+    rdfs:comment "A concept of the ESGF publication statuses (.../esgf/statuses), used by shape:EsgfDataset and shape:DataSource."@en ;
+    sh:property shape:EsgfStatus-scheme .
+
+shape:EsgfStatus-scheme a sh:PropertyShape ;
+    sh:path skos:inScheme ;
+    sh:hasValue <https://w3id.org/climate-change-kg/data/esgf/statuses> ;
+    sh:message "The status is not a concept of the ESGF publication statuses."@en .
+
+shape:EsgfAvailability a sh:NodeShape ;
+    rdfs:label "Availability of an ESGF data node"@en ;
+    rdfs:comment "A concept of the availability of the data nodes (.../esgf/availability), used by shape:DataService."@en ;
+    sh:property shape:EsgfAvailability-scheme .
+
+shape:EsgfAvailability-scheme a sh:PropertyShape ;
+    sh:path skos:inScheme ;
+    sh:hasValue <https://w3id.org/climate-change-kg/data/esgf/availability> ;
+    sh:message "The availability is not a concept of the availability of the data nodes."@en .
+
+shape:DataSource a sh:NodeShape ;
+    rdfs:label "Copy of a dataset on ESGF"@en ;
+    rdfs:comment """A data source (vds:DataSource): a copy of one dataset (the inverse of vds:hasDataSerialization) on a
+data node of ESGF, with one role (dcterms:type, original or replica), one status at the last harvest (adms:status), one
+service of its data node (dcat:accessService), at most one size (dcat:byteSize) and at most one THREDDS catalogue
+(vds:hasURL, an xsd:anyURI)."""@en ;
+    sh:targetClass vds:DataSource ;
+    sh:property shape:DataSource-dataset , shape:DataSource-role , shape:DataSource-status , shape:DataSource-service ,
+        shape:DataSource-size , shape:DataSource-url .
+
+shape:DataSource-dataset a sh:PropertyShape ;
+    sh:path [ sh:inversePath vds:hasDataSerialization ] ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A data source is the copy of exactly one dataset."@en .
+
+shape:DataSource-role a sh:PropertyShape ;
+    sh:path dcterms:type ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( <https://w3id.org/climate-change-kg/data/esgf/copy-roles/original>
+            <https://w3id.org/climate-change-kg/data/esgf/copy-roles/replica> ) ;
+    sh:message "A copy has one role, original or replica."@en .
+
+shape:DataSource-status a sh:PropertyShape ;
+    sh:path adms:status ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:node shape:EsgfStatus ;
+    sh:message "A copy has one status, a concept of the ESGF publication statuses."@en .
+
+shape:DataSource-service a sh:PropertyShape ;
+    sh:path dcat:accessService ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:class dcat:DataService ;
+    sh:message "A copy is accessed through one service of a data node (dcat:DataService)."@en .
+
+shape:DataSource-size a sh:PropertyShape ;
+    sh:path dcat:byteSize ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:nonNegativeInteger ;
+    sh:message "A copy has at most one size, an xsd:nonNegativeInteger."@en .
+
+shape:DataSource-url a sh:PropertyShape ;
+    sh:path vds:hasURL ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:anyURI ;
+    sh:message "A copy has at most one URL (its THREDDS catalogue), an xsd:anyURI."@en .
+
+shape:DataService a sh:NodeShape ;
+    rdfs:label "Data node of ESGF, or its service of a project"@en ;
+    rdfs:comment """A data service (dcat:DataService): a data node of ESGF, or the service of the files of a project by a
+data node, part of it (dcterms:isPartOf); labelled; with at most one availability (adms:status, a concept of
+.../esgf/availability)."""@en ;
+    sh:targetClass dcat:DataService ;
+    sh:property shape:DataService-label , shape:DataService-partOf , shape:DataService-availability .
+
+shape:DataService-label a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A data service has one label."@en .
+
+shape:DataService-partOf a sh:PropertyShape ;
+    sh:path dcterms:isPartOf ;
+    sh:maxCount 1 ;
+    sh:class dcat:DataService ;
+    sh:message "A data service is part of at most one data service (its data node)."@en .
+
+shape:DataService-availability a sh:PropertyShape ;
+    sh:path adms:status ;
+    sh:maxCount 1 ;
+    sh:node shape:EsgfAvailability ;
+    sh:message "A data service has at most one availability, a concept of the availability of the data nodes."@en .
