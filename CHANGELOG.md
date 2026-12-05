@@ -7,6 +7,15 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Website
+
+- **Competency questions without the artefacts of inference** (`website/_data/cqs.json`), found by running the queries
+  on the endpoint with release 3.0.0 (2026-12-05). CQ1 (`list-climate-models`) keeps only the most specific type of a
+  model: HadREM3-RA11M was listed twice, as a convection-permitting model and as a local climate model, its
+  superclass (109 rows, now 108). CQ17 (`list-methods-of-operation`) keeps only the direct parent of a method:
+  `dul:isSpecializedBy` is transitive, so every method was listed again with the root method (31 rows, now 17). The
+  KG does not change.
+
 ## 3.0.0 - 2026-12-05
 
 To be released as **3.0.0**: the IRIs of the units of measure and of the quantizations of the UKCP18 grids change,
