@@ -1,6 +1,169 @@
 {
   "releases": [
     {
+      "version": "3.0.0",
+      "date": "2026-12-05",
+      "doi": "10.5281/zenodo.24854521",
+      "tag": "v3.0.0",
+      "triples": 7238393,
+      "triples_about": "about 7.2 million",
+      "graphs": [
+        {
+          "name": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl",
+          "title": "DOLCE+DnS Ultralite (DUL)",
+          "triples": 1834
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data",
+          "title": "Common entities",
+          "triples": 1741
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/cf",
+          "title": "CF variables",
+          "triples": 31154
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/climdex",
+          "title": "Climdex indices",
+          "triples": 1499
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/cmip5/cvs",
+          "title": "CMIP5 controlled vocabularies",
+          "triples": 782
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/cmip5/datasets",
+          "title": "CMIP5 datasets",
+          "triples": 492682
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/cmor-tables",
+          "title": "MIP variables",
+          "triples": 54871
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/cordex-cmip5/datasets",
+          "title": "CORDEX-CMIP5 datasets",
+          "triples": 2878068
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/cordex/cvs",
+          "title": "CORDEX controlled vocabularies",
+          "triples": 1704
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/indices",
+          "title": "Collection of the standard indices",
+          "triples": 196
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/mohc-cvs",
+          "title": "Met Office Hadley Centre controlled vocabularies",
+          "triples": 2833
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/ukcp18",
+          "title": "UKCP18 datasets",
+          "triples": 3790063
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/data/variables",
+          "title": "Collection of the standard variables",
+          "triples": 6421
+        },
+        {
+          "name": "https://w3id.org/climate-change-kg/onto/vocabularies-dul",
+          "title": "SKOS and Dublin Core terms, aligned to DOLCE+DnS Ultralite",
+          "triples": 74
+        },
+        {
+          "name": "https://w3id.org/cliso",
+          "title": "CliSO: Climate Services Ontology",
+          "triples": 560
+        },
+        {
+          "name": "https://w3id.org/dnswf",
+          "title": "DnS Workflows",
+          "triples": 150
+        },
+        {
+          "name": "https://w3id.org/vds",
+          "title": "VDS: Variables and Dimensional Spaces",
+          "triples": 1195
+        }
+      ],
+      "figures": {
+        "models": 96,
+        "simulations": 2820,
+        "global_simulations": 807,
+        "downscalings": 2013,
+        "datasets": 615849,
+        "cmip5_datasets": 7683,
+        "cordex_cmip5_datasets": 146212,
+        "ukcp18_datasets": 461954,
+        "variables": 6858,
+        "index_catalogues": 5,
+        "indices": 169,
+        "hazard_types": 42,
+        "operations": 81,
+        "methods": 60
+      },
+      "sources": {
+        "vds_repo": "https://github.com/hacid-project/vds",
+        "vds_commit": "6899a6798eac9c3ffba2927d07115d1766591716",
+        "vds_commit_short": "6899a67",
+        "cliso_repo": "https://github.com/hacid-project/cliso",
+        "cliso_commit": "bc5b9e6e1c1c2722ecf9b5c71e9da0f08ce368c2",
+        "cliso_commit_short": "bc5b9e6",
+        "dnswf_repo": "https://github.com/hacid-project/dnswf",
+        "dnswf_commit": "ab6bf89d9abf2be40ab14240a8bd83aee73b031b",
+        "dnswf_commit_short": "ab6bf89",
+        "dul_repo": "https://github.com/hacid-project/vds",
+        "dul_commit": "6899a6798eac9c3ffba2927d07115d1766591716",
+        "dul_commit_short": "6899a67",
+        "cf_standard_names_version": "95",
+        "cmor_tables_current": "CMIP6Plus v6.5.0.4",
+        "cmor_tables_previous_editions": 12,
+        "esgf_config_repo": "https://github.com/ESGF/config",
+        "esgf_config_commit": "dc19f5b",
+        "cordex_domains_repo": "https://github.com/WCRP-CORDEX/domain-tables",
+        "cordex_domains_commit": "26696d7",
+        "cordex_rcms_repo": "https://github.com/IS-ENES-Data/IS-ENES-Data.github.io",
+        "cordex_rcms_commit": "d9c78ec",
+        "esgf_harvest_doi": "10.5281/zenodo.24832104",
+        "esgf_harvest_version": "2026-12-04",
+        "cmip5_snapshot_doi": "10.5281/zenodo.24832104",
+        "cordex_cmip5_snapshot_doi": "10.5281/zenodo.24832104",
+        "ukcp18_snapshot_doi": "10.5281/zenodo.23515656"
+      },
+      "validation": {
+        "violations": 0,
+        "warnings": 21,
+        "infos": 10,
+        "node_shapes": 64,
+        "property_shapes": 135
+      },
+      "formatted": {
+        "models": "96",
+        "simulations": "2,820",
+        "global_simulations": "807",
+        "downscalings": "2,013",
+        "datasets": "615,849",
+        "cmip5_datasets": "7,683",
+        "cordex_cmip5_datasets": "146,212",
+        "ukcp18_datasets": "461,954",
+        "variables": "6,858",
+        "index_catalogues": "5",
+        "indices": "169",
+        "hazard_types": "42",
+        "operations": "81",
+        "methods": "60",
+        "triples": "7,238,393"
+      }
+    },
+    {
       "version": "2.0.0",
       "date": "2026-12-03",
       "doi": "10.5281/zenodo.24773674",
@@ -874,12 +1037,12 @@
   ],
   "concept_doi": "10.5281/zenodo.24305088",
   "current": {
-    "version": "2.0.0",
-    "date": "2026-12-03",
-    "doi": "10.5281/zenodo.24773674",
-    "tag": "v2.0.0",
-    "triples": 5656891,
-    "triples_about": "about 5.7 million",
+    "version": "3.0.0",
+    "date": "2026-12-05",
+    "doi": "10.5281/zenodo.24854521",
+    "tag": "v3.0.0",
+    "triples": 7238393,
+    "triples_about": "about 7.2 million",
     "graphs": [
       {
         "name": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl",
@@ -889,17 +1052,17 @@
       {
         "name": "https://w3id.org/climate-change-kg/data",
         "title": "Common entities",
-        "triples": 203
+        "triples": 1741
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/cf",
         "title": "CF variables",
-        "triples": 31578
+        "triples": 31154
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/climdex",
         "title": "Climdex indices",
-        "triples": 1571
+        "triples": 1499
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/cmip5/cvs",
@@ -909,47 +1072,47 @@
       {
         "name": "https://w3id.org/climate-change-kg/data/cmip5/datasets",
         "title": "CMIP5 datasets",
-        "triples": 282822
+        "triples": 492682
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/cmor-tables",
         "title": "MIP variables",
-        "triples": 16757
+        "triples": 54871
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/cordex-cmip5/datasets",
         "title": "CORDEX-CMIP5 datasets",
-        "triples": 1557142
+        "triples": 2878068
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/cordex/cvs",
         "title": "CORDEX controlled vocabularies",
-        "triples": 1576
+        "triples": 1704
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/indices",
         "title": "Collection of the standard indices",
-        "triples": 201
+        "triples": 196
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/mohc-cvs",
         "title": "Met Office Hadley Centre controlled vocabularies",
-        "triples": 2822
+        "triples": 2833
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/ukcp18",
         "title": "UKCP18 datasets",
-        "triples": 3777065
+        "triples": 3790063
       },
       {
         "name": "https://w3id.org/climate-change-kg/data/variables",
         "title": "Collection of the standard variables",
-        "triples": 6569
+        "triples": 6421
       },
       {
         "name": "https://w3id.org/climate-change-kg/onto/vocabularies-dul",
         "title": "SKOS and Dublin Core terms, aligned to DOLCE+DnS Ultralite",
-        "triples": 28
+        "triples": 74
       },
       {
         "name": "https://w3id.org/cliso",
@@ -964,19 +1127,19 @@
       {
         "name": "https://w3id.org/vds",
         "title": "VDS: Variables and Dimensional Spaces",
-        "triples": 1148
+        "triples": 1195
       }
     ],
     "figures": {
-      "models": 91,
-      "simulations": 2693,
-      "global_simulations": 696,
-      "downscalings": 1997,
-      "datasets": 613551,
-      "cmip5_datasets": 6365,
-      "cordex_cmip5_datasets": 145232,
+      "models": 96,
+      "simulations": 2820,
+      "global_simulations": 807,
+      "downscalings": 2013,
+      "datasets": 615849,
+      "cmip5_datasets": 7683,
+      "cordex_cmip5_datasets": 146212,
       "ukcp18_datasets": 461954,
-      "variables": 6854,
+      "variables": 6858,
       "index_catalogues": 5,
       "indices": 169,
       "hazard_types": 42,
@@ -985,8 +1148,8 @@
     },
     "sources": {
       "vds_repo": "https://github.com/hacid-project/vds",
-      "vds_commit": "6903e1c827cd24c4c7e3ebf10fdc50090f6874c9",
-      "vds_commit_short": "6903e1c",
+      "vds_commit": "6899a6798eac9c3ffba2927d07115d1766591716",
+      "vds_commit_short": "6899a67",
       "cliso_repo": "https://github.com/hacid-project/cliso",
       "cliso_commit": "bc5b9e6e1c1c2722ecf9b5c71e9da0f08ce368c2",
       "cliso_commit_short": "bc5b9e6",
@@ -994,8 +1157,8 @@
       "dnswf_commit": "ab6bf89d9abf2be40ab14240a8bd83aee73b031b",
       "dnswf_commit_short": "ab6bf89",
       "dul_repo": "https://github.com/hacid-project/vds",
-      "dul_commit": "6903e1c827cd24c4c7e3ebf10fdc50090f6874c9",
-      "dul_commit_short": "6903e1c",
+      "dul_commit": "6899a6798eac9c3ffba2927d07115d1766591716",
+      "dul_commit_short": "6899a67",
       "cf_standard_names_version": "95",
       "cmor_tables_current": "CMIP6Plus v6.5.0.4",
       "cmor_tables_previous_editions": 12,
@@ -1005,33 +1168,35 @@
       "cordex_domains_commit": "26696d7",
       "cordex_rcms_repo": "https://github.com/IS-ENES-Data/IS-ENES-Data.github.io",
       "cordex_rcms_commit": "d9c78ec",
-      "cmip5_snapshot_doi": "10.5281/zenodo.23363413",
-      "cordex_cmip5_snapshot_doi": "10.5281/zenodo.23477951",
+      "esgf_harvest_doi": "10.5281/zenodo.24832104",
+      "esgf_harvest_version": "2026-12-04",
+      "cmip5_snapshot_doi": "10.5281/zenodo.24832104",
+      "cordex_cmip5_snapshot_doi": "10.5281/zenodo.24832104",
       "ukcp18_snapshot_doi": "10.5281/zenodo.23515656"
     },
     "validation": {
       "violations": 0,
-      "warnings": 43,
-      "infos": 11,
-      "node_shapes": 52,
-      "property_shapes": 107
+      "warnings": 21,
+      "infos": 10,
+      "node_shapes": 64,
+      "property_shapes": 135
     },
     "formatted": {
-      "models": "91",
-      "simulations": "2,693",
-      "global_simulations": "696",
-      "downscalings": "1,997",
-      "datasets": "613,551",
-      "cmip5_datasets": "6,365",
-      "cordex_cmip5_datasets": "145,232",
+      "models": "96",
+      "simulations": "2,820",
+      "global_simulations": "807",
+      "downscalings": "2,013",
+      "datasets": "615,849",
+      "cmip5_datasets": "7,683",
+      "cordex_cmip5_datasets": "146,212",
       "ukcp18_datasets": "461,954",
-      "variables": "6,854",
+      "variables": "6,858",
       "index_catalogues": "5",
       "indices": "169",
       "hazard_types": "42",
       "operations": "81",
       "methods": "60",
-      "triples": "5,656,891"
+      "triples": "7,238,393"
     }
   }
 }

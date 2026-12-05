@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 3.0.0 - 2026-12-05
+
 To be released as **3.0.0**: the IRIs of the units of measure and of the quantizations of the UKCP18 grids change,
 and the variables no longer have `vds:hasUnitOfMeasure` (see "Versions" in the README).
 
