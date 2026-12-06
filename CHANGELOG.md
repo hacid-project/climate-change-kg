@@ -16,6 +16,12 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   `dul:isSpecializedBy` is transitive, so every method was listed again with the root method (31 rows, now 17). The
   KG does not change.
 
+### Deployment
+
+- **knowledge-graph-serve at `8ad2a16`** (`deployment/install.sh`, `KGSERVE_REF`; was `a120c46`): the same code, with
+  the MIT licence in its `LICENSE` file (at `a120c46` the file still had the GPL v2, while its `pyproject.toml` said
+  MIT). To apply on the server: pull, then `sudo deployment/install.sh kgserve`.
+
 ## 3.0.0 - 2026-12-05
 
 To be released as **3.0.0**: the IRIs of the units of measure and of the quantizations of the UKCP18 grids change,
