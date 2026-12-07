@@ -10,7 +10,7 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 ### Knowledge graph
 
 - **IRIs, notations and labels composed of keys** (breaking: a major version; `data-sources/keys`, see
-  `data-sources/keys/DECISIONS.md`). Decision of M. Ceriani (2026-12-07, actions 33 and 34 of the paper). The
+  `data-sources/keys/DECISIONS.md`). Decision of M. Ceriani (2026-12-07, on the review of the IRIs and action 33 of the paper). The
   simulations, downscalings, products, experiments and their ensembles have Matrix IRIs, `<kind>;<key>=<value>;...`,
   with the keys in one order for all the projects (close to the CMIP6 DRS), their outputs `<process>/output`: e.g.
   `simulation;project=cmip5;institution=MOHC;source=HadGEM2-ES;experiment=rcp45;variant=r1i1p1` for

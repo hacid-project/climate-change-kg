@@ -7,7 +7,7 @@ experiments (`data-sources/cmip5-cvs/mapping/experiments.jq`), the CMIP5 and COR
 (`data-sources/cmip5/mapping/cmip5-datasets.jq`, `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`) and the
 UKCP18 datasets (`data-sources/ukcp18/mapping/simulations.jq`, `datasets.jq`). Decisions of M. Ceriani: 2026-12-07,
 on the review and specification in the repository of the paper (`notes/iri-scheme-review.md`,
-`notes/iri-scheme-spec.md`; actions 33 and 34). Since release 4.0.0 (all these IRIs change).
+`notes/iri-scheme-spec.md`; action 33). Since release 4.0.0 (all these IRIs change).
 
 ## Until release 3.0.0
 
