@@ -107,8 +107,9 @@ any IRI). Checked by `shapes/keys.ttl` (`shape:Series`).
   9-part ids, `FIO-ESM` and `fio-esm`, two realms or two frequencies of the same data); a series split between the
   products (some years in `output1`, the others in `output2`, 2,416 series, `$split_series` in
   `cmip5/mapping/datasets.jq`) is in neither dataset whole: the datasets overlap it (`dul:overlaps`). The series has
-  the grid of its run and its scenario, not a temporal grid (that of its datasets). The dataset is also a part of the
-  output of its run (`dul:isPartOf`), so that the records without a variable of the KG, hence without series, stay
+  the grid of its run and its scenario, not a temporal grid (that of its datasets). Every dataset is also a part of
+  the output of its run (`dul:isPartOf`; decision of M. Ceriani, 2026-12-07: one direct path from any dataset to its
+  run, 7,683 triples), so that the records without a variable of the KG, hence without series, stay
   attached to their run (88 on the build of 2026-12-07, all listed): 66 with no variables and no files (63 replica
   records on `esgf.nci.org.au` of NCAR and NSF-DOE-NCAR models, monthly `Omon` and `OImon`, e.g.
   `cmip5.output1.NCAR.CCSM4.rcp85.mon.ocean.Omon.r4i1p1`; 3 `unsolicited` `AmonExtras` records of GFDL-ESM2M on the
