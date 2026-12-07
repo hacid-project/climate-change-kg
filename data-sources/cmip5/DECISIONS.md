@@ -26,7 +26,8 @@ each one is applied.
   ESGF product (the product is on the datasets, `cliso:productId`); a series per (run, table, variable),
   `<run>/output/series;table=Amon;variable=tas`, component of the output, of which the datasets have parts
   (`dul:hasPart`), or overlap it when split between `output1` and `output2` (2,416 series, `$split_series`); the
-  datasets are parts of the output (`dul:isPartOf`), also the 88 records without variables.
+  datasets are parts of the output (`dul:isPartOf`), also the 88 records without a variable of the KG (66 with no
+  variables nor files, 22 `fx` ones with only a `gridspec` file).
 
 - **Port from RML.** The jq mapping reproduces the former RML mapping
   (`rml/cmip5.ttl`, with the functions of `ws-data-rml.py`), checked against

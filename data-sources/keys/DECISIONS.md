@@ -108,8 +108,12 @@ any IRI). Checked by `shapes/keys.ttl` (`shape:Series`).
   products (some years in `output1`, the others in `output2`, 2,416 series, `$split_series` in
   `cmip5/mapping/datasets.jq`) is in neither dataset whole: the datasets overlap it (`dul:overlaps`). The series has
   the grid of its run and its scenario, not a temporal grid (that of its datasets). The dataset is also a part of the
-  output of its run (`dul:isPartOf`), so that the records without variables (88 on the build of 2026-12-07, e.g.
-  `cmip5.output1.NCAR.CCSM4.rcp85.mon.ocean.Omon.r4i1p1`, no variables and no files) stay attached to their run.
+  output of its run (`dul:isPartOf`), so that the records without a variable of the KG, hence without series, stay
+  attached to their run (88 on the build of 2026-12-07, all listed): 66 with no variables and no files (63 replica
+  records on `esgf.nci.org.au` of NCAR and NSF-DOE-NCAR models, monthly `Omon` and `OImon`, e.g.
+  `cmip5.output1.NCAR.CCSM4.rcp85.mon.ocean.Omon.r4i1p1`; 3 `unsolicited` `AmonExtras` records of GFDL-ESM2M on the
+  GFDL node), and 22 `fx` records of GFDL models whose one file is a `gridspec` grid description, not a variable
+  (`cmip5/DECISIONS.md`).
   Counted on the mapping (2026-12-07): 104,836 series, 775 runs, 190 ensembles.
 - **CORDEX-CMIP5**: the ESGF dataset is the series (one variable per dataset in the DRS, master ids unique with the
   institute in the run): a component of the output of its run, a specialization of the variable of its id (also the
