@@ -29,6 +29,9 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   data files with the variables of the KG (`data-sources/grids/check`, `variables-check.json`; 700 CMIP5 and 125
   CORDEX-CMIP5 groups read on 2026-12-07); the other misalignments are in the sources (the CMIP5 tables against the
   later definitions, or files against their tables) and are reported in `data-sources/cmor-tables/DECISIONS.md`.
+- **Validation** (local build of 2026-12-07 with these changes): 0 violations, 25 warnings, 10 infos (release 4.0.0:
+  0, 85, 10); the 60 warnings of `shape:VariableDataset-dimension` are gone, and the new dimensions, the time spaces of
+  the UKCP18 series and the `sipr` rename add no result.
 
 ## 4.0.0 - 2026-12-07
 
