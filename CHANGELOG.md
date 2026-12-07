@@ -7,6 +7,23 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **Time of the UKCP18 series** (action 58 of the paper; proposal, pending the confirmation of M. Ceriani): every
+  UKCP18 series depends on the temporal grid of its frequency, with no interval
+  (`dimensions/time/reference-frames/gregorian/quantized/<grid>`), as its files do on their interval. The 60 series of
+  global means of `land-prob` (`grid=glb`) no longer depend on nothing (warnings of `shape:VariableDataset-dimension`).
+- **No spatial grid for the UKCP18 circulation indices** (action 52; proposal): the series and files of `land-indices`
+  (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`, one value for the North Atlantic and Europe at each time) no
+  longer depend on the global 60 km grid of their metadata; their IRIs keep `grid=60km`
+  (`data-sources/ukcp18/DECISIONS.md`).
+- **The other axes of the MIP variables** (action 52; proposal, `data-sources/cmor-tables/DECISIONS.md`): soil and
+  snow levels as the elevation; ocean density levels as the new dimension `dimensions/sea-water-potential-density`;
+  the latitudes of the ocean grid (`grid_latitude`) as the latitude; the categorical axes as new discrete dimensions
+  (`dimensions/region`, `area-type`, `soil-pool`); the bins of a quantity (cloud optical thickness, radar
+  reflectivity, backscattering ratio, particle radii, solar zenith angle, spectral bands, sea ice thickness) as new
+  continua (`data-sources/common-spacetime.ttl`). The singleton axes (scalar coordinates) stay out.
+
 ## 4.0.0 - 2026-12-07
 
 ### Knowledge graph

@@ -149,7 +149,8 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
   `_no_geodetic_axes`). Not mapped: the singleton axes (scalar coordinates,
   e.g. `height2m`, `p850`, `depth0m`), the categorical axes (`basin`,
   `landUse`, `tau`, `spectband`, `type*`, ...) and the soil and density levels
-  (`sdepth`, `rho`): to be decided. On the current edition (cmip6plus
+  (`sdepth`, `rho`): to be decided (mapped since 2026-12-07, see the next
+  point). On the current edition (cmip6plus
   `v6.5.0.4`, 1,323 variables): 120 variables gain dimensions, none lose any
   (air pressure 93, latitude 40, elevation 8; 34 of them depended only on the
   time); the stations add no variable, as those variables are also on grids in
@@ -157,6 +158,40 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
   are not used: they say how the values are aggregated over an axis that is
   then absent from the dimensions, so they add no dependency (they could
   describe the aggregations).
+- **The other axes** (since 2026-12-07, action 52 of the paper; proposal,
+  pending the confirmation of M. Ceriani; the axes checked on
+  `CMIP6_coordinate.json` of 6.8.31). Every axis of the tables along which a
+  variable varies is now a dependency; only the scalar coordinates are not:
+  - soil and snow levels (`sdepth`, `snowdepth`: depths below the surface) as
+    `dimensions/elevation`, as the ocean levels (`olevel`);
+  - ocean density levels (`rho`, `sea_water_potential_density`) as the new
+    dimension `dimensions/sea-water-potential-density`, for the reason given
+    for the pressure levels (the depth of a density surface varies with place
+    and time);
+  - the latitudes of the ocean model grid (`grid_latitude`, of the meridional
+    overturning, `msftyrho`, `msftyz`, ...) as `dimensions/geodetic-lat`;
+  - the categorical axes, as new discrete dimensions
+    (`vds:DiscreteDimensionalSpace`): `dimensions/region` (`basin`, `oline`,
+    `siline`, standard name `region`), `dimensions/area-type` (`landUse`,
+    `vegtype`, `area_type`), `dimensions/soil-pool` (`soilpools`, no
+    standard name);
+  - the bins of a quantity (histograms, size and thickness distributions,
+    spectral bands), as new continua named after the standard name of the
+    axis: `atmosphere-optical-thickness-due-to-cloud` (`tau`),
+    `equivalent-reflectivity-factor` (`dbze`), `backscattering-ratio`
+    (`scatratio`), `effective-radius-of-cloud-liquid-water-particle`
+    (`effectRadLi`), `effective-radius-of-convective-cloud-ice-particle`
+    (`effectRadIc`), `solar-zenith-angle` (`sza5`),
+    `sensor-band-central-radiation-wavenumber` (`spectband`),
+    `sea-ice-thickness` (`iceband`).
+
+  The new dimensions are declared in `data-sources/common-spacetime.ttl`. Not
+  mapped: the singleton axes (with a `value` in the coordinate table:
+  `height2m`, `p850`, `depth0m`, `lambda550nm`, `typesi`, `sdepth1`,
+  `olayer100m`, ...), scalar coordinates: the variable is given at one value
+  of the axis and does not vary along it; `vertices` (the corners of the
+  cells, in `vertices_latitude` and `vertices_longitude`, not a dimension);
+  `yant` and `ygre`, which come with `xant` and `xgre` (`geodetic`).
 - The same mapping (`variables_jsonld`, with the collection as parameter) is
   used for the variables defined locally from tables in the same format (the
   CORDEX standard output, see `data-sources/cordex-cmip5/DECISIONS.md`).

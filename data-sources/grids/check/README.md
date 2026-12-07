@@ -43,3 +43,31 @@ python3 report.py > report.md
 
 `read_grids.py` given a previous output keeps the groups already read and tries the others again. Python 3 standard
 library only.
+
+## Variables checked on the data files (action 34 of the paper, step 4; since 2026-12-07)
+
+The same tool reads the standard name and the units of the variable of one sample file per group (CMIP5: table and
+variable; CORDEX-CMIP5: variable), and compares them with those of the variable of the series in the KG (its MIP or
+CORDEX variable, the unit it has values on, the CF variable it specializes) and with those of the table of the project
+(the CMIP5 CMOR tables, `cmor-tables/data/cmip5/5.0.json`; the CORDEX standard output,
+`cordex-cmip5/CORDEX_standard_output.json`). Every misalignment is traced to its origin (decision of M. Ceriani,
+2026-12-07): in the source (the files against their table, or the table against the later definition the KG uses), it
+is reported (here and in `DECISIONS.md` of the project); in the mapping, it is fixed. Only the attributes are read
+(`.das`), no data. Run by hand, not by the build; results committed with their dates.
+
+1. `variable_candidates.py` samples, from the file records of the pinned harvest, up to 2 OPeNDAP URLs on each of up
+   to 3 data nodes per group, the nodes that answered the reading of the grids first (`observed-grids.json`); the
+   variable is that of the file name.
+2. `read_variables.py` reads the `standard_name`, `units` and `long_name` of the variable of the first file that
+   answers: `observed-variables.json`.
+3. `series-variables.rq`, run on the dump of the release (default graph as the union of the named graphs, no
+   inference), gives the variable of each group in the KG: `series-variables.tsv`.
+4. `compare_variables.py` compares them: `variables-check.json` (verdicts `agree`, `alias`, `source:files`,
+   `source:table`, `mapping`, `differ`, `no-kg`, `no-table`; see the script), summarised in `report.md` by
+   `report.py`.
+
+```bash
+python3 variable_candidates.py observed-grids.json <harvest>/harvest_2026-12-04_*_files.jsonl.gz > variable-candidates.json
+python3 read_variables.py variable-candidates.json [observed-variables.json] > observed.json && mv observed.json observed-variables.json
+python3 compare_variables.py observed-variables.json series-variables.tsv ../../cmor-tables/data/cmip5/5.0.json ../../cordex-cmip5/CORDEX_standard_output.json ../../cf-standard-names/data/cf-standard-name-table.json ../../units/mapping/unit-table.json > variables-check.json
+```

@@ -112,4 +112,6 @@ in `data-sources/grids/check/report.md`).
   has the coordinates of the domain. Both are noted in the report, and the grid of the domain kept.
 - **Not read.** 69 groups, whose data nodes did not answer on 2026-12-06/07 (`esgf1.dkrz.de` and ICTP: 404;
   `data.meteo.unican.es` and others: 503; DWD and IITM: expired certificates, not bypassed), keep the grid of their
-  domain, unverified (listed in the report).
+  domain, unverified (listed in the report). Tried again on the evening of 2026-12-07 (`read_grids.py` with the
+  previous readings, action 51 of the paper): the same 69 groups failed with the same answers (DKRZ 404 also on
+  `esgf3.dkrz.de` for the same paths); the readings are unchanged.

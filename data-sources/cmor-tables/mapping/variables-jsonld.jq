@@ -51,6 +51,8 @@ def _dimension_map:
         # longitude, it is part of geodetic, see _dependencies)
         "latitude": ["geodetic-lat"],
         "gridlatitude": ["geodetic-lat"],
+        # (the ocean meridional overturning on the latitudes of the model grid)
+        "grid_latitude": ["geodetic-lat"],
         # stations (CFsubhr, CF3hr, ...; location in the CMIP5 tables): points
         # of the geodetic space
         "site": ["geodetic"],
@@ -68,6 +70,30 @@ def _dimension_map:
         # altitude levels (CFMIP: the CALIPSO and CloudSat levels)
         "alt16": ["elevation"],
         "alt40": ["elevation"],
+        # soil and snow levels (depths below the surface)
+        "sdepth": ["elevation"],
+        "snowdepth": ["elevation"],
+        # ocean density levels: the vertical coordinate of the sea water
+        # potential density (as the pressure levels in the atmosphere)
+        "rho": ["sea-water-potential-density"],
+        # categorical axes: regions (ocean basins, transport lines), area
+        # types (land use, vegetation types), soil carbon pools
+        "basin": ["region"],
+        "oline": ["region"],
+        "siline": ["region"],
+        "landUse": ["area-type"],
+        "vegtype": ["area-type"],
+        "soilpools": ["soil-pool"],
+        # bins of a quantity (histograms, size or thickness distributions,
+        # spectral bands): the dimension of that quantity
+        "tau": ["atmosphere-optical-thickness-due-to-cloud"],
+        "dbze": ["equivalent-reflectivity-factor"],
+        "scatratio": ["backscattering-ratio"],
+        "effectRadLi": ["effective-radius-of-cloud-liquid-water-particle"],
+        "effectRadIc": ["effective-radius-of-convective-cloud-ice-particle"],
+        "sza5": ["solar-zenith-angle"],
+        "spectband": ["sensor-band-central-radiation-wavenumber"],
+        "iceband": ["sea-ice-thickness"],
         # pressure levels: the vertical coordinate of air pressure
         "plevs": ["air-pressure"],
         "plev3": ["air-pressure"],
@@ -84,9 +110,9 @@ def _dimension_map:
     };
 
 # Dimensions a variable entry depends on (input: the entry): those of its axes
-# (_dimension_map; the singleton axes, e.g. height2m or p850, the categorical
-# ones, e.g. basin or landUse, and the soil and density levels, sdepth and rho,
-# are not mapped)
+# (_dimension_map; the singleton axes, e.g. height2m, p850 or typesi, are
+# scalar coordinates and are not mapped, nor are the vertices of the cells, nor
+# yant and ygre, which come with xant and xgre)
 def _dependencies:
     [.dimensions | words | _dimension_map[.] // [] | .[]] | unique;
 

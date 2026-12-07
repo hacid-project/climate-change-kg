@@ -22,8 +22,9 @@ def dataset_to_interval:
         .time_slice_type | str_to_mobile_interval
     end;
 
-def dataset_to_variable($interval):
-
+# the temporal grid of a frequency of UKCP18 (the step, and for the
+# climatologies the period and the step in the period)
+def frequency_to_grid:
     (
         {
             regular: {
@@ -81,9 +82,18 @@ def dataset_to_variable($interval):
         ] | from_entries
     ) as $frequency_map |
 
-    # dataset_to_interval($id_comp_struct) as $interval |
-    $frequency_map[.frequency] as $grid |
+    $frequency_map[.];
+
+# the time of a dataset (a file): its temporal grid on its interval
+def dataset_to_variable($interval):
+    (.frequency | frequency_to_grid) as $grid |
     TIME::variable($interval; $grid);
+
+# the time of a series: the temporal grid of its frequency, with no interval
+# (the series spans the intervals of its files)
+def dataset_to_series_variable:
+    (.frequency | frequency_to_grid) as $grid |
+    TIME::unbounded_variable($grid);
 
 # def fill_in_time:
 #     .time_variable = dataset_to_variable |

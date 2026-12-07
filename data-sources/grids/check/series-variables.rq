@@ -1,0 +1,38 @@
+# The variable of the CMIP5 series and of the CORDEX-CMIP5 datasets (series) of the KG, by group (CMIP5: table and
+# variable of the series; CORDEX-CMIP5: variable): the MIP (or CORDEX) variable, the notations of its unit and the
+# standard name of the CF variable it specializes. Input of compare_variables.py (see README.md, "Variables checked
+# on the data files"); run on the dump of a release or on the endpoint, with the default graph as the union of the
+# named graphs, no inference.
+PREFIX vds: <https://w3id.org/vds/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT ?project ?group ?variable
+       (GROUP_CONCAT(DISTINCT ?notation; separator="|") AS ?units)
+       (GROUP_CONCAT(DISTINCT ?sn; separator="|") AS ?standard_names)
+WHERE {
+  {
+    SELECT DISTINCT ?project ?group ?variable WHERE {
+      {
+        ?series vds:isSpecializationOfVariable ?variable .
+        FILTER(STRSTARTS(STR(?series), "https://w3id.org/climate-change-kg/data/simulation;project=cmip5;"))
+        FILTER(CONTAINS(STR(?series), "/output/series;table="))
+        BIND("cmip5" AS ?project)
+        BIND(REPLACE(STR(?series), "^.*/output/series;table=([^;]+);variable=([^;/]+).*$", "$1 $2") AS ?group)
+      } UNION {
+        ?series vds:isSpecializationOfVariable ?variable .
+        FILTER(STRSTARTS(STR(?series), "https://w3id.org/climate-change-kg/data/datasets/cordex.output."))
+        BIND("cordex" AS ?project)
+        BIND(REPLACE(STR(?series), "^.*\\.([^.]+)$", "$1") AS ?group)
+      }
+      FILTER(STRSTARTS(STR(?variable), "https://w3id.org/climate-change-kg/data/variables/"))
+    }
+  }
+  OPTIONAL { ?variable vds:hasValuesOn ?unit . { ?unit skos:notation ?notation } UNION { ?unit qudt:ucumCode ?notation } }
+  OPTIONAL {
+    ?variable vds:isSpecializationOfVariable ?cf .
+    FILTER(STRSTARTS(STR(?cf), "https://w3id.org/climate-change-kg/data/variables/cf/"))
+    BIND(STRAFTER(STR(?cf), "/variables/cf/") AS ?sn)
+  }
+}
+GROUP BY ?project ?group ?variable
+ORDER BY ?project ?group ?variable

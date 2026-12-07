@@ -123,6 +123,12 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
 # scenario, in place of the time slice (.gwl)
 (first((.gwl, .scenario) | SIMULATIONS::gwl_uri | values) // null) as $gwl |
 
+# its spatial grid: none for the global means (glb) and for the circulation
+# indices (land-indices), one value for the North Atlantic and Europe at each
+# time, whose metadata give the resolution (60km) of the global model they are
+# computed from, not a grid they vary on (see DECISIONS.md)
+(if $collection == "land-indices" then null else $spatial_grid_map[.domain][.resolution] end) as $spatial_grid |
+
 # the keys of its series (the id without the date interval, see
 # data-sources/keys): the variable, frequency, domain and grid (resolution),
 # and for land-prob the return period, the method, the baseline and the time
@@ -203,7 +209,12 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
             scenario: $scenario,
             gwl: $gwl,
             single_dependent_variable: VARIABLES::variable_iri,
-            independent_variable: $spatial_grid_map[.domain][.resolution],
+            # on the temporal grid of its frequency (with no interval: its
+            # files have theirs) and on its spatial grid, if any
+            independent_variable: [
+                UKCP18_TIME::dataset_to_series_variable,
+                $spatial_grid
+            ],
             is_part_of: [{"@id": $level.output}, ($ensemble_rescaled[] | {"@id": ."@id"})],
             is_rescaled_version_of: [
                 (if $rescale then $level.output else empty end),
@@ -232,7 +243,7 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         single_dependent_variable: VARIABLES::variable_iri,
         independent_variable: [
             UKCP18_TIME::dataset_to_variable($time_interval),
-            $spatial_grid_map[.domain][.resolution]
+            $spatial_grid
         ],
         specialization_criterion: [
             $time_interval | TIME::specialization

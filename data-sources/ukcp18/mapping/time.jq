@@ -55,32 +55,43 @@ def normalize_date($roundUp):
     ) |
     datetime_string;
 
-def variable($interval; $grid):
-    (
-        [
-            $grid.grid_type, $grid.step, $grid.period, $grid.in_period_step |
-            strings
-        ] |
-        join("/")
-    ) as $grid_type_id |
+def grid_type_id:
+    [.grid_type, .step, .period, .in_period_step | strings] | join("/");
 
+def quantization($grid):
+    ($grid | grid_type_id) as $grid_type_id |
     {
-        "@id": "\($interval."@id")/quantized/\($grid_type_id)",
+        grid: $grid,
+        "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/\($grid_type_id)",
+        based_on_ds: {
+            "@id": "dimension:time" # xsd:duration
+        },
+        "@type":  @uri "https://w3id.org/vds/\($grid.class)",
+        resolution_value: $grid.step,
+        period_value: $grid.period,
+        in_period_resolution_value: $grid.in_period_step
+    };
+
+# the Gregorian calendar on a temporal grid, with no bounding region: the time
+# of a series, which spans the intervals of its files
+def unbounded_variable($grid):
+    {
+        "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantized/\($grid | grid_type_id)",
         "@type": "vds:DimensionalSpace",
         based_on_ds: {
             "@id": "time:gregorian"
         },
-        discretization: {
-            grid: $grid,
-            "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/\($grid_type_id)",
-            based_on_ds: {
-                "@id": "dimension:time" # xsd:duration
-            },
-            "@type":  @uri "https://w3id.org/vds/\($grid.class)",
-            resolution_value: $grid.step,
-            period_value: $grid.period,
-            in_period_resolution_value: $grid.in_period_step
+        discretization: quantization($grid)
+    };
+
+def variable($interval; $grid):
+    {
+        "@id": "\($interval."@id")/quantized/\($grid | grid_type_id)",
+        "@type": "vds:DimensionalSpace",
+        based_on_ds: {
+            "@id": "time:gregorian"
         },
+        discretization: quantization($grid),
         exact_bounding_region: $interval."@id"
     };
 
