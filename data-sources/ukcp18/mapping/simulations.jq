@@ -397,7 +397,8 @@ def dataset_to_cordex_simulation:
     } + _named($e)) as $ensemble |
     series_level($l) as $series |
     (_cordex_frequencies[$frequency] | not) as $aggregated |
-    ($runs | map(. + {product: "output", time_frequency: $frequency, variable: $variable})) as $datasets |
+    .cordex_variable_iri as $cordex_variable |
+    ($runs | map(. + {product: "output", time_frequency: $frequency, variable: $variable, variable_iri: $cordex_variable})) as $datasets |
     (if _converted_cordex_units[.units] then "is_linear_transformation_of" else "is_equivalent_to" end) as $relation |
     {
         "@id": $l.iri,

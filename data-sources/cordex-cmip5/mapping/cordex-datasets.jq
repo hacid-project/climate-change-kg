@@ -202,12 +202,14 @@ def cordex_dataset_iri: ns + "datasets/\(.)";
 # Nodes of a CORDEX-CMIP5 dataset from its parts, for a dataset referred to by
 # another source (also when missing from the search results): the dataset (id
 # cordex_dataset_id, with its scenario and spatial grid), a series of the
-# output of its simulation (component of the output). Its variable and
-# temporal grid are given only by the mapping of the search results
-# (cordex_dataset_jsonld), from its metadata.
+# output of its simulation (component of the output), and the variable it
+# specializes if given (variable_iri: a series has one variable, also when
+# the dataset is missing from the search results). Its temporal grid is given
+# only by the mapping of the search results (cordex_dataset_jsonld), from its
+# metadata.
 #
-# Input: the keys of cordex_dataset_id, and grids (optional, see
-# cordex_simulation_iris).
+# Input: the keys of cordex_dataset_id, variable_iri (optional, the IRI of its
+# variable), and grids (optional, see cordex_simulation_iris).
 def cordex_dataset_part_jsonld:
     (cordex_dataset_id | cordex_dataset_iri) as $dataset |
     cordex_simulation_iris as $iris |
@@ -218,6 +220,7 @@ def cordex_dataset_part_jsonld:
             "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": cordex_dataset_id,
             "cliso:productId": .product,
+            "vds:isSpecializationOfVariable": (.variable_iri | if . then id(.) else null end),
             "vds:dependsOnVariable": ($iris.grid | values | id("\(.)/ds")),
             "vds:isSpecializedAccordingTo": ($iris.grid | values | id("\(.)/specialization")),
             "cliso:refersToScenario": $refers_to_scenario

@@ -107,10 +107,13 @@ any IRI). Checked by `shapes/keys.ttl` (`shape:Series`).
   9-part ids, `FIO-ESM` and `fio-esm`, two realms or two frequencies of the same data); a series split between the
   products (some years in `output1`, the others in `output2`, 2,416 series, `$split_series` in
   `cmip5/mapping/datasets.jq`) is in neither dataset whole: the datasets overlap it (`dul:overlaps`). The series has
-  the grid of its run and its scenario, not a temporal grid (that of its datasets). Counted on the mapping
-  (2026-12-07): 104,836 series, 775 runs, 190 ensembles.
+  the grid of its run and its scenario, not a temporal grid (that of its datasets). The dataset is also a part of the
+  output of its run (`dul:isPartOf`), so that the records without variables (88 on the build of 2026-12-07, e.g.
+  `cmip5.output1.NCAR.CCSM4.rcp85.mon.ocean.Omon.r4i1p1`, no variables and no files) stay attached to their run.
+  Counted on the mapping (2026-12-07): 104,836 series, 775 runs, 190 ensembles.
 - **CORDEX-CMIP5**: the ESGF dataset is the series (one variable per dataset in the DRS, master ids unique with the
-  institute in the run): a component of the output of its run, a specialization of the variable of its id. No other
+  institute in the run): a component of the output of its run, a specialization of the variable of its id (also the
+  datasets referred to by UKCP18 but missing from the search results, `data-sources/ukcp18/DECISIONS.md`). No other
   entity (a separate series would add about 1.3 million triples for a one-to-one copy). 146,212 datasets mapped, each
   with one variable (checked 2026-12-07: the auxiliary facet variables `heightv`, `crs`, `soil_bounds`, `soil_layer` are
   not variables of the KG).

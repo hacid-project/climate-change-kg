@@ -20,7 +20,8 @@ shape:ComposedIri a sh:NodeShape ;
 experiment), the project and the other keys in their order, each at most once, with values of unreserved characters
 or percent-encoded; then optionally its output, and in the output a series (with its keys in their order, and
 optionally a part for an experiment) or a rescaled version (domain and grid). It has one notation, the IRI after the
-namespace of the KG."""@en ;
+namespace of the KG. (Not the grid of a CMIP5 simulation, <simulation>/geodetic-grid, a dimensional space without
+notation, doc/conventions.md.)"""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
@@ -28,7 +29,8 @@ namespace of the KG."""@en ;
             SELECT DISTINCT ?this WHERE {
                 { ?this ?p ?o } UNION { ?s ?p ?this }
                 FILTER (isIRI(?this) && REGEX(STR(?this),
-                    "^https://w3id[.]org/climate-change-kg/data/(simulation|downscaling|projection|experiment);"))
+                    "^https://w3id[.]org/climate-change-kg/data/(simulation|downscaling|projection|experiment);")
+                    && !STRENDS(STR(?this), "/geodetic-grid"))
             }""" ;
     ] ;
     # V = ([A-Za-z0-9._~-]|%[0-9A-F]{2})+

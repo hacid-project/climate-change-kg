@@ -360,6 +360,9 @@ def cmip5_dataset_jsonld($variables):
                 ($time_specialization | values | id(.)),
                 id(ns + "dimensions/geodetic/all/specialization")
             ],
+            # part of the output of its run (also when it has no variables,
+            # an empty record), with its series as parts (or overlapping them)
+            "dul:isPartOf": id($iris.output),
             "dul:hasPart": [$series[] | select(.split | not) | id(."@id")],
             "dul:overlaps": [$series[] | select(.split) | id(."@id")],
             "cliso:refersToScenario": $refers_to_scenario

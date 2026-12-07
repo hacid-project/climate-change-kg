@@ -299,11 +299,19 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
     Not a component of the CORDEX-CMIP5 datasets, whose values are in other
     units. The CORDEX-CMIP5 datasets are given from their parts
     (`cordex_dataset_part_jsonld` in
-    `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, without their
-    variables, given by the mapping of the search results), also those missing
-    from the search results. Assumed: the monthly datasets of UKCP18 come from
-    the monthly ones of CORDEX (not computed from the daily ones, which would
-    make them aggregations); not documented in the metadata.
+    `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, with the MIP
+    variable of their name, `cordex_variable_iri` in
+    `mapping/ukcp18-variables.jq`, as the mapping of the search results resolves
+    it, whatever the units of UKCP18; their temporal grids are given only by
+    the mapping of the search results), also those missing from the search
+    results: 352 on the build of 2026-12-07 (series without a variable in its
+    validation, `shape:Series`), mostly monthly `prsn` (102), and the runs
+    `REMO2015` driven by `EC-EARTH` `r12i1p1` and by `HadGEM2-ES`, `RegCM4-6`
+    `v1` driven by `CNRM-CM5`, and the monthly datasets of `WRF381P`. Assumed:
+    the monthly datasets of UKCP18 come from the monthly ones of CORDEX (not
+    computed from the daily ones, which would make them aggregations); not
+    documented in the metadata, and **unverified** where CORDEX publishes no
+    monthly dataset.
 
   Each EuroCORDEX dataset is in the KG under its id
   (`.../ukcp18/datasets/<id>`, 68,255), as a component of the dataset of its

@@ -54,6 +54,9 @@ inputs |
     IDS::fix_units |
     # resolved once, used by the dataset and its simulation
     .variable_iri = VARIABLES::variable_iri($mip_index) |
+    # and the variable of the CORDEX-CMIP5 datasets it comes from, for
+    # EuroCORDEX (dataset_to_cordex_simulation)
+    if .collection == "EuroCORDEX" then .cordex_variable_iri = VARIABLES::cordex_variable_iri($mip_index) end |
 
 #    "EuroCORDEX": 68255,
 #    "land-cpm": 225435,

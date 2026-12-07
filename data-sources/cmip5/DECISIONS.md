@@ -25,7 +25,8 @@ each one is applied.
   the institute from the dataset id), labels in English and their IRI path as notation; one output per run, not per
   ESGF product (the product is on the datasets, `cliso:productId`); a series per (run, table, variable),
   `<run>/output/series;table=Amon;variable=tas`, component of the output, of which the datasets have parts
-  (`dul:hasPart`), or overlap it when split between `output1` and `output2` (2,416 series, `$split_series`).
+  (`dul:hasPart`), or overlap it when split between `output1` and `output2` (2,416 series, `$split_series`); the
+  datasets are parts of the output (`dul:isPartOf`), also the 88 records without variables.
 
 - **Port from RML.** The jq mapping reproduces the former RML mapping
   (`rml/cmip5.ttl`, with the functions of `ws-data-rml.py`), checked against

@@ -27,7 +27,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
     variable), `.../output/series;table=Amon;variable=tas` (104,836), part of its datasets (`dul:hasPart`), or
     overlapped by them when split between the products (`dul:overlaps`, 2,416); CORDEX-CMIP5: the ESGF dataset is the
     series; UKCP18: a series per file name without dates (`.../output/series;variable=tas;frequency=day;domain=uk;grid=60km`),
-    made of its files. The datasets no longer hang directly on the outputs.
+    made of its files. The datasets are no longer components of the outputs (a CMIP5 dataset is a part of the output
+    of its run, `dul:isPartOf`, also the 88 records without variables).
   - **UKCP18 products**: the CEDA collection as key; the rescaled CMIP5 members, the EuroCORDEX members (one product
     per member in place of one dataset or processing per member, frequency and variable, with the treatment of each
     variable on its series), the derived, probabilistic and indices products of the kind `projection`.
