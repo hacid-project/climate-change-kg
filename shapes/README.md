@@ -67,6 +67,7 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `VariableDependence` | A variable is dependent (`vds:dependsOnVariable`) or independent (`vds:IndependentVariable`), but for the CF variables (warning) |
 | | `MeasuredVariable` | A variable has a unit of measure, but for the CF variables (the standard names of categories and identifiers have no canonical unit) |
 | | `MIPVariable`, `Anomaly`, `DistributionRepresentation` | Acronym and CF variable of a MIP variable; variable and baseline of an anomaly; variable of a distribution representation |
+| | `MIPVariable-cfDimension` | The unit of a MIP variable has the physical dimension of the canonical unit of the CF variable it specializes (warning; each one found is traced to the CMOR tables or to the mapping, see `data-sources/cmor-tables/DECISIONS.md`) |
 | | `Derivation` | No variable is derived from itself |
 | | `UnitOfMeasure`, `Collection`, `Membership` | One label and one UCUM code per unit (a warning for a unit string not in `data-sources/units`), at most one physical dimension; labels and components of the collections; what has members is a collection |
 | `spacetime.ttl` | `TemporalRegion`, `GeodeticRegion`, `GeodeticPoint` | Start before end, as `xsd:dateTime`; geometries as WKT, with closed polygons |

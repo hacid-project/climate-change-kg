@@ -184,6 +184,30 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
   (`tomint`), `strat_aerosol_optical_depth` (`od550aerstrat`), never CF names
   (up to version 95), and the placeholder `missing` (`nwdFracLut`). The same
   rule applies to the variables defined locally with `variables_jsonld`.
+- **Units of another dimension than the CF variable** (since 2026-12-07; shape `shape:MIPVariable-cfDimension`, a
+  warning). The unit of a MIP variable should have the physical dimension of the canonical unit of the CF variable it
+  specializes. Each one that does not is traced to its origin (decision of M. Ceriani, 2026-12-07): in the tables
+  (the KG keeps the unit of the edition, and the warning reports it) or in the mapping (the link to the CF variable,
+  to fix). Traced on 2026-12-07, against the original tables of PCMDI/cmip6-cmor-tables at the tags of the editions
+  and the CF standard name table version 95: 8 variables, all from the tables, none from the mapping. In each, the
+  table of the edition has the unit of the KG, and a later edition corrects it for the same variable (same
+  `out_name`, long name and description):
+
+  | Variable (edition in the KG) | Unit and standard name in the tables | CF canonical unit | Corrected in |
+  | --- | --- | --- | --- |
+  | `fg13co2` (6.0.15) | mol m-2 s-1, `..._carbon13_dioxide_..._as_carbon13` (an alias of the CF entry `..._13C_dioxide_..._as_13C`) | kg m-2 s-1 | 6.0.16 |
+  | `fg14co2` (6.0.15) | mol m-2 s-1, `air_sea_flux_of_14CO2` (fixed, see above) | kg m-2 s-1 | 6.0.16 |
+  | `fLulccAtmLut` (6.1.23) | kg s-1, old name (fixed) | kg m-2 s-1 | 6.2.24 (with the old name) |
+  | `fProductDecompLut` (6.1.23) | kg s-1, old name (fixed) | kg m-2 s-1 | 6.2.24 |
+  | `irrLut` (6.1.23) | kg s-1, old name (fixed) | kg m-2 s-1 | 6.2.24 |
+  | `pod0` (6.2.24) | mol m-2 s-1, a typo of `integral_wrt_time_of_mole_stomatal_uptake_of_ozone` (fixed) | mol m-2 | 6.3.27 |
+  | `rootdsl` (6.2.24) | kg m-3, `root_mass_content` (fixed) | kg m-2 | 6.3.27 |
+  | `simpmass` (6.3.27-fixed) | kg m-2, `sea_ice_melt_pond_thickness` (since 6.1.23) | m | 6.4.28 |
+
+  The six names of `mapping/cf-standard-name-fixes.json` are among them: the later editions confirm that each is the
+  same variable as the one of the CF name it is linked to, with the unit corrected. The unit of a MIP variable is
+  compared with the canonical unit by dimension only: a unit of the same dimension (e.g. `g kg-1` for a mass
+  fraction of canonical unit 1) is a conversion, not an error.
 
 ## Labels and realms (`mapping/variables-jsonld.jq`)
 
