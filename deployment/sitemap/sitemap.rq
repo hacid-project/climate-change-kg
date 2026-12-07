@@ -1,0 +1,27 @@
+# The entities of the KG listed in its sitemap (deployment/sitemap/sitemap.py, see deployment/README.md, "Sitemap"):
+# every typed entity of the data (https://w3id.org/climate-change-kg/data/...), but those that are only details of
+# another one, whose page links them:
+# - the files of UKCP18 (.../data/ukcp18/datasets/..., about 462,000), reached from the pages of their series;
+# - the parts of a series by period (.../part;...);
+# - the time intervals of the files (.../dimensions/time/.../regions/...);
+# - the resources under a CMIP5 dataset (.../data/datasets/<id>/...);
+# - the fragments (...#...), as the statistics of the description of the KG.
+# Run on the endpoint, whose default graph is the union of the named graphs, by slices of the IRIs (SLICES in
+# sitemap.py): the endpoint stops a query at its timeout and returns the results found until then, and the whole
+# list takes longer than that. Only the explicit statements (FROM <http://www.ontotext.com/explicit>, a graph of
+# GraphDB, the store of knowledge-graph-serve): the types inferred by the reasoner give no other entity, and made the
+# queries five times slower.
+
+SELECT DISTINCT ?entity FROM <http://www.ontotext.com/explicit> WHERE {
+  ?entity a ?type .
+  FILTER(isIRI(?entity) && STRSTARTS(STR(?entity), "https://w3id.org/climate-change-kg/data/"))
+  # the filter of a slice of the entities, put by sitemap.py in place of the next line
+  # SLICE
+  FILTER(!STRSTARTS(STR(?entity), "https://w3id.org/climate-change-kg/data/ukcp18/datasets/"))
+  FILTER(!CONTAINS(STR(?entity), "/part;"))
+  FILTER(!CONTAINS(STR(?entity), "#"))
+  # (no REGEX: on GraphDB it is slow on so many IRIs, and the result of the endpoint lost the Matrix IRIs with it)
+  FILTER(!(STRSTARTS(STR(?entity), "https://w3id.org/climate-change-kg/data/dimensions/time/")
+           && CONTAINS(STR(?entity), "/regions/")))
+  FILTER(!CONTAINS(STRAFTER(STR(?entity), "https://w3id.org/climate-change-kg/data/datasets/"), "/"))
+}

@@ -11,7 +11,10 @@
 #   (for UKCP18, those of .../data/ukcp18/datasets/): the projections that
 #   have no components (the outputs of simulations, ensembles and experiments
 #   group them) and that are not the output of a process (vds:hasOutput, as
-#   the projections derived by the transformations of UKCP18). The CMIP5 and
+#   the projections derived by the transformations of UKCP18); for CMIP5, the
+#   records of ESGF (.../data/datasets/), not the series of the outputs (one
+#   per table and variable, since 4.0.0; the release texts of 4.0.0 counted
+#   them, 720,685 datasets instead of 615,849). The CMIP5 and
 #   CORDEX-CMIP5 datasets described only in the UKCP18 graph (as inputs of its
 #   transformations, missing from the snapshots) are not counted;
 # - variables: the members of the collections of variables (CF, MIP, and those
@@ -64,6 +67,8 @@ SELECT * WHERE {
       VALUES ?type { cliso:SingleProjection cliso:ProbabilisticProjection }
       {
         GRAPH <https://w3id.org/climate-change-kg/data/cmip5/datasets> { ?dataset a ?type }
+        # the ESGF records, not the series of an output (.../output/series;...), each a part of them
+        FILTER(STRSTARTS(STR(?dataset), "https://w3id.org/climate-change-kg/data/datasets/"))
         BIND(?dataset AS ?cmip5)
       } UNION {
         GRAPH <https://w3id.org/climate-change-kg/data/cordex-cmip5/datasets> { ?dataset a ?type }

@@ -33,6 +33,25 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   0, 85, 10); the 60 warnings of `shape:VariableDataset-dimension` are gone, and the new dimensions, the time spaces of
   the UKCP18 series and the `sipr` rename add no result.
 
+### Website
+
+- **Dataset count** (action 57 of the paper): `metadata/figures.rq` counted as CMIP5 datasets also the 104,836 series
+  of the outputs (4.0.0: 720,685 datasets, 112,519 CMIP5); it now counts the records of ESGF (`.../data/datasets/`),
+  as the paper does: 615,849 datasets, 7,683 CMIP5 on the KG of 4.0.0 (checked 2026-12-07). The release texts of 4.0.0
+  (release notes, GitHub release, Zenodo, `website/_data/releases.json`) still give the old count.
+- **Sources page** (action 56): the rows of the CMIP5 and CORDEX-CMIP5 datasets cite the ESGF metadata harvest (version
+  and DOI from the release) in place of the snapshots, with the counts of 4.0.0 (775 CMIP5 simulations in 190
+  ensembles by 51 models, 104,836 series; 1,983 dynamical and 82 statistical CORDEX-CMIP5 downscalings); the table of
+  the named graphs is generated from the release (`graphs` of `releases.json`, with the triples formatted by
+  `release.py`), in place of counts written by hand.
+
+### Deployment
+
+- **Sitemap** (action 55): `deployment/sitemap/sitemap.py` writes the sitemap of the pages of the entities from the
+  endpoint (382,323 URLs on 4.0.0: all the typed entities of the data but the UKCP18 files and some details), renewed
+  by a systemd timer after each new release; nginx serves it at `/climate-change-kg/sitemap.xml`, and `robots.txt`
+  points to it (`install.sh sitemap`, `install.sh front`; `deployment/README.md`, "Sitemap").
+
 ## 4.0.0 - 2026-12-07
 
 ### Knowledge graph

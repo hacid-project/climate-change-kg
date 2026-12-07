@@ -625,7 +625,8 @@ def update_website(f):
         "tag": f"v{f['version']}",
         "triples": f["triples"],
         "triples_about": about_millions(f["triples"]),
-        "graphs": f["graphs"],
+        # the triples also as text, for the table of the named graphs of the sources page
+        "graphs": [dict(g, triples_formatted=number(g["triples"])) for g in f["graphs"]],
         "figures": f["figures"],
         "sources": f["sources"],
         "validation": f["validation"],
