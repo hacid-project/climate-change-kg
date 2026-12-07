@@ -31,6 +31,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
     (`vds:hasApproximateBoundingRegion`). 69 of the 137 groups of files were not read (their data nodes did not
     answer) and keep the grid of their domain; the grids of UKCP18 are not checked.
 
+- **Units of the MIP variables checked against their CF variables** (`shapes/variables.ttl`,
+  `shape:MIPVariable-cfDimension`, a warning): the unit of a MIP variable has the physical dimension of the canonical
+  unit of the CF variable it specializes. 8 warnings, MIP variables of past editions of the CMIP6 tables (6.0.15 to
+  6.3.27), each traced to the original tables (the unit of the edition, corrected in a later edition for the same
+  variable) and none to the mapping (decision of M. Ceriani, 2026-12-07: every misalignment is traced to its origin);
+  documented in `data-sources/cmor-tables/DECISIONS.md`.
+
 ### Website
 
 - **CQ15 (`list-domain-grids`) gives the unit of each resolution** (`website/_data/cqs.json`): with the grids of the
