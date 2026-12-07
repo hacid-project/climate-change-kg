@@ -108,6 +108,28 @@ NCI and US indices, CORDEX-CMIP5 NCI index), restricted to the dataset versions 
 
 The KG has 7.2 million triples with the copies (5.7 million without them and the new datasets; local build of
 2026-12-04, without inference; 47 MB as gzipped N-Quads, TDB2 store 3.0 GB).
+**Where the files come from** (2026-12-07, `analysis/files_breakdown.py`, results in
+`analysis/files-breakdown-*.json`; distinct file names per dataset version of the KG, so the 1,103,402 file ids of
+CMIP5 above include 91,904 file versions within a dataset version, ids ending `.nc_1`, of the same file). A file is
+one variable over one time chunk; a CORDEX-CMIP5 dataset is one variable, so its files are its time chunks; a CMIP5
+dataset holds several variables, each split in its own chunks. The number of files is driven by the chunking of the
+high frequencies, not by the copies:
+
+| | CMIP5 | CORDEX-CMIP5 |
+|---|---|---|
+| Files per dataset (median, mean, 90th percentile, max) | 30, 133, 304, 8,120 | 10, 36, 94, 1,140 |
+| Variables per dataset (median, mean) | 6, 15 (113,956 dataset-variable series) | 1 (145,238 series) |
+| Files per variable of a dataset (median by frequency) | mon 1, day 6, 3hr 10, 6hr 56 | mon 10, day 19, 6hr, 3hr and 1hr 94 |
+| Years per file (median by frequency) | mon 10, day 4, 3hr 1, 6hr 0.17 | mon 1, day 1, 6hr, 3hr and 1hr 1, sem 10 |
+| Files by frequency | mon 454 k, 6hr 238 k, day 186 k, 3hr 112 k, yr 20 k | day 1.96 M, 3hr 0.98 M, 6hr 0.97 M, mon 0.78 M, sem 0.42 M, 1hr 0.08 M |
+| Copies per file (data nodes; mean) | 2.5 (1 to 5) | 1 |
+| File records per dataset in the harvest (mean) | 380 (copies, and the same copy from both indices) | 36 |
+
+So CMIP5 has many files per dataset mostly because of its variables (a monthly dataset: 17 variables, one or a few
+files each), and in 6hr because of its chunks (1,803 series of 3-D fields on model levels, in files of two months:
+238,364 files); CORDEX-CMIP5 because of its chunks (sub-daily data in yearly files over 95 years). The copies matter
+only for F1 below: 2.7 million file copies in CMIP5 for 1.1 million files, none in CORDEX-CMIP5.
+
 Two models were written as N-Triples for samples of 200,000 file records of each project
 (`analysis/files_sample_rdf.py`), to measure them:
 
