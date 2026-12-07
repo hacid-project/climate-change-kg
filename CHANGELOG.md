@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 4.0.0 - 2026-12-07
+
 ### Knowledge graph
 
 - **IRIs, notations and labels composed of keys** (breaking: a major version; `data-sources/keys`, see
