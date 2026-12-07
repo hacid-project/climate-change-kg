@@ -345,7 +345,7 @@ def dataset_to_cordex_simulation:
     ) as $product_id |
     (@uri "https://w3id.org/climate-change-kg/data/ukcp18/EuroCORDEX/datasets/\($product_id)") as $output |
     # the spatial grid of the datasets: the CORDEX grid of their domain
-    ("\("EUR-11" | CORDEX::cordex_grid_iri(null))/ds") as $grid |
+    ("\("EUR-11" | CORDEX::cordex_grid_iri(null; null))/ds") as $grid |
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/simulations/ukcp18.eurocordex.\(.scenario)",
         "@type": ["cliso:EnsembleSimulation","cliso:DynamicalDownscaling"],

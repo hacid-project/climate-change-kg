@@ -71,18 +71,28 @@ def cordex_model_jsonld:
 
 # --- Simulations
 
-# IRI of the CORDEX grid of a domain (input: the domain, e.g. EUR-11), null for
-# a domain without resolution (e.g. AUS), which is not a CORDEX grid, or not
-# among the grids of the KG ($grids, {<domain>: true}, if not null: e.g.
-# ARC-22, not in the domain tables; see
-# data-sources/cordex-domains)
-def cordex_grid_iri($grids):
-    if test("-") and ($grids == null or $grids[.]) then ns + "cordex/grids/\(.)" else null end;
+# IRI of the CORDEX grid of the files of a regional model on a domain (input:
+# the domain, e.g. EUR-11; $rcm_name: the regional model, e.g. RACMO22E, or
+# null): the grid of the files of that model on that domain where it is not
+# the grid of the domain (<domain>/<rcm_name>, from the files: see
+# data-sources/cordex-domains/mapping/rcm-grids.json), otherwise the grid of
+# the domain; null for a domain not among the grids of the KG ($grids,
+# {<domain or domain/rcm_name>: true}: the domain tables, the supplementary
+# grids, e.g. AUS, ARC-22, SAM-20, and the grids of the regional models; see
+# data-sources/cordex-domains); without $grids (null), any domain with a
+# resolution in its name (e.g. EUR-11, not AUS)
+def cordex_grid_iri($grids; $rcm_name):
+    if $grids == null then
+        (if test("-") then ns + "cordex/grids/\(.)" else null end)
+    elif $rcm_name != null and $grids["\(.)/\($rcm_name)"] then ns + "cordex/grids/\(.)/\($rcm_name)"
+    elif $grids[.] then ns + "cordex/grids/\(.)"
+    else null
+    end;
 
-# The grids of the KG (input: the CORDEX-CMIP5 domain tables, as
-# data-sources/cordex-domains/data/CORDEX-CMIP5.json) as {<domain>: true}, for
-# cordex_grid_iri
-def cordex_grids: map({key: .CORDEX_domain, value: true}) | from_entries;
+# The grids of the KG (input: the CORDEX-CMIP5 grids, as
+# data-sources/cordex-domains/data/CORDEX-CMIP5.json) as {<domain>: true} and
+# {<domain>/<rcm_name>: true}, for cordex_grid_iri
+def cordex_grids: map({key: (.CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end)), value: true}) | from_entries;
 
 # Reference to a node (null without IRI)
 def _id_or_null($iri): if $iri != null then id($iri) else null end;
@@ -132,7 +142,7 @@ def cordex_simulation_iris:
         domain_id: $domain_id,
         domain: (ns + "simulations/\($domain_id)"),
         domain_output: (ns + "datasets/\($domain_id)"),
-        grid: ($domain | cordex_grid_iri($grids))
+        grid: ($domain | cordex_grid_iri($grids; $rcm_name))
     };
 
 # IRI of a CORDEX-CMIP5 simulation (input as for cordex_simulation_iris)
@@ -398,7 +408,8 @@ def cordex_dataset_jsonld($variables; $grids):
     ([.experiment[]] | scenario_iris | map(id(.))) as $refers_to_scenario |
     temporal_grid as $time |
     ($time | temporal_iris) as $time_iris |
-    (.domain[0] | cordex_grid_iri($grids)) as $grid |
+    (.rcm_name[0]) as $rcm_name |
+    (.domain[0] | cordex_grid_iri($grids; $rcm_name)) as $grid |
     (
         # Dataset
         {

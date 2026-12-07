@@ -1,0 +1,64 @@
+{
+  "source": "Grids of CORDEX-CMIP5 domains used in the ESGF records but not in the CORDEX domain tables (WCRP-CORDEX/domain-tables at the pinned commit and on every branch, checked 2026-12-06): stated by a document where one is found, otherwise read on the output files through OPeNDAP (data-sources/grids/check), see DECISIONS.md. Same columns as the domain tables (values as strings), merged with them by workflow/rules/cordex_domains.smk.",
+  "fields": {
+    "type": "rotated or regular, as the two domain tables",
+    "domain_id, region, domain, CORDEX_domain, nlon, nlat, ll_lon, ur_lon, ll_lat, ur_lat, dlon, dlat, pollon, pollat": "as the columns of the domain tables (domain_id: the CORDEX_domain, as these grids have no id in the tables; region and domain: those of the domain in the tables)",
+    "source": "where the grid comes from"
+  },
+  "grids": [
+    {
+      "type": "rotated",
+      "domain_id": "ARC-22",
+      "region": "11",
+      "domain": "Arctic",
+      "CORDEX_domain": "ARC-22",
+      "nlon": "232",
+      "nlat": "266",
+      "ll_lon": "-22.99",
+      "ur_lon": "27.83",
+      "ll_lat": "-24.31",
+      "ur_lat": "33.99",
+      "dlon": "0.22",
+      "dlat": "0.22",
+      "pollon": "0.0",
+      "pollat": "6.55",
+      "source": "The rotated frame of ARC-44 in the domain tables (pole 0.0, 6.55), with the 0.22-degree grid that the CORDEX -22 domains have over the -44 ones (the same area, widened by half a step per side: as AUS-22 over AUS-44 and SAM-22 over SAM-44); its bounding box is the ENVELOPE of the ESGF records of ARC-22 (CCCma CanRCM4), and the output files agree (232 x 266 points, read 2026-12-07 on the copy of NOAA PSL, as the only ESGF data node, data.meteo.unican.es, did not answer)."
+    },
+    {
+      "type": "regular",
+      "domain_id": "SAM-20",
+      "region": "1",
+      "domain": "South America",
+      "CORDEX_domain": "SAM-20",
+      "nlon": "355",
+      "nlat": "390",
+      "ll_lon": "-100.0",
+      "ur_lon": "-29.2",
+      "ll_lat": "-50.0",
+      "ur_lat": "27.8",
+      "dlon": "0.2",
+      "dlat": "0.2",
+      "pollon": null,
+      "pollat": null,
+      "source": "The output files of INPE Eta (regular latitude-longitude grid, 355 x 390 points, read 2026-12-07 through OPeNDAP on esg-dn1.nsc.liu.se; no document found stating the grid, searched 2026-12-07: INPE documents the Eta runs over South America only as of 20 km); the ESGF records give the same south, west and north bounds (no east bound)."
+    },
+    {
+      "type": "regular",
+      "domain_id": "AUS",
+      "region": "9",
+      "domain": "Australasia",
+      "CORDEX_domain": "AUS",
+      "nlon": "886",
+      "nlat": "691",
+      "ll_lon": "112.0",
+      "ur_lon": "156.25",
+      "ll_lat": "-44.5",
+      "ur_lat": "-10.0",
+      "dlon": "0.05",
+      "dlat": "0.05",
+      "pollon": null,
+      "pollat": null,
+      "source": "The output files of the statistical downscaling BOM-SDM of the Bureau of Meteorology (regular latitude-longitude grid of 0.05 degrees, 886 x 691 points, read 2026-12-07 through OPeNDAP on esgf.nci.org.au; no document found stating it, searched 2026-12-07); the ESGF records give the same west, east and south bounds (no north bound)."
+    }
+  ]
+}

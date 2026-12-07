@@ -1,0 +1,5292 @@
+{
+ "AFR-22 CCCma CanRCM4": {
+  "domain": "AFR-22",
+  "table": "domain tables",
+  "file": "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/AFR-22/evaluation/hfls_AFR-22_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc",
+  "data_node": "psl.noaa.gov",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": 180.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -24.75,
+    "last": 60.3900146484375,
+    "n": 388,
+    "step_max": 0.220016,
+    "step_median": 0.220001,
+    "step_min": 0.219971
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -45.869998931884766,
+    "last": 42.35000228881836,
+    "n": 402,
+    "step_max": 0.220005,
+    "step_median": 0.22,
+    "step_min": 0.219994
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    180.0,
+    90.0
+   ],
+   "n": [
+    388,
+    402
+   ],
+   "first": [
+    -24.75,
+    -45.87
+   ],
+   "last": [
+    60.39,
+    42.35
+   ],
+   "step": [
+    0.220001,
+    0.22
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "388",
+   "nlat": "402",
+   "ll_lon": "-24.75",
+   "ll_lat": "-45.87",
+   "dlon": "0.22",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees"
+ },
+ "AFR-22 CLMcom-KIT CCLM5-0-15": {
+  "domain": "AFR-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AFR-22 GERICS REMO2015": {
+  "domain": "AFR-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AFR-22 ICTP RegCM4-7": {
+  "domain": "AFR-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "AFR-44 CCCma CanRCM4": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "file": "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/AFR-44/evaluation/hfls_AFR-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc",
+  "data_node": "psl.noaa.gov",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": 180.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -24.639999389648438,
+    "last": 60.27998352050781,
+    "n": 194,
+    "step_max": 0.440018,
+    "step_median": 0.440002,
+    "step_min": 0.439972
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -45.7599983215332,
+    "last": 42.2400016784668,
+    "n": 201,
+    "step_max": 0.440006,
+    "step_median": 0.44,
+    "step_min": 0.439995
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    180.0,
+    90.0
+   ],
+   "n": [
+    194,
+    201
+   ],
+   "first": [
+    -24.64,
+    -45.76
+   ],
+   "last": [
+    60.28,
+    42.24
+   ],
+   "step": [
+    0.440002,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "194",
+   "nlat": "201",
+   "ll_lon": "-24.64",
+   "ll_lat": "-45.76",
+   "dlon": "0.44",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees"
+ },
+ "AFR-44 CLMcom CCLM4-8-17": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AFR-44 DMI HIRHAM5": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/AFR-44/DMI/ICHEC-EC-EARTH/historical/r3i1p1/DMI-HIRHAM5/v2/day/tas/v20140804/tas_AFR-44_ICHEC-EC-EARTH_historical_r3i1p1_DMI-HIRHAM5_v2_day_19510101-19551231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "rlon",
+   "x_axis": {
+    "first": -24.639999389648438,
+    "last": 60.279998779296875,
+    "n": 194,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -45.7599983215332,
+    "last": 42.2400016784668,
+    "n": 201,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    194,
+    201
+   ],
+   "first": [
+    -24.64,
+    -45.76
+   ],
+   "last": [
+    60.28,
+    42.24
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "194",
+   "nlat": "201",
+   "ll_lon": "-24.64",
+   "ll_lat": "-45.76",
+   "dlon": "0.44",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees",
+  "notes": [
+   "no grid mapping in the file (the rotated pole is not given)"
+  ]
+ },
+ "AFR-44 GERICS REMO2009": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AFR-44 ICTP RegCM4-3": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "AFR-44 KNMI RACMO22T": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/AFR-44/KNMI/ICHEC-EC-EARTH/historical/r12i1p1/KNMI-RACMO22T/v1/day/tas/v20170403/tas_AFR-44_ICHEC-EC-EARTH_historical_r12i1p1_KNMI-RACMO22T_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -24.64,
+    "last": 60.28,
+    "n": 194,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -45.76,
+    "last": 42.24,
+    "n": 201,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    0.0,
+    90.0
+   ],
+   "n": [
+    194,
+    201
+   ],
+   "first": [
+    -24.64,
+    -45.76
+   ],
+   "last": [
+    60.28,
+    42.24
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "194",
+   "nlat": "201",
+   "ll_lon": "-24.64",
+   "ll_lat": "-45.76",
+   "dlon": "0.44",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees",
+  "notes": [
+   "pole 0.0, 90.0 in the file, not 180.0, 90.0, with the same coordinates of the points"
+  ]
+ },
+ "AFR-44 MPI-CSC REMO2009": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AFR-44 SMHI RCA4": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot4/cordexdata/cordex/output/AFR-44/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/3hr/tas/v20180109/tas_AFR-44_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_3hr_195101010000-195112312100.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": -180.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -24.64,
+    "last": 60.28,
+    "n": 194,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -45.76,
+    "last": 42.24,
+    "n": 201,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -180.0,
+    90.0
+   ],
+   "n": [
+    194,
+    201
+   ],
+   "first": [
+    -24.64,
+    -45.76
+   ],
+   "last": [
+    60.28,
+    42.24
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "194",
+   "nlat": "201",
+   "ll_lon": "-24.64",
+   "ll_lat": "-45.76",
+   "dlon": "0.44",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees"
+ },
+ "AFR-44 UQAM CRCM5": {
+  "domain": "AFR-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/AFR-44/UQAM/CCCma-CanESM2/historical/r1i1p1/UQAM-CRCM5/v1/day/tas/v20150616/tas_AFR-44_CCCma-CanESM2_historical_r1i1p1_UQAM-CRCM5_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": 0.0,
+    "north_pole_grid_longitude": 180.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -24.639999389648438,
+    "last": 60.27998352050781,
+    "n": 194,
+    "step_max": 0.440002,
+    "step_median": 0.440002,
+    "step_min": 0.439987
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -45.76000213623047,
+    "last": 42.23999786376953,
+    "n": 201,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    0.0,
+    90.0
+   ],
+   "n": [
+    194,
+    201
+   ],
+   "first": [
+    -24.64,
+    -45.76
+   ],
+   "last": [
+    60.28,
+    42.24
+   ],
+   "step": [
+    0.440002,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "194",
+   "nlat": "201",
+   "ll_lon": "-24.64",
+   "ll_lat": "-45.76",
+   "dlon": "0.44",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees",
+  "notes": [
+   "pole 0.0, 90.0 in the file, not 180.0, 90.0, with the same coordinates of the points"
+  ]
+ },
+ "AFR-44i KNMI RACMO22T": {
+  "domain": "AFR-44i",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/AFR-44i/KNMI/ICHEC-EC-EARTH/historical/r1i1p1/KNMI-RACMO22T/v1/mon/tas/v20140207/tas_AFR-44i_ICHEC-EC-EARTH_historical_r1i1p1_KNMI-RACMO22T_v1_mon_195001-195012.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -25.25,
+    "last": 60.75,
+    "n": 173,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -46.25,
+    "last": 42.75,
+    "n": 179,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    173,
+    179
+   ],
+   "first": [
+    -25.25,
+    -46.25
+   ],
+   "last": [
+    60.75,
+    42.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "173",
+   "nlat": "179",
+   "ll_lon": "-25.25",
+   "ll_lat": "-46.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "AFR-44i SMHI RCA4": {
+  "domain": "AFR-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/AFR-44i/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/mon/tas/v20130927/tas_AFR-44i_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -25.25,
+    "last": 60.75,
+    "n": 173,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -46.25,
+    "last": 42.75,
+    "n": 179,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    173,
+    179
+   ],
+   "first": [
+    -25.25,
+    -46.25
+   ],
+   "last": [
+    60.75,
+    42.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "173",
+   "nlat": "179",
+   "ll_lon": "-25.25",
+   "ll_lat": "-46.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "ANT-44 DMI HIRHAM5": {
+  "domain": "ANT-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/ANT-44/DMI/ICHEC-EC-EARTH/historical/r3i1p1/DMI-HIRHAM5/v1/day/tas/v20180119/tas_ANT-44_ICHEC-EC-EARTH_historical_r3i1p1_DMI-HIRHAM5_v1_day_19510101-19551231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 6.08,
+    "grid_north_pole_longitude": -166.92,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": 152.72,
+    "last": 207.28,
+    "n": 125,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -27.72,
+    "last": 14.520000000000003,
+    "n": 97,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -166.92,
+    6.08
+   ],
+   "n": [
+    125,
+    97
+   ],
+   "first": [
+    152.72,
+    -27.72
+   ],
+   "last": [
+    207.28,
+    14.52
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "125",
+   "nlat": "97",
+   "ll_lon": "152.72",
+   "ll_lat": "-27.72",
+   "dlon": "0.44",
+   "pollon": "-166.92",
+   "pollat": "6.08"
+  },
+  "verdict": "agrees"
+ },
+ "ANT-44 KNMI RACMO21P": {
+  "domain": "ANT-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/ANT-44/KNMI/ICHEC-EC-EARTH/historical/r12i1p1/KNMI-RACMO21P/v1/day/tas/v20170403/tas_ANT-44_ICHEC-EC-EARTH_historical_r12i1p1_KNMI-RACMO21P_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 6.08,
+    "grid_north_pole_longitude": -166.92,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": 152.72,
+    "last": 207.28,
+    "n": 125,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -27.72,
+    "last": 14.520000000000001,
+    "n": 97,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -166.92,
+    6.08
+   ],
+   "n": [
+    125,
+    97
+   ],
+   "first": [
+    152.72,
+    -27.72
+   ],
+   "last": [
+    207.28,
+    14.52
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "125",
+   "nlat": "97",
+   "ll_lon": "152.72",
+   "ll_lat": "-27.72",
+   "dlon": "0.44",
+   "pollon": "-166.92",
+   "pollat": "6.08"
+  },
+  "verdict": "agrees"
+ },
+ "ANT-44 ULg MAR311": {
+  "domain": "ANT-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "ANT-44i CSIRO CCAM-2008": {
+  "domain": "ANT-44i",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/ANT-44i/CSIRO/CCCma-CanESM2/rcp45/r1i1p1/CSIRO-CCAM-2008/v2/day/tas/v20210701/tas_ANT-44i_CCCma-CanESM2_rcp45_r1i1p1_CSIRO-CCAM-2008_v2_day_20060101-20061231.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -179.75,
+    "last": 179.75,
+    "n": 720,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -89.75,
+    "last": -55.25,
+    "n": 70,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    720,
+    70
+   ],
+   "first": [
+    -179.75,
+    -89.75
+   ],
+   "last": [
+    179.75,
+    -55.25
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "720",
+   "nlat": "70",
+   "ll_lon": "-179.75",
+   "ll_lat": "-89.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "ANT-44i KNMI RACMO21P": {
+  "domain": "ANT-44i",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/ANT-44i/KNMI/ICHEC-EC-EARTH/historical/r1i1p1/KNMI-RACMO21P/v1/mon/tas/v20140207/tas_ANT-44i_ICHEC-EC-EARTH_historical_r1i1p1_KNMI-RACMO21P_v1_mon_195001-195012.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -179.75,
+    "last": 179.75,
+    "n": 720,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -89.75,
+    "last": -55.25,
+    "n": 70,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    720,
+    70
+   ],
+   "first": [
+    -179.75,
+    -89.75
+   ],
+   "last": [
+    179.75,
+    -55.25
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "720",
+   "nlat": "70",
+   "ll_lon": "-179.75",
+   "ll_lat": "-89.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "ARC-22 CCCma CanRCM4": {
+  "domain": "ARC-22",
+  "table": "supplementary",
+  "file": "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/ARC-22/historical/hfls_ARC-22_CCCma-CanESM2_historical_r1i1p1_CCCma-CanRCM4_r2_mon_195001-195012.nc",
+  "data_node": "psl.noaa.gov",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 6.5499997,
+    "grid_north_pole_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -22.990020751953125,
+    "last": 27.829971313476562,
+    "n": 232,
+    "step_max": 0.220016,
+    "step_median": 0.220001,
+    "step_min": 0.219971
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -24.310001373291016,
+    "last": 33.9900016784668,
+    "n": 266,
+    "step_max": 0.220003,
+    "step_median": 0.22,
+    "step_min": 0.219997
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    0.0,
+    6.5499997
+   ],
+   "n": [
+    232,
+    266
+   ],
+   "first": [
+    -22.99,
+    -24.31
+   ],
+   "last": [
+    27.83,
+    33.99
+   ],
+   "step": [
+    0.220001,
+    0.22
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "232",
+   "nlat": "266",
+   "ll_lon": "-22.99",
+   "ll_lat": "-24.31",
+   "dlon": "0.22",
+   "pollon": "0.0",
+   "pollat": "6.55"
+  },
+  "verdict": "agrees"
+ },
+ "ARC-44 AWI HIRHAM5": {
+  "domain": "ARC-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "ARC-44 CCCma CanRCM4": {
+  "domain": "ARC-44",
+  "table": "domain tables",
+  "file": "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/ARC-44/evaluation/hfls_ARC-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc",
+  "data_node": "psl.noaa.gov",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 6.5499997,
+    "grid_north_pole_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -22.8800048828125,
+    "last": 27.719985961914062,
+    "n": 116,
+    "step_max": 0.440018,
+    "step_median": 0.440002,
+    "step_min": 0.439972
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -24.19999885559082,
+    "last": 33.87999725341797,
+    "n": 133,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439995
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    0.0,
+    6.5499997
+   ],
+   "n": [
+    116,
+    133
+   ],
+   "first": [
+    -22.88,
+    -24.2
+   ],
+   "last": [
+    27.72,
+    33.88
+   ],
+   "step": [
+    0.440002,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "116",
+   "nlat": "133",
+   "ll_lon": "-22.88",
+   "ll_lat": "-24.2",
+   "dlon": "0.44",
+   "pollon": "0.0",
+   "pollat": "6.55"
+  },
+  "verdict": "agrees"
+ },
+ "ARC-44 DMI HIRHAM5": {
+  "domain": "ARC-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/ARC-44/DMI/ICHEC-EC-EARTH/historical/r3i1p1/DMI-HIRHAM5/v1/day/tas/v20160607/tas_ARC-44_ICHEC-EC-EARTH_historical_r3i1p1_DMI-HIRHAM5_v1_day_19510101-19551231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "rlon",
+   "x_axis": {
+    "first": -22.8799991607666,
+    "last": 27.719999313354492,
+    "n": 116,
+    "step_max": 0.440001,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -24.200000762939453,
+    "last": 33.880001068115234,
+    "n": 133,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    116,
+    133
+   ],
+   "first": [
+    -22.88,
+    -24.2
+   ],
+   "last": [
+    27.72,
+    33.88
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "116",
+   "nlat": "133",
+   "ll_lon": "-22.88",
+   "ll_lat": "-24.2",
+   "dlon": "0.44",
+   "pollon": "0.0",
+   "pollat": "6.55"
+  },
+  "verdict": "agrees",
+  "notes": [
+   "no grid mapping in the file (the rotated pole is not given)"
+  ]
+ },
+ "ARC-44 MGO RRCM": {
+  "domain": "ARC-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot2/cordexdata/cordex/output/ARC-44/MGO/MPI-M-MPI-ESM-LR/historical/r1i1p1/MGO-RRCM/v1/day/tas/v20160912/tas_ARC-44_MPI-M-MPI-ESM-LR_historical_r1i1p1_MGO-RRCM_v1_day_19510101-19551231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "earth_radius": 6378400.0,
+    "false_easting": 3675000.0,
+    "false_northing": 3675000.0,
+    "grid_mapping_name": "polar_stereographic",
+    "latitude_of_projection_origin": 90.0,
+    "longitude_of_central_meridian": 100.0,
+    "resolution_at_standard_parallel": 50000.0,
+    "standard_parallel": 55.0,
+    "straight_vertical_longitude_from_pole": 100.0,
+    "strlen": 0.0,
+    "variable": "polar_stereographic"
+   },
+   "lat_range": [
+    41.4533,
+    90.0
+   ],
+   "lon_range": [
+    0.0362,
+    359.992
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": 0.0,
+    "last": 7400000.0,
+    "n": 149,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "x_units": "m",
+   "y": "y",
+   "y_axis": {
+    "first": 0.0,
+    "last": 7400000.0,
+    "n": 149,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "y_units": "m"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": "polar_stereographic",
+   "pole": null,
+   "n": [
+    149,
+    149
+   ],
+   "first": [
+    0.0,
+    0.0
+   ],
+   "last": [
+    7400000.0,
+    7400000.0
+   ],
+   "step": [
+    50000.0,
+    50000.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "116",
+   "nlat": "133",
+   "ll_lon": "-22.88",
+   "ll_lat": "-24.2",
+   "dlon": "0.44",
+   "pollon": "0.0",
+   "pollat": "6.55"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (polar_stereographic), not rotated"
+  ]
+ },
+ "ARC-44 SMHI RCA4": {
+  "domain": "ARC-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/ARC-44/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/day/tas/v20140123/tas_ARC-44_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_day_19510101-19551231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 6.55,
+    "grid_north_pole_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -22.88,
+    "last": 27.720000000000002,
+    "n": 116,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -24.2,
+    "last": 33.879999999999995,
+    "n": 133,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    0.0,
+    6.55
+   ],
+   "n": [
+    116,
+    133
+   ],
+   "first": [
+    -22.88,
+    -24.2
+   ],
+   "last": [
+    27.72,
+    33.88
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "116",
+   "nlat": "133",
+   "ll_lon": "-22.88",
+   "ll_lat": "-24.2",
+   "dlon": "0.44",
+   "pollon": "0.0",
+   "pollat": "6.55"
+  },
+  "verdict": "agrees"
+ },
+ "ARC-44 SMHI RCA4-SN": {
+  "domain": "ARC-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/ARC-44/SMHI/ICHEC-EC-EARTH/historical/r12i1p1/SMHI-RCA4-SN/v1/day/tas/v20140123/tas_ARC-44_ICHEC-EC-EARTH_historical_r12i1p1_SMHI-RCA4-SN_v1_day_19510101-19551231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 6.55,
+    "grid_north_pole_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -22.88,
+    "last": 27.720000000000002,
+    "n": 116,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -24.2,
+    "last": 33.879999999999995,
+    "n": 133,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    0.0,
+    6.55
+   ],
+   "n": [
+    116,
+    133
+   ],
+   "first": [
+    -22.88,
+    -24.2
+   ],
+   "last": [
+    27.72,
+    33.88
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "116",
+   "nlat": "133",
+   "ll_lon": "-22.88",
+   "ll_lat": "-24.2",
+   "dlon": "0.44",
+   "pollon": "0.0",
+   "pollat": "6.55"
+  },
+  "verdict": "agrees"
+ },
+ "ARC-44 UQAM CRCM5": {
+  "domain": "ARC-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "ARC-44i AWI HIRHAM5": {
+  "domain": "ARC-44i",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "ARC-44i MGO RRCM": {
+  "domain": "ARC-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot2/cordexdata/cordex/output/ARC-44i/MGO/MPI-M-MPI-ESM-LR/historical/r1i1p1/MGO-RRCM/v1/mon/tas/v20160912/tas_ARC-44i_MPI-M-MPI-ESM-LR_historical_r1i1p1_MGO-RRCM_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -179.75,
+    "last": 179.75,
+    "n": 720,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 48.75,
+    "last": 89.75,
+    "n": 83,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    720,
+    83
+   ],
+   "first": [
+    -179.75,
+    48.75
+   ],
+   "last": [
+    179.75,
+    89.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "720",
+   "nlat": "83",
+   "ll_lon": "-179.75",
+   "ll_lat": "48.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "ARC-44i SMHI RCA4": {
+  "domain": "ARC-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/ARC-44i/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/mon/tas/v20140123/tas_ARC-44i_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -179.75,
+    "last": 179.75,
+    "n": 720,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 48.75,
+    "last": 89.75,
+    "n": 83,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    720,
+    83
+   ],
+   "first": [
+    -179.75,
+    48.75
+   ],
+   "last": [
+    179.75,
+    89.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "720",
+   "nlat": "83",
+   "ll_lon": "-179.75",
+   "ll_lat": "48.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "ARC-44i SMHI RCA4-SN": {
+  "domain": "ARC-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/ARC-44i/SMHI/ICHEC-EC-EARTH/historical/r12i1p1/SMHI-RCA4-SN/v1/mon/tas/v20140123/tas_ARC-44i_ICHEC-EC-EARTH_historical_r12i1p1_SMHI-RCA4-SN_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -179.75,
+    "last": 179.75,
+    "n": 720,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 48.75,
+    "last": 89.75,
+    "n": 83,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    720,
+    83
+   ],
+   "first": [
+    -179.75,
+    48.75
+   ],
+   "last": [
+    179.75,
+    89.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "720",
+   "nlat": "83",
+   "ll_lon": "-179.75",
+   "ll_lat": "48.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "AUS BOM BOM-SDM": {
+  "domain": "AUS",
+  "table": "supplementary",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS/BOM/ACCESS1-0/historical/r1i1p1/BOM-SDMa-NRM/v201312/day/pr/v20170801/pr_AUS_ACCESS1-0_historical_r1i1p1_BOM-SDMa-NRM_v201312_day_19500101-19501231.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": 112.0,
+    "last": 156.25,
+    "n": 886,
+    "step_max": 0.050003,
+    "step_median": 0.050003,
+    "step_min": 0.049988
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -44.5,
+    "last": -10.0,
+    "n": 691,
+    "step_max": 0.050003,
+    "step_median": 0.049999,
+    "step_min": 0.049999
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    886,
+    691
+   ],
+   "first": [
+    112.0,
+    -44.5
+   ],
+   "last": [
+    156.25,
+    -10.0
+   ],
+   "step": [
+    0.050003,
+    0.049999
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "886",
+   "nlat": "691",
+   "ll_lon": "112.0",
+   "ll_lat": "-44.5",
+   "dlon": "0.05",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "AUS-22 CLMcom-HZG CCLM5-0-15": {
+  "domain": "AUS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AUS-22 GERICS REMO2015": {
+  "domain": "AUS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AUS-22 ICTP RegCM4-7": {
+  "domain": "AUS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "AUS-44 CLMcom CCLM4-8-17-CLM3-5": {
+  "domain": "AUS-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "AUS-44 UNSW WRF360J": {
+  "domain": "AUS-44",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44/UNSW/CCCma-CanESM2/historical/r1i1p1/UNSW-WRF360J/v1/1hr/tas/v20210629/tas_AUS-44_CCCma-CanESM2_historical_r1i1p1_UNSW-WRF360J_v1_1hr_1951010100-1951123123.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "_ChunkSizes": "3",
+    "coordinates": "height",
+    "dimName": "string3",
+    "dx_m": 48918.09,
+    "dy_m": 48918.09,
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 60.31,
+    "grid_north_pole_longitude": 147.63,
+    "strlen": 3.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": 136.44,
+    "last": 223.56,
+    "n": 199,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -22.51,
+    "last": 33.37,
+    "n": 128,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    147.63,
+    60.31
+   ],
+   "n": [
+    199,
+    128
+   ],
+   "first": [
+    136.44,
+    -22.51
+   ],
+   "last": [
+    223.56,
+    33.37
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "200",
+   "nlat": "129",
+   "ll_lon": "142.16",
+   "ll_lat": "-22.88",
+   "dlon": "0.44",
+   "pollon": "141.38",
+   "pollat": "60.31"
+  },
+  "verdict": "differs",
+  "differences": [
+   "pole 147.63, 60.31, not 141.38, 60.31",
+   "199 × 128 points, not 200 × 129",
+   "first point 136.4400, -22.5100, not 142.16, -22.88"
+  ]
+ },
+ "AUS-44 UNSW WRF360K": {
+  "domain": "AUS-44",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44/UNSW/CCCma-CanESM2/historical/r1i1p1/UNSW-WRF360K/v1/1hr/tas/v20210629/tas_AUS-44_CCCma-CanESM2_historical_r1i1p1_UNSW-WRF360K_v1_1hr_1951010100-1951123123.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "_ChunkSizes": "3",
+    "coordinates": "height",
+    "dimName": "string3",
+    "dx_m": 48918.09,
+    "dy_m": 48918.09,
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 60.31,
+    "grid_north_pole_longitude": 147.63,
+    "strlen": 3.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": 136.44,
+    "last": 223.56,
+    "n": 199,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -22.51,
+    "last": 33.37,
+    "n": 128,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    147.63,
+    60.31
+   ],
+   "n": [
+    199,
+    128
+   ],
+   "first": [
+    136.44,
+    -22.51
+   ],
+   "last": [
+    223.56,
+    33.37
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "200",
+   "nlat": "129",
+   "ll_lon": "142.16",
+   "ll_lat": "-22.88",
+   "dlon": "0.44",
+   "pollon": "141.38",
+   "pollat": "60.31"
+  },
+  "verdict": "differs",
+  "differences": [
+   "pole 147.63, 60.31, not 141.38, 60.31",
+   "199 × 128 points, not 200 × 129",
+   "first point 136.4400, -22.5100, not 142.16, -22.88"
+  ]
+ },
+ "AUS-44 UNSW WRF360L": {
+  "domain": "AUS-44",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44/UNSW/CSIRO-BOM-ACCESS1-0/historical/r1i1p1/UNSW-WRF360L/v1/1hr/tas/v20180614/tas_AUS-44_CSIRO-BOM-ACCESS1-0_historical_r1i1p1_UNSW-WRF360L_v1_1hr_1951010100-1951123123.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "dx_m": 48918.09,
+    "dy_m": 48918.09,
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 60.31,
+    "grid_north_pole_longitude": 141.38,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "rlat_units": "degrees",
+   "rlon_units": "degrees",
+   "x": "rlon",
+   "x_axis": {
+    "first": 142.14,
+    "last": 229.25999999999954,
+    "n": 199,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -22.62,
+    "last": 33.26000000000016,
+    "n": 128,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    141.38,
+    60.31
+   ],
+   "n": [
+    199,
+    128
+   ],
+   "first": [
+    142.14,
+    -22.62
+   ],
+   "last": [
+    229.26,
+    33.26
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "200",
+   "nlat": "129",
+   "ll_lon": "142.16",
+   "ll_lat": "-22.88",
+   "dlon": "0.44",
+   "pollon": "141.38",
+   "pollat": "60.31"
+  },
+  "verdict": "differs",
+  "differences": [
+   "199 × 128 points, not 200 × 129",
+   "first point 142.1400, -22.6200, not 142.16, -22.88"
+  ]
+ },
+ "AUS-44i CSIRO CCAM": {
+  "domain": "AUS-44i",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44i/CSIRO/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/CSIRO-CCAM/v201312/day/tas/v20170804/tas_AUS-44i_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_CSIRO-CCAM_v1_day_19710101-19751231.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": 88.75,
+    "last": 207.25,
+    "n": 238,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -53.25,
+    "last": 12.75,
+    "n": 133,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    238,
+    133
+   ],
+   "first": [
+    88.75,
+    -53.25
+   ],
+   "last": [
+    207.25,
+    12.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "238",
+   "nlat": "133",
+   "ll_lon": "88.75",
+   "ll_lat": "-53.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "AUS-44i CSIRO CCAM-1704": {
+  "domain": "AUS-44i",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44i/CSIRO/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/CSIRO-CCAM-1704/v1/day/tas/v20201123/tas_AUS-44i_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_CSIRO-CCAM-1704_v1_day_19600101-19601231.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": 89.25,
+    "last": 206.75,
+    "n": 236,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -52.75,
+    "last": 12.25,
+    "n": 131,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    236,
+    131
+   ],
+   "first": [
+    89.25,
+    -52.75
+   ],
+   "last": [
+    206.75,
+    12.25
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "238",
+   "nlat": "133",
+   "ll_lon": "88.75",
+   "ll_lat": "-53.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "differs",
+  "differences": [
+   "236 × 131 points, not 238 × 133",
+   "first point 89.2500, -52.7500, not 88.75, -53.25"
+  ]
+ },
+ "AUS-44i CSIRO CCAM-2008": {
+  "domain": "AUS-44i",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/replica/CORDEX/output/AUS-44i/CSIRO/CCCma-CanESM2/historical/r1i1p1/CCAM-2008/v1/day/tas/v20201120/tas_AUS-44i_CCCma-CanESM2_historical_r1i1p1_CSIRO-CCAM-2008_v1_day_19600101-19601231.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": 88.75,
+    "last": 207.25,
+    "n": 238,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -53.25,
+    "last": 12.75,
+    "n": 133,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    238,
+    133
+   ],
+   "first": [
+    88.75,
+    -53.25
+   ],
+   "last": [
+    207.25,
+    12.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "238",
+   "nlat": "133",
+   "ll_lon": "88.75",
+   "ll_lat": "-53.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "AUS-44i UNSW WRF360J": {
+  "domain": "AUS-44i",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44i/UNSW/CCCma-CanESM2/historical/r1i1p1/UNSW-WRF360J/v1/1hr/tas/v20210629/tas_AUS-44i_CCCma-CanESM2_historical_r1i1p1_UNSW-WRF360J_v1_1hr_1951010100-1951123123.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "variable": "regular_grid"
+   },
+   "x": "lon",
+   "x_axis": {
+    "first": 89.75,
+    "last": 205.75,
+    "n": 233,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -51.75,
+    "last": 9.75,
+    "n": 124,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    233,
+    124
+   ],
+   "first": [
+    89.75,
+    -51.75
+   ],
+   "last": [
+    205.75,
+    9.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "238",
+   "nlat": "133",
+   "ll_lon": "88.75",
+   "ll_lat": "-53.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "differs",
+  "differences": [
+   "233 × 124 points, not 238 × 133",
+   "first point 89.7500, -51.7500, not 88.75, -53.25"
+  ]
+ },
+ "AUS-44i UNSW WRF360K": {
+  "domain": "AUS-44i",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44i/UNSW/CCCma-CanESM2/historical/r1i1p1/UNSW-WRF360K/v1/1hr/tas/v20210629/tas_AUS-44i_CCCma-CanESM2_historical_r1i1p1_UNSW-WRF360K_v1_1hr_1951010100-1951123123.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "variable": "regular_grid"
+   },
+   "x": "lon",
+   "x_axis": {
+    "first": 89.75,
+    "last": 205.75,
+    "n": 233,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -51.75,
+    "last": 9.75,
+    "n": 124,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    233,
+    124
+   ],
+   "first": [
+    89.75,
+    -51.75
+   ],
+   "last": [
+    205.75,
+    9.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "238",
+   "nlat": "133",
+   "ll_lon": "88.75",
+   "ll_lat": "-53.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "differs",
+  "differences": [
+   "233 × 124 points, not 238 × 133",
+   "first point 89.7500, -51.7500, not 88.75, -53.25"
+  ]
+ },
+ "AUS-44i UNSW WRF360L": {
+  "domain": "AUS-44i",
+  "table": "domain tables",
+  "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/master/CORDEX/output/AUS-44i/UNSW/CSIRO-BOM-ACCESS1-0/historical/r1i1p1/UNSW-WRF360L/v1/3hr/tas/v20180614/tas_AUS-44i_CSIRO-BOM-ACCESS1-0_historical_r1i1p1_UNSW-WRF360L_v1_3hr_1951010100-1951123121.nc",
+  "data_node": "esgf.nci.org.au",
+  "read": "2026-12-07",
+  "grid": {
+   "lat_units": "degrees_north",
+   "lon_units": "degrees_east",
+   "x": "lon",
+   "x_axis": {
+    "first": 88.75,
+    "last": 207.25,
+    "n": 238,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -53.25,
+    "last": 12.75,
+    "n": 133,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    238,
+    133
+   ],
+   "first": [
+    88.75,
+    -53.25
+   ],
+   "last": [
+    207.25,
+    12.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "238",
+   "nlat": "133",
+   "ll_lon": "88.75",
+   "ll_lat": "-53.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "CAM-22 GERICS REMO2015": {
+  "domain": "CAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "CAM-22 ICTP RegCM4-7": {
+  "domain": "CAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "CAM-22 OURANOS CRCM5": {
+  "domain": "CAM-22",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/CAM-22/OURANOS/CCCma-CanESM2/historical/r1i1p1/OURANOS-CRCM5/v1/day/tas/v20201114/tas_CAM-22_CCCma-CanESM2_historical_r1i1p1_OURANOS-CRCM5_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 75.75,
+    "grid_north_pole_longitude": 113.975,
+    "north_pole_grid_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -53.019996643066406,
+    "last": 37.40000915527344,
+    "n": 412,
+    "step_max": 0.220001,
+    "step_median": 0.220001,
+    "step_min": 0.219986
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -29.040002822875977,
+    "last": 25.7399959564209,
+    "n": 250,
+    "step_max": 0.220001,
+    "step_median": 0.22,
+    "step_min": 0.219999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    113.975,
+    75.75
+   ],
+   "n": [
+    412,
+    250
+   ],
+   "first": [
+    -53.02,
+    -29.04
+   ],
+   "last": [
+    37.4,
+    25.74
+   ],
+   "step": [
+    0.220001,
+    0.22
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "420",
+   "nlat": "226",
+   "ll_lon": "-52.91",
+   "ll_lat": "-28.71",
+   "dlon": "0.22",
+   "pollon": "113.98",
+   "pollat": "75.74"
+  },
+  "verdict": "differs",
+  "differences": [
+   "pole 113.975, 75.75, not 113.98, 75.74",
+   "412 × 250 points, not 420 × 226",
+   "first point -53.0200, -29.0400, not -52.91, -28.71"
+  ]
+ },
+ "CAM-44 ICTP RegCM4-3": {
+  "domain": "CAM-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/CAM-44/ICTP/MOHC-HadGEM2-ES/historical/r1i1p1/ICTP-RegCM4-3/v4/day/tas/v20150213/tas_CAM-44_MOHC-HadGEM2-ES_historical_r1i1p1_ICTP-RegCM4-3_v4_day_1970010112-1970123012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "_CoordinateAxisTypes": "GeoX GeoY",
+    "_CoordinateTransformType": "Projection",
+    "false_easting": -25000.0,
+    "false_northing": -25000.0,
+    "grid_mapping_name": "mercator",
+    "inverse_flattening": 0.0,
+    "latitude_of_projection_origin": 10.0,
+    "longitude_of_projection_origin": -80.0,
+    "semi_major_axis": 6371229.0,
+    "standard_parallel": 10.0,
+    "variable": "crs"
+   },
+   "lat_range": [
+    -24.7541,
+    41.4796
+   ],
+   "lon_range": [
+    -144.8345,
+    -15.1655
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": -7100000.0,
+    "last": 7100000.0,
+    "n": 285,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "x_units": "m",
+   "y": "y",
+   "y_axis": {
+    "first": -3900000.0,
+    "last": 3900000.0,
+    "n": 157,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "y_units": "m"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": "mercator",
+   "pole": null,
+   "n": [
+    285,
+    157
+   ],
+   "first": [
+    -7100000.0,
+    -3900000.0
+   ],
+   "last": [
+    7100000.0,
+    3900000.0
+   ],
+   "step": [
+    50000.0,
+    50000.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "210",
+   "nlat": "113",
+   "ll_lon": "-52.8",
+   "ll_lat": "-28.6",
+   "dlon": "0.44",
+   "pollon": "113.98",
+   "pollat": "75.74"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (mercator), not rotated"
+  ]
+ },
+ "CAM-44 OURANOS CRCM5": {
+  "domain": "CAM-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/CAM-44/OURANOS/CCCma-CanESM2/historical/r1i1p1/OURANOS-CRCM5/v1/day/tas/v20201114/tas_CAM-44_CCCma-CanESM2_historical_r1i1p1_OURANOS-CRCM5_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 75.75,
+    "grid_north_pole_longitude": 113.975,
+    "north_pole_grid_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -52.800010681152344,
+    "last": 36.959991455078125,
+    "n": 205,
+    "step_max": 0.440002,
+    "step_median": 0.440002,
+    "step_min": 0.439987
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -28.599998474121094,
+    "last": 25.520004272460938,
+    "n": 124,
+    "step_max": 0.440001,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    113.975,
+    75.75
+   ],
+   "n": [
+    205,
+    124
+   ],
+   "first": [
+    -52.8,
+    -28.6
+   ],
+   "last": [
+    36.96,
+    25.52
+   ],
+   "step": [
+    0.440002,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "210",
+   "nlat": "113",
+   "ll_lon": "-52.8",
+   "ll_lat": "-28.6",
+   "dlon": "0.44",
+   "pollon": "113.98",
+   "pollat": "75.74"
+  },
+  "verdict": "differs",
+  "differences": [
+   "pole 113.975, 75.75, not 113.98, 75.74",
+   "205 × 124 points, not 210 × 113"
+  ]
+ },
+ "CAM-44 SMHI RCA4": {
+  "domain": "CAM-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot3/cordexdata/cordex/output/CAM-44/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/day/tas/v20170508/tas_CAM-44_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_day_19510101-19551231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 75.74,
+    "grid_north_pole_longitude": -246.01999999999998,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -52.800000000000004,
+    "last": 39.15999999999999,
+    "n": 210,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -28.6,
+    "last": 32.12,
+    "n": 139,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -246.01999999999998,
+    75.74
+   ],
+   "n": [
+    210,
+    139
+   ],
+   "first": [
+    -52.8,
+    -28.6
+   ],
+   "last": [
+    39.16,
+    32.12
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "210",
+   "nlat": "113",
+   "ll_lon": "-52.8",
+   "ll_lat": "-28.6",
+   "dlon": "0.44",
+   "pollon": "113.98",
+   "pollat": "75.74"
+  },
+  "verdict": "differs",
+  "differences": [
+   "210 × 139 points, not 210 × 113"
+  ]
+ },
+ "CAM-44i SMHI RCA4": {
+  "domain": "CAM-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot3/cordexdata/cordex/output/CAM-44i/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/mon/tas/v20170508/tas_CAM-44i_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -124.75,
+    "last": -21.75,
+    "n": 207,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -19.75,
+    "last": 35.25,
+    "n": 111,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    207,
+    111
+   ],
+   "first": [
+    -124.75,
+    -19.75
+   ],
+   "last": [
+    -21.75,
+    35.25
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "207",
+   "nlat": "111",
+   "ll_lon": "-124.75",
+   "ll_lat": "-19.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "CAS-22 GERICS REMO2015": {
+  "domain": "CAS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "CAS-22 RMIB-UGent ALARO-0": {
+  "domain": "CAS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "CAS-44 BOUN RegCM4-3": {
+  "domain": "CAS-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot7/cordexdata/cordex/output/CAS-44/BOUN/MOHC-HadGEM2-ES/historical/r1i1p1/BOUN-RegCM4-3/v5/day/tas/v2019116/tas_CAS-44_MOHC-HadGEM2-ES_historical_r1i1p1_BOUN-RegCM4-3_v5_day_19700101-19701230.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "_CoordinateAxisTypes": "GeoX GeoY",
+    "_CoordinateTransformType": "Projection",
+    "false_easting": -25000.0,
+    "false_northing": -25000.0,
+    "grid_mapping_name": "rotated_mercator",
+    "inverse_flattening": 0.0,
+    "latitude_of_projection_origin": 23.0,
+    "longitude_of_projection_origin": 22.5,
+    "proj4_params": "+proj=omerc +lat_0=23.00 +alpha=90.0 +lonc=22.50 +x_0=-25000. +y_0=-25000. +ellps=sphere +a=6371229. +b=6371229. +units=m +no_defs",
+    "scale_factor_at_projection_origin": 1.0,
+    "semi_major_axis": 6371229.0,
+    "strlen": 0.0,
+    "variable": "crs"
+   },
+   "lat_range": [
+    18.9586,
+    69.3561
+   ],
+   "lon_range": [
+    8.1032,
+    141.1768
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": -3700000.0,
+    "last": 3700000.0,
+    "n": 149,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "x_units": "m",
+   "y": "y",
+   "y_axis": {
+    "first": -2400000.0,
+    "last": 2400000.0,
+    "n": 97,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "y_units": "m"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": "rotated_mercator",
+   "pole": null,
+   "n": [
+    149,
+    97
+   ],
+   "first": [
+    -3700000.0,
+    -2400000.0
+   ],
+   "last": [
+    3700000.0,
+    2400000.0
+   ],
+   "step": [
+    50000.0,
+    50000.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "153",
+   "nlat": "100",
+   "ll_lon": "-34.32",
+   "ll_lat": "-20.68",
+   "dlon": "0.44",
+   "pollon": "-103.39",
+   "pollat": "43.48"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (rotated_mercator), not rotated"
+  ]
+ },
+ "EAS-22 GERICS REMO2015": {
+  "domain": "EAS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EAS-22 ICTP RegCM4-4": {
+  "domain": "EAS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "EAS-44 CLMcom CCLM5-0-2": {
+  "domain": "EAS-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EAS-44 DMI HIRHAM5": {
+  "domain": "EAS-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/EAS-44/DMI/ICHEC-EC-EARTH/historical/r3i1p1/DMI-HIRHAM5/v1/day/tas/v20150504/tas_EAS-44_ICHEC-EC-EARTH_historical_r3i1p1_DMI-HIRHAM5_v1_day_19510101-19551231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "rlon",
+   "x_axis": {
+    "first": -40.91999816894531,
+    "last": 47.959999084472656,
+    "n": 203,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -26.84000015258789,
+    "last": 46.20000076293945,
+    "n": 167,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    203,
+    167
+   ],
+   "first": [
+    -40.92,
+    -26.84
+   ],
+   "last": [
+    47.96,
+    46.2
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "203",
+   "nlat": "167",
+   "ll_lon": "-40.92",
+   "ll_lat": "-26.84",
+   "dlon": "0.44",
+   "pollon": "-64.78",
+   "pollat": "77.61"
+  },
+  "verdict": "agrees",
+  "notes": [
+   "no grid mapping in the file (the rotated pole is not given)"
+  ]
+ },
+ "EUR-11 CLMcom CCLM4-8-17": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf.dwd.de: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf.dwd.de: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf.dwd.de: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11 CLMcom-ETH COSMO-crCLIM-v1-1": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11 CNRM ALADIN53": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "EUR-11 CNRM ALADIN63": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "EUR-11 DMI HIRHAM5": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/EUR-11/DMI/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/DMI-HIRHAM5/v2/3hr/tas/v20190926/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_DMI-HIRHAM5_v2_3hr_195101010000-195112312100.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 39.25,
+    "grid_north_pole_longitude": -162.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -28.375,
+    "last": 18.155000686645508,
+    "n": 424,
+    "step_max": 0.110001,
+    "step_median": 0.11,
+    "step_min": 0.109999
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -23.375,
+    "last": 21.834999084472656,
+    "n": 412,
+    "step_max": 0.110001,
+    "step_median": 0.11,
+    "step_min": 0.109999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -162.0,
+    39.25
+   ],
+   "n": [
+    424,
+    412
+   ],
+   "first": [
+    -28.375,
+    -23.375
+   ],
+   "last": [
+    18.155,
+    21.835
+   ],
+   "step": [
+    0.11,
+    0.11
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "424",
+   "nlat": "412",
+   "ll_lon": "-28.375",
+   "ll_lat": "-23.375",
+   "dlon": "0.11",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "agrees"
+ },
+ "EUR-11 GERICS REMO2015": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11 ICTP RegCM4-6": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "EUR-11 IPSL WRF381P": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found",
+   "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found",
+   "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11 KNMI RACMO22E": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/EUR-11/KNMI/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/KNMI-RACMO22E/v2/3hr/tas/v20200901/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_KNMI-RACMO22E_v2_3hr_1951010100-1951123121.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 39.25,
+    "grid_north_pole_longitude": -162.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -28.375,
+    "last": 18.155,
+    "n": 424,
+    "step_max": 0.11,
+    "step_median": 0.11,
+    "step_min": 0.11
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -23.375,
+    "last": 21.835,
+    "n": 412,
+    "step_max": 0.11,
+    "step_median": 0.11,
+    "step_min": 0.11
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -162.0,
+    39.25
+   ],
+   "n": [
+    424,
+    412
+   ],
+   "first": [
+    -28.375,
+    -23.375
+   ],
+   "last": [
+    18.155,
+    21.835
+   ],
+   "step": [
+    0.11,
+    0.11
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "424",
+   "nlat": "412",
+   "ll_lon": "-28.375",
+   "ll_lat": "-23.375",
+   "dlon": "0.11",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "agrees"
+ },
+ "EUR-11 MOHC HadREM3-GA7-05": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found",
+   "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found",
+   "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11 MPI-CSC REMO2009": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11 RMIB-UGent ALARO-0": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11 SMHI RCA4": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/EUR-11/SMHI/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/SMHI-RCA4/v1/3hr/tas/v20150421/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_SMHI-RCA4_v1_3hr_197001010000-197012312100.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 39.25,
+    "grid_north_pole_longitude": -162.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -28.375,
+    "last": 18.155,
+    "n": 424,
+    "step_max": 0.11,
+    "step_median": 0.11,
+    "step_min": 0.11
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -23.375,
+    "last": 21.835,
+    "n": 412,
+    "step_max": 0.11,
+    "step_median": 0.11,
+    "step_min": 0.11
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -162.0,
+    39.25
+   ],
+   "n": [
+    424,
+    412
+   ],
+   "first": [
+    -28.375,
+    -23.375
+   ],
+   "last": [
+    18.155,
+    21.835
+   ],
+   "step": [
+    0.11,
+    0.11
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "424",
+   "nlat": "412",
+   "ll_lon": "-28.375",
+   "ll_lat": "-23.375",
+   "dlon": "0.11",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "agrees"
+ },
+ "EUR-11 UHOH WRF361H": {
+  "domain": "EUR-11",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-11i SMHI RCA4": {
+  "domain": "EUR-11i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/EUR-11i/SMHI/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/SMHI-RCA4/v1/mon/tas/v20131026/tas_EUR-11i_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_SMHI-RCA4_v1_mon_197001-197012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -44.8125,
+    "last": 65.1875,
+    "n": 881,
+    "step_max": 0.125,
+    "step_median": 0.125,
+    "step_min": 0.125
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 21.8125,
+    "last": 72.6875,
+    "n": 408,
+    "step_max": 0.125,
+    "step_median": 0.125,
+    "step_min": 0.125
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    881,
+    408
+   ],
+   "first": [
+    -44.8125,
+    21.8125
+   ],
+   "last": [
+    65.1875,
+    72.6875
+   ],
+   "step": [
+    0.125,
+    0.125
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "881",
+   "nlat": "408",
+   "ll_lon": "-44.8125",
+   "ll_lat": "21.8125",
+   "dlon": "0.125",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "EUR-22 GERICS REMO2015": {
+  "domain": "EUR-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-44 CLMcom CCLM4-8-17": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-44 CNRM ALADIN53": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "EUR-44 DMI HIRHAM5": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/EUR-44/DMI/ICHEC-EC-EARTH/historical/r3i1p1/DMI-HIRHAM5/v1/day/tas/v20140620/tas_EUR-44_ICHEC-EC-EARTH_historical_r3i1p1_DMI-HIRHAM5_v1_day_19510101-19551231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 39.25,
+    "grid_north_pole_longitude": -162.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -28.210006713867188,
+    "last": 17.989959716796875,
+    "n": 106,
+    "step_max": 0.440018,
+    "step_median": 0.440002,
+    "step_min": 0.439972
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -23.21000099182129,
+    "last": 21.670000076293945,
+    "n": 103,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439997
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -162.0,
+    39.25
+   ],
+   "n": [
+    106,
+    103
+   ],
+   "first": [
+    -28.21,
+    -23.21
+   ],
+   "last": [
+    17.99,
+    21.67
+   ],
+   "step": [
+    0.440002,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "106",
+   "nlat": "103",
+   "ll_lon": "-28.21",
+   "ll_lat": "-23.21",
+   "dlon": "0.44",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "agrees"
+ },
+ "EUR-44 ETH CCLM5-0-6": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-44 HMS ALADIN52": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_noncommercial/cordex/output/EUR-44/HMS/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/HMS-ALADIN52/v1/day/tas/v20140804/tas_EUR-44_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_HMS-ALADIN52_v1_day_19501201-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "lambert_conformal_conic",
+    "latitude_of_projection_origin": 47.0,
+    "longitude_of_central_meridian": 11.0,
+    "standard_parallel": 47.0,
+    "strlen": 0.0,
+    "variable": "Lambert_Conformal"
+   },
+   "lat_range": [
+    13.9299,
+    75.184
+   ],
+   "lon_range": [
+    -59.1805,
+    81.1805
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": 0.0,
+    "last": 6600.0,
+    "n": 133,
+    "step_max": 50.0,
+    "step_median": 50.0,
+    "step_min": 50.0
+   },
+   "x_units": "km",
+   "y": "y",
+   "y_axis": {
+    "first": 0.0,
+    "last": 6600.0,
+    "n": 133,
+    "step_max": 50.0,
+    "step_median": 50.0,
+    "step_min": 50.0
+   },
+   "y_units": "km"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": "lambert_conformal_conic",
+   "pole": null,
+   "n": [
+    133,
+    133
+   ],
+   "first": [
+    0.0,
+    0.0
+   ],
+   "last": [
+    6600.0,
+    6600.0
+   ],
+   "step": [
+    50.0,
+    50.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "106",
+   "nlat": "103",
+   "ll_lon": "-28.21",
+   "ll_lat": "-23.21",
+   "dlon": "0.44",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (lambert_conformal_conic), not rotated"
+  ]
+ },
+ "EUR-44 IPSL-INERIS WRF331F": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found",
+   "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found",
+   "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-44 KNMI RACMO22E": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/EUR-44/KNMI/ICHEC-EC-EARTH/historical/r12i1p1/KNMI-RACMO22E/v1/day/tas/v20170403/tas_EUR-44_ICHEC-EC-EARTH_historical_r12i1p1_KNMI-RACMO22E_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 39.25,
+    "grid_north_pole_longitude": -162.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -28.21,
+    "last": 17.99,
+    "n": 106,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -23.21,
+    "last": 21.669999999999998,
+    "n": 103,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -162.0,
+    39.25
+   ],
+   "n": [
+    106,
+    103
+   ],
+   "first": [
+    -28.21,
+    -23.21
+   ],
+   "last": [
+    17.99,
+    21.67
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "106",
+   "nlat": "103",
+   "ll_lon": "-28.21",
+   "ll_lat": "-23.21",
+   "dlon": "0.44",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "agrees"
+ },
+ "EUR-44 MPI-CSC REMO2009": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "EUR-44 RMIB-UGent ALARO-0": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/EUR-44/RMIB-UGent/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/RMIB-UGent-ALARO-0/v1/day/tas/v20170619/tas_EUR-44_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_RMIB-UGent-ALARO-0_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "lambert_conformal_conic",
+    "latitude_of_projection_origin": 49.0,
+    "longitude_of_central_meridian": 9.9,
+    "standard_parallel": 49.0,
+    "strlen": 0.0,
+    "variable": "Lambert_Conformal"
+   },
+   "lat_range": [
+    18.238,
+    75.2399
+   ],
+   "lon_range": [
+    -57.3971,
+    77.1971
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": 0.0,
+    "last": 6100.0,
+    "n": 123,
+    "step_max": 50.0,
+    "step_median": 50.0,
+    "step_min": 50.0
+   },
+   "x_units": "km",
+   "y": "y",
+   "y_axis": {
+    "first": 0.0,
+    "last": 6100.0,
+    "n": 123,
+    "step_max": 50.0,
+    "step_median": 50.0,
+    "step_min": 50.0
+   },
+   "y_units": "km"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": "lambert_conformal_conic",
+   "pole": null,
+   "n": [
+    123,
+    123
+   ],
+   "first": [
+    0.0,
+    0.0
+   ],
+   "last": [
+    6100.0,
+    6100.0
+   ],
+   "step": [
+    50.0,
+    50.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "106",
+   "nlat": "103",
+   "ll_lon": "-28.21",
+   "ll_lat": "-23.21",
+   "dlon": "0.44",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (lambert_conformal_conic), not rotated"
+  ]
+ },
+ "EUR-44 SMHI RCA4": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/EUR-44/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/day/tas/v20130927/tas_EUR-44_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_day_19510101-19551231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 39.25,
+    "grid_north_pole_longitude": -162.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -28.21,
+    "last": 17.990000000000002,
+    "n": 106,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -23.21,
+    "last": 21.67,
+    "n": 103,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -162.0,
+    39.25
+   ],
+   "n": [
+    106,
+    103
+   ],
+   "first": [
+    -28.21,
+    -23.21
+   ],
+   "last": [
+    17.99,
+    21.67
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "106",
+   "nlat": "103",
+   "ll_lon": "-28.21",
+   "ll_lat": "-23.21",
+   "dlon": "0.44",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "agrees"
+ },
+ "EUR-44 UCAN WRF341I": {
+  "domain": "EUR-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "EUR-44i HMS ALADIN52": {
+  "domain": "EUR-44i",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_noncommercial/cordex/output/EUR-44i/HMS/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/HMS-ALADIN52/v1/mon/tas/v20140804/tas_EUR-44i_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_HMS-ALADIN52_v1_mon_195101-196012.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -44.75,
+    "last": 65.25,
+    "n": 221,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 21.75,
+    "last": 72.75,
+    "n": 103,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    221,
+    103
+   ],
+   "first": [
+    -44.75,
+    21.75
+   ],
+   "last": [
+    65.25,
+    72.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "221",
+   "nlat": "103",
+   "ll_lon": "-44.75",
+   "ll_lat": "21.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "EUR-44i KNMI RACMO22E": {
+  "domain": "EUR-44i",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/EUR-44i/KNMI/ICHEC-EC-EARTH/historical/r1i1p1/KNMI-RACMO22E/v1/mon/tas/v20140207/tas_EUR-44i_ICHEC-EC-EARTH_historical_r1i1p1_KNMI-RACMO22E_v1_mon_195001-195012.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -44.75,
+    "last": 65.25,
+    "n": 221,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 21.75,
+    "last": 72.75,
+    "n": 103,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    221,
+    103
+   ],
+   "first": [
+    -44.75,
+    21.75
+   ],
+   "last": [
+    65.25,
+    72.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "221",
+   "nlat": "103",
+   "ll_lon": "-44.75",
+   "ll_lat": "21.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "EUR-44i SMHI RCA4": {
+  "domain": "EUR-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/EUR-44i/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/mon/tas/v20130927/tas_EUR-44i_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -44.75,
+    "last": 65.25,
+    "n": 221,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 21.75,
+    "last": 72.75,
+    "n": 103,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    221,
+    103
+   ],
+   "first": [
+    -44.75,
+    21.75
+   ],
+   "last": [
+    65.25,
+    72.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "221",
+   "nlat": "103",
+   "ll_lon": "-44.75",
+   "ll_lat": "21.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "EUR-44i UCAN DeepESD-EE": {
+  "domain": "EUR-44i",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "MNA-22 CLMcom-CMCC CCLM4-21-2": {
+  "domain": "MNA-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "MNA-22 SMHI RCA4": {
+  "domain": "MNA-22",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot3/cordexdata/cordex/output/MNA-22/SMHI/ICHEC-EC-EARTH/historical/r12i1p1/SMHI-RCA4/v1/3hr/tas/v20180109/tas_MNA-22_ICHEC-EC-EARTH_historical_r12i1p1_SMHI-RCA4_v1_3hr_195101010000-195112312100.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": -180.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -26.51,
+    "last": 75.35,
+    "n": 464,
+    "step_max": 0.22,
+    "step_median": 0.22,
+    "step_min": 0.22
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -6.71,
+    "last": 44.99,
+    "n": 236,
+    "step_max": 0.22,
+    "step_median": 0.22,
+    "step_min": 0.22
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -180.0,
+    90.0
+   ],
+   "n": [
+    464,
+    236
+   ],
+   "first": [
+    -26.51,
+    -6.71
+   ],
+   "last": [
+    75.35,
+    44.99
+   ],
+   "step": [
+    0.22,
+    0.22
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "464",
+   "nlat": "236",
+   "ll_lon": "-26.51",
+   "ll_lat": "-6.71",
+   "dlon": "0.22",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees"
+ },
+ "MNA-22i SMHI RCA4": {
+  "domain": "MNA-22i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/MNA-22i/SMHI/ICHEC-EC-EARTH/historical/r12i1p1/SMHI-RCA4/v1/mon/tas/v20131101/tas_MNA-22i_ICHEC-EC-EARTH_historical_r12i1p1_SMHI-RCA4_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -26.625,
+    "last": 75.625,
+    "n": 410,
+    "step_max": 0.25,
+    "step_median": 0.25,
+    "step_min": 0.25
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -6.875,
+    "last": 45.125,
+    "n": 209,
+    "step_max": 0.25,
+    "step_median": 0.25,
+    "step_min": 0.25
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    410,
+    209
+   ],
+   "first": [
+    -26.625,
+    -6.875
+   ],
+   "last": [
+    75.625,
+    45.125
+   ],
+   "step": [
+    0.25,
+    0.25
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "410",
+   "nlat": "209",
+   "ll_lon": "-26.625",
+   "ll_lat": "-6.875",
+   "dlon": "0.25",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "MNA-44 BOUN RegCM4-3": {
+  "domain": "MNA-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot7/cordexdata/cordex/output/MNA-44/BOUN/MOHC-HadGEM2-ES/historical/r1i1p1/BOUN-RegCM4-3/v5/day/tas/v2019116/tas_MNA-44_MOHC-HadGEM2-ES_historical_r1i1p1_BOUN-RegCM4-3_v5_day_19700101-19701230.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "_CoordinateAxisTypes": "GeoX GeoY",
+    "_CoordinateTransformType": "Projection",
+    "false_easting": -25000.0,
+    "false_northing": -25000.0,
+    "grid_mapping_name": "rotated_mercator",
+    "inverse_flattening": 0.0,
+    "latitude_of_projection_origin": 23.0,
+    "longitude_of_projection_origin": 22.5,
+    "proj4_params": "+proj=omerc +lat_0=23.00 +alpha=90.0 +lonc=22.50 +x_0=-25000. +y_0=-25000. +ellps=sphere +a=6371229. +b=6371229. +units=m +no_defs",
+    "scale_factor_at_projection_origin": 1.0,
+    "semi_major_axis": 6371229.0,
+    "strlen": 0.0,
+    "variable": "crs"
+   },
+   "lat_range": [
+    -11.1282,
+    49.0337
+   ],
+   "lon_range": [
+    -43.1108,
+    88.1108
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": -5900000.0,
+    "last": 5900000.0,
+    "n": 237,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "x_units": "m",
+   "y": "y",
+   "y_axis": {
+    "first": -3000000.0,
+    "last": 3000000.0,
+    "n": 121,
+    "step_max": 50000.0,
+    "step_median": 50000.0,
+    "step_min": 50000.0
+   },
+   "y_units": "m"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": "rotated_mercator",
+   "pole": null,
+   "n": [
+    237,
+    121
+   ],
+   "first": [
+    -5900000.0,
+    -3000000.0
+   ],
+   "last": [
+    5900000.0,
+    3000000.0
+   ],
+   "step": [
+    50000.0,
+    50000.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "232",
+   "nlat": "118",
+   "ll_lon": "-26.4",
+   "ll_lat": "-6.6",
+   "dlon": "0.44",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (rotated_mercator), not rotated"
+  ]
+ },
+ "MNA-44 CYI WRF351": {
+  "domain": "MNA-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "MNA-44 SMHI RCA4": {
+  "domain": "MNA-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot3/cordexdata/cordex/output/MNA-44/SMHI/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/SMHI-RCA4/v1/3hr/tas/v20180109/tas_MNA-44_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_SMHI-RCA4_v1_3hr_195101010000-195112312100.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": -180.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -26.400000000000002,
+    "last": 75.24,
+    "n": 232,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -6.6000000000000005,
+    "last": 44.879999999999995,
+    "n": 118,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -180.0,
+    90.0
+   ],
+   "n": [
+    232,
+    118
+   ],
+   "first": [
+    -26.4,
+    -6.6
+   ],
+   "last": [
+    75.24,
+    44.88
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "232",
+   "nlat": "118",
+   "ll_lon": "-26.4",
+   "ll_lat": "-6.6",
+   "dlon": "0.44",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees"
+ },
+ "MNA-44i SMHI RCA4": {
+  "domain": "MNA-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/MNA-44i/SMHI/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/SMHI-RCA4/v1/mon/tas/v20131030/tas_MNA-44i_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_SMHI-RCA4_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -26.75,
+    "last": 75.75,
+    "n": 206,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -7.25,
+    "last": 45.25,
+    "n": 106,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    206,
+    106
+   ],
+   "first": [
+    -26.75,
+    -7.25
+   ],
+   "last": [
+    75.75,
+    45.25
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "206",
+   "nlat": "106",
+   "ll_lon": "-26.75",
+   "ll_lat": "-7.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "NAM-22 CCCma CanRCM4": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "file": "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/NAM-22/evaluation/hfls_NAM-22_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc",
+  "data_node": "psl.noaa.gov",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 42.5,
+    "grid_north_pole_longitude": 83.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "rlat_units": "degrees",
+   "rlon_units": "degrees",
+   "x": "rlon",
+   "x_axis": {
+    "first": -33.990020751953125,
+    "last": 33.99000549316406,
+    "n": 310,
+    "step_max": 0.220016,
+    "step_median": 0.220001,
+    "step_min": 0.219971
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -28.709999084472656,
+    "last": 28.26999855041504,
+    "n": 260,
+    "step_max": 0.220003,
+    "step_median": 0.22,
+    "step_min": 0.219997
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    83.0,
+    42.5
+   ],
+   "n": [
+    310,
+    260
+   ],
+   "first": [
+    -33.99,
+    -28.71
+   ],
+   "last": [
+    33.99,
+    28.27
+   ],
+   "step": [
+    0.220001,
+    0.22
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "310",
+   "nlat": "260",
+   "ll_lon": "-33.99",
+   "ll_lat": "-28.51",
+   "dlon": "0.22",
+   "pollon": "83.0",
+   "pollat": "42.5"
+  },
+  "verdict": "differs",
+  "differences": [
+   "first point -33.9900, -28.7100, not -33.99, -28.51"
+  ]
+ },
+ "NAM-22 GERICS REMO2015": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "NAM-22 ISU RegCM4": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-22 NCAR RegCM4": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-22 NCAR WRF": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-22 OURANOS CRCM5": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/NAM-22/OURANOS/CCCma-CanESM2/historical/r1i1p1/OURANOS-CRCM5/v1/day/tas/v20180221/tas_NAM-22_CCCma-CanESM2_historical_r1i1p1_OURANOS-CRCM5_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 42.5,
+    "grid_north_pole_longitude": 83.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -33.99000549316406,
+    "last": 40.58998107910156,
+    "n": 340,
+    "step_max": 0.220001,
+    "step_median": 0.220001,
+    "step_min": 0.219986
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -30.71000099182129,
+    "last": 35.06999969482422,
+    "n": 300,
+    "step_max": 0.220001,
+    "step_median": 0.22,
+    "step_min": 0.219997
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    83.0,
+    42.5
+   ],
+   "n": [
+    340,
+    300
+   ],
+   "first": [
+    -33.99,
+    -30.71
+   ],
+   "last": [
+    40.59,
+    35.07
+   ],
+   "step": [
+    0.220001,
+    0.22
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "310",
+   "nlat": "260",
+   "ll_lon": "-33.99",
+   "ll_lat": "-28.51",
+   "dlon": "0.22",
+   "pollon": "83.0",
+   "pollat": "42.5"
+  },
+  "verdict": "differs",
+  "differences": [
+   "340 × 300 points, not 310 × 260",
+   "first point -33.9900, -30.7100, not -33.99, -28.51"
+  ]
+ },
+ "NAM-22 UA WRF": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-22 UQAM CRCM5": {
+  "domain": "NAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-44 CCCma CanRCM4": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "file": "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/NAM-44/evaluation/hfls_NAM-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc",
+  "data_node": "psl.noaa.gov",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 42.5,
+    "grid_north_pole_longitude": 83.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -33.8800048828125,
+    "last": 33.8800048828125,
+    "n": 155,
+    "step_max": 0.440018,
+    "step_median": 0.440002,
+    "step_min": 0.439972
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -28.59999656677246,
+    "last": 28.159997940063477,
+    "n": 130,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439997
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    83.0,
+    42.5
+   ],
+   "n": [
+    155,
+    130
+   ],
+   "first": [
+    -33.88,
+    -28.6
+   ],
+   "last": [
+    33.88,
+    28.16
+   ],
+   "step": [
+    0.440002,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "155",
+   "nlat": "130",
+   "ll_lon": "-33.88",
+   "ll_lat": "-28.4",
+   "dlon": "0.44",
+   "pollon": "83.0",
+   "pollat": "42.5"
+  },
+  "verdict": "differs",
+  "differences": [
+   "first point -33.8800, -28.6000, not -33.88, -28.4"
+  ]
+ },
+ "NAM-44 DMI HIRHAM5": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/NAM-44/DMI/ICHEC-EC-EARTH/historical/r3i1p1/DMI-HIRHAM5/v1/day/tas/v20131108/tas_NAM-44_ICHEC-EC-EARTH_historical_r3i1p1_DMI-HIRHAM5_v1_day_19510101-19551231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 42.5,
+    "grid_north_pole_longitude": 83.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -33.880001068115234,
+    "last": 33.880001068115234,
+    "n": 155,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -28.399999618530273,
+    "last": 28.360000610351562,
+    "n": 130,
+    "step_max": 0.440001,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    83.0,
+    42.5
+   ],
+   "n": [
+    155,
+    130
+   ],
+   "first": [
+    -33.88,
+    -28.4
+   ],
+   "last": [
+    33.88,
+    28.36
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "155",
+   "nlat": "130",
+   "ll_lon": "-33.88",
+   "ll_lat": "-28.4",
+   "dlon": "0.44",
+   "pollon": "83.0",
+   "pollat": "42.5"
+  },
+  "verdict": "agrees"
+ },
+ "NAM-44 ISU RegCM4": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-44 NCAR RegCM4": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-44 NCAR WRF": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-44 SMHI RCA4": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/NAM-44/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/day/tas/v20140401/tas_NAM-44_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_day_19510101-19551231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 42.5,
+    "grid_north_pole_longitude": -277.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -33.88,
+    "last": 33.88,
+    "n": 155,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -28.400000000000002,
+    "last": 28.359999999999996,
+    "n": 130,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -277.0,
+    42.5
+   ],
+   "n": [
+    155,
+    130
+   ],
+   "first": [
+    -33.88,
+    -28.4
+   ],
+   "last": [
+    33.88,
+    28.36
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "155",
+   "nlat": "130",
+   "ll_lon": "-33.88",
+   "ll_lat": "-28.4",
+   "dlon": "0.44",
+   "pollon": "83.0",
+   "pollat": "42.5"
+  },
+  "verdict": "agrees"
+ },
+ "NAM-44 UA WRF": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "NAM-44 UQAM CRCM5": {
+  "domain": "NAM-44",
+  "table": "domain tables",
+  "file": "http://cordexesg.dmi.dk/thredds/dodsC/cordex_general/cordex/output/NAM-44/UQAM/CCCma-CanESM2/historical/r1i1p1/UQAM-CRCM5/v1/day/tas/v20150616/tas_NAM-44_CCCma-CanESM2_historical_r1i1p1_UQAM-CRCM5_v1_day_19500101-19501231.nc",
+  "data_node": "cordexesg.dmi.dk",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 42.5,
+    "grid_north_pole_longitude": 83.0,
+    "north_pole_grid_longitude": 0.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -33.8800048828125,
+    "last": 41.3599853515625,
+    "n": 172,
+    "step_max": 0.440002,
+    "step_median": 0.440002,
+    "step_min": 0.439987
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -32.79999923706055,
+    "last": 37.15999984741211,
+    "n": 160,
+    "step_max": 0.440002,
+    "step_median": 0.44,
+    "step_min": 0.439999
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    83.0,
+    42.5
+   ],
+   "n": [
+    172,
+    160
+   ],
+   "first": [
+    -33.88,
+    -32.8
+   ],
+   "last": [
+    41.36,
+    37.16
+   ],
+   "step": [
+    0.440002,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "155",
+   "nlat": "130",
+   "ll_lon": "-33.88",
+   "ll_lat": "-28.4",
+   "dlon": "0.44",
+   "pollon": "83.0",
+   "pollat": "42.5"
+  },
+  "verdict": "differs",
+  "differences": [
+   "172 × 160 points, not 155 × 130",
+   "first point -33.8800, -32.8000, not -33.88, -28.4"
+  ]
+ },
+ "NAM-44i SMHI RCA4": {
+  "domain": "NAM-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot1/cordexdata/cordex/output/NAM-44i/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v1/mon/tas/v20140401/tas_NAM-44i_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v1_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -171.75,
+    "last": -22.25,
+    "n": 300,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": 12.25,
+    "last": 76.25,
+    "n": 129,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    300,
+    129
+   ],
+   "first": [
+    -171.75,
+    12.25
+   ],
+   "last": [
+    -22.25,
+    76.25
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "300",
+   "nlat": "129",
+   "ll_lon": "-171.75",
+   "ll_lat": "12.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "SAM-20 INPE Eta": {
+  "domain": "SAM-20",
+  "table": "supplementary",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot5/cordexdata/cordex/output/SAM-20/INPE/CCCma-CanESM2/historical/r1i1p1/INPE-Eta/v1/day/tas/v20181010/tas_SAM-20_CCCma-CanESM2_historical_r1i1p1_INPE-Eta_v1_day_19600101-19601231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -100.0,
+    "last": -29.200000000000003,
+    "n": 355,
+    "step_max": 0.2,
+    "step_median": 0.2,
+    "step_min": 0.2
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -50.0,
+    "last": 27.799999999999997,
+    "n": 390,
+    "step_max": 0.2,
+    "step_median": 0.2,
+    "step_min": 0.2
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    355,
+    390
+   ],
+   "first": [
+    -100.0,
+    -50.0
+   ],
+   "last": [
+    -29.2,
+    27.8
+   ],
+   "step": [
+    0.2,
+    0.2
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "355",
+   "nlat": "390",
+   "ll_lon": "-100.0",
+   "ll_lat": "-50.0",
+   "dlon": "0.2",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "SAM-22 GERICS REMO2015": {
+  "domain": "SAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "SAM-22 ICTP RegCM4-7": {
+  "domain": "SAM-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "SAM-44 ICTP RegCM4-3": {
+  "domain": "SAM-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "SAM-44 MPI-CSC REMO2009": {
+  "domain": "SAM-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "SAM-44 SMHI RCA4": {
+  "domain": "SAM-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot4/cordexdata/cordex/output/SAM-44/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v3/3hr/tas/v20180227/tas_SAM-44_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v3_3hr_195101010000-195112312100.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 70.60000000000001,
+    "grid_north_pole_longitude": -56.06,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": 143.92000000000002,
+    "last": 207.72000000000003,
+    "n": 146,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -38.28,
+    "last": 34.760000000000005,
+    "n": 167,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -56.06,
+    70.60000000000001
+   ],
+   "n": [
+    146,
+    167
+   ],
+   "first": [
+    143.92,
+    -38.28
+   ],
+   "last": [
+    207.72,
+    34.76
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "146",
+   "nlat": "167",
+   "ll_lon": "143.92",
+   "ll_lat": "-38.28",
+   "dlon": "0.44",
+   "pollon": "-56.06",
+   "pollat": "70.6"
+  },
+  "verdict": "agrees"
+ },
+ "SAM-44 UCAN WRF341I": {
+  "domain": "SAM-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
+   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "SAM-44i SMHI RCA4": {
+  "domain": "SAM-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot3/cordexdata/cordex/output/SAM-44i/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v3/mon/tas/v20170705/tas_SAM-44i_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v3_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": -106.25,
+    "last": -16.25,
+    "n": 181,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -58.25,
+    "last": 18.75,
+    "n": 155,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    181,
+    155
+   ],
+   "first": [
+    -106.25,
+    -58.25
+   ],
+   "last": [
+    -16.25,
+    18.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "181",
+   "nlat": "155",
+   "ll_lon": "-106.25",
+   "ll_lat": "-58.25",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ },
+ "SEA-22 GERICS REMO2015": {
+  "domain": "SEA-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "SEA-22 ICTP RegCM4-7": {
+  "domain": "SEA-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "SEA-22 RU-CORE RegCM4-3": {
+  "domain": "SEA-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "SEA-22 RU-CORE RegCM4-7": {
+  "domain": "SEA-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
+   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
+ },
+ "SEA-22 SMHI RCA4": {
+  "domain": "SEA-22",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot7/cordexdata/cordex/output/SEA-22/SMHI/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/SMHI-RCA4/v1/3hr/tas/v20210424/tas_SEA-22_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_SMHI-RCA4_v1_3hr_195101010000-195112312100.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 90.0,
+    "grid_north_pole_longitude": -180.0,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": 89.26,
+    "last": 147.12,
+    "n": 264,
+    "step_max": 0.22,
+    "step_median": 0.22,
+    "step_min": 0.22
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -15.18,
+    "last": 27.28,
+    "n": 194,
+    "step_max": 0.22,
+    "step_median": 0.22,
+    "step_min": 0.22
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -180.0,
+    90.0
+   ],
+   "n": [
+    264,
+    194
+   ],
+   "first": [
+    89.26,
+    -15.18
+   ],
+   "last": [
+    147.12,
+    27.28
+   ],
+   "step": [
+    0.22,
+    0.22
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "264",
+   "nlat": "194",
+   "ll_lon": "89.26",
+   "ll_lat": "-15.18",
+   "dlon": "0.22",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "agrees"
+ },
+ "WAS-22 CLMcom-ETH COSMO-crCLIM-v1-1": {
+  "domain": "WAS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "WAS-22 GERICS REMO2015": {
+  "domain": "WAS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "WAS-22 ORNL RegCM4-7": {
+  "domain": "WAS-22",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
+   "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
+  ]
+ },
+ "WAS-44 IITM RegCM4-4": {
+  "domain": "WAS-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain ",
+   "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain ",
+   "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain "
+  ]
+ },
+ "WAS-44 MPI-CSC REMO2009": {
+  "domain": "WAS-44",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "WAS-44 SMHI RCA4": {
+  "domain": "WAS-44",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot3/cordexdata/cordex/output/WAS-44/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v2/day/tas/v20170314/tas_WAS-44_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v2_day_19510101-19551231.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 79.95,
+    "grid_north_pole_longitude": -123.34,
+    "strlen": 0.0,
+    "variable": "rotated_pole"
+   },
+   "x": "rlon",
+   "x_axis": {
+    "first": -32.12,
+    "last": 52.36000000000001,
+    "n": 193,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -21.56,
+    "last": 35.2,
+    "n": 130,
+    "step_max": 0.44,
+    "step_median": 0.44,
+    "step_min": 0.44
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -123.34,
+    79.95
+   ],
+   "n": [
+    193,
+    130
+   ],
+   "first": [
+    -32.12,
+    -21.56
+   ],
+   "last": [
+    52.36,
+    35.2
+   ],
+   "step": [
+    0.44,
+    0.44
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "193",
+   "nlat": "130",
+   "ll_lon": "-32.12",
+   "ll_lat": "-21.56",
+   "dlon": "0.44",
+   "pollon": "-123.34",
+   "pollat": "79.95"
+  },
+  "verdict": "agrees"
+ },
+ "WAS-44i IITM RegCM4-4": {
+  "domain": "WAS-44i",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain ",
+   "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain ",
+   "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain "
+  ]
+ },
+ "WAS-44i MPI-CSC REMO2009": {
+  "domain": "WAS-44i",
+  "table": "domain tables",
+  "verdict": "not read",
+  "errors": [
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
+   "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
+  ]
+ },
+ "WAS-44i SMHI RCA4": {
+  "domain": "WAS-44i",
+  "table": "domain tables",
+  "file": "http://esg-dn1.nsc.liu.se/thredds/dodsC/esg_dataroot3/cordexdata/cordex/output/WAS-44i/SMHI/CCCma-CanESM2/historical/r1i1p1/SMHI-RCA4/v2/mon/tas/v20170314/tas_WAS-44i_CCCma-CanESM2_historical_r1i1p1_SMHI-RCA4_v2_mon_195101-196012.nc",
+  "data_node": "esg-dn1.nsc.liu.se",
+  "read": "2026-12-07",
+  "grid": {
+   "x": "lon",
+   "x_axis": {
+    "first": 19.25,
+    "last": 116.25,
+    "n": 195,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   },
+   "y": "lat",
+   "y_axis": {
+    "first": -15.75,
+    "last": 45.75,
+    "n": 124,
+    "step_max": 0.5,
+    "step_median": 0.5,
+    "step_min": 0.5
+   }
+  },
+  "observed": {
+   "axes": "lon, lat",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    195,
+    124
+   ],
+   "first": [
+    19.25,
+    -15.75
+   ],
+   "last": [
+    116.25,
+    45.75
+   ],
+   "step": [
+    0.5,
+    0.5
+   ]
+  },
+  "stated": {
+   "type": "regular",
+   "nlon": "195",
+   "nlat": "124",
+   "ll_lon": "19.25",
+   "ll_lat": "-15.75",
+   "dlon": "0.5",
+   "pollon": null,
+   "pollat": null
+  },
+  "verdict": "agrees"
+ }
+}

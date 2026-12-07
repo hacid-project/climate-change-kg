@@ -144,7 +144,8 @@ def cmip5_simulation_output_iri: cmip5_simulation_iris.output;
 # model and experiment), of its experiment, of their outputs for a product,
 # and of the output of CMIP5, with the spatial grid of the simulation (the
 # whole globe, with the quantizations of the atmospheric grid of the model, if
-# known: model-grids.json, grid_quantizations). Without a product, the outputs
+# known: model-grids.json, stated by IPCC AR5 WG1 and checked and integrated
+# with the output files, grid_quantizations). Without a product, the outputs
 # of the simulation and of the ensemble are not given.
 #
 # Input:
@@ -237,10 +238,9 @@ def cmip5_simulation_jsonld:
             "@id": $iris.space,
             "@type": (if $quantizations == [] then "vds:DimensionalSpace" else "vds:DiscreteDimensionalSpace" end),
             "rdfs:comment": (
-                first(
-                    $model_grid | values |
-                    "Atmospheric grid of the model \(.ar5_name): \(.ar5_grid) (IPCC AR5 WG1, Table 9.A.1)." | en
-                ) // null
+                # (the grid stated by AR5 and that of the output files:
+                # model-grids.json, data-sources/grids/check)
+                first($model_grid | values | .comment | values | en) // null
             ),
             "vds:basedOnDimensionalSpace": id(ns + "dimensions/geodetic/reference-frames/WGS84"),
             "vds:adoptsQuantization": [$quantizations[] | id(."@id")],

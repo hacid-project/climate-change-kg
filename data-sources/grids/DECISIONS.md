@@ -86,10 +86,48 @@ Since release 3.0.0 (the IRIs of the quantizations of UKCP18 change):
 - **UKCP18, EuroCORDEX datasets** (`ukcp18/mapping/simulations.jq`): the datasets taken from CORDEX-CMIP5 (and their
   historical and scenario parts) had no spatial grid (12,578 datasets in release 2.0.0); they now depend on the grid
   of the CORDEX-CMIP5 datasets they come from, `cordex/grids/EUR-11/ds`.
-- **CORDEX-CMIP5 datasets of the domains AUS, ARC-22 and SAM-20** (361 datasets in release 2.0.0: AUS 265, of
-  BOM-SDM; ARC-22 51; SAM-20 45): no grid, as their domains are not in the domain tables pinned
-  (`config/config.yaml`, `cordex_domains`). Left without grid until a source of their grids is pinned.
+- **CORDEX-CMIP5 datasets of the domains AUS, ARC-22 and SAM-20** (361 single projections in releases 2.0.0 and
+  3.0.0: 283 datasets and 78 simulation outputs; AUS 265, of BOM-SDM; ARC-22 51; SAM-20 45): no grid until release
+  3.0.0, as their domains are not in the domain tables pinned (`config/config.yaml`, `cordex_domains`). Since
+  2026-12-07 their grids are in `data-sources/cordex-domains/mapping/supplementary-grids.json`, each with its source
+  (see `data-sources/cordex-domains/DECISIONS.md`).
 - **CMIP5 simulations** (`simulations/<id>/geodetic-grid`): the ESGF records of the snapshot give only the bounding
   box (CMIP5 has no `nominal_resolution`): the quantizations are those of the atmospheric grid of the model, from a
   table curated from IPCC AR5 WG1 Table 9.A.1 (`data-sources/cmip5/mapping/model-grids.json`, see
-  `data-sources/cmip5/DECISIONS.md`).
+  `data-sources/cmip5/DECISIONS.md`), checked against and integrated with the output files since 2026-12-07 (below).
+
+## Stated grids checked on the data files (since 2026-12-07)
+
+Decision of M. Ceriani (2026-12-07), lifting that of 2026-12-03 that no metadata of the KG come from the data files:
+the grids are those **stated** by documents (the CORDEX domain tables, IPCC AR5 WG1 Table 9.A.1, the documentation
+of UKCP18), **verified** on the data files, which also **integrate** them where the documents are silent or wrong.
+The tools, their inputs and outputs are in `check/` (`check/README.md`); the results in `check/report.md`.
+
+- **What is read.** The horizontal coordinate axes of one sample file per group (per CMIP5 model; per CORDEX-CMIP5
+  domain, institute and regional model), with their grid mapping (the rotated pole), through OPeNDAP: no data.
+  The files are sampled from the file records of the pinned ESGF metadata harvest (the same input as the KG); copies
+  of the same files outside ESGF are used only where no ESGF data node answers (`check/extra-candidates.json`).
+- **Not in the build.** The data nodes come and go (several no longer serve the files they still list), so the
+  check is a curation step run by hand: its results (`check/observed-grids.json`) are committed, with the date of each
+  reading, and the build reads only the curated tables.
+- **Verify.** A stated step agrees with the files when the files have that step (exact: evenly spaced to 1e-4°, and
+  spanned exactly by a decimal of at most five places; approximate: within 5%); a CORDEX grid agrees when the files
+  have its kind of coordinates (rotated with the same pole, or regular), its number of points, its first point and
+  its step (to 0.005° on the coordinates, 0.001° on the step).
+- **Integrate.** Where no document states the grid, that of the files is taken (the CMIP5 models given by AR5 only
+  as a spectral truncation, or not at all; the CORDEX domains AUS and SAM-20); where a stated step is more than 5%
+  off, the step of the files replaces it; where a stated exact step is not exact on the files, it becomes
+  approximate; where a stated approximate step is exact on the files, it becomes exact; where a nominal resolution
+  was stated for want of the steps, the steps of the files replace it. Each change is recorded per model or grid
+  (`check` in `model-grids.json`, `source` in `supplementary-grids.json`).
+- **The grid of the data.** The KG describes the grid on which the data are, i.e. that of the output files: e.g.
+  GFDL-CM3 runs on a C48 cubed sphere (~200 km in AR5), but its output is on a 2.5° × 2° grid.
+- **Grids of the files of a regional model.** Where the files of a CORDEX-CMIP5 regional model are not on the grid of
+  their domain (another pole, other points, or a map projection), that model on that domain has its own grid
+  (`data-sources/cordex-domains/mapping/rcm-grids.json`, 19 on 2026-12-07; see
+  `data-sources/cordex-domains/DECISIONS.md`). A projected grid (polar stereographic, Mercator, Lambert conformal
+  conic; x and y in metres) is a grid of WGS84 with an exact resolution in metres (its step on the plane of the
+  projection) and an approximate bounding region (`vds:hasApproximateBoundingRegion`, the rectangle of longitudes and
+  latitudes that its points cover): the KG does not model map projections.
+- **Not checked:** the groups whose data nodes did not answer keep their stated grid, unverified (listed in
+  `check/report.md`); the grids of UKCP18 (its files are on CEDA, whose OPeNDAP service answered 500 on 2026-12-07).

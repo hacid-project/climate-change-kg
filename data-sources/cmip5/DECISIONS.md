@@ -46,22 +46,45 @@ each one is applied.
     `approx.` or `Nominally` (only a nominal resolution of the geodetic space: CSIRO-Mk3-6-0, GISS-E2-H-CC,
     GISS-E2-R-CC, MPI-ESM-LR/MR/P, GFDL-CM3 in km). EC-EARTH: only its longitude step (1.125°) is stated, with a
     nominal 1.125° for the space. FGOALS-g2 (`2.8125° × 2.8125°`) is taken as stated, one exact step.
-  - **Without quantization** (the steps are not in the table): the models given only by their spectral truncation,
-    `bcc-csm1-1`, `BNU-ESM` and `fio-esm` (T42), `bcc-csm1-1-m` (T106), `CanCM4` and `CanESM2` (T63), `CNRM-CM5` and
-    `CNRM-CM5-2` (TL127; CNRM-CM5-2 is the same
-    model as CNRM-CM5 but for the volcanoes, note of the table), whose Gaussian grid depends on the model (linear or
-    quadratic), so that it cannot be derived from the truncation alone; and `CSIRO-Mk3L-1-2`, not in the table. Their
-    grids could be read from the output files (the `lon` and `lat` of a dataset), but the KG takes no metadata from
-    the data files of any source: decision of M. Ceriani (2026-12-03), left for after the submission of the data
-    paper (no such step in release 3.0.0 or before), as a possible future step, which could also check the steps
-    taken from AR5. On the snapshot: 564 of the 641 grids of the CMIP5 simulations have quantizations, 77 not (CanESM2 24,
-    CanCM4 22, CNRM-CM5 21, CSIRO-Mk3L-1-2 8, CNRM-CM5-2 2). On the ESGF metadata harvest (since 3.0.0): 659 of 775,
-    116 not (also fio-esm 15, bcc-csm1-1 12, bcc-csm1-1-m 7, BNU-ESM 5, whose datasets the harvest added).
+  - **Without quantization until release 3.0.0** (the steps are not in the table): the models given only by their
+    spectral truncation, `bcc-csm1-1`, `BNU-ESM` and `fio-esm` (T42), `bcc-csm1-1-m` (T106), `CanCM4` and `CanESM2`
+    (T63), `CNRM-CM5` and `CNRM-CM5-2` (TL127; CNRM-CM5-2 is the same model as CNRM-CM5 but for the volcanoes, note of
+    the table), whose Gaussian grid depends on the model (linear or quadratic), so that it cannot be derived from the
+    truncation alone; and `CSIRO-Mk3L-1-2`, not in the table: 116 of the 775 grids on the ESGF metadata harvest (77 of
+    641 on the snapshot), as no metadata of the KG came from the data files (decision of M. Ceriani, 2026-12-03).
   - **Models added by the harvest** (2026-12-04, same table, same rules): `bcc-csm1-1-m` (`T106`), `BNU-ESM` (`T42`),
     `fio-esm` (`T42`, AR5 name `FIO-ESM v1.0`), `CESM1-CAM5` and `CESM1-FASTCHEM` (`0.9º × 1.25º`, as CCSM4),
     `CESM1-WACCM` (`1.9o × 2.5o`: 1.9° approximate in latitude, 2.5° in longitude) and `CESM1-CAM5-1-FV2` (AR5 name
-    `CESM1(CAM5.1.FV2)`, `1.9º × 2.0º`: taken as stated, 2.0° in longitude; **unverified**: the 2° finite-volume grid
-    of CAM is usually 1.9° × 2.5°, so the table may be wrong; to check against the output files with the other steps).
+    `CESM1(CAM5.1.FV2)`, `1.9º × 2.0º`: taken as stated, 2.0° in longitude, doubted as the 2° finite-volume grid of
+    CAM is usually 1.9° × 2.5°; the files have 2.5°, below).
+  - **Checked against the output files, and integrated with them** (since 2026-12-07; decision of M. Ceriani,
+    2026-12-07, lifting that of 2026-12-03; approach and tools in `data-sources/grids/DECISIONS.md` and
+    `data-sources/grids/check/`). For each model the `lon` and `lat` of one output file (`tas` of the `Amon` or `day`
+    table; for CESM1-CAM5-1-FV2, which has only land files in the harvest, `mrso` of `Lmon`, on the atmospheric grid)
+    are read through OPeNDAP, and `integrate_cmip5.py` rewrites the table: for each model the steps read from AR5
+    (`stated`), the grid of the files (`output`: points, first and last values and steps of each axis, file, data
+    node, date), the verdict per axis (`check`), the resulting steps (`lon`, `lat`, `lon_approximate`,
+    `lat_approximate`, read by the mapping) and the comment of the grid in the KG (the entry of AR5 and the grid of
+    the files). Rules: a step of the files is exact when the axis is evenly spaced and a decimal of at most five
+    places spans it exactly, otherwise approximate (its median, three significant figures); a stated exact step that
+    the files have agrees; one that is not exact on the files but within 5% becomes approximate; a stated approximate
+    step within 5% agrees, or becomes exact if the files have it exactly (`refined`); a step more than 5% off is
+    replaced by that of the files (`differs`); a step that AR5 does not give is taken from the files (`added`); a
+    nominal resolution, given for want of the steps, is replaced by the steps of the files (`superseded`). Results
+    (all 51 models of the KG read, on 2026-12-07, report in `data-sources/grids/check/report.md`):
+    - **added** (no steps in AR5): bcc-csm1-1, BNU-ESM, fio-esm, CanCM4, CanESM2 (128 × 64, 2.8125° × about 2.79°:
+      CanCM4 and CanESM2 are T63 models with output on the T42 Gaussian grid), bcc-csm1-1-m (320 × 160, 1.125° ×
+      about 1.12°), CNRM-CM5, CNRM-CM5-2 (256 × 128, 1.40625° × about 1.4°), CSIRO-Mk3L-1-2 (64 × 56, 5.625° × about
+      3.19°); EC-EARTH in latitude (about 1.12°);
+    - **superseded** nominal resolutions: CSIRO-Mk3-6-0 and MPI-ESM-LR/MR/P (192 × 96, 1.875° × about 1.87°; agreeing
+      with `~1.875°` and `approx. 1.8°`), GISS-E2-H-CC and GISS-E2-R-CC (144 × 90, 2.5° × 2°, not `Nominally 1°`),
+      GFDL-CM3 (output on 144 × 90, 2.5° × 2°, regridded from its C48 cubed sphere, `~200 km`: the KG describes the grid
+      of the data);
+    - **differs**: CESM1-CAM5-1-FV2 in longitude (2.5°, not 2.0°);
+    - **approximate** (stated exact, not exact on the files): GFDL-CM2p1, GFDL-ESM2G, GFDL-ESM2M in latitude (2.022°,
+      1.517° next to the poles), FGOALS-g2 in latitude (2.79° between 70°S and 70°N, wider towards the poles);
+    - **refined**: FGOALS-s2 in longitude (2.8125°, `2.81°` in AR5);
+    - all the other steps agree. Every grid of the 775 CMIP5 simulations now has a resolution.
   - The grids of the CMIP5 simulations driving CORDEX-CMIP5 or part of UKCP18 are made by the same function, so they
     get the same quantizations.
 

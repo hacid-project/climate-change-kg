@@ -1,5 +1,5 @@
 {
-    "source": "IPCC AR5 WG1, Chapter 9 (Flato et al., 2013), Appendix 9.A, Table 9.A.1, column Atmosphere, (2) Horizontal Grid (from the CMIP5 questionnaire as of January 2013); curated 2026-12-03, see data-sources/cmip5/DECISIONS.md",
+    "source": "IPCC AR5 WG1, Chapter 9 (Flato et al., 2013), Appendix 9.A, Table 9.A.1, column Atmosphere, (2) Horizontal Grid (from the CMIP5 questionnaire as of January 2013), curated 2026-12-03; checked against and integrated with the grids of the output files read through OPeNDAP (data-sources/grids/check/integrate_cmip5.py), see data-sources/cmip5/DECISIONS.md",
     "fields": {
         "ar5_name": "the model name in the table",
         "ar5_grid": "the horizontal grid of the atmosphere in the table, verbatim",
@@ -7,58 +7,1958 @@
         "lat": "the step in latitude, in degrees (omitted if not given)",
         "lon_approximate": "true if the step in longitude is not exact (rounded, or stated as approximate)",
         "lat_approximate": "true if the step in latitude is not exact (Gaussian grids of the spectral models, whose latitudes are not equally spaced; rounded values; grids with the poles as rows)",
-        "nominal": "the nominal resolution, {kind: angle (degrees) or distance (metres), value}, when no step per axis is given, or for a grid that is not a longitude-latitude grid (cubed sphere)"
+        "nominal": "the nominal resolution, {kind: angle (degrees) or distance (metres), value}, when no step per axis is given, or for a grid that is not a longitude-latitude grid (cubed sphere)",
+        "stated": "the steps read from the entry of AR5 (lon, lat, lon_approximate, lat_approximate, nominal), as curated on 2026-12-03",
+        "output": "the grid of a sample output file: points (lon × lat), each axis (n, first, last, step_min, step_median, step_max), file, data_node, date read (data-sources/grids/check)",
+        "check": "how the stated steps compare with the output: agrees, approximate (not exact on the files, within 5%), differs (the step of the files replaces it), refined (exact on the files), added (from the files), superseded (a nominal resolution replaced by the steps of the axes)",
+        "comment": "the description of the grid in the KG"
     },
     "models": {
-        "ACCESS1-0": {"ar5_name": "ACCESS1.0", "ar5_grid": "192 × 145 N96", "lon": "1.875", "lat": "1.25"},
-        "ACCESS1-3": {"ar5_name": "ACCESS1.3", "ar5_grid": "192 × 145 N96", "lon": "1.875", "lat": "1.25"},
-        "CCSM4": {"ar5_name": "CCSM4", "ar5_grid": "0.9º × 1.25º", "lon": "1.25", "lat": "0.9", "lat_approximate": true},
-        "CESM1-BGC": {"ar5_name": "CESM1(BGC)", "ar5_grid": "0.9º × 1.25º", "lon": "1.25", "lat": "0.9", "lat_approximate": true},
-        "CMCC-CESM": {"ar5_name": "CMCC-CESM", "ar5_grid": "3.75° × 3.75° (T31)", "lon": "3.75", "lat": "3.75", "lat_approximate": true},
-        "CMCC-CM": {"ar5_name": "CMCC-CM", "ar5_grid": "0.75° × 0.75° (T159)", "lon": "0.75", "lat": "0.75", "lat_approximate": true},
-        "CMCC-CMS": {"ar5_name": "CMCC-CMS", "ar5_grid": "1.875° × 1.875° (T63)", "lon": "1.875", "lat": "1.875", "lat_approximate": true},
-        "CSIRO-Mk3-6-0": {"ar5_name": "CSIRO-Mk3.6.0", "ar5_grid": "~1.875º × 1.875º (spectral T63)", "nominal": {"kind": "angle", "value": "1.875"}},
-        "EC-EARTH": {"ar5_name": "EC-EARTH", "ar5_grid": "1.125º longitudinal spacing, Gaussian grid T159L62", "lon": "1.125", "nominal": {"kind": "angle", "value": "1.125"}},
-        "FGOALS-g2": {"ar5_name": "FGOALS-g2", "ar5_grid": "2.8125° × 2.8125°", "lon": "2.8125", "lat": "2.8125"},
-        "FGOALS-s2": {"ar5_name": "FGOALS-s2", "ar5_grid": "R42 (2.81° × 1.66°)", "lon": "2.81", "lat": "1.66", "lon_approximate": true, "lat_approximate": true},
-        "GFDL-CM2p1": {"ar5_name": "GFDL-CM2.1", "ar5_grid": "2.5° longitude, 2° latitude M45L24", "lon": "2.5", "lat": "2"},
-        "GFDL-CM3": {"ar5_name": "GFDL-CM3", "ar5_grid": "~200 km C48L48", "nominal": {"kind": "distance", "value": "200000"}},
-        "GFDL-ESM2G": {"ar5_name": "GFDL-ESM2G", "ar5_grid": "2.5° longitude, 2° latitude M45L24", "lon": "2.5", "lat": "2"},
-        "GFDL-ESM2M": {"ar5_name": "GFDL-ESM2M", "ar5_grid": "2.5° longitude, 2° latitude M45L24", "lon": "2.5", "lat": "2"},
-        "GISS-E2-H": {"ar5_name": "GISS-E2-H", "ar5_grid": "2° latitude × 2.5° longitude F", "lon": "2.5", "lat": "2"},
-        "GISS-E2-H-CC": {"ar5_name": "GISS-E2-H-CC", "ar5_grid": "Nominally 1°", "nominal": {"kind": "angle", "value": "1"}},
-        "GISS-E2-R": {"ar5_name": "GISS-E2-R", "ar5_grid": "2° latitude × 2.5° longitude F", "lon": "2.5", "lat": "2"},
-        "GISS-E2-R-CC": {"ar5_name": "GISS-E2-R-CC", "ar5_grid": "Nominally 1°", "nominal": {"kind": "angle", "value": "1"}},
-        "HadCM3": {"ar5_name": "HadCM3", "ar5_grid": "N48L19 3.75 × 2.5°", "lon": "3.75", "lat": "2.5"},
-        "HadGEM2-AO": {"ar5_name": "HadGEM2-AO", "ar5_grid": "1.875° in longitude by 1.25° in latitude N96", "lon": "1.875", "lat": "1.25"},
-        "HadGEM2-CC": {"ar5_name": "HadGEM2-CC", "ar5_grid": "1.875° in longitude by 1.25° in latitude N96", "lon": "1.875", "lat": "1.25"},
-        "HadGEM2-ES": {"ar5_name": "HadGEM2-ES", "ar5_grid": "1.875° in longitude by 1.25° in latitude N96", "lon": "1.875", "lat": "1.25"},
-        "inmcm4": {"ar5_name": "INM-CM4", "ar5_grid": "2 × 1.5° in longitude and latitude", "lon": "2", "lat": "1.5"},
-        "IPSL-CM5A-LR": {"ar5_name": "IPSL-CM5A-LR", "ar5_grid": "96 × 95 equivalent to 1.9° × 3.75° LMDZ96 × 95", "lon": "3.75", "lat": "1.9", "lat_approximate": true},
-        "IPSL-CM5A-MR": {"ar5_name": "IPSL-CM5A-MR", "ar5_grid": "144 × 143 equivalent to 1,25° × 2.5° LMDZ144 × 143", "lon": "2.5", "lat": "1.25", "lat_approximate": true},
-        "IPSL-CM5B-LR": {"ar5_name": "IPSL-CM5B-LR", "ar5_grid": "96 × 95 equivalent to 1.9° × 3.75° LMDZ96 × 95", "lon": "3.75", "lat": "1.9", "lat_approximate": true},
-        "MIROC4h": {"ar5_name": "MIROC4h", "ar5_grid": "0.5625 × 0.5625° T213", "lon": "0.5625", "lat": "0.5625", "lat_approximate": true},
-        "MIROC5": {"ar5_name": "MIROC5", "ar5_grid": "1.40625 × 1.40625° T85", "lon": "1.40625", "lat": "1.40625", "lat_approximate": true},
-        "MIROC-ESM": {"ar5_name": "MIROC-ESM", "ar5_grid": "2.8125 × 2.8125° T42", "lon": "2.8125", "lat": "2.8125", "lat_approximate": true},
-        "MIROC-ESM-CHEM": {"ar5_name": "MIROC-ESM-CHEM", "ar5_grid": "2.8125 × 2.8125° T42", "lon": "2.8125", "lat": "2.8125", "lat_approximate": true},
-        "MPI-ESM-LR": {"ar5_name": "MPI-ESM-LR", "ar5_grid": "approx. 1.8° T63", "nominal": {"kind": "angle", "value": "1.8"}},
-        "MPI-ESM-MR": {"ar5_name": "MPI-ESM-MR", "ar5_grid": "approx. 1.8° T63", "nominal": {"kind": "angle", "value": "1.8"}},
-        "MPI-ESM-P": {"ar5_name": "MPI-ESM-P", "ar5_grid": "approx. 1.8° T63", "nominal": {"kind": "angle", "value": "1.8"}},
-        "MRI-CGCM3": {"ar5_name": "MRI-CGCM3", "ar5_grid": "320 × 160 TL159", "lon": "1.125", "lat": "1.125", "lat_approximate": true},
-        "MRI-ESM1": {"ar5_name": "MRI-ESM1", "ar5_grid": "TL159(320 × 160)", "lon": "1.125", "lat": "1.125", "lat_approximate": true},
-        "NorESM1-M": {"ar5_name": "NorESM1-M", "ar5_grid": "Finite Volume 1.9° latitude, 2.5° longitude", "lon": "2.5", "lat": "1.9", "lat_approximate": true},
-        "NorESM1-ME": {"ar5_name": "NorESM1-ME", "ar5_grid": "Finite Volume 1.9° latitude, 2.5° longitude", "lon": "2.5", "lat": "1.9", "lat_approximate": true},
-        "bcc-csm1-1": {"ar5_name": "BCC-CSM1.1", "ar5_grid": "T42 T42L26"},
-        "CanCM4": {"ar5_name": "CanCM4", "ar5_grid": "Spectral T63"},
-        "CanESM2": {"ar5_name": "CanESM2", "ar5_grid": "Spectral T63"},
-        "CNRM-CM5": {"ar5_name": "CNRM-CM5", "ar5_grid": "TL127"},
-        "CNRM-CM5-2": {"ar5_name": "CNRM-CM5", "ar5_grid": "TL127 (CNRM-CM5-2 only differs from CNRM-CM5 in the treatment of volcanoes, note of the table)"},
-        "bcc-csm1-1-m": {"ar5_name": "BCC-CSM1.1(m)", "ar5_grid": "T106"},
-        "BNU-ESM": {"ar5_name": "BNU-ESM", "ar5_grid": "T42"},
-        "CESM1-CAM5": {"ar5_name": "CESM1(CAM5)", "ar5_grid": "0.9º × 1.25º", "lon": "1.25", "lat": "0.9", "lat_approximate": true},
-        "CESM1-CAM5-1-FV2": {"ar5_name": "CESM1(CAM5.1.FV2)", "ar5_grid": "1.9º × 2.0º", "lon": "2.0", "lat": "1.9", "lat_approximate": true},
-        "CESM1-FASTCHEM": {"ar5_name": "CESM1(FASTCHEM)", "ar5_grid": "0.9º × 1.25º", "lon": "1.25", "lat": "0.9", "lat_approximate": true},
-        "CESM1-WACCM": {"ar5_name": "CESM1(WACCM)", "ar5_grid": "1.9o × 2.5o", "lon": "2.5", "lat": "1.9", "lat_approximate": true},
-        "fio-esm": {"ar5_name": "FIO-ESM v1.0", "ar5_grid": "T42"}
+        "ACCESS1-0": {
+            "ar5_name": "ACCESS1.0",
+            "ar5_grid": "192 × 145 N96",
+            "stated": {
+                "lon": "1.875",
+                "lat": "1.25"
+            },
+            "output": {
+                "grid": "192 × 145",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 145,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/CSIRO-BOM/ACCESS1-0/historical/day/atmos/day/r1i1p1/tas/1/tas_day_ACCESS1-0_historical_r1i1p1_19250101-19491231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.25",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model ACCESS1.0: 192 × 145 N96 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 145, 1.875° in longitude and 1.25° in latitude."
+        },
+        "ACCESS1-3": {
+            "ar5_name": "ACCESS1.3",
+            "ar5_grid": "192 × 145 N96",
+            "stated": {
+                "lon": "1.875",
+                "lat": "1.25"
+            },
+            "output": {
+                "grid": "192 × 145",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 145,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/CSIRO-BOM/ACCESS1-3/historical/day/atmos/day/r1i1p1/v4/tas/tas_day_ACCESS1-3_historical_r1i1p1_18500101-18741231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.25",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model ACCESS1.3: 192 × 145 N96 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 145, 1.875° in longitude and 1.25° in latitude."
+        },
+        "CCSM4": {
+            "ar5_name": "CCSM4",
+            "ar5_grid": "0.9º × 1.25º",
+            "stated": {
+                "lon": "1.25",
+                "lat": "0.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "288 × 192",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.75,
+                    "n": 288,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 192,
+                    "step_max": 0.942408,
+                    "step_median": 0.942408,
+                    "step_min": 0.942408
+                },
+                "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/replica/CMIP5/output1/NCAR/CCSM4/historical/day/atmos/day/r1i1p1/v20120409/tas/tas_day_CCSM4_historical_r1i1p1_18500101-18841231.nc",
+                "data_node": "esgf.nci.org.au",
+                "read": "2026-12-07"
+            },
+            "lon": "1.25",
+            "lat": "0.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CCSM4: 0.9º × 1.25º (IPCC AR5 WG1, Table 9.A.1); on its output files, 288 × 192, 1.25° in longitude and about 0.942° in latitude."
+        },
+        "CESM1-BGC": {
+            "ar5_name": "CESM1(BGC)",
+            "ar5_grid": "0.9º × 1.25º",
+            "stated": {
+                "lon": "1.25",
+                "lat": "0.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "288 × 192",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.75,
+                    "n": 288,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 192,
+                    "step_max": 0.942413,
+                    "step_median": 0.942409,
+                    "step_min": 0.942406
+                },
+                "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/replica/CMIP5/output1/NSF-DOE-NCAR/CESM1-BGC/historical/day/atmos/day/r1i1p1/v20120523/tas/tas_day_CESM1-BGC_historical_r1i1p1_18500101-18841231.nc",
+                "data_node": "esgf.nci.org.au",
+                "read": "2026-12-07"
+            },
+            "lon": "1.25",
+            "lat": "0.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CESM1(BGC): 0.9º × 1.25º (IPCC AR5 WG1, Table 9.A.1); on its output files, 288 × 192, 1.25° in longitude and about 0.942° in latitude."
+        },
+        "CMCC-CESM": {
+            "ar5_name": "CMCC-CESM",
+            "ar5_grid": "3.75° × 3.75° (T31)",
+            "stated": {
+                "lon": "3.75",
+                "lat": "3.75",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "96 × 48",
+                "lon": {
+                    "first": 0.0,
+                    "last": 356.25,
+                    "n": 96,
+                    "step_max": 3.75,
+                    "step_median": 3.75,
+                    "step_min": 3.75
+                },
+                "lat": {
+                    "first": -87.15909455586285,
+                    "last": 87.15909455586285,
+                    "n": 48,
+                    "step_max": 3.711143,
+                    "step_median": 3.710952,
+                    "step_min": 3.680158
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/CMCC/CMCC-CESM/historical/day/atmos/day/r1i1p1/tas/1/tas_day_CMCC-CESM_historical_r1i1p1_18900101-18941231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "3.75",
+            "lat": "3.75",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CMCC-CESM: 3.75° × 3.75° (T31) (IPCC AR5 WG1, Table 9.A.1); on its output files, 96 × 48, 3.75° in longitude and about 3.71° in latitude (unevenly spaced latitudes, 3.680158° to 3.711143° apart)."
+        },
+        "CMCC-CM": {
+            "ar5_name": "CMCC-CM",
+            "ar5_grid": "0.75° × 0.75° (T159)",
+            "stated": {
+                "lon": "0.75",
+                "lat": "0.75",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "480 × 240",
+                "lon": {
+                    "first": 0.0,
+                    "last": 359.25,
+                    "n": 480,
+                    "step_max": 0.75,
+                    "step_median": 0.75,
+                    "step_min": 0.75
+                },
+                "lat": {
+                    "first": -89.42708417603751,
+                    "last": 89.42708417603751,
+                    "n": 240,
+                    "step_max": 0.748439,
+                    "step_median": 0.748438,
+                    "step_min": 0.742165
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/CMCC/CMCC-CM/historical/day/atmos/day/r1i1p1/tas/1/tas_day_CMCC-CM_historical_r1i1p1_18690101-18691231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "0.75",
+            "lat": "0.75",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CMCC-CM: 0.75° × 0.75° (T159) (IPCC AR5 WG1, Table 9.A.1); on its output files, 480 × 240, 0.75° in longitude and about 0.748° in latitude (unevenly spaced latitudes, 0.742165° to 0.748439° apart)."
+        },
+        "CMCC-CMS": {
+            "ar5_name": "CMCC-CMS",
+            "ar5_grid": "1.875° × 1.875° (T63)",
+            "stated": {
+                "lon": "1.875",
+                "lat": "1.875",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "192 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -88.57216851400727,
+                    "last": 88.57216851400727,
+                    "n": 96,
+                    "step_max": 1.86526,
+                    "step_median": 1.865235,
+                    "step_min": 1.849638
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/CMCC/CMCC-CMS/historical/day/atmos/day/r1i1p1/tas/1/tas_day_CMCC-CMS_historical_r1i1p1_18800101-18891231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.875",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CMCC-CMS: 1.875° × 1.875° (T63) (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 96, 1.875° in longitude and about 1.87° in latitude (unevenly spaced latitudes, 1.849638° to 1.86526° apart)."
+        },
+        "CSIRO-Mk3-6-0": {
+            "ar5_name": "CSIRO-Mk3.6.0",
+            "ar5_grid": "~1.875º × 1.875º (spectral T63)",
+            "stated": {
+                "nominal": {
+                    "kind": "angle",
+                    "value": "1.875"
+                }
+            },
+            "output": {
+                "grid": "192 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -88.5721664428711,
+                    "last": 88.5721664428711,
+                    "n": 96,
+                    "step_max": 1.86526,
+                    "step_median": 1.865234,
+                    "step_min": 1.849632
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/CSIRO-QCCCE/CSIRO-Mk3-6-0/historical/mon/atmos/Amon/r6i1p1/tas/1/tas_Amon_CSIRO-Mk3-6-0_historical_r6i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.87",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added",
+                "nominal": "superseded (agrees)"
+            },
+            "comment": "Atmospheric grid of the model CSIRO-Mk3.6.0: ~1.875º × 1.875º (spectral T63) (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 96, 1.875° in longitude and about 1.87° in latitude (unevenly spaced latitudes, 1.849632° to 1.86526° apart)."
+        },
+        "EC-EARTH": {
+            "ar5_name": "EC-EARTH",
+            "ar5_grid": "1.125º longitudinal spacing, Gaussian grid T159L62",
+            "stated": {
+                "lon": "1.125",
+                "nominal": {
+                    "kind": "angle",
+                    "value": "1.125"
+                }
+            },
+            "output": {
+                "grid": "320 × 160",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.875,
+                    "n": 320,
+                    "step_max": 1.125,
+                    "step_median": 1.125,
+                    "step_min": 1.125
+                },
+                "lat": {
+                    "first": -89.14152,
+                    "last": 89.14152,
+                    "n": 160,
+                    "step_max": 1.12149,
+                    "step_median": 1.12148,
+                    "step_min": 1.11209
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/ICHEC/EC-EARTH/historical/day/atmos/day/r12i1p1/v20120621/tas/tas_day_EC-EARTH_historical_r12i1p1_19000101-19241231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.125",
+            "lat": "1.12",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "added",
+                "nominal": "superseded (agrees)"
+            },
+            "comment": "Atmospheric grid of the model EC-EARTH: 1.125º longitudinal spacing, Gaussian grid T159L62 (IPCC AR5 WG1, Table 9.A.1); on its output files, 320 × 160, 1.125° in longitude and about 1.12° in latitude (unevenly spaced latitudes, 1.11209° to 1.12149° apart)."
+        },
+        "FGOALS-g2": {
+            "ar5_name": "FGOALS-g2",
+            "ar5_grid": "2.8125° × 2.8125°",
+            "stated": {
+                "lon": "2.8125",
+                "lat": "2.8125"
+            },
+            "output": {
+                "grid": "128 × 60",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 60,
+                    "step_max": 6.131454,
+                    "step_median": 2.790594,
+                    "step_min": 2.790253
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/LASG-CESS/FGOALS-g2/historical/mon/atmos/Amon/r4i1p1/v1/tas/tas_Amon_FGOALS-g2_historical_r4i1p1_197001-197912.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.8125",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "approximate"
+            },
+            "comment": "Atmospheric grid of the model FGOALS-g2: 2.8125° × 2.8125° (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 60, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.790253° to 6.131454° apart)."
+        },
+        "FGOALS-s2": {
+            "ar5_name": "FGOALS-s2",
+            "ar5_grid": "R42 (2.81° × 1.66°)",
+            "stated": {
+                "lon": "2.81",
+                "lat": "1.66",
+                "lon_approximate": true,
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "128 × 108",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -88.73008728027344,
+                    "last": 88.73008728027344,
+                    "n": 108,
+                    "step_max": 1.658969,
+                    "step_median": 1.658951,
+                    "step_min": 1.645073
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/LASG-IAP/FGOALS-s2/historical/mon/atmos/Amon/r3i1p1/tas/1/tas_Amon_FGOALS-s2_historical_r3i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "1.66",
+            "lat_approximate": true,
+            "check": {
+                "lon": "refined",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model FGOALS-s2: R42 (2.81° × 1.66°) (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 108, 2.8125° in longitude and about 1.66° in latitude (unevenly spaced latitudes, 1.645073° to 1.658969° apart)."
+        },
+        "GFDL-CM2p1": {
+            "ar5_name": "GFDL-CM2.1",
+            "ar5_grid": "2.5° longitude, 2° latitude M45L24",
+            "stated": {
+                "lon": "2.5",
+                "lat": "2"
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.49438202247192,
+                    "last": 89.49438202247192,
+                    "n": 90,
+                    "step_max": 2.022472,
+                    "step_median": 2.022472,
+                    "step_min": 1.516854
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/NOAA-GFDL/GFDL-CM2p1/historical/mon/atmos/Amon/r10i1p1/v20110601/tas/tas_Amon_GFDL-CM2p1_historical_r10i1p1_189101-189512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "approximate"
+            },
+            "comment": "Atmospheric grid of the model GFDL-CM2.1: 2.5° longitude, 2° latitude M45L24 (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and about 2.02° in latitude (unevenly spaced latitudes, 1.516854° to 2.022472° apart)."
+        },
+        "GFDL-CM3": {
+            "ar5_name": "GFDL-CM3",
+            "ar5_grid": "~200 km C48L48",
+            "stated": {
+                "nominal": {
+                    "kind": "distance",
+                    "value": "200000"
+                }
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.0,
+                    "last": 89.0,
+                    "n": 90,
+                    "step_max": 2.0,
+                    "step_median": 2.0,
+                    "step_min": 2.0
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/NOAA-GFDL/GFDL-CM3/historical/mon/atmos/Amon/r5i1p1/v20120227/tas/tas_Amon_GFDL-CM3_historical_r5i1p1_193001-193412.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "check": {
+                "lon": "added",
+                "lat": "added",
+                "nominal": "superseded (differs)"
+            },
+            "comment": "Atmospheric grid of the model GFDL-CM3: ~200 km C48L48 (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and 2° in latitude."
+        },
+        "GFDL-ESM2G": {
+            "ar5_name": "GFDL-ESM2G",
+            "ar5_grid": "2.5° longitude, 2° latitude M45L24",
+            "stated": {
+                "lon": "2.5",
+                "lat": "2"
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.49438202247192,
+                    "last": 89.49438202247192,
+                    "n": 90,
+                    "step_max": 2.022472,
+                    "step_median": 2.022472,
+                    "step_min": 1.516854
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/NOAA-GFDL/GFDL-ESM2G/historical/mon/atmos/Amon/r1i1p1/v20120412/tas/tas_Amon_GFDL-ESM2G_historical_r1i1p1_189101-189512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "approximate"
+            },
+            "comment": "Atmospheric grid of the model GFDL-ESM2G: 2.5° longitude, 2° latitude M45L24 (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and about 2.02° in latitude (unevenly spaced latitudes, 1.516854° to 2.022472° apart)."
+        },
+        "GFDL-ESM2M": {
+            "ar5_name": "GFDL-ESM2M",
+            "ar5_grid": "2.5° longitude, 2° latitude M45L24",
+            "stated": {
+                "lon": "2.5",
+                "lat": "2"
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.49438202247192,
+                    "last": 89.49438202247192,
+                    "n": 90,
+                    "step_max": 2.022472,
+                    "step_median": 2.022472,
+                    "step_min": 1.516854
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/NOAA-GFDL/GFDL-ESM2M/historical/mon/atmos/Amon/r1i1p1/v20111228/tas/tas_Amon_GFDL-ESM2M_historical_r1i1p1_191601-192012.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "approximate"
+            },
+            "comment": "Atmospheric grid of the model GFDL-ESM2M: 2.5° longitude, 2° latitude M45L24 (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and about 2.02° in latitude (unevenly spaced latitudes, 1.516854° to 2.022472° apart)."
+        },
+        "GISS-E2-H": {
+            "ar5_name": "GISS-E2-H",
+            "ar5_grid": "2° latitude × 2.5° longitude F",
+            "stated": {
+                "lon": "2.5",
+                "lat": "2"
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.0,
+                    "last": 89.0,
+                    "n": 90,
+                    "step_max": 2.0,
+                    "step_median": 2.0,
+                    "step_min": 2.0
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/NASA-GISS/GISS-E2-H/historical/mon/atmos/Amon/r2i1p3/v20160426/tas/tas_Amon_GISS-E2-H_historical_r2i1p3_195101-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model GISS-E2-H: 2° latitude × 2.5° longitude F (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and 2° in latitude."
+        },
+        "GISS-E2-H-CC": {
+            "ar5_name": "GISS-E2-H-CC",
+            "ar5_grid": "Nominally 1°",
+            "stated": {
+                "nominal": {
+                    "kind": "angle",
+                    "value": "1"
+                }
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.0,
+                    "last": 89.0,
+                    "n": 90,
+                    "step_max": 2.0,
+                    "step_median": 2.0,
+                    "step_min": 2.0
+                },
+                "file": "https://dataserver.nccs.nasa.gov/thredds/dodsC/CMIP5/NASA/GISS/historical/E2-H-CC_historical_r1i1p1/tas_Amon_GISS-E2-H-CC_historical_r1i1p1_190101-195012.nc",
+                "data_node": "dataserver.nccs.nasa.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "check": {
+                "lon": "added",
+                "lat": "added",
+                "nominal": "superseded (differs)"
+            },
+            "comment": "Atmospheric grid of the model GISS-E2-H-CC: Nominally 1° (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and 2° in latitude."
+        },
+        "GISS-E2-R": {
+            "ar5_name": "GISS-E2-R",
+            "ar5_grid": "2° latitude × 2.5° longitude F",
+            "stated": {
+                "lon": "2.5",
+                "lat": "2"
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.0,
+                    "last": 89.0,
+                    "n": 90,
+                    "step_max": 2.0,
+                    "step_median": 2.0,
+                    "step_min": 2.0
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/NASA-GISS/GISS-E2-R/historical/mon/atmos/Amon/r1i1p2/tas/1/tas_Amon_GISS-E2-R_historical_r1i1p2_197601-200012.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model GISS-E2-R: 2° latitude × 2.5° longitude F (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and 2° in latitude."
+        },
+        "GISS-E2-R-CC": {
+            "ar5_name": "GISS-E2-R-CC",
+            "ar5_grid": "Nominally 1°",
+            "stated": {
+                "nominal": {
+                    "kind": "angle",
+                    "value": "1"
+                }
+            },
+            "output": {
+                "grid": "144 × 90",
+                "lon": {
+                    "first": 1.25,
+                    "last": 358.75,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -89.0,
+                    "last": 89.0,
+                    "n": 90,
+                    "step_max": 2.0,
+                    "step_median": 2.0,
+                    "step_min": 2.0
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/NASA-GISS/GISS-E2-R-CC/historical/mon/atmos/Amon/r1i1p1/tas/1/tas_Amon_GISS-E2-R-CC_historical_r1i1p1_185001-187512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "2",
+            "check": {
+                "lon": "added",
+                "lat": "added",
+                "nominal": "superseded (differs)"
+            },
+            "comment": "Atmospheric grid of the model GISS-E2-R-CC: Nominally 1° (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 90, 2.5° in longitude and 2° in latitude."
+        },
+        "HadCM3": {
+            "ar5_name": "HadCM3",
+            "ar5_grid": "N48L19 3.75 × 2.5°",
+            "stated": {
+                "lon": "3.75",
+                "lat": "2.5"
+            },
+            "output": {
+                "grid": "96 × 73",
+                "lon": {
+                    "first": 0.0,
+                    "last": 356.25,
+                    "n": 96,
+                    "step_max": 3.75,
+                    "step_median": 3.75,
+                    "step_min": 3.75
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 73,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/replica/CMIP5/output1/MOHC/HadCM3/historical/day/atmos/day/r10i1p1/v20140110/tas/tas_day_HadCM3_historical_r10i1p1_18591201-18841130.nc",
+                "data_node": "esgf.nci.org.au",
+                "read": "2026-12-07"
+            },
+            "lon": "3.75",
+            "lat": "2.5",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model HadCM3: N48L19 3.75 × 2.5° (IPCC AR5 WG1, Table 9.A.1); on its output files, 96 × 73, 3.75° in longitude and 2.5° in latitude."
+        },
+        "HadGEM2-AO": {
+            "ar5_name": "HadGEM2-AO",
+            "ar5_grid": "1.875° in longitude by 1.25° in latitude N96",
+            "stated": {
+                "lon": "1.875",
+                "lat": "1.25"
+            },
+            "output": {
+                "grid": "192 × 145",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 145,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/NIMR-KMA/HadGEM2-AO/historical/mon/atmos/Amon/r1i1p1/tas/1/tas_Amon_HadGEM2-AO_historical_r1i1p1_186001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.25",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model HadGEM2-AO: 1.875° in longitude by 1.25° in latitude N96 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 145, 1.875° in longitude and 1.25° in latitude."
+        },
+        "HadGEM2-CC": {
+            "ar5_name": "HadGEM2-CC",
+            "ar5_grid": "1.875° in longitude by 1.25° in latitude N96",
+            "stated": {
+                "lon": "1.875",
+                "lat": "1.25"
+            },
+            "output": {
+                "grid": "192 × 145",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 145,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/MOHC/HadGEM2-CC/historical/day/atmos/day/r3i1p1/v20111209/tas/tas_day_HadGEM2-CC_historical_r3i1p1_19591201-19641130.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.25",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model HadGEM2-CC: 1.875° in longitude by 1.25° in latitude N96 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 145, 1.875° in longitude and 1.25° in latitude."
+        },
+        "HadGEM2-ES": {
+            "ar5_name": "HadGEM2-ES",
+            "ar5_grid": "1.875° in longitude by 1.25° in latitude N96",
+            "stated": {
+                "lon": "1.875",
+                "lat": "1.25"
+            },
+            "output": {
+                "grid": "192 × 145",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 145,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/MOHC/HadGEM2-ES/historical/day/atmos/day/r1i1p1/v20120716/tas/tas_day_HadGEM2-ES_historical_r1i1p1_19391201-19491130.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.25",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model HadGEM2-ES: 1.875° in longitude by 1.25° in latitude N96 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 145, 1.875° in longitude and 1.25° in latitude."
+        },
+        "inmcm4": {
+            "ar5_name": "INM-CM4",
+            "ar5_grid": "2 × 1.5° in longitude and latitude",
+            "stated": {
+                "lon": "2",
+                "lat": "1.5"
+            },
+            "output": {
+                "grid": "180 × 120",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.0,
+                    "n": 180,
+                    "step_max": 2.0,
+                    "step_median": 2.0,
+                    "step_min": 2.0
+                },
+                "lat": {
+                    "first": -89.25,
+                    "last": 89.25,
+                    "n": 120,
+                    "step_max": 1.5,
+                    "step_median": 1.5,
+                    "step_min": 1.5
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/INM/inmcm4/historical/day/atmos/day/r1i1p1/tas/1/tas_day_inmcm4_historical_r1i1p1_18600101-18691231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2",
+            "lat": "1.5",
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model INM-CM4: 2 × 1.5° in longitude and latitude (IPCC AR5 WG1, Table 9.A.1); on its output files, 180 × 120, 2° in longitude and 1.5° in latitude."
+        },
+        "IPSL-CM5A-LR": {
+            "ar5_name": "IPSL-CM5A-LR",
+            "ar5_grid": "96 × 95 equivalent to 1.9° × 3.75° LMDZ96 × 95",
+            "stated": {
+                "lon": "3.75",
+                "lat": "1.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "96 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 356.25,
+                    "n": 96,
+                    "step_max": 3.75,
+                    "step_median": 3.75,
+                    "step_min": 3.75
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 96,
+                    "step_max": 1.894741,
+                    "step_median": 1.894737,
+                    "step_min": 1.89473
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/IPSL/IPSL-CM5A-LR/historical/day/atmos/day/r2i1p1/v20130506/tas/tas_day_IPSL-CM5A-LR_historical_r2i1p1_20000101-20051231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "3.75",
+            "lat": "1.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model IPSL-CM5A-LR: 96 × 95 equivalent to 1.9° × 3.75° LMDZ96 × 95 (IPCC AR5 WG1, Table 9.A.1); on its output files, 96 × 96, 3.75° in longitude and about 1.89° in latitude."
+        },
+        "IPSL-CM5A-MR": {
+            "ar5_name": "IPSL-CM5A-MR",
+            "ar5_grid": "144 × 143 equivalent to 1,25° × 2.5° LMDZ144 × 143",
+            "stated": {
+                "lon": "2.5",
+                "lat": "1.25",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "144 × 143",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.5,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 143,
+                    "step_max": 1.267609,
+                    "step_median": 1.267605,
+                    "step_min": 1.267601
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/IPSL/IPSL-CM5A-MR/historical/mon/atmos/Amon/r2i1p1/v20120430/tas/tas_Amon_IPSL-CM5A-MR_historical_r2i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "1.25",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model IPSL-CM5A-MR: 144 × 143 equivalent to 1,25° × 2.5° LMDZ144 × 143 (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 143, 2.5° in longitude and about 1.27° in latitude."
+        },
+        "IPSL-CM5B-LR": {
+            "ar5_name": "IPSL-CM5B-LR",
+            "ar5_grid": "96 × 95 equivalent to 1.9° × 3.75° LMDZ96 × 95",
+            "stated": {
+                "lon": "3.75",
+                "lat": "1.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "96 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 356.25,
+                    "n": 96,
+                    "step_max": 3.75,
+                    "step_median": 3.75,
+                    "step_min": 3.75
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 96,
+                    "step_max": 1.894741,
+                    "step_median": 1.894737,
+                    "step_min": 1.89473
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/IPSL/IPSL-CM5B-LR/historical/day/atmos/day/r1i1p1/v20120718/tas/tas_day_IPSL-CM5B-LR_historical_r1i1p1_18500101-20051231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "3.75",
+            "lat": "1.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model IPSL-CM5B-LR: 96 × 95 equivalent to 1.9° × 3.75° LMDZ96 × 95 (IPCC AR5 WG1, Table 9.A.1); on its output files, 96 × 96, 3.75° in longitude and about 1.89° in latitude."
+        },
+        "MIROC4h": {
+            "ar5_name": "MIROC4h",
+            "ar5_grid": "0.5625 × 0.5625° T213",
+            "stated": {
+                "lon": "0.5625",
+                "lat": "0.5625",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "640 × 320",
+                "lon": {
+                    "first": 0.0,
+                    "last": 359.4375,
+                    "n": 640,
+                    "step_max": 0.5625,
+                    "step_median": 0.5625,
+                    "step_min": 0.5625
+                },
+                "lat": {
+                    "first": -89.57008955060665,
+                    "last": 89.57008955060665,
+                    "n": 320,
+                    "step_max": 0.561622,
+                    "step_median": 0.561621,
+                    "step_min": 0.556913
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/MIROC/MIROC4h/historical/mon/atmos/Amon/r2i1p1/tas/1/tas_Amon_MIROC4h_historical_r2i1p1_195001-195012.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "0.5625",
+            "lat": "0.5625",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model MIROC4h: 0.5625 × 0.5625° T213 (IPCC AR5 WG1, Table 9.A.1); on its output files, 640 × 320, 0.5625° in longitude and about 0.562° in latitude (unevenly spaced latitudes, 0.556913° to 0.561622° apart)."
+        },
+        "MIROC5": {
+            "ar5_name": "MIROC5",
+            "ar5_grid": "1.40625 × 1.40625° T85",
+            "stated": {
+                "lon": "1.40625",
+                "lat": "1.40625",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "256 × 128",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.59375,
+                    "n": 256,
+                    "step_max": 1.40625,
+                    "step_median": 1.40625,
+                    "step_min": 1.40625
+                },
+                "lat": {
+                    "first": -88.92773535229591,
+                    "last": 88.92773535229591,
+                    "n": 128,
+                    "step_max": 1.400768,
+                    "step_median": 1.400757,
+                    "step_min": 1.38903
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/MIROC/MIROC5/historical/mon/atmos/Amon/r4i1p1/tas/1/tas_Amon_MIROC5_historical_r4i1p1_185001-201212.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.40625",
+            "lat": "1.40625",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model MIROC5: 1.40625 × 1.40625° T85 (IPCC AR5 WG1, Table 9.A.1); on its output files, 256 × 128, 1.40625° in longitude and about 1.4° in latitude (unevenly spaced latitudes, 1.38903° to 1.400768° apart)."
+        },
+        "MIROC-ESM": {
+            "ar5_name": "MIROC-ESM",
+            "ar5_grid": "2.8125 × 2.8125° T42",
+            "stated": {
+                "lon": "2.8125",
+                "lat": "2.8125",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "128 × 64",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -87.86379883923263,
+                    "last": 87.86379883923263,
+                    "n": 64,
+                    "step_max": 2.790614,
+                    "step_median": 2.790532,
+                    "step_min": 2.767272
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/MIROC/MIROC-ESM/historical/mon/atmos/Amon/r2i1p1/tas/1/tas_Amon_MIROC-ESM_historical_r2i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.8125",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model MIROC-ESM: 2.8125 × 2.8125° T42 (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 64, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.767272° to 2.790614° apart)."
+        },
+        "MIROC-ESM-CHEM": {
+            "ar5_name": "MIROC-ESM-CHEM",
+            "ar5_grid": "2.8125 × 2.8125° T42",
+            "stated": {
+                "lon": "2.8125",
+                "lat": "2.8125",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "128 × 64",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -87.86379883923263,
+                    "last": 87.86379883923263,
+                    "n": 64,
+                    "step_max": 2.790614,
+                    "step_median": 2.790532,
+                    "step_min": 2.767272
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/MIROC/MIROC-ESM-CHEM/historical/day/atmos/day/r1i1p1/v20120710/tas/tas_day_MIROC-ESM-CHEM_historical_r1i1p1_18500101-20051231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.8125",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model MIROC-ESM-CHEM: 2.8125 × 2.8125° T42 (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 64, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.767272° to 2.790614° apart)."
+        },
+        "MPI-ESM-LR": {
+            "ar5_name": "MPI-ESM-LR",
+            "ar5_grid": "approx. 1.8° T63",
+            "stated": {
+                "nominal": {
+                    "kind": "angle",
+                    "value": "1.8"
+                }
+            },
+            "output": {
+                "grid": "192 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -88.5721664428711,
+                    "last": 88.5721664428711,
+                    "n": 96,
+                    "step_max": 1.86526,
+                    "step_median": 1.865234,
+                    "step_min": 1.849632
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/MPI-M/MPI-ESM-LR/historical/mon/atmos/Amon/r2i1p1/tas/1/tas_Amon_MPI-ESM-LR_historical_r2i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.87",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added",
+                "nominal": "superseded (agrees)"
+            },
+            "comment": "Atmospheric grid of the model MPI-ESM-LR: approx. 1.8° T63 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 96, 1.875° in longitude and about 1.87° in latitude (unevenly spaced latitudes, 1.849632° to 1.86526° apart)."
+        },
+        "MPI-ESM-MR": {
+            "ar5_name": "MPI-ESM-MR",
+            "ar5_grid": "approx. 1.8° T63",
+            "stated": {
+                "nominal": {
+                    "kind": "angle",
+                    "value": "1.8"
+                }
+            },
+            "output": {
+                "grid": "192 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -88.5721664428711,
+                    "last": 88.5721664428711,
+                    "n": 96,
+                    "step_max": 1.86526,
+                    "step_median": 1.865234,
+                    "step_min": 1.849632
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/MPI-M/MPI-ESM-MR/historical/mon/atmos/Amon/r1i1p1/tas/1/tas_Amon_MPI-ESM-MR_historical_r1i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.87",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added",
+                "nominal": "superseded (agrees)"
+            },
+            "comment": "Atmospheric grid of the model MPI-ESM-MR: approx. 1.8° T63 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 96, 1.875° in longitude and about 1.87° in latitude (unevenly spaced latitudes, 1.849632° to 1.86526° apart)."
+        },
+        "MPI-ESM-P": {
+            "ar5_name": "MPI-ESM-P",
+            "ar5_grid": "approx. 1.8° T63",
+            "stated": {
+                "nominal": {
+                    "kind": "angle",
+                    "value": "1.8"
+                }
+            },
+            "output": {
+                "grid": "192 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.125,
+                    "n": 192,
+                    "step_max": 1.875,
+                    "step_median": 1.875,
+                    "step_min": 1.875
+                },
+                "lat": {
+                    "first": -88.5721664428711,
+                    "last": 88.5721664428711,
+                    "n": 96,
+                    "step_max": 1.86526,
+                    "step_median": 1.865234,
+                    "step_min": 1.849632
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/MPI-M/MPI-ESM-P/historical/mon/atmos/Amon/r2i1p1/v20120315/tas/tas_Amon_MPI-ESM-P_historical_r2i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.875",
+            "lat": "1.87",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added",
+                "nominal": "superseded (agrees)"
+            },
+            "comment": "Atmospheric grid of the model MPI-ESM-P: approx. 1.8° T63 (IPCC AR5 WG1, Table 9.A.1); on its output files, 192 × 96, 1.875° in longitude and about 1.87° in latitude (unevenly spaced latitudes, 1.849632° to 1.86526° apart)."
+        },
+        "MRI-CGCM3": {
+            "ar5_name": "MRI-CGCM3",
+            "ar5_grid": "320 × 160 TL159",
+            "stated": {
+                "lon": "1.125",
+                "lat": "1.125",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "320 × 160",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.875,
+                    "n": 320,
+                    "step_max": 1.125,
+                    "step_median": 1.125,
+                    "step_min": 1.125
+                },
+                "lat": {
+                    "first": -89.14152,
+                    "last": 89.14152,
+                    "n": 160,
+                    "step_max": 1.12149,
+                    "step_median": 1.12148,
+                    "step_min": 1.11209
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/MRI/MRI-CGCM3/historical/mon/atmos/Amon/r5i1p2/v20120701/tas/tas_Amon_MRI-CGCM3_historical_r5i1p2_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.125",
+            "lat": "1.125",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model MRI-CGCM3: 320 × 160 TL159 (IPCC AR5 WG1, Table 9.A.1); on its output files, 320 × 160, 1.125° in longitude and about 1.12° in latitude (unevenly spaced latitudes, 1.11209° to 1.12149° apart)."
+        },
+        "MRI-ESM1": {
+            "ar5_name": "MRI-ESM1",
+            "ar5_grid": "TL159(320 × 160)",
+            "stated": {
+                "lon": "1.125",
+                "lat": "1.125",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "320 × 160",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.875,
+                    "n": 320,
+                    "step_max": 1.125,
+                    "step_median": 1.125,
+                    "step_min": 1.125
+                },
+                "lat": {
+                    "first": -89.14152,
+                    "last": 89.14152,
+                    "n": 160,
+                    "step_max": 1.12149,
+                    "step_median": 1.12148,
+                    "step_min": 1.11209
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/MRI/MRI-ESM1/historical/day/atmos/day/r1i1p1/v20130307/tas/tas_day_MRI-ESM1_historical_r1i1p1_19010101-19101231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.125",
+            "lat": "1.125",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model MRI-ESM1: TL159(320 × 160) (IPCC AR5 WG1, Table 9.A.1); on its output files, 320 × 160, 1.125° in longitude and about 1.12° in latitude (unevenly spaced latitudes, 1.11209° to 1.12149° apart)."
+        },
+        "NorESM1-M": {
+            "ar5_name": "NorESM1-M",
+            "ar5_grid": "Finite Volume 1.9° latitude, 2.5° longitude",
+            "stated": {
+                "lon": "2.5",
+                "lat": "1.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "144 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.5,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 96,
+                    "step_max": 1.894737,
+                    "step_median": 1.894737,
+                    "step_min": 1.894737
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/NCC/NorESM1-M/historical/day/atmos/day/r2i1p1/v20110901/tas/tas_day_NorESM1-M_historical_r2i1p1_18500101-18991231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "1.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model NorESM1-M: Finite Volume 1.9° latitude, 2.5° longitude (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 96, 2.5° in longitude and about 1.89° in latitude."
+        },
+        "NorESM1-ME": {
+            "ar5_name": "NorESM1-ME",
+            "ar5_grid": "Finite Volume 1.9° latitude, 2.5° longitude",
+            "stated": {
+                "lon": "2.5",
+                "lat": "1.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "144 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.5,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 96,
+                    "step_max": 1.894737,
+                    "step_median": 1.894737,
+                    "step_min": 1.894737
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/NCC/NorESM1-ME/historical/mon/atmos/Amon/r1i1p1/v20130926/tas/tas_Amon_NorESM1-ME_historical_r1i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "1.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model NorESM1-ME: Finite Volume 1.9° latitude, 2.5° longitude (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 96, 2.5° in longitude and about 1.89° in latitude."
+        },
+        "bcc-csm1-1": {
+            "ar5_name": "BCC-CSM1.1",
+            "ar5_grid": "T42 T42L26",
+            "stated": {},
+            "output": {
+                "grid": "128 × 64",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -87.86379883923263,
+                    "last": 87.86379883923263,
+                    "n": 64,
+                    "step_max": 2.790614,
+                    "step_median": 2.790532,
+                    "step_min": 2.767272
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/BCC/bcc-csm1-1/historical/day/atmos/day/r2i1p1/v1/tas/tas_day_bcc-csm1-1_historical_r2i1p1_18500101-20121230.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.79",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model BCC-CSM1.1: T42 T42L26 (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 64, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.767272° to 2.790614° apart)."
+        },
+        "CanCM4": {
+            "ar5_name": "CanCM4",
+            "ar5_grid": "Spectral T63",
+            "stated": {},
+            "output": {
+                "grid": "128 × 64",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -87.8638013437108,
+                    "last": 87.8638013437108,
+                    "n": 64,
+                    "step_max": 2.790619,
+                    "step_median": 2.790532,
+                    "step_min": 2.767272
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/CCCma/CanCM4/historical/mon/atmos/Amon/r4i1p1/tas/1/tas_Amon_CanCM4_historical_r4i1p1_196101-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.79",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model CanCM4: Spectral T63 (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 64, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.767272° to 2.790619° apart)."
+        },
+        "CanESM2": {
+            "ar5_name": "CanESM2",
+            "ar5_grid": "Spectral T63",
+            "stated": {},
+            "output": {
+                "grid": "128 × 64",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -87.8638013437108,
+                    "last": 87.8638013437108,
+                    "n": 64,
+                    "step_max": 2.790619,
+                    "step_median": 2.790532,
+                    "step_min": 2.767272
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/CCCma/CanESM2/historical/day/atmos/day/r1i1p1/v20120410/tas/tas_day_CanESM2_historical_r1i1p1_18500101-20051231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.79",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model CanESM2: Spectral T63 (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 64, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.767272° to 2.790619° apart)."
+        },
+        "CNRM-CM5": {
+            "ar5_name": "CNRM-CM5",
+            "ar5_grid": "TL127",
+            "stated": {},
+            "output": {
+                "grid": "256 × 128",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.59375,
+                    "n": 256,
+                    "step_max": 1.40625,
+                    "step_median": 1.40625,
+                    "step_min": 1.40625
+                },
+                "lat": {
+                    "first": -88.927734375,
+                    "last": 88.927734375,
+                    "n": 128,
+                    "step_max": 1.400768,
+                    "step_median": 1.400757,
+                    "step_min": 1.38903
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/CNRM-CERFACS/CNRM-CM5/historical/mon/atmos/Amon/r10i1p1/v20110901/tas/tas_Amon_CNRM-CM5_historical_r10i1p1_185001-189912.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.40625",
+            "lat": "1.4",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model CNRM-CM5: TL127 (IPCC AR5 WG1, Table 9.A.1); on its output files, 256 × 128, 1.40625° in longitude and about 1.4° in latitude (unevenly spaced latitudes, 1.38903° to 1.400768° apart)."
+        },
+        "CNRM-CM5-2": {
+            "ar5_name": "CNRM-CM5",
+            "ar5_grid": "TL127 (CNRM-CM5-2 only differs from CNRM-CM5 in the treatment of volcanoes, note of the table)",
+            "stated": {},
+            "output": {
+                "grid": "256 × 128",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.59375,
+                    "n": 256,
+                    "step_max": 1.40625,
+                    "step_median": 1.40625,
+                    "step_min": 1.40625
+                },
+                "lat": {
+                    "first": -88.927734375,
+                    "last": 88.927734375,
+                    "n": 128,
+                    "step_max": 1.400768,
+                    "step_median": 1.400757,
+                    "step_min": 1.38903
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/CNRM-CERFACS/CNRM-CM5-2/historical/mon/atmos/Amon/r1i1p1/v20130401/tas/tas_Amon_CNRM-CM5-2_historical_r1i1p1_190001-194912.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.40625",
+            "lat": "1.4",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model CNRM-CM5: TL127 (CNRM-CM5-2 only differs from CNRM-CM5 in the treatment of volcanoes, note of the table) (IPCC AR5 WG1, Table 9.A.1); on its output files, 256 × 128, 1.40625° in longitude and about 1.4° in latitude (unevenly spaced latitudes, 1.38903° to 1.400768° apart)."
+        },
+        "bcc-csm1-1-m": {
+            "ar5_name": "BCC-CSM1.1(m)",
+            "ar5_grid": "T106",
+            "stated": {},
+            "output": {
+                "grid": "320 × 160",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.875,
+                    "n": 320,
+                    "step_max": 1.125,
+                    "step_median": 1.125,
+                    "step_min": 1.125
+                },
+                "lat": {
+                    "first": -89.14151942646112,
+                    "last": 89.14151942646112,
+                    "n": 160,
+                    "step_max": 1.12149,
+                    "step_median": 1.121484,
+                    "step_min": 1.112091
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css01_data/cmip5/output1/BCC/bcc-csm1-1-m/historical/day/atmos/day/r1i1p1/v20120709/tas/tas_day_bcc-csm1-1-m_historical_r1i1p1_19250101-19491231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.125",
+            "lat": "1.12",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model BCC-CSM1.1(m): T106 (IPCC AR5 WG1, Table 9.A.1); on its output files, 320 × 160, 1.125° in longitude and about 1.12° in latitude (unevenly spaced latitudes, 1.112091° to 1.12149° apart)."
+        },
+        "BNU-ESM": {
+            "ar5_name": "BNU-ESM",
+            "ar5_grid": "T42",
+            "stated": {},
+            "output": {
+                "grid": "128 × 64",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -87.86380004882812,
+                    "last": 87.86380004882812,
+                    "n": 64,
+                    "step_max": 2.790614,
+                    "step_median": 2.790531,
+                    "step_min": 2.767273
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/BNU/BNU-ESM/historical/mon/atmos/Amon/r1i1p1/tas/1/tas_Amon_BNU-ESM_historical_r1i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.79",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model BNU-ESM: T42 (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 64, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.767273° to 2.790614° apart)."
+        },
+        "CESM1-CAM5": {
+            "ar5_name": "CESM1(CAM5)",
+            "ar5_grid": "0.9º × 1.25º",
+            "stated": {
+                "lon": "1.25",
+                "lat": "0.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "288 × 192",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.75,
+                    "n": 288,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 192,
+                    "step_max": 0.942413,
+                    "step_median": 0.942409,
+                    "step_min": 0.942406
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/NSF-DOE-NCAR/CESM1-CAM5/historical/day/atmos/day/r1i1p1/v20140612/tas/tas_day_CESM1-CAM5_historical_r1i1p1_18850101-19191231.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "1.25",
+            "lat": "0.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CESM1(CAM5): 0.9º × 1.25º (IPCC AR5 WG1, Table 9.A.1); on its output files, 288 × 192, 1.25° in longitude and about 0.942° in latitude."
+        },
+        "CESM1-CAM5-1-FV2": {
+            "ar5_name": "CESM1(CAM5.1.FV2)",
+            "ar5_grid": "1.9º × 2.0º",
+            "stated": {
+                "lon": "2.0",
+                "lat": "1.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "144 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.5,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 96,
+                    "step_max": 1.894745,
+                    "step_median": 1.894737,
+                    "step_min": 1.894714
+                },
+                "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/replica/CMIP5/output1/NSF-DOE-NCAR/CESM1-CAM5-1-FV2/historical/mon/land/Lmon/r1i1p1/v20120712/mrso/mrso_Lmon_CESM1-CAM5-1-FV2_historical_r1i1p1_185001-200512.nc",
+                "data_node": "esgf.nci.org.au",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "1.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "differs",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CESM1(CAM5.1.FV2): 1.9º × 2.0º (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 96, 2.5° in longitude and about 1.89° in latitude."
+        },
+        "CESM1-FASTCHEM": {
+            "ar5_name": "CESM1(FASTCHEM)",
+            "ar5_grid": "0.9º × 1.25º",
+            "stated": {
+                "lon": "1.25",
+                "lat": "0.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "288 × 192",
+                "lon": {
+                    "first": 0.0,
+                    "last": 358.75,
+                    "n": 288,
+                    "step_max": 1.25,
+                    "step_median": 1.25,
+                    "step_min": 1.25
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 192,
+                    "step_max": 0.942413,
+                    "step_median": 0.942409,
+                    "step_min": 0.942406
+                },
+                "file": "https://esgf.nci.org.au/thredds/dodsC/esgcet/replica/CMIP5/output1/NSF-DOE-NCAR/CESM1-FASTCHEM/historical/day/atmos/day/r1i1p1/v20120522/tas/tas_day_CESM1-FASTCHEM_historical_r1i1p1_18500101-18841231.nc",
+                "data_node": "esgf.nci.org.au",
+                "read": "2026-12-07"
+            },
+            "lon": "1.25",
+            "lat": "0.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CESM1(FASTCHEM): 0.9º × 1.25º (IPCC AR5 WG1, Table 9.A.1); on its output files, 288 × 192, 1.25° in longitude and about 0.942° in latitude."
+        },
+        "CESM1-WACCM": {
+            "ar5_name": "CESM1(WACCM)",
+            "ar5_grid": "1.9o × 2.5o",
+            "stated": {
+                "lon": "2.5",
+                "lat": "1.9",
+                "lat_approximate": true
+            },
+            "output": {
+                "grid": "144 × 96",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.5,
+                    "n": 144,
+                    "step_max": 2.5,
+                    "step_median": 2.5,
+                    "step_min": 2.5
+                },
+                "lat": {
+                    "first": -90.0,
+                    "last": 90.0,
+                    "n": 96,
+                    "step_max": 1.894741,
+                    "step_median": 1.894737,
+                    "step_min": 1.89473
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/NSF-DOE-NCAR/CESM1-WACCM/rcp85/mon/atmos/Amon/r3i1p1/v20130314/tas/tas_Amon_CESM1-WACCM_rcp85_r3i1p1_200601-205512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.5",
+            "lat": "1.9",
+            "lat_approximate": true,
+            "check": {
+                "lon": "agrees",
+                "lat": "agrees"
+            },
+            "comment": "Atmospheric grid of the model CESM1(WACCM): 1.9o × 2.5o (IPCC AR5 WG1, Table 9.A.1); on its output files, 144 × 96, 2.5° in longitude and about 1.89° in latitude."
+        },
+        "fio-esm": {
+            "ar5_name": "FIO-ESM v1.0",
+            "ar5_grid": "T42",
+            "stated": {},
+            "output": {
+                "grid": "128 × 64",
+                "lon": {
+                    "first": 0.0,
+                    "last": 357.1875,
+                    "n": 128,
+                    "step_max": 2.8125,
+                    "step_median": 2.8125,
+                    "step_min": 2.8125
+                },
+                "lat": {
+                    "first": -87.86380004882812,
+                    "last": 87.86380004882812,
+                    "n": 64,
+                    "step_max": 2.790614,
+                    "step_median": 2.790531,
+                    "step_min": 2.767273
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/cmip5_css02_data/cmip5/output1/FIO/fio-esm/historical/mon/atmos/Amon/r1i1p1/v20121010/tas/tas_Amon_FIO-ESM_historical_r1i1p1_185001-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "2.8125",
+            "lat": "2.79",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model FIO-ESM v1.0: T42 (IPCC AR5 WG1, Table 9.A.1); on its output files, 128 × 64, 2.8125° in longitude and about 2.79° in latitude (unevenly spaced latitudes, 2.767273° to 2.790614° apart)."
+        },
+        "CSIRO-Mk3L-1-2": {
+            "ar5_name": null,
+            "ar5_grid": null,
+            "stated": {},
+            "output": {
+                "grid": "64 × 56",
+                "lon": {
+                    "first": 0.0,
+                    "last": 354.375,
+                    "n": 64,
+                    "step_max": 5.625,
+                    "step_median": 5.625,
+                    "step_min": 5.625
+                },
+                "lat": {
+                    "first": -87.56133538561984,
+                    "last": 87.56133538561984,
+                    "n": 56,
+                    "step_max": 3.185716,
+                    "step_median": 3.185595,
+                    "step_min": 3.159088
+                },
+                "file": "http://esgf-node.ornl.gov/thredds/dodsC/css03_data/cmip5/output1/UNSW/CSIRO-Mk3L-1-2/historical/mon/atmos/Amon/r2i2p1/v20170728/tas/tas_Amon_CSIRO-Mk3L-1-2_historical_r2i2p1_185101-200512.nc",
+                "data_node": "esgf-node.ornl.gov",
+                "read": "2026-12-07"
+            },
+            "lon": "5.625",
+            "lat": "3.19",
+            "lat_approximate": true,
+            "check": {
+                "lon": "added",
+                "lat": "added"
+            },
+            "comment": "Atmospheric grid of the model CSIRO-Mk3L-1-2 (not in IPCC AR5 WG1, Table 9.A.1); on its output files, 64 × 56, 5.625° in longitude and about 3.19° in latitude (unevenly spaced latitudes, 3.159088° to 3.185716° apart)."
+        }
     }
 }

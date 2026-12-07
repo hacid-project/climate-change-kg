@@ -7,6 +7,30 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **Grids checked on the data files** (`data-sources/grids/check`, see `data-sources/grids/DECISIONS.md`). Decision of
+  M. Ceriani (2026-12-07), lifting that of 2026-12-03: the grids stated by documents are verified on the output files
+  (their coordinate axes, read through OPeNDAP from one sample file per group of the pinned ESGF harvest), which also
+  integrate them where the documents are silent or wrong. The readings are committed with their dates; the build
+  reads only the curated tables.
+  - **CMIP5** (`data-sources/cmip5/mapping/model-grids.json`): all 51 models read, so all 775 simulations have the
+    resolution of their grid (659 until now). Steps added where AR5 Table 9.A.1 gives only a spectral truncation or
+    nothing (bcc-csm1-1, bcc-csm1-1-m, BNU-ESM, CanCM4, CanESM2, CNRM-CM5, CNRM-CM5-2, CSIRO-Mk3L-1-2, EC-EARTH,
+    FIO-ESM); the nominal resolutions replaced by the steps of the files (CSIRO-Mk3-6-0, GFDL-CM3, GISS-E2-H-CC,
+    GISS-E2-R-CC, MPI-ESM-LR, MPI-ESM-MR, MPI-ESM-P); CESM1-CAM5-1-FV2 corrected (2.5° in longitude); the latitude
+    steps of GFDL-CM2p1, GFDL-ESM2G, GFDL-ESM2M and FGOALS-g2 approximate; that of FGOALS-s2 in longitude exact. The
+    comment of a grid gives the grid of AR5 and that of the files.
+  - **CORDEX-CMIP5 domains not in the domain tables** (`data-sources/cordex-domains/mapping/supplementary-grids.json`):
+    `ARC-22`, `SAM-20` and `AUS` have a grid, with its source, so their 361 datasets and outputs have one (the six
+    warnings of `shape:VariableDataset-dimension`, fx datasets of CanRCM4 on `ARC-22`, go).
+  - **Grids of the files of regional models** (`data-sources/cordex-domains/mapping/rcm-grids.json`): 19 domains and
+    regional models whose files are not on the grid of the domain (another pole, other points, or a map projection)
+    have their own grid, `cordex/grids/<domain>/<rcm_name>`, to which their simulations and datasets refer. The
+    projected grids have a resolution in metres and an approximate bounding region
+    (`vds:hasApproximateBoundingRegion`). 69 of the 137 groups of files were not read (their data nodes did not
+    answer) and keep the grid of their domain; the grids of UKCP18 are not checked.
+
 ### Website
 
 - **Competency questions without the artefacts of inference** (`website/_data/cqs.json`), found by running the queries
