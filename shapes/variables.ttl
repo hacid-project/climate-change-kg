@@ -193,6 +193,37 @@ shape:MIPVariable-cf a sh:PropertyShape ;
     sh:severity sh:Warning ;
     sh:message "The variable specialized by a MIP variable is not a CF variable."@en .
 
+shape:MIPVariable-cfDimension a sh:NodeShape ;
+    rdfs:label "Unit of a MIP variable and canonical unit of its CF variable"@en ;
+    rdfs:comment """The unit of a MIP variable (vds:hasValuesOn) has the physical dimension (vds:basedOnDimensionalSpace,
+from data-sources/units) of the canonical unit of the CF variable it specializes. A MIP variable of another dimension
+is reported with its unit, its CF variable and the canonical unit: each one found is traced to its origin, in the CMOR
+tables (the unit of the edition, kept in the KG) or in the mapping (the link to the CF variable, to fix); see
+data-sources/cmor-tables/DECISIONS.md, "Units of another dimension than the CF variable"."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cmor-tables>
+            }""" ;
+    ] ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The unit {?unit} of the MIP variable is of another physical dimension than the canonical unit {?canonical} of the CF variable it specializes ({?value})."@en ;
+        sh:select """
+            SELECT DISTINCT $this ?value ?unit ?canonical WHERE {
+                $this vds:isSpecializationOfVariable ?value ;
+                    vds:hasValuesOn ?unit .
+                ?value skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names> ;
+                    vds:hasValuesOn ?canonical .
+                ?unit vds:basedOnDimensionalSpace ?dimension .
+                ?canonical vds:basedOnDimensionalSpace ?canonicalDimension .
+                FILTER (?dimension != ?canonicalDimension)
+            }""" ;
+    ] .
+
 
 shape:CFVariable a sh:NodeShape ;
     rdfs:label "CF variable"@en ;

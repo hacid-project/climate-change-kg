@@ -28,8 +28,8 @@ Example resource URIs:
 - [tasmax (MIP variable)](https://w3id.org/climate-change-kg/data/variables/mip/tasmax);
 - [WSDI (Warm Spell Duration Indicator)](https://w3id.org/climate-change-kg/data/climdex/indices/WSDI);
 - [HadCM3 (global climate model maintained by the MetOffice, UK)](https://w3id.org/climate-change-kg/data/models/HadCM3);
-- [CMIP5 global simulation using the model HadCM3 for the RCP4.5 scenario (realization 1)](https://w3id.org/climate-change-kg/data/simulations/cmip5.HadCM3.rcp45.r1i1p1);
-- [CORDEX regional downscaling for south-america considering the RCP8.5 scenario, using the model CanESM2 for the global simulation and the model WRF341I for downscaling](https://w3id.org/climate-change-kg/data/simulations/cordex.SAM-44.CanESM2.rcp85.WRF341I.v2.r1i1p1);
+- [CMIP5 global simulation using the model HadCM3 for the RCP4.5 scenario (realization 1)](https://w3id.org/climate-change-kg/data/simulation;project=cmip5;institution=MOHC;source=HadCM3;experiment=rcp45;variant=r1i1p1);
+- [CORDEX regional downscaling for south-america considering the RCP8.5 scenario, using the model CanESM2 for the global simulation and the model WRF341I for downscaling](https://w3id.org/climate-change-kg/data/simulation;project=cordex-cmip5;domain=SAM-44;institution=UCAN;driving_source=CanESM2;driving_variant=r1i1p1;source=WRF341I;version=v2;experiment=rcp85);
 - [HadREM3-RA11M (convection-permitting model of the MetOffice, UK, used by the UKCP18 local projections)](https://w3id.org/climate-change-kg/data/models/HadREM3-RA11M);
 - [anomaly of the near-surface air temperature with respect to 1981-2000 (UKCP18 variable)](https://w3id.org/climate-change-kg/data/variables/ukcp/tasAnom/1981-2000);
 - [the CMIP5 definition of tos, in K, kept as a previous MIP variable](https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.19/tos).

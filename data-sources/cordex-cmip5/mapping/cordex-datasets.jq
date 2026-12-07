@@ -7,7 +7,10 @@
 #
 # The functions take their values from the metadata (in the ESGF search
 # results, the facets: domain, driving_model, experiment, ensemble, rcm_name,
-# rcm_version, product...), not from the dataset ids. Their input is an object
+# rcm_version, product...), but the institute, from the dataset ids (the facet
+# institute lists the institutes maintaining the regional models). The IRIs,
+# notations and labels of the simulations, ensembles, experiments and outputs
+# are those of data-sources/keys. Their input is an object
 # whose keys are documented with each function; the optional keys can be
 # missing or null.
 #
@@ -24,6 +27,7 @@
 
 include "esgf";
 include "cmip5-datasets";
+include "keys";
 
 # Nodes without null or empty values
 def _nodes: with_entries(select(.value != null and .value != []));
@@ -71,75 +75,113 @@ def cordex_model_jsonld:
 
 # --- Simulations
 
-# IRI of the CORDEX grid of a domain (input: the domain, e.g. EUR-11), null for
-# a domain without resolution (e.g. AUS), which is not a CORDEX grid, or not
-# among the grids of the KG ($grids, {<domain>: true}, if not null: e.g.
-# ARC-22, not in the domain tables; see
-# data-sources/cordex-domains)
-def cordex_grid_iri($grids):
-    if test("-") and ($grids == null or $grids[.]) then ns + "cordex/grids/\(.)" else null end;
+# IRI of the CORDEX grid of the files of a regional model on a domain (input:
+# the domain, e.g. EUR-11; $rcm_name: the regional model, e.g. RACMO22E, or
+# null): the grid of the files of that model on that domain where it is not
+# the grid of the domain (<domain>/<rcm_name>, from the files: see
+# data-sources/cordex-domains/mapping/rcm-grids.json), otherwise the grid of
+# the domain; null for a domain not among the grids of the KG ($grids,
+# {<domain or domain/rcm_name>: true}: the domain tables, the supplementary
+# grids, e.g. AUS, ARC-22, SAM-20, and the grids of the regional models; see
+# data-sources/cordex-domains); without $grids (null), any domain with a
+# resolution in its name (e.g. EUR-11, not AUS)
+def cordex_grid_iri($grids; $rcm_name):
+    if $grids == null then
+        (if test("-") then ns + "cordex/grids/\(.)" else null end)
+    elif $rcm_name != null and $grids["\(.)/\($rcm_name)"] then ns + "cordex/grids/\(.)/\($rcm_name)"
+    elif $grids[.] then ns + "cordex/grids/\(.)"
+    else null
+    end;
 
-# The grids of the KG (input: the CORDEX-CMIP5 domain tables, as
-# data-sources/cordex-domains/data/CORDEX-CMIP5.json) as {<domain>: true}, for
-# cordex_grid_iri
-def cordex_grids: map({key: .CORDEX_domain, value: true}) | from_entries;
+# The grids of the KG (input: the CORDEX-CMIP5 grids, as
+# data-sources/cordex-domains/data/CORDEX-CMIP5.json) as {<domain>: true} and
+# {<domain>/<rcm_name>: true}, for cordex_grid_iri
+def cordex_grids: map({key: (.CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end)), value: true}) | from_entries;
 
 # Reference to a node (null without IRI)
 def _id_or_null($iri): if $iri != null then id($iri) else null end;
 
-# Ids and IRIs of a CORDEX-CMIP5 simulation, of the ensembles it is part of, of
-# its experiment and domain, and of their outputs.
+# Keys (see data-sources/keys), paths, IRIs and labels of a CORDEX-CMIP5
+# simulation (run), of the ensembles it is part of, of its experiment on the
+# domain and of the experiments of the domain, and of their outputs.
 #
 # Input:
 # - domain: the domain (e.g. EUR-11);
+# - institute: the institute that ran it, as in the dataset ids (e.g. KNMI);
 # - driving_model: the CMIP5 model id of the driving model (as in the IRIs of
-#   the CMIP5 simulations, see cmip5_model_id, e.g. CNRM-CM5);
+#   the CMIP5 simulations, see cmip5_model_id, e.g. CNRM-CM5), or the
+#   reanalysis of the experiment evaluation (ECMWF-ERAINT);
 # - experiment: the experiment (e.g. rcp45);
 # - ensemble: the ensemble member of the driving simulation (e.g. r1i1p1);
 # - rcm_name, rcm_version: the regional model (e.g. RACMO22E) and its version
 #   (e.g. v1);
-# - product (optional): the product (e.g. output), for the IRIs of the outputs
-#   of the simulation and of the driving ensemble;
+# - statistical (optional): true (or a rule) for a statistical downscaling
+#   model, whose runs and ensembles are of the kind downscaling (otherwise
+#   simulation);
 # - grids (optional): the grids of the KG (see cordex_grid_iri, cordex_grids).
+# The run has all the keys; the driving ensemble (the runs of the same domain,
+# driving model, experiment and regional model) has neither the institute nor
+# the member, the ensemble (of the same domain, experiment and regional model)
+# not the driving model either: the ensembles group the runs of any institute.
 # The driving simulation is the CMIP5 simulation of the driving model,
-# experiment and ensemble member, but for the experiment evaluation (driven by
-# a reanalysis, e.g. ECMWF-ERAINT), which has none.
+# experiment and ensemble member (of the institute of the model, see
+# cmip5_model_institute), but for the experiment evaluation (driven by a
+# reanalysis), which has none.
 def cordex_simulation_iris:
-    . as {$domain, $driving_model, $experiment, $ensemble, $rcm_name, $rcm_version, $product, $grids} |
-    "cordex.\($domain).\($driving_model).\($experiment).\($rcm_name).\($rcm_version).\($ensemble)" as $simulation_id |
-    "cordex.\($domain).\($driving_model).\($experiment).\($rcm_name).\($rcm_version)" as $driving_ensemble_id |
-    "cordex.\($domain).\($experiment).\($rcm_name).\($rcm_version)" as $ensemble_id |
-    "cordex.\($domain).\($experiment)" as $experiment_id |
-    "cordex.\($domain)" as $domain_id |
-    (if $product != null then "cordex.\($product).\($domain).\($driving_model).\($experiment).\($rcm_name).\($rcm_version).\($ensemble)" else null end) as $output_id |
-    (if $product != null then "cordex.\($product).\($domain).\($driving_model).\($experiment).\($rcm_name).\($rcm_version)" else null end) as $driving_ensemble_output_id |
+    . as {$domain, $institute, $driving_model, $experiment, $ensemble, $rcm_name, $rcm_version, $grids} |
+    if $institute == null then error("cordex: no institute for \(.)") else . end |
+    (if .statistical then "downscaling" else "simulation" end) as $kind |
     {
-        simulation_id: $simulation_id,
-        simulation: (ns + "simulations/\($simulation_id)"),
-        output_id: $output_id,
-        output: (if $output_id != null then ns + "datasets/\($output_id)" else null end),
-        driving_simulation: (if $experiment != "evaluation" then {model: $driving_model, $experiment, $ensemble} | cmip5_simulation_iri else null end),
-        driving_ensemble_id: $driving_ensemble_id,
-        driving_ensemble: (ns + "simulations/\($driving_ensemble_id)"),
-        driving_ensemble_output_id: $driving_ensemble_output_id,
-        driving_ensemble_output: (if $driving_ensemble_output_id != null then ns + "datasets/\($driving_ensemble_output_id)" else null end),
-        ensemble_id: $ensemble_id,
-        ensemble: (ns + "simulations/\($ensemble_id)"),
-        ensemble_output: (ns + "datasets/\($ensemble_id)"),
-        experiment_id: $experiment_id,
-        experiment: (ns + "simulations/\($experiment_id)"),
-        experiment_output: (ns + "datasets/\($experiment_id)"),
-        domain_id: $domain_id,
-        domain: (ns + "simulations/\($domain_id)"),
-        domain_output: (ns + "datasets/\($domain_id)"),
-        grid: ($domain | cordex_grid_iri($grids))
+        project: "cordex-cmip5",
+        domain: $domain,
+        institution: $institute,
+        driving_source: $driving_model,
+        driving_variant: $ensemble,
+        source: $rcm_name,
+        version: $rcm_version,
+        experiment: $experiment
+    } as $run |
+    ($run | del(.institution, .driving_variant)) as $driving_ensemble_keys |
+    ($driving_ensemble_keys | del(.driving_source)) as $ensemble_keys |
+    {project: "cordex-cmip5", domain: $domain, experiment: $experiment} as $experiment_keys |
+    {project: "cordex-cmip5", domain: $domain} as $domain_keys |
+    # path, IRI, label, and path and IRI of the output, of a level
+    def level($keys; $k):
+        ($keys | keys_path($k)) as $path |
+        {
+            path: $path,
+            iri: ($path | keys_iri),
+            label: ($keys | keys_label($k)),
+            output_path: ($path | output_path),
+            output: ($path | output_path | keys_iri)
+        };
+    {
+        keys: $run,
+        kind: $kind,
+        run: level($run; $kind),
+        driving_ensemble: level($driving_ensemble_keys; $kind),
+        ensemble: level($ensemble_keys; $kind),
+        experiment: level($experiment_keys; "experiment"),
+        domain: level($domain_keys; "experiment"),
+        driving_simulation: (
+            if $experiment != "evaluation" then
+                {model: $driving_model, $experiment, $ensemble} | cmip5_simulation_iri
+            else null end
+        ),
+        grid: ($domain | cordex_grid_iri($grids; $rcm_name))
+    } |
+    . + {
+        simulation: .run.iri,
+        output: .run.output,
+        output_path: .run.output_path,
+        simulation_label: .run.label
     };
 
 # IRI of a CORDEX-CMIP5 simulation (input as for cordex_simulation_iris)
 def cordex_simulation_iri: cordex_simulation_iris.simulation;
 
-# IRI of the output of a CORDEX-CMIP5 simulation for a product (input as for
-# cordex_simulation_iris, with the product)
+# IRI of the output of a CORDEX-CMIP5 simulation (input as for
+# cordex_simulation_iris)
 def cordex_simulation_output_iri: cordex_simulation_iris.output;
 
 # Id of a CORDEX-CMIP5 dataset, as in the DRS (cordex.<product>.<domain>.
@@ -147,8 +189,8 @@ def cordex_simulation_output_iri: cordex_simulation_iris.output;
 # <time_frequency>.<variable>), for the IRI of a dataset not in the search
 # results.
 #
-# Input: the keys of cordex_simulation_iris, with the product, and:
-# - institute: the acronym of the institute (e.g. KNMI);
+# Input: the keys of cordex_simulation_iris, and:
+# - product: the product (e.g. output);
 # - time_frequency: the time frequency (e.g. day);
 # - variable: the name of the variable (e.g. tas).
 def cordex_dataset_id:
@@ -159,12 +201,15 @@ def cordex_dataset_iri: ns + "datasets/\(.)";
 
 # Nodes of a CORDEX-CMIP5 dataset from its parts, for a dataset referred to by
 # another source (also when missing from the search results): the dataset (id
-# cordex_dataset_id, with its scenario and spatial grid), component of the
-# output of its simulation. Its variable and temporal grid are given only by
-# the mapping of the search results (cordex_dataset_jsonld), from its metadata.
+# cordex_dataset_id, with its scenario and spatial grid), a series of the
+# output of its simulation (component of the output), and the variable it
+# specializes if given (variable_iri: a series has one variable, also when
+# the dataset is missing from the search results). Its temporal grid is given
+# only by the mapping of the search results (cordex_dataset_jsonld), from its
+# metadata.
 #
-# Input: the keys of cordex_dataset_id (with the product), and grids
-# (optional, see cordex_simulation_iris).
+# Input: the keys of cordex_dataset_id, variable_iri (optional, the IRI of its
+# variable), and grids (optional, see cordex_simulation_iris).
 def cordex_dataset_part_jsonld:
     (cordex_dataset_id | cordex_dataset_iri) as $dataset |
     cordex_simulation_iris as $iris |
@@ -174,6 +219,8 @@ def cordex_dataset_part_jsonld:
             "@id": $dataset,
             "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": cordex_dataset_id,
+            "cliso:productId": .product,
+            "vds:isSpecializationOfVariable": (.variable_iri | if . then id(.) else null end),
             "vds:dependsOnVariable": ($iris.grid | values | id("\(.)/ds")),
             "vds:isSpecializedAccordingTo": ($iris.grid | values | id("\(.)/specialization")),
             "cliso:refersToScenario": $refers_to_scenario
@@ -188,12 +235,13 @@ def cordex_dataset_part_jsonld:
 # Nodes of a CORDEX-CMIP5 simulation (a downscaling of the CMIP5 simulation of
 # the driving model), of the driving ensemble (the simulations of the same
 # domain, driving model, experiment and regional model), of the ensemble (of
-# the same domain, experiment and regional model), of the experiment, of the
-# domain, of their outputs, and of CORDEX-CMIP5 and its output. Their spatial
-# grid is the CORDEX grid of the domain (cordex_grid_iri), if any. Also the
-# nodes of the driving CMIP5 simulation (cmip5_simulation_jsonld) and of the
-# driving model (cmip5_model_jsonld, with its name, cmip5_model_name, without
-# its institutes), if any.
+# the same domain, experiment and regional model), of the experiment on the
+# domain, of the experiments of the domain, of their outputs, and of
+# CORDEX-CMIP5 and its output, with their labels and notations (see
+# cordex_simulation_iris). Their spatial grid is the CORDEX grid of the domain
+# (cordex_grid_iri), if any. Also the nodes of the driving CMIP5 simulation
+# (cmip5_simulation_jsonld) and of the driving model (cmip5_model_jsonld, with
+# its name, cmip5_model_name, without its institutes), if any.
 #
 # The run, the driving ensemble and the ensemble of a regional climate model
 # are dynamical downscalings (climate simulations, using the model); those of
@@ -207,17 +255,14 @@ def cordex_dataset_part_jsonld:
 # (consolidation/CORDEX-statistical-experiments.ru).
 #
 # Input:
-# - domain, driving_model, experiment, ensemble, rcm_name, rcm_version,
-#   product, grids: as for cordex_simulation_iris, with the product;
+# - domain, institute, driving_model, experiment, ensemble, rcm_name,
+#   rcm_version, statistical, grids: as for cordex_simulation_iris;
 # - models (optional): the names of the regional models used (as the ESGF
 #   facet rcm_name, see cordex_model_jsonld for their nodes);
-# - statistical (optional): true (or the rule of
-#   statistical_downscaling_models) if the model is a statistical downscaling
-#   model;
 # - variables (optional): the IRIs of the variables of which the outputs hold
 #   specializations;
 # - datasets (optional): the IRIs of the datasets that are components of the
-#   output of the simulation.
+#   output of the simulation (its series).
 def cordex_simulation_jsonld:
     cordex_simulation_iris as $iris |
     ([.experiment] | scenario_iris | map(id(.))) as $refers_to_scenario |
@@ -243,122 +288,115 @@ def cordex_simulation_jsonld:
             model: "cliso:usesModel"
         }
     end) as $kind |
+    # the label and notation of a level, and of its output
+    def named($level): {"rdfs:label": ($level.label | en), "skos:notation": $level.path};
+    def output_named($level): {"rdfs:label": ($level.label | output_label | en), "skos:notation": $level.output_path};
     (
         (
             # Output of the simulation
             {
-                "@id": $iris.output,
+                "@id": $iris.run.output,
                 "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
-                "rdfs:label": $iris.output_id,
                 "vds:holdsSpecializationOfVariable": $variable_ids,
                 "vds:dependsOnVariable": $geodetic_variable,
                 "vds:isSpecializedAccordingTo": $geodetic_specialization,
                 "dul:hasComponent": [.datasets[]? | id(.)],
                 "cliso:refersToScenario": $refers_to_scenario
-            },
+            } + output_named($iris.run),
             # Simulation
             {
-                "@id": $iris.simulation,
+                "@id": $iris.run.iri,
                 "@type": $kind.run,
-                "rdfs:label": $iris.simulation_id,
                 "cliso:isDownscalingOf": _id_or_null($iris.driving_simulation),
-                "vds:hasOutput": id($iris.output),
+                "vds:hasOutput": id($iris.run.output),
                 ($kind.model): $uses_model,
                 "cliso:refersToScenario": $refers_to_scenario
-            },
+            } + named($iris.run),
             # Driving ensemble
             {
-                "@id": $iris.driving_ensemble,
+                "@id": $iris.driving_ensemble.iri,
                 "@type": $kind.ensemble,
-                "rdfs:label": $iris.driving_ensemble_id,
-                "dul:hasComponent": id($iris.simulation),
-                "vds:hasOutput": id($iris.driving_ensemble_output),
+                "dul:hasComponent": id($iris.run.iri),
+                "vds:hasOutput": id($iris.driving_ensemble.output),
                 ($kind.model): $uses_model,
                 "cliso:refersToScenario": $refers_to_scenario
-            },
+            } + named($iris.driving_ensemble),
             # Output of the driving ensemble
             {
-                "@id": $iris.driving_ensemble_output,
+                "@id": $iris.driving_ensemble.output,
                 "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
-                "rdfs:label": $iris.driving_ensemble_output_id,
                 "vds:holdsSpecializationOfVariable": $variable_ids,
-                "dul:hasComponent": id($iris.output),
+                "dul:hasComponent": id($iris.run.output),
                 "vds:dependsOnVariable": $geodetic_variable,
                 "vds:isSpecializedAccordingTo": $geodetic_specialization,
                 "cliso:refersToScenario": $refers_to_scenario
-            },
+            } + output_named($iris.driving_ensemble),
             # Ensemble
             {
-                "@id": $iris.ensemble,
+                "@id": $iris.ensemble.iri,
                 "@type": (if $statistical then $kind.ensemble else ["cliso:ClimateModelIntercomparisonExperiment", "cliso:DynamicalDownscaling"] end),
-                "rdfs:label": $iris.ensemble_id,
-                "dul:hasComponent": id($iris.driving_ensemble),
-                "vds:hasOutput": id($iris.ensemble_output),
+                "dul:hasComponent": id($iris.driving_ensemble.iri),
+                "vds:hasOutput": id($iris.ensemble.output),
                 ($kind.model): $uses_model,
                 "cliso:refersToScenario": $refers_to_scenario
-            },
+            } + named($iris.ensemble),
             # Output of the ensemble
             {
-                "@id": $iris.ensemble_output,
+                "@id": $iris.ensemble.output,
                 "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
-                "rdfs:label": $iris.ensemble_id,
                 "vds:holdsSpecializationOfVariable": $variable_ids,
-                "dul:hasComponent": id($iris.driving_ensemble_output),
+                "dul:hasComponent": id($iris.driving_ensemble.output),
                 "vds:dependsOnVariable": $geodetic_variable,
                 "vds:isSpecializedAccordingTo": $geodetic_specialization,
                 "cliso:refersToScenario": $refers_to_scenario
-            },
-            # Experiment
+            } + output_named($iris.ensemble),
+            # Experiment on the domain
             {
-                "@id": $iris.experiment,
+                "@id": $iris.experiment.iri,
                 "@type": $kind.experiment,
-                "rdfs:label": $iris.experiment_id,
-                "dul:hasComponent": id($iris.ensemble),
-                "vds:hasOutput": id($iris.experiment_output),
+                "dul:hasComponent": id($iris.ensemble.iri),
+                "vds:hasOutput": id($iris.experiment.output),
                 "cliso:refersToScenario": $refers_to_scenario
-            },
+            } + named($iris.experiment),
             # Output of the experiment
             {
-                "@id": $iris.experiment_output,
+                "@id": $iris.experiment.output,
                 "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
-                "rdfs:label": ("output of \($iris.experiment_id)" | en),
                 "vds:holdsSpecializationOfVariable": $variable_ids,
-                "dul:hasComponent": id($iris.ensemble_output),
+                "dul:hasComponent": id($iris.ensemble.output),
                 "vds:dependsOnVariable": $geodetic_variable,
                 "vds:isSpecializedAccordingTo": $geodetic_specialization,
                 "cliso:refersToScenario": $refers_to_scenario
-            },
-            # Domain
+            } + output_named($iris.experiment),
+            # Experiments of the domain
             {
-                "@id": $iris.domain,
+                "@id": $iris.domain.iri,
                 "@type": "dul:Action",
-                "rdfs:label": $iris.domain_id,
-                "dul:hasComponent": id($iris.experiment),
-                "vds:hasOutput": id($iris.domain_output)
-            },
-            # Output of the domain (of all its experiments: of no scenario)
+                "dul:hasComponent": id($iris.experiment.iri),
+                "vds:hasOutput": id($iris.domain.output)
+            } + named($iris.domain),
+            # Output of the experiments of the domain (of no scenario)
             {
-                "@id": $iris.domain_output,
+                "@id": $iris.domain.output,
                 "@type": "cliso:EnsembleProjection",
-                "rdfs:label": ("output of \($iris.domain_id)" | en),
-                "dul:hasComponent": id($iris.experiment_output),
+                "dul:hasComponent": id($iris.experiment.output),
                 "vds:dependsOnVariable": $geodetic_variable,
                 "vds:isSpecializedAccordingTo": $geodetic_specialization
-            },
+            } + output_named($iris.domain),
             # CORDEX-CMIP5 and its output
             {
                 "@id": (ns + "mips/cordex-cmip5"),
-                "dul:hasComponent": id($iris.domain)
+                "dul:hasComponent": id($iris.domain.iri)
             },
             {
                 "@id": (ns + "mips/cordex-cmip5/output"),
-                "dul:hasComponent": id($iris.domain_output)
+                "dul:hasComponent": id($iris.domain.output)
             }
         ) |
         _nodes
     ),
-    # The driving CMIP5 simulation (without its outputs, whose product is not
-    # known), also when missing from the CMIP5 search results
+    # The driving CMIP5 simulation (with its output), also when missing from
+    # the CMIP5 search results
     (
         select($iris.driving_simulation != null) |
         (.driving_model | cmip5_model_name) as $driving_model_name |
@@ -368,7 +406,9 @@ def cordex_simulation_jsonld:
 
 # --- Datasets
 
-# Nodes of a CORDEX-CMIP5 dataset of the ESGF search results, with its
+# Nodes of a CORDEX-CMIP5 dataset of the ESGF search results (a series of the
+# output of its simulation: it holds one variable, of which it is a
+# specialization, see data-sources/keys/DECISIONS.md), with its
 # temporal grid (its time interval rounded to the time frequency, see
 # temporal_grid in esgf.jq), its simulation (cordex_simulation_jsonld) and its
 # regional models (cordex_model_jsonld).
@@ -376,7 +416,8 @@ def cordex_simulation_jsonld:
 # Input: the ESGF metadata of the dataset, with the keys (lists of one value
 # but rcm_name and institute, see the CORDEX search results,
 # data/cordex-<n>.json):
-# - master_id: the id of the dataset (for its IRI and label);
+# - master_id: the id of the dataset (for its IRI and label, and the institute
+#   of its simulation);
 # - product, domain, experiment, ensemble, rcm_name (the regional models),
 #   rcm_version, time_frequency;
 # - statistical_model (optional): the rule of statistical_downscaling_models
@@ -398,13 +439,15 @@ def cordex_dataset_jsonld($variables; $grids):
     ([.experiment[]] | scenario_iris | map(id(.))) as $refers_to_scenario |
     temporal_grid as $time |
     ($time | temporal_iris) as $time_iris |
-    (.domain[0] | cordex_grid_iri($grids)) as $grid |
+    (.rcm_name[0]) as $rcm_name |
+    (.domain[0] | cordex_grid_iri($grids; $rcm_name)) as $grid |
     (
         # Dataset
         {
             "@id": $dataset,
             "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": .master_id,
+            "cliso:productId": .product[0],
             "vds:isSpecializationOfVariable": ($variables | map(id(.))),
             "vds:dependsOnVariable": [
                 ($grid | values | id("\(.)/ds")),
@@ -422,12 +465,12 @@ def cordex_dataset_jsonld($variables; $grids):
         (
             {
                 domain: .domain[0],
+                institute: (.master_id | split(".")[3]),
                 driving_model: .driving_model[0],
                 experiment: .experiment[0],
                 ensemble: .ensemble[0],
                 rcm_name: .rcm_name[0],
                 rcm_version: .rcm_version[0],
-                product: .product[0],
                 models: .rcm_name,
                 statistical: .statistical_model,
                 variables: $variables,

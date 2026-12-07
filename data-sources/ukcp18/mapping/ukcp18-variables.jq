@@ -170,6 +170,14 @@ def _mip_variable_iri($mip_index):
     } |
     mip_variable_iri_indexed($mip_index);
 
+# The MIP variable of the CORDEX-CMIP5 dataset a EuroCORDEX dataset comes
+# from (input: its metadata): the MIP variable of its name in the CMIP5 era,
+# whatever the units of UKCP18 (as the CORDEX-CMIP5 mapping resolves the
+# variables of the CORDEX datasets)
+def cordex_variable_iri($mip_index):
+    {out_name: .variable, era: "cmip5", table: null, units: null} |
+    mip_variable_iri_indexed($mip_index);
+
 # Index of data-sources/cmor-tables/mapping/mip-mapping.json, to resolve the
 # MIP variables of many datasets (built once, e.g. mip_index as $mip_index)
 def mip_index: mip_mapping_index(mip_mapping);

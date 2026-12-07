@@ -163,6 +163,26 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
 
 ## Simulations and lineage (`mapping/simulations.jq`, `mapping/context.jq`)
 
+- **IRIs, products and series** (since release 4.0.0, `data-sources/keys/DECISIONS.md`; the IRIs in the points below
+  are those until 3.0.0). The runs, products and ensembles have IRIs composed of their keys, with the CEDA collection:
+  `simulation;project=ukcp18;collection=land-gcm;institution=MOHC;source=HadGEM3-GC3.05;experiment=rcp85;member=01`
+  (also `land-rcm` with `HadREM3-GA705` and `land-cpm` with `HadREM3-RA11M`), the UKCP18 products of statistical
+  transformations of the kind `projection` (`projection;project=ukcp18;collection=land-gcm;experiment=rcp85;member=16`
+  for a rescaled CMIP5 member, `land-eurocordex`, `land-derived` with `gwl=2` for the levels, `land-prob` with
+  `experiment` and `gwl`, `land-indices`), the ensembles of a collection without `institution`, `source` and
+  `member`; labels in English and their IRI path as notation. A dataset (file) is part of its series, the file name
+  without its date interval (`<output>/series;variable=tas;frequency=day;domain=uk;grid=60km`, and for `land-prob`
+  `return_period`, `method`, `baseline`, `period`), a component of the output of its run or product; on a grid other
+  than that of the model, the series (no longer the file) is a rescaled version of the output and part of the
+  rescaled output of the ensemble (`<ensemble output>/rescaled;domain=uk;grid=river`).
+- **EuroCORDEX per member** (since release 4.0.0): one product per EuroCORDEX member (`100` and up, a CORDEX-CMIP5 run
+  pair, historical and rcp85) from the outputs of its CORDEX-CMIP5 runs, in place of one UKCP18 dataset or processing
+  per (member, frequency, variable) (`ukcp18/EuroCORDEX/datasets/<CORDEX id>`, `ukcp18/EuroCORDEX/processing/<CORDEX
+  id>`, below). What is done to each variable is on its series: derived from those outputs (`rls`, `rss`), rescaled
+  version of them (the frequencies aggregated by UKCP18), or made of a part per period
+  (`<series>/part;experiment=historical`), each a linear transformation of, or equivalent to, the CORDEX-CMIP5 dataset
+  of the period.
+
 - **Links lost in the JSON-LD.** The keys `derived_from`, `input`,
   `is_rescaled_version_of` and `is_part_of` were not terms of the context, so
   they gave no triples (JSON-LD drops the undefined terms): the about 370,000
@@ -279,11 +299,19 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
     Not a component of the CORDEX-CMIP5 datasets, whose values are in other
     units. The CORDEX-CMIP5 datasets are given from their parts
     (`cordex_dataset_part_jsonld` in
-    `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, without their
-    variables, given by the mapping of the search results), also those missing
-    from the search results. Assumed: the monthly datasets of UKCP18 come from
-    the monthly ones of CORDEX (not computed from the daily ones, which would
-    make them aggregations); not documented in the metadata.
+    `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, with the MIP
+    variable of their name, `cordex_variable_iri` in
+    `mapping/ukcp18-variables.jq`, as the mapping of the search results resolves
+    it, whatever the units of UKCP18; their temporal grids are given only by
+    the mapping of the search results), also those missing from the search
+    results: 352 on the build of 2026-12-07 (series without a variable in its
+    validation, `shape:Series`), mostly monthly `prsn` (102), and the runs
+    `REMO2015` driven by `EC-EARTH` `r12i1p1` and by `HadGEM2-ES`, `RegCM4-6`
+    `v1` driven by `CNRM-CM5`, and the monthly datasets of `WRF381P`. Assumed:
+    the monthly datasets of UKCP18 come from the monthly ones of CORDEX (not
+    computed from the daily ones, which would make them aggregations); not
+    documented in the metadata, and **unverified** where CORDEX publishes no
+    monthly dataset.
 
   Each EuroCORDEX dataset is in the KG under its id
   (`.../ukcp18/datasets/<id>`, 68,255), as a component of the dataset of its

@@ -33,6 +33,14 @@ variables (`analysis/variables-check.json`, see the end of this document).
 
 ## Datasets and simulations (`mapping/datasets.jq`)
 
+- **IRIs and series** (since release 4.0.0, `data-sources/keys/DECISIONS.md`): the runs, ensembles, experiments on a
+  domain and experiments of a domain have IRIs composed of their keys
+  (`simulation;project=cordex-cmip5;domain=EUR-11;institution=KNMI;driving_source=CNRM-CM5;driving_variant=r1i1p1;source=RACMO22E;version=v2;experiment=rcp85`,
+  `downscaling;...` for the statistical models, `experiment;project=cordex-cmip5;domain=EUR-11;experiment=rcp85`), with
+  the institute of the dataset id in the runs (the 8 runs of two institutes with one IRI until 3.0.0 are 16), labels in
+  English and their IRI path as notation. The output of a run has no product (`cliso:productId` on the datasets). The
+  ESGF dataset is the series of its variable: a component of the output of its run, a specialization of one variable.
+
 - **Driving models.** The ESGF results name the driving models in several
   ways (e.g. `MOHC-HadGEM2-ES`, `CNRM-CERFACS-CNRM-CM5`): they are normalised
   to the CMIP5 model names (`mapping/cmip5-model-synonyms.json`), also in the
@@ -53,7 +61,7 @@ variables (`analysis/variables-check.json`, see the end of this document).
   reanalysis. They get the experiment `evaluation` (`fix_experiment`, the
   dataset ids are kept), and their simulations, ensembles and experiments are
   those of `evaluation` (e.g.
-  `.../simulations/cordex.AUS-44i.ECMWF-ERAINT.evaluation.CCAM-2008.v1.r1i1p1`),
+  `.../simulation;project=cordex-cmip5;domain=AUS-44i;institution=CSIRO;driving_source=ECMWF-ERAINT;driving_variant=r1i1p1;source=CCAM-2008;version=v1;experiment=evaluation`),
   without a driving CMIP5 simulation: the ontologies have no class for a
   reanalysis, and `cliso:isDownscalingOf` is for projection productions.
 - **Statistical downscalings** (`mapping/data-issues.json`,

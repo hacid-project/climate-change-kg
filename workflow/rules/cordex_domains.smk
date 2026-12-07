@@ -24,16 +24,24 @@ rule cordex_domains_grids_json:
 
 # The rotated and the regular grids together, each with its type (rotated or
 # regular) and the id of its domain (area_id, the first 3 characters of its
-# domain_id, e.g. EUR)
+# domain_id, e.g. EUR), the grids of the domains used by the ESGF records but
+# not in the tables (mapping/supplementary-grids.json: AUS, ARC-22, SAM-20,
+# with their type and source), and the grids of the files of the regional
+# models that are not on the grid of their domain (mapping/rcm-grids.json,
+# with the regional model, rcm_name; from data-sources/grids/check)
 rule cordex_domains_grids:
     input:
         rotated="data-sources/cordex-domains/data/CORDEX-CMIP5_rotated_grids.json",
         regular="data-sources/cordex-domains/data/CORDEX-CMIP5_regular_grids.json",
+        supplementary="data-sources/cordex-domains/mapping/supplementary-grids.json",
+        rcm="data-sources/cordex-domains/mapping/rcm-grids.json",
     output:
         "data-sources/cordex-domains/data/CORDEX-CMIP5.json",
     shell:
         "jq -n --slurpfile rotated {input.rotated:q} --slurpfile regular {input.regular:q}"
-        " '[($rotated[0][] | {{type: \"rotated\"}} + .), ($regular[0][] | {{type: \"regular\"}} + .)]"
+        " --slurpfile supplementary {input.supplementary:q} --slurpfile rcm {input.rcm:q}"
+        " '[($rotated[0][] | {{type: \"rotated\"}} + .), ($regular[0][] | {{type: \"regular\"}} + .),"
+        " $supplementary[0].grids[], $rcm[0].grids[]]"
         " | map({{type, area_id: .domain_id[0:3]}} + .)' > {output:q}"
 
 

@@ -1,0 +1,23 @@
+{
+ "_comment": "Copies of files outside ESGF, tried after the ESGF data nodes (candidates.py), for groups whose ESGF data nodes do not serve them. CanRCM4 of CCCma: on ESGF only on data.meteo.unican.es (OPeNDAP and HTTP answered 503 on 2026-12-06 and 2026-12-07); NOAA PSL serves CanRCM4 output on the same domains (THREDDS, Projects/iccdata3/CanRCM4, found 2026-12-07): for ARC-22 the same files (same names), for the other domains the files of the evaluation run (driven by ERA-Interim), on the same grid of the domain as the runs driven by CMIP5 models.",
+ "cordex": {
+  "AFR-22 CCCma CanRCM4": [
+   "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/AFR-22/evaluation/hfls_AFR-22_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
+  ],
+  "AFR-44 CCCma CanRCM4": [
+   "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/AFR-44/evaluation/hfls_AFR-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
+  ],
+  "ARC-22 CCCma CanRCM4": [
+   "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/ARC-22/historical/hfls_ARC-22_CCCma-CanESM2_historical_r1i1p1_CCCma-CanRCM4_r2_mon_195001-195012.nc"
+  ],
+  "ARC-44 CCCma CanRCM4": [
+   "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/ARC-44/evaluation/hfls_ARC-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
+  ],
+  "NAM-22 CCCma CanRCM4": [
+   "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/NAM-22/evaluation/hfls_NAM-22_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
+  ],
+  "NAM-44 CCCma CanRCM4": [
+   "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/NAM-44/evaluation/hfls_NAM-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
+  ]
+ }
+}

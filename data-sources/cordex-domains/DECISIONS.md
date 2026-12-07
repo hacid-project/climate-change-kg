@@ -73,3 +73,43 @@ tables of WCRP-CORDEX) to the KG, with the place where each one is applied.
   source (CORDEX) is a concept scheme, a grouping made by the KG a collection
   (see `data-sources/cmor-tables/DECISIONS.md`). Until release 2.0.0 it was a
   collection (`dul:isMemberOf`), defined in `data-sources/collections.ttl`.
+
+## Grids not in the tables, and grids of the files (since 2026-12-07)
+
+Decision of M. Ceriani (2026-12-07): the grids of the tables are checked on the output files of the regional models,
+which also give the grids the tables lack (`data-sources/grids/check`, see `data-sources/grids/DECISIONS.md`; results
+in `data-sources/grids/check/report.md`).
+
+- **Supplementary grids** (`mapping/supplementary-grids.json`, merged with the tables by
+  `workflow/rules/cordex_domains.smk`). Three domains of the ESGF records are not in the tables, so their 361
+  datasets and outputs (283 datasets, 78 outputs) had no grid: each has its grid there, with its source.
+  - `ARC-22` (CanRCM4, CCCma): rotated, pole 0.0° 6.55°, 232 × 266 points 0.22° apart from -22.99° -24.31°. Inferred
+    from `ARC-44` (the same pole, the step halved, the same region) and read on the files of CanRCM4 (the copy of
+    NOAA PSL, `Projects/iccdata3/CanRCM4/ARC-22`, as the ESGF data node of the files did not answer).
+  - `SAM-20` (Eta, INPE): regular, 355 × 390 points 0.2° apart from -100.0° -50.0°. No document stating it was found
+    (searched 2026-12-07; the documentation of Eta at INPE gives only "20 km"): read on the files.
+  - `AUS` (the statistical downscaling BOM-SDM of the Bureau of Meteorology): regular, 886 × 691 points 0.05° apart
+    from 112.0° -44.5°. Not stated by a document either (searched 2026-12-07; the National Hydrological Projections,
+    GMD 17, 2755, 2024, give only "~5 km"): read on the files.
+- **Grids of the files** (`mapping/rcm-grids.json`, made by `data-sources/grids/check/integrate_cordex.py`). Of the
+  137 groups of files (domain, institute, regional model) of the ESGF records, 68 were read: 49 are on the grid of
+  their domain, 19 are not. A domain and regional model whose files are not on the grid of the domain has its own
+  grid, `cordex/grids/<domain>/<rcm_name>` (e.g. `AUS-44/WRF360J`), part of the same domain, and its simulations and
+  datasets refer to it (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). The differences:
+  - another pole (`AUS-44` WRF360J and WRF360K, 147.63° 60.31° in place of 141.38° 60.31°; `CAM-22`, `CAM-44`
+    CRCM5, 113.975° 75.75° in place of 113.98° 75.74°);
+  - fewer or more points, or a shifted first point, on the rotated coordinates of the domain (`AUS-44` WRF360L,
+    `CAM-44` RCA4, `NAM-22` and `NAM-44` CRCM5 and CanRCM4) or on the regular grid of the domain (`AUS-44i`);
+  - a map projection in place of rotated coordinates (`ARC-44` RRCM, polar stereographic; `CAM-44` RegCM4-3,
+    Mercator; `CAS-44` and `MNA-44` RegCM4-3, rotated Mercator; `EUR-44` ALADIN52 and ALARO-0, Lambert conformal
+    conic), all with steps of 50 km. A projected grid is a grid of WGS84 with an exact resolution of 50,000 m and
+    an approximate bounding region, the rectangle of longitudes and latitudes that its points cover (from their
+    2-D coordinates); its projection and parameters are in its comment.
+  When several institutes ran the same regional model on a domain and their files disagree, the grid of the domain
+  is kept (`conflicts`, none on 2026-12-07).
+- **Not differences.** A pole at latitude 90° with another longitude (0° in place of 180°: `AFR-44` RACMO22T and
+  CRCM5) leaves the points where they are; a file without its grid mapping (`AFR-44`, `ARC-44`, `EAS-44` HIRHAM5)
+  has the coordinates of the domain. Both are noted in the report, and the grid of the domain kept.
+- **Not read.** 69 groups, whose data nodes did not answer on 2026-12-06/07 (`esgf1.dkrz.de` and ICTP: 404;
+  `data.meteo.unican.es` and others: 503; DWD and IITM: expired certificates, not bypassed), keep the grid of their
+  domain, unverified (listed in the report).

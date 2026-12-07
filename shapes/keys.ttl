@@ -1,0 +1,79 @@
+# Shapes of the IRIs that the KG composes from keys (simulations, downscalings,
+# products, experiments, their outputs and series: data-sources/keys,
+# doc/conventions.md) and of the series, the components of the outputs of the
+# runs and products.
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix vds: <https://w3id.org/vds/> .
+@prefix cliso: <https://w3id.org/cliso/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix shape: <https://w3id.org/climate-change-kg/shapes/> .
+
+
+shape:ComposedIri a sh:NodeShape ;
+    rdfs:label "Composed IRI"@en ;
+    rdfs:comment """An IRI composed from keys (data-sources/keys): its kind (simulation, downscaling, projection,
+experiment), the project and the other keys in their order, each at most once, with values of unreserved characters
+or percent-encoded; then optionally its output, and in the output a series (with its keys in their order, and
+optionally a part for an experiment) or a rescaled version (domain and grid). It has one notation, the IRI after the
+namespace of the KG. (Not the grid of a CMIP5 simulation, <simulation>/geodetic-grid, a dimensional space without
+notation, doc/conventions.md.)"""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { ?this ?p ?o } UNION { ?s ?p ?this }
+                FILTER (isIRI(?this) && REGEX(STR(?this),
+                    "^https://w3id[.]org/climate-change-kg/data/(simulation|downscaling|projection|experiment);")
+                    && !STRENDS(STR(?this), "/geodetic-grid"))
+            }""" ;
+    ] ;
+    # V = ([A-Za-z0-9._~-]|%[0-9A-F]{2})+
+    sh:pattern "^https://w3id[.]org/climate-change-kg/data/(simulation|downscaling|projection|experiment);project=([A-Za-z0-9._~-]|%[0-9A-F]{2})+(;collection=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;domain=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;institution=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;driving_source=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;driving_variant=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;source=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;version=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;experiment=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;gwl=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;variant=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;member=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(/output(/rescaled(;domain=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;grid=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?|/series(;table=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?;variable=([A-Za-z0-9._~-]|%[0-9A-F]{2})+(;frequency=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;domain=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;grid=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;return_period=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;method=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;baseline=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(;period=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?(/part;experiment=([A-Za-z0-9._~-]|%[0-9A-F]{2})+)?)?)?$" ;
+    sh:message "The IRI is not of the form of data-sources/keys (kind, keys in their order, output, series)."@en ;
+    sh:property shape:ComposedIri-notation ;
+    sh:sparql [
+        sh:prefixes shape:prefixes ;
+        sh:message "The notation {?value} is not the IRI after the namespace of the KG."@en ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this skos:notation ?value .
+                FILTER (STR(?value) != STRAFTER(STR($this), "https://w3id.org/climate-change-kg/data/"))
+            }""" ;
+    ] .
+
+shape:ComposedIri-notation a sh:PropertyShape ;
+    sh:path skos:notation ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "A resource with a composed IRI has exactly one notation."@en .
+
+
+shape:Series a sh:NodeShape ;
+    rdfs:label "Series"@en ;
+    rdfs:comment """A series, a component of the output of a run or product that is not itself an output (the
+components of the outputs of the ensembles are the outputs of their members): a specialization of exactly one
+variable (vds:isSpecializationOfVariable). In CORDEX-CMIP5 the series are the ESGF datasets, in CMIP5 and UKCP18
+entities of their own, of which the CMIP5 datasets and the UKCP18 files are parts (data-sources/keys/DECISIONS.md)."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?process vds:hasOutput ?output .
+                ?output dul:hasComponent ?this .
+                FILTER NOT EXISTS { ?other vds:hasOutput ?this }
+            }""" ;
+    ] ;
+    sh:property shape:Series-variable .
+
+shape:Series-variable a sh:PropertyShape ;
+    sh:path vds:isSpecializationOfVariable ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "A series (a component of an output, not an output) is a specialization of exactly one variable."@en .

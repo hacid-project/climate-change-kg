@@ -1,5 +1,6 @@
 # The CORDEX-CMIP5 experiments (a domain and an experiment, e.g.
-# cordex.EUR-44i.rcp85) with statistical downscalings.
+# experiment;project=cordex-cmip5;domain=EUR-44i;experiment=rcp85) with
+# statistical downscalings.
 #
 # The mapping of the CORDEX-CMIP5 datasets maps each page of the search results
 # on its own, so it cannot tell whether an experiment has both dynamical and
@@ -15,8 +16,8 @@
 #   BOM-SDM only);
 # - an experiment with a statistical downscaling among its components is not a
 #   climate simulation: the types given by the records of the regional climate
-#   models are removed (in CORDEX-CMIP5, cordex.EUR-44i.historical and
-#   cordex.EUR-44i.rcp85, with DeepESD-EE and regional climate models).
+#   models are removed (in CORDEX-CMIP5, the experiments historical and
+#   rcp85 on EUR-44i, with DeepESD-EE and regional climate models).
 # The ensembles of the statistical downscalings (each of a domain, experiment
 # and model, and of a driving model too) are typed by the mapping.
 

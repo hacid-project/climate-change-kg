@@ -25,11 +25,8 @@ without language (`shape:Resource-notation`), a comment and a definition are in 
 | Resources | Label | Language | Source |
 | --- | --- | --- | --- |
 | Datasets (CMIP5, CORDEX-CMIP5, UKCP18) | the id of the dataset (for UKCP18 `ukcp18.<id>`, without `.nc`) | none | `cmip5-datasets.jq`, `cordex-datasets.jq`, `ukcp18/mapping/datasets.jq` |
-| Outputs of simulations, ensembles and derivations | their id (e.g. `cmip5.ACCESS1-0.rcp45.r1i1p1.output1`) | none | the same, `ukcp18/mapping/simulations.jq` |
-| Outputs of experiments and of CORDEX domains | `output of <id>` | `en` | `cmip5-datasets.jq`, `cordex-datasets.jq` |
-| Simulations, ensembles, CORDEX experiments and domains, UKCP18 derivations | their id | none | the same |
-| CMIP5 experiments | their description (e.g. "Historical") | `en` | `cmip5-cvs/mapping/experiments.jq` |
-| UKCP18 processings of other sources | `processing of <ids> for <id>` | `en` | `ukcp18/mapping/simulations.jq` |
+| Simulations, downscalings, products, experiments and their ensembles (composed of keys) | from a template per level (`keys_label`): `HadGEM2-ES rcp45 r1i1p1 (CMIP5, MOHC)`, `HadGEM2-ES rcp45 ensemble (CMIP5)`, `rcp85 on EUR-11 (CORDEX-CMIP5)`, `experiments on EUR-11 (CORDEX-CMIP5)`, `RACMO22E v2 on EUR-11 driven by CNRM-CM5 rcp85 r1i1p1 (CORDEX-CMIP5, KNMI)`, `land-gcm rcp85 member 01 (UKCP18)`, `land-prob rcp26 GWL 1.5 °C (UKCP18)` | `en` | `keys/mapping/keys.jq`, used by `cmip5-cvs/mapping/experiments.jq`, `cmip5-datasets.jq`, `cordex-datasets.jq`, `ukcp18/mapping/simulations.jq` |
+| Their outputs, series, series parts and rescaled outputs | `output of <label>`; `<variable> <table or frequency>[ <domain> <grid> ...] of <label>`; `<series label>, <experiment> part`; `<output label> on <domain> <grid>` | `en` | the same, `ukcp18/mapping/datasets.jq` |
 | Models | their name (e.g. `HadGEM2-ES`) | none | `cmip5-datasets.jq`, `cordex-datasets.jq`, `cordex-cmip5-cvs/mapping/models.jq`, `ukcp18/mapping/models.jq` |
 | Organizations | their name | `en` | `cmip5-cvs/mapping/institutions.jq`, `cordex-cmip5-cvs/mapping/models.jq` |
 | CF variables | the standard name | none | `cf-standard-names/mapping/standard-names.jq` |
@@ -50,9 +47,7 @@ resources with a descriptive label:
 | Class | Without language | In English | Possible alignment |
 | --- | --- | --- | --- |
 | `vds:DeterministicVariable` | the CF variables (standard names) | the MIP and local variables (long names) | none: both follow the rule |
-| `cliso:ScenarioBasedProjection`, `cliso:EnsembleProjection` | ids | "output of ..." of the experiments and domains | an id as label (e.g. `cmip5.rcp45.output`) |
-| `cliso:StatisticalProjectionTransformation` (with `cliso:Aggregation`, `cliso:Rescaling`) | the ids of the derivations | "processing of ... for ..." | an id as label, or the text as comment |
-| `cliso:ClimateModelIntercomparisonExperiment`, `cliso:GlobalClimateSimulation` | the ids of the CORDEX experiments and of the simulations | the descriptions of the CMIP5 experiments | the id of the experiment as label (it is its `skos:notation`) and the description as comment |
+| `cliso:SingleProjection`, `cliso:ScenarioBasedProjection` | the ids of the ESGF datasets and of the UKCP18 files | the outputs and series (composed of keys) | none: the datasets have ids of their sources |
 | `dul:Concept` | the CORDEX domains (`CORDEX:AFR`) | sectors and values of the schemes | none: both follow the rule |
 | `vds:ProbabilityDensityFunction`, `vds:QuantileFunction`, `vds:Sample` | the UKCP18 probabilistic datasets (ids) | the variables they represent | none: datasets and variables share the class |
 
@@ -62,7 +57,7 @@ Other open cases:
   `variables/mip/prra`) has the shortest as label and the others as `skos:altLabel`. The update
   `consolidation/unify-labels.ru` keeps, among the English labels of a resource, the one contained in all the others,
   if any.
-- **No label.** The grids of the datasets (temporal grids, `simulations/<id>/geodetic-grid`), the specializations,
+- **No label.** The grids of the datasets (temporal grids, `<simulation>/geodetic-grid`), the specializations,
   the quantizations of time, the information roles of the operations and the datasets by grid of the UKCP18 outputs
   have no label.
 - **Names of the units.** The labels of the units are their symbols as written by each source (`degC`, `°C`, `K`,
@@ -83,16 +78,16 @@ an edition of the CMOR tables, where it differs from its code, is a code typed b
 | MIP and local variables | their name in the tables or in the datasets (e.g. `tas`, `tasAnom`) | `cmor-tables/mapping/variables-jsonld.jq`, `cordex-cmip5/mapping/variables.jq`, `ukcp18/mapping/ukcp18-variables.jq` |
 | Climdex indices and their parameters | their short name (e.g. `TX10p`, `n`) | `climdex/mapping/climdex.jq` |
 | Organizations | their id in the source (e.g. `MOHC`) | `cmip5-cvs/mapping/institutions.jq`, `cordex-cmip5-cvs/mapping/models.jq`, `cmip5-datasets.jq`, `cordex-datasets.jq` |
-| CMIP5 experiments | their id (e.g. `rcp45`) | `cmip5-cvs/mapping/experiments.jq` |
+| Simulations, downscalings, products, experiments, their outputs and series (composed of keys) | their IRI after the namespace (e.g. `experiment;project=cmip5;experiment=rcp45`), a plain literal | `keys/mapping/keys.jq` |
 | Scenarios | `RCP 4.5`, `SSP 1` | `scenarios.ttl` |
 
 Open cases:
 
 - The codes of the scenarios have a space (`RCP 4.5`), unlike their ids in the sources and in their IRIs
   (`RCP4.5`).
-- The CF variables, the MOHC indices, the models, the CORDEX experiments and the UKCP18 simulations have no code:
-  their identifier is their label. Until release 1.2.1 the id of the CMIP5 experiments was also in
-  `top:componentIdentifier`, with the same value.
+- The CF variables, the MOHC indices and the models have no code: their identifier is their label. Until release
+  1.2.1 the id of the CMIP5 experiments was also in `top:componentIdentifier`, with the same value; until 3.0.0 it was
+  their code (`rcp45`), and the description of a CMIP5 experiment was its label (now its comment).
 
 ### `rdfs:comment`
 
@@ -160,23 +155,17 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | Collections of variables | the IRI the variables are under | `variables/cordex`, `variables/cordex/<model>`, `realms/<realm>` |
 | Vocabularies with versions, their eras and versions (concept schemes) | `vocabularies/<vocabulary>[/<era>]/<version>` | `vocabularies/cmor-tables`, `vocabularies/cmor-tables/cmip6/6.9.33`, `vocabularies/cf-standard-names/95` |
 | Names of the variables in an edition of the CMOR tables (datatypes) | `<edition>/out-name` | `vocabularies/cmor-tables/cmip6/6.9.33/out-name` |
-| **Datasets and outputs** | | |
-| CMIP5 and CORDEX-CMIP5 datasets | `datasets/<id>` | `datasets/cmip5.output1.MOHC.HadGEM2-ES.rcp85.mon.atmos.Amon.r1i1p1` |
-| Outputs of their simulations, ensembles | `datasets/<simulation id>.<product>`, `datasets/<ensemble id>[.<product>]` | `datasets/cmip5.HadGEM2-ES.rcp85.r1i1p1.output1` |
-| Outputs of the CMIP5 experiments | `datasets/cmip5.<experiment>/output` | `datasets/cmip5.rcp85/output` |
+| **Datasets, outputs and series** | | |
+| CMIP5 and CORDEX-CMIP5 datasets (a CORDEX-CMIP5 dataset is a series) | `datasets/<id>` | `datasets/cmip5.output1.MOHC.HadGEM2-ES.rcp85.mon.atmos.Amon.r1i1p1` |
+| Outputs of the simulations, downscalings, products, ensembles and experiments | `<IRI of the process>/output` | `simulation;project=cmip5;institution=MOHC;source=HadGEM2-ES;experiment=rcp85;variant=r1i1p1/output` |
+| Series of an output (CMIP5, UKCP18) | `<output>/series;<key>=<value>;...` (keys `table`, `variable`, `frequency`, `domain`, `grid`, `return_period`, `method`, `baseline`, `period`, in this order) | `.../output/series;table=Amon;variable=tas`, `.../output/series;variable=tas;frequency=day;domain=uk;grid=60km` |
+| Parts of a UKCP18 EuroCORDEX series by period | `<series>/part;experiment=<experiment>` | `.../series;variable=tas;frequency=day;domain=uk;grid=12km/part;experiment=historical` |
+| Output of a UKCP18 ensemble on another grid | `<output>/rescaled;domain=<domain>;grid=<grid>` | `simulation;project=ukcp18;collection=land-rcm;experiment=rcp85/output/rescaled;domain=uk;grid=river` |
 | Outputs of the projects | `mips/<project>/output` | `mips/cmip5/output` |
-| UKCP18 datasets | `ukcp18/datasets/<file name>` | `ukcp18/datasets/tas_rcp85_land-rcm_uk_12km_01_mon_198012-208011.nc` |
-| UKCP18 datasets of EuroCORDEX and their parts | `ukcp18/EuroCORDEX/datasets/<CORDEX id>[/<experiment>]` | `ukcp18/EuroCORDEX/datasets/cordex.output.EUR-11...mon.tas/historical` |
-| UKCP18 datasets of the CMIP5 members | `ukcp18/land-gcm/datasets/<scenario>.<member>` | `ukcp18/land-gcm/datasets/rcp26.16` |
-| Outputs of the UKCP18 simulations and derivations | `simulations/<id>/output`, `derivations/<id>/output` | `simulations/ukcp18.regional.rcp85.01/output` |
-| Outputs of the UKCP18 ensembles by collection | `ukcp18/<collection>/datasets/<scenario>/output` | `ukcp18/land-rcm/datasets/rcp85/output` |
-| Part of an output on a grid | `<output>/<IRI of the grid, relative>` | `ukcp18/land-rcm/datasets/rcp85/output/ukcp18/regional-splits/river` |
+| UKCP18 datasets (files) | `ukcp18/datasets/<file name>` | `ukcp18/datasets/tas_rcp85_land-rcm_uk_12km_01_mon_198012-208011.nc` |
 | **Processes** | | |
 | Projects | `mips/<project>` | `mips/cordex-cmip5` |
-| CMIP5 experiments | `mips/cmip5/experiments/<id>` | `mips/cmip5/experiments/rcp85` |
-| Simulations, ensembles, CORDEX experiments and domains | `simulations/<id>` | `simulations/cordex.EUR-11.MPI-ESM-LR.rcp85.RCA4.v1.r1i1p1` |
-| UKCP18 derivations | `derivations/<id>` | `derivations/ukcp18.prob.rcp85.gwl2.0` |
-| UKCP18 processings of other sources | `ukcp18/<collection>/processing/<id>` | `ukcp18/land-gcm/processing/rcp26.18` |
+| Simulations, downscalings, products, experiments and their ensembles (composed of keys, see below) | `<kind>;<key>=<value>;...`, kinds `simulation`, `downscaling`, `projection`, `experiment` | `simulation;project=cordex-cmip5;domain=EUR-11;institution=KNMI;driving_source=CNRM-CM5;driving_variant=r1i1p1;source=RACMO22E;version=v2;experiment=rcp85`, `experiment;project=cmip5;experiment=rcp85`, `projection;project=ukcp18;collection=land-prob;experiment=rcp26;gwl=1.5` |
 | **Models, agents, scenarios** | | |
 | Models | `models/<name>` | `models/HadGEM2-ES` |
 | Organizations, people (the creators of the KG, only in its metadata) | `organizations/<id>`, `person/<given>-<family>` | `organizations/MOHC`, `person/miguel-ceriani` |
@@ -192,7 +181,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | Specializations | `<region or grid>/specialization` | `cordex/grids/EUR-11/specialization` |
 | CORDEX domains and grids | `cordex/domains/<area>`, `cordex/grids/<domain>/ds` | `cordex/grids/EUR-11/ds` |
 | Quantizations of the spatial grids | `dimensions/<geodetic, geodetic-long or geodetic-lat>/quantizations/regular-<angle or distance>/<degrees or metres>[/approximate]`, with resolution `value/<deg or m>/<n>` | `.../geodetic/quantizations/regular-angle/0.11`, `.../regular-distance/12200/approximate` |
-| Grid of a CMIP5 simulation | `simulations/<id>/geodetic-grid` | |
+| Grid of a CMIP5 simulation | `<IRI of the simulation>/geodetic-grid` | |
 | UKCP18 grids | `dimensions/geodetic/reference-frames/OSGB36/grids/<n>km`, `ukcp18/grids/<name>`, `ukcp18/regional-splits/<kind>` | `ukcp18/grids/N216` |
 | **Controlled vocabularies** | | |
 | Hazard types | `hazard-types/<Name in camel case>` | `hazard-types/CoastalErosion` |
@@ -202,22 +191,28 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 
 ### Variations and open cases
 
-- **Top-level names.** Most resources are under a plural name for their kind (`datasets`, `simulations`, `models`,
+- **Top-level names.** Most resources are under a plural name for their kind (`datasets`, `models`,
   `organizations`, `scenarios`), but: `person` is singular; `GWLs` is in upper case; `unitsofmeasure` is written
   without separator while `hazard-types` has one; the schemes of the MOHC indices (`Climate-ADAPT`, `Copernicus-CCS`,
   `ETCCDI`, `UK-CRI`) are directly under the namespace; the amounts of the resolutions of the grids
-  (`value/<unit>/<n>`) are the only resources under `value`.
-- **By kind or by source.** The CMIP5 and CORDEX-CMIP5 resources are under their kind (`datasets/cmip5...`,
-  `simulations/cordex...`, with the source as prefix of the id), while most UKCP18 resources are under their source
-  (`ukcp18/datasets/...`, `ukcp18/<collection>/datasets/...`, `ukcp18/<collection>/processing/...`), but for its
-  simulations and derivations (`simulations/ukcp18...`, `derivations/ukcp18...`). The same for the vocabularies:
-  `climdex/...`, `mohc/sectors`, `cordex/domains` by source, `hazard-types`, `wf/...` by kind.
-- **Outputs.** The output of a process has four forms: an id under `datasets` (`datasets/<simulation id>.<product>`),
-  `<IRI of the process>/output` (UKCP18 simulations and derivations, projects), `datasets/cmip5.<experiment>/output`
-  (which is not under the IRI of the experiment, `mips/cmip5/experiments/<experiment>`), and
-  `ukcp18/<collection>/datasets/<scenario>/output`.
-- **Experiments.** The CMIP5 experiments are under their project (`mips/cmip5/experiments/<id>`), the CORDEX ones
-  under `simulations` (`simulations/cordex.<domain>.<experiment>`), as the CORDEX domains (typed only `dul:Action`).
+  (`value/<unit>/<n>`) are the only resources under `value`; the processes composed of keys are under their kind in
+  the singular, with the keys (below).
+- **By kind or by source.** The CMIP5 and CORDEX-CMIP5 datasets are under their kind (`datasets/cmip5...`, with the
+  source as prefix of the id), the UKCP18 files under their source (`ukcp18/datasets/...`). The same for the
+  vocabularies: `climdex/...`, `mohc/sectors`, `cordex/domains` by source, `hazard-types`, `wf/...` by kind.
+- **Processes, outputs and series composed of keys** (`data-sources/keys`, 2026-12): a Matrix IRI,
+  `<kind>;<key>=<value>;...`, with the keys in one order for all the projects (`project`, `collection`, `domain`,
+  `institution`, `driving_source`, `driving_variant`, `source`, `version`, `experiment`, `gwl`, `variant`, `member`),
+  each value percent-encoded; an ensemble has the keys of its members but those that vary among them (an omitted key
+  means "all"); the output is `<process>/output`, a series `<output>/series;...`. The kinds are `simulation`,
+  `downscaling` (statistical, CORDEX-CMIP5 BOM-SDM and DeepESD-EE), `projection` (UKCP18 products of statistical
+  transformations) and `experiment` (the CMIP5 experiments, the CORDEX-CMIP5 experiments on a domain and the
+  experiments of a domain). The notation (`skos:notation`) of these resources is their IRI after the namespace, their
+  label is in English from a template (e.g. "RACMO22E v2 on EUR-11 driven by CNRM-CM5 rcp85 r1i1p1 (CORDEX-CMIP5,
+  KNMI)"). They replace, since 4.0.0, the ids `simulations/cmip5.<model>.<experiment>.<member>`,
+  `simulations/cordex...`, `datasets/<simulation id>.<product>`, `mips/cmip5/experiments/<id>`,
+  `simulations/ukcp18...`, `derivations/ukcp18...` and `ukcp18/<collection>/{datasets,processing}/...`, which are not
+  kept.
 - **File extension.** The UKCP18 datasets have the file name with `.nc` in the IRI (not in the label); the land-prob
   datasets of the scenario `a1b` are renamed to `sres-a1b`.
 - **Local names from text.** Where there is no id in the source, the local name is made from the name: in camel case
@@ -246,7 +241,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
   output (`.../output/dimensions/geodetic/reference-frames/OSGB36/grids/60km`), giving long IRIs whose inner
   segments are not resources.
 - **Grids.** The grids are under the dimension and reference frame (`.../OSGB36/grids/12km`), under their source
-  (`cordex/grids/<id>/ds`, `ukcp18/grids/N216`) or under a simulation (`simulations/<id>/geodetic-grid`); their
+  (`cordex/grids/<id>/ds`, `ukcp18/grids/N216`) or under a simulation (`<simulation>/geodetic-grid`); their
   quantizations, shared by the grids of every source since release 3.0.0, are all under the dimension they divide
   (`dimensions/geodetic/quantizations/regular-angle/0.11`, see `data-sources/grids/DECISIONS.md`).
 - **Graphs and resources with the same IRI.** `variables` and `indices` are both a named graph and the collection it

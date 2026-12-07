@@ -20,6 +20,7 @@ import "./mapping/simulations" as SIMULATIONS;
 import "./mapping/jsonld" as JSONLD;
 import "./mapping/ukcp18-variables" as VARIABLES;
 import "./mapping/ukcp18-ids" as IDS;
+import "keys" as KEYS;
 
 $spatial_grid_maps as [$spatial_grid_map] |
 
@@ -53,6 +54,9 @@ inputs |
     IDS::fix_units |
     # resolved once, used by the dataset and its simulation
     .variable_iri = VARIABLES::variable_iri($mip_index) |
+    # and the variable of the CORDEX-CMIP5 datasets it comes from, for
+    # EuroCORDEX (dataset_to_cordex_simulation)
+    if .collection == "EuroCORDEX" then .cordex_variable_iri = VARIABLES::cordex_variable_iri($mip_index) end |
 
 #    "EuroCORDEX": 68255,
 #    "land-cpm": 225435,
@@ -119,7 +123,96 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
 # scenario, in place of the time slice (.gwl)
 (first((.gwl, .scenario) | SIMULATIONS::gwl_uri | values) // null) as $gwl |
 
+# the keys of its series (the id without the date interval, see
+# data-sources/keys): the variable, frequency, domain and grid (resolution),
+# and for land-prob the return period, the method, the baseline and the time
+# slice (not a global warming level, which is a key of the product)
+._series_keys = {
+    variable: .variable,
+    frequency: .frequency,
+    domain: .domain,
+    grid: .resolution,
+    return_period: $id_comp_struct.return_period,
+    method: $id_comp_struct.method,
+    baseline: $id_comp_struct.baseline,
+    period: ($id_comp_struct.timeslice_or_gwl | if . != null and SIMULATIONS::gwl_uri == null then . else null end)
+} |
+
 (
+    if $collection == "land-cpm" then
+        SIMULATIONS::dataset_to_cpm_simulation
+    elif $collection == "land-rcm" then
+        SIMULATIONS::dataset_to_rcm_simulation
+    elif $collection == "land-gcm" then
+        SIMULATIONS::dataset_to_gcm_simulation
+    elif $collection == "EuroCORDEX" then
+        SIMULATIONS::dataset_to_cordex_simulation
+    elif $collection == "land-derived" then
+        SIMULATIONS::dataset_to_gcm_derived_projection
+    elif $collection == "land-prob" then
+        SIMULATIONS::dataset_to_probabilistic_projection
+    elif $collection == "land-indices" then
+        SIMULATIONS::dataset_to_gcm_indices
+    else
+        {}
+    end as $simulation |
+
+    # the series of the dataset, in the output of its simulation or product
+    ($simulation | SIMULATIONS::simulation_level) as $level |
+    SIMULATIONS::series_level($level) as $series |
+    ($simulation | SIMULATIONS::series_properties) as $series_properties |
+    # (a global warming level in a scenario: the series is not based on the
+    # scenario, see dataset_to_probabilistic_projection)
+    (if (.gwl | SIMULATIONS::gwl_uri) != null then null else .scenario | SIMULATIONS::scenario_uri end) as $scenario |
+    # on a grid other than the grid of the model (_rescale_map): a rescaled
+    # version of the output, and part of the rescaled version of the output of
+    # the ensemble on the same grid
+    $rescale_map[.domain]?[.resolution]? as $rescale |
+    [
+        if $rescale then
+            ($simulation | SIMULATIONS::simulation_ensemble)?.has_output |
+            values |
+            {domain: $series.keys.domain, grid: $series.keys.grid} as $keys |
+            (.acronym | KEYS::rescaled_path($keys)) as $path |
+            {
+                "@id": ($path | KEYS::keys_iri),
+                "@type": "vds:Dataset",
+                label: (.label | KEYS::rescaled_label($keys)),
+                acronym: $path,
+                is_rescaled_version_of: JSONLD::id
+            }
+        else empty
+        end
+    ] as $ensemble_rescaled |
+    ($simulation | SIMULATIONS::nodes),
+    # Series
+    (
+        {
+            "@id": $series.iri,
+            "@type": [
+                if $collection == "land-prob"
+                    then "cliso:ProbabilisticProjection"
+                    else "cliso:SingleProjection"
+                end,
+                (VARIABLES::distribution_representation_type | values),
+                ($scenario | values | "cliso:ScenarioBasedProjection"),
+                ($gwl | values | "cliso:GlobalWarmingLevelBasedProjection")
+            ],
+            label: $series.label,
+            acronym: $series.path,
+            scenario: $scenario,
+            gwl: $gwl,
+            single_dependent_variable: VARIABLES::variable_iri,
+            independent_variable: $spatial_grid_map[.domain][.resolution],
+            is_part_of: [{"@id": $level.output}, ($ensemble_rescaled[] | {"@id": ."@id"})],
+            is_rescaled_version_of: [
+                (if $rescale then $level.output else empty end),
+                $series_properties.is_rescaled_version_of[]?
+            ]
+        } + ($series_properties | del(.is_rescaled_version_of))
+    ),
+    $ensemble_rescaled[],
+    # The dataset (a file), part of its series
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/datasets/\(.id)",
         "@type": [
@@ -143,51 +236,10 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         ],
         specialization_criterion: [
             $time_interval | TIME::specialization
-        ]
-    },
-    if $collection == "land-cpm" then
-        SIMULATIONS::dataset_to_cpm_simulation
-    elif $collection == "land-rcm" then
-        SIMULATIONS::dataset_to_rcm_simulation
-    elif $collection == "land-gcm" then
-        SIMULATIONS::dataset_to_gcm_simulation
-    elif $collection == "EuroCORDEX" then
-        SIMULATIONS::dataset_to_cordex_simulation
-    elif $collection == "land-derived" then
-        SIMULATIONS::dataset_to_gcm_derived_projection
-    elif $collection == "land-prob" then
-        SIMULATIONS::dataset_to_probabilistic_projection
-    elif $collection == "land-indices" then
-        SIMULATIONS::dataset_to_gcm_indices
-    else
-        {}
-    end as $simulation |
-
-    $rescale_map[.domain]?[.resolution]? as $rescale |
-    if $rescale then
-        ($simulation | SIMULATIONS::nodes),
-        {
-            "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/datasets/\(.id)",
-            is_rescaled_version_of: ($simulation | SIMULATIONS::simulation_output),
-            is_part_of: (
-                ($simulation | SIMULATIONS::simulation_ensemble)?.has_output |
-                if . then {
-                    "@id": (JSONLD::id + "/" + $rescale),
-                    "@type": "vds:Dataset",
-                    is_rescaled_version_of: JSONLD::id
-                }
-                end
-            )
-        }
-    else
-        ($simulation | SIMULATIONS::nodes),
-        {
-            "@id": ($simulation | SIMULATIONS::simulation_output),
-            sub_dataset: {
-                "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/datasets/\(.id)",
-            }
-        }
-    end
+        ],
+        # part of its series
+        is_part_of: {"@id": $series.iri}
+    }
 ) |
 clean
 )

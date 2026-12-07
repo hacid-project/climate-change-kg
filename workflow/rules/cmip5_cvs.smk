@@ -63,6 +63,7 @@ rule cmip5_cvs_map:
             "data-sources/cmip5/mapping/cmip5-datasets.jq",
             "data-sources/cmip5/mapping/model-grids.json",
             *GRIDS_MODULE,
+            *KEYS_MODULE,
             "data-sources/cmor-tables/mapping/mip-variables.jq",
             "data-sources/cmor-tables/mapping/mip-mapping.json",
         ],
@@ -73,5 +74,5 @@ rule cmip5_cvs_map:
     log:
         "logs/cmip5_cvs/map_{name}.log",
     shell:
-        "jq -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping -L data-sources/grids/mapping"
+        "jq -L data-sources/cmip5/mapping -L data-sources/cmor-tables/mapping -L data-sources/grids/mapping -L data-sources/keys/mapping -L data-sources/cmip5-cvs/data"
         " -f {input.mapping:q} {input.data:q} > {output:q} 2> {log:q}"

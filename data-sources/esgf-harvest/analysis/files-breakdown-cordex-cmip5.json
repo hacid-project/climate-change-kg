@@ -1,0 +1,446 @@
+{
+ "project": "cordex-cmip5",
+ "datasets_in_kg": 146413,
+ "datasets_with_files": 145237,
+ "overall": {
+  "files": {
+   "n": 145237,
+   "mean": 35.76,
+   "median": 10,
+   "p10": 6,
+   "p90": 94,
+   "max": 1140,
+   "sum": 5193067
+  },
+  "variables": {
+   "n": 145237,
+   "mean": 1.0,
+   "median": 1,
+   "p10": 1,
+   "p90": 1,
+   "max": 2,
+   "sum": 145238
+  },
+  "files_per_variable": {
+   "n": 145237,
+   "mean": 35.76,
+   "median": 10,
+   "p10": 6,
+   "p90": 94,
+   "max": 1140,
+   "sum": 5193064.0
+  },
+  "copies_per_file": {
+   "n": 145237,
+   "mean": 1,
+   "median": 1,
+   "p10": 1,
+   "p90": 1,
+   "max": 1,
+   "sum": 145237
+  },
+  "file_records": {
+   "n": 145237,
+   "mean": 35.76,
+   "median": 10,
+   "p10": 6,
+   "p90": 94,
+   "max": 1140,
+   "sum": 5193514
+  },
+  "years_per_file": {
+   "n": 5190791,
+   "mean": 2.21,
+   "median": 1.0,
+   "p10": 0.08,
+   "p90": 9.75,
+   "max": 95.0,
+   "sum": 11474842.6
+  }
+ },
+ "by_frequency": {
+  "mon": {
+   "files": {
+    "n": 45154,
+    "mean": 17.28,
+    "median": 10.0,
+    "p10": 6,
+    "p90": 19,
+    "max": 1127,
+    "sum": 780042
+   },
+   "variables": {
+    "n": 45154,
+    "mean": 1.0,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 2,
+    "sum": 45155
+   },
+   "files_per_variable": {
+    "n": 45154,
+    "mean": 17.28,
+    "median": 10.0,
+    "p10": 6,
+    "p90": 19,
+    "max": 1127,
+    "sum": 780039.0
+   },
+   "copies_per_file": {
+    "n": 45154,
+    "mean": 1,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 45154
+   },
+   "file_records": {
+    "n": 45154,
+    "mean": 17.28,
+    "median": 10.0,
+    "p10": 6,
+    "p90": 19,
+    "max": 1127,
+    "sum": 780042
+   },
+   "years_per_file": {
+    "n": 780041,
+    "mean": 4.63,
+    "median": 1.0,
+    "p10": 0.08,
+    "p90": 10.0,
+    "max": 15.08,
+    "sum": 3614188.2
+   }
+  },
+  "day": {
+   "files": {
+    "n": 44814,
+    "mean": 43.78,
+    "median": 19.0,
+    "p10": 11,
+    "p90": 94,
+    "max": 1140,
+    "sum": 1962067
+   },
+   "variables": {
+    "n": 44814,
+    "mean": 1,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 44814
+   },
+   "files_per_variable": {
+    "n": 44814,
+    "mean": 43.78,
+    "median": 19.0,
+    "p10": 11,
+    "p90": 94,
+    "max": 1140,
+    "sum": 1962067
+   },
+   "copies_per_file": {
+    "n": 44814,
+    "mean": 1,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 44814
+   },
+   "file_records": {
+    "n": 44814,
+    "mean": 43.79,
+    "median": 19.0,
+    "p10": 11,
+    "p90": 94,
+    "max": 1140,
+    "sum": 1962514
+   },
+   "years_per_file": {
+    "n": 1962065,
+    "mean": 1.82,
+    "median": 1.0,
+    "p10": 0.08,
+    "p90": 5.0,
+    "max": 95.0,
+    "sum": 3568957.8
+   }
+  },
+  "sem": {
+   "files": {
+    "n": 32498,
+    "mean": 12.81,
+    "median": 10.0,
+    "p10": 6,
+    "p90": 10,
+    "max": 96,
+    "sum": 416149
+   },
+   "variables": {
+    "n": 32498,
+    "mean": 1,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 32498
+   },
+   "files_per_variable": {
+    "n": 32498,
+    "mean": 12.81,
+    "median": 10.0,
+    "p10": 6,
+    "p90": 10,
+    "max": 96,
+    "sum": 416149
+   },
+   "copies_per_file": {
+    "n": 32498,
+    "mean": 1,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 32498
+   },
+   "file_records": {
+    "n": 32498,
+    "mean": 12.81,
+    "median": 10.0,
+    "p10": 6,
+    "p90": 10,
+    "max": 96,
+    "sum": 416149
+   },
+   "years_per_file": {
+    "n": 416149,
+    "mean": 6.34,
+    "median": 10.0,
+    "p10": 1.0,
+    "p90": 10.0,
+    "max": 10.0,
+    "sum": 2636779.3
+   }
+  },
+  "6hr": {
+   "files": {
+    "n": 11514,
+    "mean": 83.87,
+    "median": 94.0,
+    "p10": 36,
+    "p90": 95,
+    "max": 1134,
+    "sum": 965637
+   },
+   "variables": {
+    "n": 11514,
+    "mean": 1,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 11514
+   },
+   "files_per_variable": {
+    "n": 11514,
+    "mean": 83.87,
+    "median": 94.0,
+    "p10": 36,
+    "p90": 95,
+    "max": 1134,
+    "sum": 965637
+   },
+   "copies_per_file": {
+    "n": 11514,
+    "mean": 1,
+    "median": 1.0,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 11514
+   },
+   "file_records": {
+    "n": 11514,
+    "mean": 83.87,
+    "median": 94.0,
+    "p10": 36,
+    "p90": 95,
+    "max": 1134,
+    "sum": 965637
+   },
+   "years_per_file": {
+    "n": 965637,
+    "mean": 0.94,
+    "median": 1.0,
+    "p10": 1.0,
+    "p90": 1.08,
+    "max": 1.08,
+    "sum": 911645.6
+   }
+  },
+  "3hr": {
+   "files": {
+    "n": 7923,
+    "mean": 124.06,
+    "median": 94,
+    "p10": 36,
+    "p90": 95,
+    "max": 1140,
+    "sum": 982935
+   },
+   "variables": {
+    "n": 7923,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 7923
+   },
+   "files_per_variable": {
+    "n": 7923,
+    "mean": 124.06,
+    "median": 94,
+    "p10": 36,
+    "p90": 95,
+    "max": 1140,
+    "sum": 982935
+   },
+   "copies_per_file": {
+    "n": 7923,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 7923
+   },
+   "file_records": {
+    "n": 7923,
+    "mean": 124.06,
+    "median": 94,
+    "p10": 36,
+    "p90": 95,
+    "max": 1140,
+    "sum": 982935
+   },
+   "years_per_file": {
+    "n": 982935,
+    "mean": 0.67,
+    "median": 1.0,
+    "p10": 0.17,
+    "p90": 1.08,
+    "max": 1.08,
+    "sum": 658182.7
+   }
+  },
+  "fx": {
+   "files": {
+    "n": 2273,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 2273
+   },
+   "variables": {
+    "n": 2273,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 2273
+   },
+   "files_per_variable": {
+    "n": 2273,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 2273
+   },
+   "copies_per_file": {
+    "n": 2273,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 2273
+   },
+   "file_records": {
+    "n": 2273,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 2273
+   }
+  },
+  "1hr": {
+   "files": {
+    "n": 1061,
+    "mean": 79.14,
+    "median": 94,
+    "p10": 55,
+    "p90": 95,
+    "max": 96,
+    "sum": 83964
+   },
+   "variables": {
+    "n": 1061,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 1061
+   },
+   "files_per_variable": {
+    "n": 1061,
+    "mean": 79.14,
+    "median": 94,
+    "p10": 55,
+    "p90": 95,
+    "max": 96,
+    "sum": 83964
+   },
+   "copies_per_file": {
+    "n": 1061,
+    "mean": 1,
+    "median": 1,
+    "p10": 1,
+    "p90": 1,
+    "max": 1,
+    "sum": 1061
+   },
+   "file_records": {
+    "n": 1061,
+    "mean": 79.14,
+    "median": 94,
+    "p10": 55,
+    "p90": 95,
+    "max": 96,
+    "sum": 83964
+   },
+   "years_per_file": {
+    "n": 83964,
+    "mean": 1.01,
+    "median": 1.0,
+    "p10": 1.0,
+    "p90": 1.08,
+    "max": 1.08,
+    "sum": 85089.1
+   }
+  }
+ }
+}

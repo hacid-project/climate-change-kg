@@ -117,7 +117,8 @@ WHERE {
         }
 
         mips:cmip5 dul:hasComponent ?experiment.
-        ?experiment rdfs:label ?experiment_label;
+        # (the description of the CMIP5 experiment, e.g. "1 percent per year CO2")
+        ?experiment rdfs:comment ?experiment_label;
             dul:hasComponent+ ?gcm_simulation.
 
         ?gcm_simulation a cliso:GlobalClimateSimulation, cliso:SingleSimulation;

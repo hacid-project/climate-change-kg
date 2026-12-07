@@ -7,14 +7,84 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **IRIs, notations and labels composed of keys** (breaking: a major version; `data-sources/keys`, see
+  `data-sources/keys/DECISIONS.md`). Decision of M. Ceriani (2026-12-07, on the review of the IRIs and action 33 of the paper). The
+  simulations, downscalings, products, experiments and their ensembles have Matrix IRIs, `<kind>;<key>=<value>;...`,
+  with the keys in one order for all the projects (close to the CMIP6 DRS), their outputs `<process>/output`: e.g.
+  `simulation;project=cmip5;institution=MOHC;source=HadGEM2-ES;experiment=rcp45;variant=r1i1p1` for
+  `simulations/cmip5.HadGEM2-ES.rcp45.r1i1p1`, `experiment;project=cmip5;experiment=rcp45` for
+  `mips/cmip5/experiments/rcp45`. Their notation is the IRI after the namespace and their label a text in English
+  (e.g. "HadGEM2-ES rcp45 r1i1p1 (CMIP5, MOHC)"); the description of a CMIP5 experiment is now its comment. The IRIs
+  until 3.0.0 are not kept. The ESGF datasets and the UKCP18 files keep their IRIs.
+  - **Institute in the runs**: the CORDEX-CMIP5 runs of the same model by two institutes (8 until now) are distinct
+    (4,130 runs).
+  - **One output per CMIP5 run**, not per ESGF product (`output1`, `output2`): the product is on the datasets
+    (`cliso:productId`).
+  - **Series** (action 33): the part of the output of a run or product for one variable, a component of the output
+    and a specialization of one variable (`vds:isSpecializationOfVariable`). CMIP5: a series per (run, table,
+    variable), `.../output/series;table=Amon;variable=tas` (104,836), part of its datasets (`dul:hasPart`), or
+    overlapped by them when split between the products (`dul:overlaps`, 2,416); CORDEX-CMIP5: the ESGF dataset is the
+    series; UKCP18: a series per file name without dates (`.../output/series;variable=tas;frequency=day;domain=uk;grid=60km`),
+    made of its files. The datasets are no longer components of the outputs (a CMIP5 dataset is a part of the output
+    of its run, `dul:isPartOf`, also the 88 records without a variable of the KG, hence without series).
+  - **UKCP18 products**: the CEDA collection as key; the rescaled CMIP5 members, the EuroCORDEX members (one product
+    per member in place of one dataset or processing per member, frequency and variable, with the treatment of each
+    variable on its series), the derived, probabilistic and indices products of the kind `projection`.
+  - **Shapes** (`shapes/keys.ttl`): the form of the composed IRIs and their notation, and one variable per series;
+    `shape:Dataset` accepts a dataset with series as parts. The CQs that took IRIs as input (models of an experiment,
+    datasets of a simulation, downscalings of a simulation) select the entities by their properties, and go from an
+    output to its datasets through its series; the consolidation reaches the temporal grids of the CMIP5 datasets
+    through the series (`simTimeCoverage.ru`).
+
+- **Grids checked on the data files** (`data-sources/grids/check`, see `data-sources/grids/DECISIONS.md`). Decision of
+  M. Ceriani (2026-12-07), lifting that of 2026-12-03: the grids stated by documents are verified on the output files
+  (their coordinate axes, read through OPeNDAP from one sample file per group of the pinned ESGF harvest), which also
+  integrate them where the documents are silent or wrong. The readings are committed with their dates; the build
+  reads only the curated tables.
+  - **CMIP5** (`data-sources/cmip5/mapping/model-grids.json`): all 51 models read, so all 775 simulations have the
+    resolution of their grid (659 until now). Steps added where AR5 Table 9.A.1 gives only a spectral truncation or
+    nothing (bcc-csm1-1, bcc-csm1-1-m, BNU-ESM, CanCM4, CanESM2, CNRM-CM5, CNRM-CM5-2, CSIRO-Mk3L-1-2, EC-EARTH,
+    FIO-ESM); the nominal resolutions replaced by the steps of the files (CSIRO-Mk3-6-0, GFDL-CM3, GISS-E2-H-CC,
+    GISS-E2-R-CC, MPI-ESM-LR, MPI-ESM-MR, MPI-ESM-P); CESM1-CAM5-1-FV2 corrected (2.5° in longitude); the latitude
+    steps of GFDL-CM2p1, GFDL-ESM2G, GFDL-ESM2M and FGOALS-g2 approximate; that of FGOALS-s2 in longitude exact. The
+    comment of a grid gives the grid of AR5 and that of the files.
+  - **CORDEX-CMIP5 domains not in the domain tables** (`data-sources/cordex-domains/mapping/supplementary-grids.json`):
+    `ARC-22`, `SAM-20` and `AUS` have a grid, with its source, so their 361 datasets and outputs have one (the six
+    warnings of `shape:VariableDataset-dimension`, fx datasets of CanRCM4 on `ARC-22`, go).
+  - **Grids of the files of regional models** (`data-sources/cordex-domains/mapping/rcm-grids.json`): 19 domains and
+    regional models whose files are not on the grid of the domain (another pole, other points, or a map projection)
+    have their own grid, `cordex/grids/<domain>/<rcm_name>`, to which their simulations and datasets refer. The
+    projected grids have a resolution in metres and an approximate bounding region
+    (`vds:hasApproximateBoundingRegion`). 69 of the 137 groups of files were not read (their data nodes did not
+    answer) and keep the grid of their domain; the grids of UKCP18 are not checked.
+
+- **Units of the MIP variables checked against their CF variables** (`shapes/variables.ttl`,
+  `shape:MIPVariable-cfDimension`, a warning): the unit of a MIP variable has the physical dimension of the canonical
+  unit of the CF variable it specializes. 8 warnings, MIP variables of past editions of the CMIP6 tables (6.0.15 to
+  6.3.27), each traced to the original tables (the unit of the edition, corrected in a later edition for the same
+  variable) and none to the mapping (decision of M. Ceriani, 2026-12-07: every misalignment is traced to its origin);
+  documented in `data-sources/cmor-tables/DECISIONS.md`.
+
 ### Website
 
+- **CQ15 (`list-domain-grids`) gives the unit of each resolution** (`website/_data/cqs.json`): with the grids of the
+  regional models on a map projection, a domain has grids with a resolution in metres beside those in degrees (on
+  Europe, on a local build of 2026-12-07: 7 rows, with `EUR-44/ALADIN52` and `EUR-44/ALARO-0` at 50,000 m; 5 rows
+  before).
 - **Competency questions without the artefacts of inference** (`website/_data/cqs.json`), found by running the queries
   on the endpoint with release 3.0.0 (2026-12-05). CQ1 (`list-climate-models`) keeps only the most specific type of a
   model: HadREM3-RA11M was listed twice, as a convection-permitting model and as a local climate model, its
   superclass (109 rows, now 108). CQ17 (`list-methods-of-operation`) keeps only the direct parent of a method:
   `dul:isSpecializedBy` is transitive, so every method was listed again with the root method (31 rows, now 17). The
   KG does not change.
+
+### Deployment
+
+- **knowledge-graph-serve at `8ad2a16`** (`deployment/install.sh`, `KGSERVE_REF`; was `a120c46`): the same code, with
+  the MIT licence in its `LICENSE` file (at `a120c46` the file still had the GPL v2, while its `pyproject.toml` said
+  MIT). To apply on the server: pull, then `sudo deployment/install.sh kgserve`.
 
 ## 3.0.0 - 2026-12-05
 

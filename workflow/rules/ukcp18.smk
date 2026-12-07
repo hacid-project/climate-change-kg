@@ -161,6 +161,7 @@ rule ukcp18_map_datasets:
             "data-sources/cmip5/mapping/cmip5-datasets.jq",
             "data-sources/cmip5/mapping/model-grids.json",
             *GRIDS_MODULE,
+            *KEYS_MODULE,
             "data-sources/cmip5/mapping/esgf.jq",
             "data-sources/cordex-cmip5/mapping/cordex-datasets.jq",
         ],
@@ -182,7 +183,7 @@ rule ukcp18_map_datasets:
         "logs/ukcp18/map_datasets.log",
     shell:
         "root=$PWD; mkdir -p {output:q}; cd data-sources/ukcp18 &&"
-        " jq -n -c -L mapping -L ../cmor-tables/mapping -L ../units/mapping -L ../cmip5/mapping -L ../cordex-cmip5/mapping -L ../grids/mapping"
+        " jq -n -c -L mapping -L ../cmor-tables/mapping -L ../units/mapping -L ../cmip5/mapping -L ../cordex-cmip5/mapping -L ../grids/mapping -L ../keys/mapping -L ../cmip5-cvs/data"
         " --slurpfile mip_index $root/{input.mip_index:q}"
         " -f mapping/datasets.jq $root/{input.metadata:q} 2> $root/{log:q} |"
         " jq -n -c -L mapping -L $root/workflow/scripts --argjson block_size {params.block_size}"

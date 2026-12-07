@@ -40,6 +40,7 @@ include "variables-jsonld";
 include "mip-variables";
 include "esgf";
 include "cmip5-datasets";
+include "keys";
 
 # --- Mapping
 
@@ -47,18 +48,32 @@ include "cmip5-datasets";
 $mip_index[0] as $mip_index |
 # the IRIs of the variables of the CMIP5 tables, from the configuration
 cmip5_variable_index($entries_by_name; $mip_index) as $variable_index |
+# the key of the series of a variable of a dataset: its simulation (model,
+# experiment, member, institute of the id), table and variable
+def series_key($variable):
+    "\(.model[0] | cmip5_model_id)|\(.experiment[0])|\(.ensemble[0])|\(.master_id | split(".")[2])|\(.cmor_table[0])|\($variable)";
+# the series split between the products output1 and output2 (some years in
+# each, see data-sources/cmip5/DECISIONS.md): {<series key>: true}
+(
+    reduce (.response.docs[] | .product[0] as $product | series_key(.variable[]?) as $key | [$key, $product])
+        as [$key, $product] ({}; .[$key][$product] = true) |
+    with_entries(select(.value.output1 and .value.output2) | .value = true)
+) as $split_series |
 [
     .response.docs[] |
+    . as $doc |
     .cmor_table[0] as $table |
     .time_frequency[0] as $frequency |
     .model[0] as $model |
     [
         .variable[]? |
+        . as $name |
         cmip5_dataset_variable_iri(
             $model_variables[0]; $model;
             {table: $table, variable: ., frequency: $frequency} |
             cmip5_variable_iri_indexed($variable_index; $entries_by_name; $mip_index)
-        )
+        ) |
+        {name: $name, iri: ., split: ($split_series[$doc | series_key($name)] // false)}
     ] as $variables |
     cmip5_dataset_jsonld($variables)
 ] |

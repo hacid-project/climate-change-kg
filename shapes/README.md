@@ -67,6 +67,7 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `VariableDependence` | A variable is dependent (`vds:dependsOnVariable`) or independent (`vds:IndependentVariable`), but for the CF variables (warning) |
 | | `MeasuredVariable` | A variable has a unit of measure, but for the CF variables (the standard names of categories and identifiers have no canonical unit) |
 | | `MIPVariable`, `Anomaly`, `DistributionRepresentation` | Acronym and CF variable of a MIP variable; variable and baseline of an anomaly; variable of a distribution representation |
+| | `MIPVariable-cfDimension` | The unit of a MIP variable has the physical dimension of the canonical unit of the CF variable it specializes (warning; each one found is traced to the CMOR tables or to the mapping, see `data-sources/cmor-tables/DECISIONS.md`) |
 | | `Derivation` | No variable is derived from itself |
 | | `UnitOfMeasure`, `Collection`, `Membership` | One label and one UCUM code per unit (a warning for a unit string not in `data-sources/units`), at most one physical dimension; labels and components of the collections; what has members is a collection |
 | `spacetime.ttl` | `TemporalRegion`, `GeodeticRegion`, `GeodeticPoint` | Start before end, as `xsd:dateTime`; geometries as WKT, with closed polygons |
@@ -79,6 +80,7 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `ProcessOutput`, `EnsembleComponents` | A process has an output and an ensemble has components, but for the experiments known only from a controlled vocabulary (the CMIP5 experiments without datasets in the sources) |
 | | `SingleSimulation`, `EnsembleSimulation`, `ClimateSimulation`, `GlobalClimateSimulation`, `DynamicalDownscaling`, `DownscalingRun`, `StatisticalDownscaling`, `ProjectionTransformation` | The model of each kind of simulation, its components and the kind of its outputs; the driving simulation of a downscaling; no climate model for a statistical downscaling; inputs and output of a transformation |
 | | `ClimateModel`, `Organization`, `EmissionScenario`, `GlobalWarmingLevel` | Labels, maintainers, codes, values |
+| `keys.ttl` | `ComposedIri`, `Series` | The IRIs composed from keys (`data-sources/keys`): the kind, the keys in their order with unreserved or percent-encoded values, the output, the series and their parts, the rescaled outputs; one notation, the IRI after the namespace. A series (a component of an output that is not an output) is a specialization of exactly one variable |
 | `vocabularies.ttl` | `HazardType`, `Operation`, `InformationRole`, `Method`, `Concept`, `ConceptScheme`, `Classification`, `IndexAggregation` | The controlled vocabularies: labels, descriptions, indicators, roles, schemes, the time aggregations of the indices |
 
 The shapes use SHACL Core, SPARQL-based constraints (`sh:sparql`, SHACL-SPARQL) where a check compares several

@@ -1,5 +1,6 @@
 # Mapping of the CORDEX-CMIP5 domains and grids (data/CORDEX-CMIP5.json, the
-# rotated and regular grids of the domain tables of WCRP-CORDEX, merged) to
+# rotated and regular grids of the domain tables of WCRP-CORDEX, merged, and
+# the grids of mapping/supplementary-grids.json, with their source) to
 # JSON-LD: for each grid (CORDEX_domain, e.g. EUR-11 or EUR-44i) its
 # dimensional space, part of the domain (area_id, e.g. EUR), with its
 # discretization (the resolution), its bounding region and its specialization
@@ -25,10 +26,46 @@ def region:
     then "\(rotated_space)/regions/rectangle/\(rectangle)"
     else "\(wgs84)/regions/rectangle/\(rectangle)"
     end;
-# (the steps of the CORDEX grids are the same on both axes, dlon = dlat)
-def grid_quantizations: [.dlon | geodetic_quantizations("angle"; false)[] | .["@id"]];
-def grid: "\(cs)cordex/grids/\(.CORDEX_domain)";
+# The quantizations of a grid (nodes): the steps of the grids of the domain
+# tables are the same on both axes (dlon = dlat), exact; a grid of the files of
+# a regional model (mapping/rcm-grids.json) can have different steps
+# (quantizations of each axis, grid_quantizations of the module), or steps
+# that are not exact (approximate), or be projected (a step in metres, dx, on
+# the plane of the projection)
+def cordex_quantizations:
+    (.approximate // false) as $approximate |
+    if .type == "projected" then
+        if .dx == .dy then .dx | geodetic_quantizations("distance"; $approximate)[]
+        else ([.dx, .dy] | map(tonumber) | max | geodetic_quantizations("distance"; true)[])
+        end
+    elif (.dlon | tonumber) == (.dlat | tonumber) then .dlon | geodetic_quantizations("angle"; $approximate)[]
+    else {lon: .dlon, lat: .dlat, lon_approximate: $approximate, lat_approximate: $approximate} | grid_quantizations[]
+    end;
+# The grid of a domain (CORDEX_domain, e.g. EUR-11), or of the files of a
+# regional model on a domain (<domain>/<rcm_name>, e.g. AUS-44/WRF360J)
+def grid_key: .CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end);
+def grid: "\(cs)cordex/grids/\(grid_key)";
 def domain: "\(cs)cordex/domains/\(.area_id)";
+def grid_comment:
+    if .rcm_name then
+        "Grid of the output files of the regional model \(.rcm_name) (\(.institute)) on the CORDEX domain \(.CORDEX_domain), " +
+        "not the grid of the domain in the CORDEX domain tables: " +
+        (if .type == "projected" then
+            "\(.projection), \(.nx) × \(.ny) points \(.dx) m apart" +
+            (if .dx != .dy then " in x and \(.dy) m in y" else "" end) +
+            ", covering longitudes \(.ll_lon)° to \(.ur_lon)° and latitudes \(.ll_lat)° to \(.ur_lat)°"
+        else
+            "\(.type) coordinates" +
+            (if .type == "rotated" then " (pole \(.pollon)° \(.pollat)°)" else "" end) +
+            ", \(.nlon) × \(.nlat) points, \(if .approximate then "about " else "" end)\(.dlon)°" +
+            (if .dlon != .dlat then " × \(.dlat)°" else "" end) + " apart"
+        end) +
+        ". Source: \(.source)"
+    else
+        "CORDEX geographic grid for \(.area_id), with \(.type) coordinates and a resolution of \(.dlon)° degrees (\(.CORDEX_domain))." +
+        # a grid not in the domain tables (mapping/supplementary-grids.json)
+        (if .source then " Not in the CORDEX domain tables. Source: \(.source)" else "" end)
+    end;
 
 . as $grids |
 {
@@ -51,6 +88,7 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
         basedOnDimensionalSpace: {"@id": "vds:basedOnDimensionalSpace", "@type": "@id"},
         adoptsQuantization: {"@id": "vds:adoptsQuantization", "@type": "@id"},
         hasExactBoundingRegion: {"@id": "vds:hasExactBoundingRegion", "@type": "@id"},
+        hasApproximateBoundingRegion: {"@id": "vds:hasApproximateBoundingRegion", "@type": "@id"},
         hasSelectedRegion: {"@id": "vds:hasSelectedRegion", "@type": "@id"},
         isSpecializationOn: {"@id": "vds:isSpecializationOn", "@type": "@id"},
         hasReferencePoint: {"@id": "vds:hasReferencePoint", "@type": "@id"},
@@ -80,11 +118,13 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             "@id": "\(grid)/ds",
             "@type": "vds:DimensionalSpace",
             isConstituentOf: domain,
-            name: "CORDEX:\(.CORDEX_domain)",
-            comment: "CORDEX geographic grid for \(.area_id), with \(.type) coordinates and a resolution of \(.dlon)° degrees (\(.CORDEX_domain)).",
+            name: "CORDEX:\(grid_key)",
+            comment: grid_comment,
             basedOnDimensionalSpace: (if .type == "rotated" then rotated_space else wgs84 end),
-            adoptsQuantization: grid_quantizations,
-            hasExactBoundingRegion: region
+            adoptsQuantization: [cordex_quantizations | .["@id"]],
+            # (a projected grid: the region in longitude and latitude that its
+            # points cover, which bounds it only approximately)
+            (if .type == "projected" then "hasApproximateBoundingRegion" else "hasExactBoundingRegion" end): region
         },
         {
             "@id": "\(grid)/specialization",
@@ -93,8 +133,8 @@ def domain: "\(cs)cordex/domains/\(.area_id)";
             hasSelectedRegion: region
         },
         # Discretization: cells of dlon degrees on both axes, and approximately
-        # of their size in metres
-        (.dlon | geodetic_quantizations("angle"; false)[]),
+        # of their size in metres (cordex_quantizations)
+        cordex_quantizations,
         # Bounding region
         if .type == "rotated" then
             {

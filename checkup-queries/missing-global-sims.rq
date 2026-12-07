@@ -8,5 +8,5 @@ WHERE {
   ?simulation a cliso:Simulation;
   cliso:isDownscalingOf ?global_simulation.
   FILTER NOT EXISTS {?global_simulation a cliso:Simulation}
-  BIND(STRBEFORE(STRAFTER(STR(?global_simulation),"/simulations/cmip5."),".") AS ?model_name)
+  BIND(STRBEFORE(STRAFTER(STR(?global_simulation),";source="),";") AS ?model_name)
 } 
