@@ -1,3 +1,12 @@
+# The CMIP5 experiments (input: [{id, description}], data/experiments-esgf.json)
+# and the project CMIP5. The IRI, notation and label of an experiment are those
+# of the experiments of the KG (keys_path("experiment") with the keys project
+# and experiment, see data-sources/keys); its description is its comment.
+#
+# Needs data-sources/keys/mapping in the library path (-L).
+
+include "keys";
+
 {
     "@context": {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
@@ -23,11 +32,15 @@
             comment: "Coupled Model Intercomparison Project Phase 5"
         },
         (
-            .[] | {
-                "@id": @uri "https://w3id.org/climate-change-kg/data/mips/cmip5/experiments/\(.id)",
+            .[] |
+            {project: "cmip5", experiment: .id} as $keys |
+            ($keys | keys_path("experiment")) as $path |
+            {
+                "@id": ($path | keys_iri),
                 "@type": ["cliso:ClimateModelIntercomparisonExperiment", "cliso:GlobalClimateSimulation"],
-                acronym: .id,
-                label_en: .description,
+                acronym: $path,
+                label_en: ($keys | keys_label("experiment")),
+                comment: .description,
                 isComponentOf: {"@id": "https://w3id.org/climate-change-kg/data/mips/cmip5"},
             }
         )

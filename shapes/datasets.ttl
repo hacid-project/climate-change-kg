@@ -23,7 +23,8 @@ shape:Dataset a sh:NodeShape ;
     rdfs:label "Dataset"@en ;
     rdfs:comment """Any dataset (vds:Dataset, with the projections): its components are datasets, the variables it
 holds or specializes are variables, the dimensions it depends on are dimensional spaces (its spatial and temporal
-grids), and it is the output, the component or the rescaled version of something (it is not left unattached)."""@en ;
+grids), and it is the output, the component or the rescaled version of something, or has a series as part or
+overlaps one (a CMIP5 dataset, see data-sources/keys/DECISIONS.md): it is not left unattached."""@en ;
     sh:targetClass vds:Dataset ;
     sh:property
         shape:Dataset-component ,
@@ -36,8 +37,10 @@ grids), and it is the output, the component or the rescaled version of something
         [ sh:path [ sh:inversePath dul:hasComponent ] ; sh:minCount 1 ]
         [ sh:path [ sh:inversePath vds:hasOutput ] ; sh:minCount 1 ]
         [ sh:path [ sh:inversePath vds:hasRescaledVersion ] ; sh:minCount 1 ]
+        [ sh:path dul:hasPart ; sh:minCount 1 ]
+        [ sh:path dul:overlaps ; sh:minCount 1 ]
     ) ;
-    sh:message "The dataset is unattached: neither a component, nor an output, nor a rescaled version of anything."@en .
+    sh:message "The dataset is unattached: neither a component, nor an output, nor a rescaled version of anything, nor with a series."@en .
 
 shape:Dataset-component a sh:PropertyShape ;
     sh:path dul:hasComponent ;

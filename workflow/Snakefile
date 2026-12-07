@@ -62,6 +62,9 @@ include: "rules/units.smk"
 include: "rules/grids.smk"
 
 
+include: "rules/keys.smk"
+
+
 include: "rules/cf_standard_names.smk"
 
 

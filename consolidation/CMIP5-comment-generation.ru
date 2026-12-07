@@ -59,7 +59,8 @@ WHERE {
             GROUP BY ?experiment ?gcm_simulation_graph ?gcm_simulation ?gcm_label
         }
 
-        ?experiment rdfs:label ?experiment_label.
+        # (the description of the CMIP5 experiment, e.g. "1 percent per year CO2")
+        ?experiment rdfs:comment ?experiment_label.
 
         ?gcm_simulation dcterms:identifier ?gcm_simulation_member_id.
     }

@@ -73,7 +73,7 @@ Open-Ended Decision Making)."""@en ;
     void:vocabulary <https://w3id.org/vds/> , <https://w3id.org/cliso/> , <https://w3id.org/dnswf/> ,
         <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> , <http://www.w3.org/2004/02/skos/core#> ;
     void:exampleResource <variables/mip/tas> , <models/HadGEM2-ES> , <scenarios/RCP/RCP8.5> ,
-        <simulations/cmip5.HadGEM2-ES.rcp85.r1i1p1> .
+        <simulation;project=cmip5;institution=MOHC;source=HadGEM2-ES;experiment=rcp85;variant=r1i1p1> .
 
 <kg> a void:DatasetDescription ;
     dcterms:title "Description of the Climate Change Knowledge Graph"@en ;

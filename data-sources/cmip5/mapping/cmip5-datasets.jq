@@ -23,10 +23,17 @@
 
 include "esgf";
 include "quantizations";
+include "keys";
 
 # The atmospheric grids of the CMIP5 models, curated from IPCC AR5 WG1 Table
 # 9.A.1 (see data-sources/cmip5/DECISIONS.md)
 import "model-grids" as $MODEL_GRIDS;
+
+# The institutes of the CMIP5 models, from the configuration of the ESGF
+# publisher (data-sources/cmip5-cvs/data/institutions-esgf.json: [{acronym,
+# models}]), for the simulations referred to by their model only (the driving
+# simulations of CORDEX-CMIP5, the CMIP5 members of UKCP18)
+import "institutions-esgf" as $CMIP5_INSTITUTIONS;
 
 # Nodes without null or empty values
 def _nodes: with_entries(select(.value != null and .value != []));
@@ -106,56 +113,83 @@ def cmip5_model_jsonld:
 
 # --- Simulations
 
-# Ids and IRIs of a CMIP5 simulation, of its ensemble, of its experiment and of
-# their outputs.
+# Institute of a CMIP5 model (input: its model id, e.g. HadGEM2-ES), as in the
+# DRS (e.g. CCCma), from the institute map of the ESGF publisher (one institute
+# per model; the models are matched ignoring the case). An error if unknown.
+def cmip5_model_institute:
+    . as $model |
+    (ascii_downcase) as $key |
+    first(
+        $CMIP5_INSTITUTIONS::CMIP5_INSTITUTIONS[0][] |
+        select(any(.models[]; ascii_downcase == $key)) | .acronym
+    ) // error("cmip5: no institute for the model \($model)");
+
+# Keys (see data-sources/keys), paths, IRIs and labels of a CMIP5 simulation
+# (run), of its ensemble (the runs of the same model and experiment, of any
+# institute), of its experiment and of their outputs, and the IRI of the
+# spatial grid of the run.
 #
 # Input:
 # - model: the CMIP5 model id (see cmip5_model_id, e.g. CSIRO-Mk3-6-0);
 # - experiment: the experiment (e.g. rcp45);
 # - ensemble: the ensemble member (e.g. r1i1p1);
-# - product (optional): the product (e.g. output1), for the IRIs of the
-#   outputs of the simulation and of the ensemble.
+# - institute (optional): the institute that ran it, as in the dataset ids
+#   (e.g. CCCma; default: cmip5_model_institute).
 def cmip5_simulation_iris:
-    . as {$model, $experiment, $ensemble, $product} |
-    "cmip5.\($model).\($experiment).\($ensemble)" as $simulation_id |
-    "cmip5.\($model).\($experiment)" as $ensemble_id |
+    . as {$model, $experiment, $ensemble} |
     {
-        simulation_id: $simulation_id,
-        simulation: (ns + "simulations/\($simulation_id)"),
-        output_id: (if $product != null then "\($simulation_id).\($product)" else null end),
-        output: (if $product != null then ns + "datasets/\($simulation_id).\($product)" else null end),
-        ensemble_id: $ensemble_id,
-        ensemble: (ns + "simulations/\($ensemble_id)"),
-        ensemble_output_id: (if $product != null then "\($ensemble_id).\($product)" else null end),
-        ensemble_output: (if $product != null then ns + "datasets/\($ensemble_id).\($product)" else null end),
-        experiment: (ns + "mips/cmip5/experiments/\($experiment)"),
-        experiment_output: (ns + "datasets/cmip5.\($experiment)/output"),
-        space: (ns + "simulations/\($simulation_id)/geodetic-grid")
+        project: "cmip5",
+        institution: (.institute // ($model | cmip5_model_institute)),
+        source: $model,
+        experiment: $experiment,
+        variant: $ensemble
+    } as $run |
+    ($run | del(.institution, .variant)) as $ensemble_keys |
+    {project: "cmip5", experiment: $experiment} as $experiment_keys |
+    ($run | keys_path("simulation")) as $simulation |
+    ($ensemble_keys | keys_path("simulation")) as $ensemble |
+    ($experiment_keys | keys_path("experiment")) as $experiment_path |
+    {
+        keys: $run,
+        simulation: ($simulation | keys_iri),
+        simulation_path: $simulation,
+        simulation_label: ($run | keys_label("simulation")),
+        output: ($simulation | output_path | keys_iri),
+        output_path: ($simulation | output_path),
+        ensemble: ($ensemble | keys_iri),
+        ensemble_path: $ensemble,
+        ensemble_label: ($ensemble_keys | keys_label("simulation")),
+        ensemble_output: ($ensemble | output_path | keys_iri),
+        ensemble_output_path: ($ensemble | output_path),
+        experiment: ($experiment_path | keys_iri),
+        experiment_path: $experiment_path,
+        experiment_label: ($experiment_keys | keys_label("experiment")),
+        experiment_output: ($experiment_path | output_path | keys_iri),
+        experiment_output_path: ($experiment_path | output_path),
+        space: ($simulation + "/geodetic-grid" | keys_iri)
     };
 
 # IRI of a CMIP5 simulation (input as for cmip5_simulation_iris)
 def cmip5_simulation_iri: cmip5_simulation_iris.simulation;
 
-# IRI of the output of a CMIP5 simulation for a product (input as for
-# cmip5_simulation_iris, with the product)
+# IRI of the output of a CMIP5 simulation (input as for cmip5_simulation_iris)
 def cmip5_simulation_output_iri: cmip5_simulation_iris.output;
 
 # Nodes of a CMIP5 simulation, of its ensemble (the simulations of the same
-# model and experiment), of its experiment, of their outputs for a product,
-# and of the output of CMIP5, with the spatial grid of the simulation (the
-# whole globe, with the quantizations of the atmospheric grid of the model, if
-# known: model-grids.json, stated by IPCC AR5 WG1 and checked and integrated
-# with the output files, grid_quantizations). Without a product, the outputs
-# of the simulation and of the ensemble are not given.
+# model and experiment), of its experiment, of their outputs, and of the
+# output of CMIP5, with the spatial grid of the simulation (the whole globe,
+# with the quantizations of the atmospheric grid of the model, if known:
+# model-grids.json, stated by IPCC AR5 WG1 and checked and integrated with the
+# output files, grid_quantizations).
 #
 # Input:
-# - model, experiment, ensemble, product (optional): as for
+# - model, experiment, ensemble, institute (optional): as for
 #   cmip5_simulation_iris;
 # - models (optional): the names of the models used (as the ESGF facet model,
 #   see cmip5_model_jsonld for their nodes);
 # - variables (optional): the IRIs of the variables of which the outputs hold
 #   specializations;
-# - datasets (optional): the IRIs of the datasets that are components of the
+# - series (optional): the IRIs of the series that are components of the
 #   output of the simulation;
 # - description (optional): comments on the output of the simulation.
 def cmip5_simulation_jsonld:
@@ -171,12 +205,12 @@ def cmip5_simulation_jsonld:
         {
             "@id": $iris.output,
             "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
-            "rdfs:label": $iris.output_id,
-            "cliso:productId": .product,
+            "rdfs:label": ($iris.simulation_label | output_label | en),
+            "skos:notation": $iris.output_path,
             "rdfs:comment": [.description[]? | en],
             "vds:holdsSpecializationOfVariable": $holds_variable,
             "vds:dependsOnVariable": id($iris.space),
-            "dul:hasComponent": [.datasets[]? | id(.)],
+            "dul:hasComponent": [.series[]? | id(.)],
             "vds:isSpecializedAccordingTo": $geodetic_specialization,
             "cliso:refersToScenario": $refers_to_scenario
         },
@@ -184,9 +218,10 @@ def cmip5_simulation_jsonld:
         {
             "@id": $iris.simulation,
             "@type": ["cliso:SingleSimulation", "cliso:GlobalClimateSimulation"],
-            "rdfs:label": $iris.simulation_id,
+            "rdfs:label": ($iris.simulation_label | en),
+            "skos:notation": $iris.simulation_path,
             "dcterms:identifier": .ensemble,
-            "vds:hasOutput": _id_or_null($iris.output),
+            "vds:hasOutput": id($iris.output),
             "cliso:usesModel": $uses_model,
             "cliso:refersToScenario": $refers_to_scenario
         },
@@ -194,9 +229,10 @@ def cmip5_simulation_jsonld:
         {
             "@id": $iris.ensemble,
             "@type": ["cliso:PerturbedParameterClimateEnsembleSimulation", "cliso:GlobalClimateSimulation"],
-            "rdfs:label": $iris.ensemble_id,
+            "rdfs:label": ($iris.ensemble_label | en),
+            "skos:notation": $iris.ensemble_path,
             "dul:hasComponent": id($iris.simulation),
-            "vds:hasOutput": _id_or_null($iris.ensemble_output),
+            "vds:hasOutput": id($iris.ensemble_output),
             "cliso:usesModel": $uses_model,
             "cliso:refersToScenario": $refers_to_scenario
         },
@@ -204,7 +240,8 @@ def cmip5_simulation_jsonld:
         {
             "@id": $iris.ensemble_output,
             "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
-            "rdfs:label": $iris.ensemble_output_id,
+            "rdfs:label": ($iris.ensemble_label | output_label | en),
+            "skos:notation": $iris.ensemble_output_path,
             "vds:holdsSpecializationOfVariable": $holds_variable,
             "dul:hasComponent": id($iris.output),
             "vds:isSpecializedAccordingTo": $geodetic_specialization,
@@ -222,9 +259,10 @@ def cmip5_simulation_jsonld:
         {
             "@id": $iris.experiment_output,
             "@type": projection_types("cliso:EnsembleProjection"; $refers_to_scenario),
-            "rdfs:label": ("output of cmip5.\(.experiment)" | en),
+            "rdfs:label": ($iris.experiment_label | output_label | en),
+            "skos:notation": $iris.experiment_output_path,
             "vds:holdsSpecializationOfVariable": $holds_variable,
-            "dul:hasComponent": _id_or_null($iris.ensemble_output),
+            "dul:hasComponent": id($iris.ensemble_output),
             "vds:isSpecializedAccordingTo": $geodetic_specialization,
             "cliso:refersToScenario": $refers_to_scenario
         },
@@ -249,8 +287,6 @@ def cmip5_simulation_jsonld:
         # Quantizations of the grid
         $quantizations[]
     ) |
-    # (no outputs without a product)
-    select(."@id" != null) |
     _nodes;
 
 # --- Datasets
@@ -270,8 +306,14 @@ def cmip5_simulation_jsonld:
 # - description (optional): comments on the output of the simulation.
 # The model of the simulation is the first model (its id, cmip5_model_id).
 #
-# Arguments: $variables, the IRIs of the variables of the dataset (e.g.
-# resolved with cmip5_dataset_variable_iri, see datasets.jq).
+# The institute of the simulation is the one of the id of the dataset (as in
+# the DRS, e.g. CCCma, where the facet institute has CCCMA).
+#
+# Arguments: $variables, the variables of the dataset, [{name, iri, split}]:
+# the name (the facet variable), the IRI (e.g. resolved with
+# cmip5_dataset_variable_iri, see datasets.jq) and whether its series is split
+# between the products output1 and output2 (in neither dataset whole: the
+# dataset overlaps the series, otherwise it has it as part).
 def cmip5_dataset_jsonld($variables):
     (ns + "datasets/\(.master_id)") as $dataset |
     ([.experiment[]] | scenario_iris | map(id(.))) as $refers_to_scenario |
@@ -280,35 +322,58 @@ def cmip5_dataset_jsonld($variables):
     $time_iris.region as $region |
     $time_iris.specialization as $time_specialization |
     (if $time_iris.variable != null then $time_iris else null end) as $time_grid |
+    .cmor_table[0] as $table |
     {
         model: (.model[0] | cmip5_model_id),
         experiment: .experiment[0],
         ensemble: .ensemble[0],
-        product: .product[0]
+        institute: (.master_id | split(".")[2])
     } as $simulation |
     ($simulation | cmip5_simulation_iris) as $iris |
+    # the series of the variables of the dataset (their name and table)
+    [
+        $variables[] |
+        ({table: $table, variable: .name} as $keys |
+        ($keys | series_path($iris.output_path)) as $path |
+        {
+            "@id": ($path | keys_iri),
+            "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
+            "rdfs:label": ($keys | series_label($iris.simulation_label) | en),
+            "skos:notation": $path,
+            "vds:isSpecializationOfVariable": id(.iri),
+            "vds:dependsOnVariable": id($iris.space),
+            "vds:isSpecializedAccordingTo": id(ns + "dimensions/geodetic/all/specialization"),
+            "cliso:refersToScenario": $refers_to_scenario,
+            split: .split
+        })
+    ] as $series |
     (
         # Dataset
         {
             "@id": $dataset,
             "@type": projection_types("cliso:SingleProjection"; $refers_to_scenario),
             "rdfs:label": .master_id,
-            "vds:holdsSpecializationOfVariable": ($variables | map(id(.))),
+            "cliso:productId": .product[0],
+            "vds:holdsSpecializationOfVariable": ($variables | map(id(.iri))),
             "vds:dependsOnVariable": [id($iris.space), ($time_grid.variable | values | id(.))],
             "vds:isSpecializedAccordingTo": [
                 ($time_specialization | values | id(.)),
                 id(ns + "dimensions/geodetic/all/specialization")
             ],
+            "dul:hasPart": [$series[] | select(.split | not) | id(."@id")],
+            "dul:overlaps": [$series[] | select(.split) | id(."@id")],
             "cliso:refersToScenario": $refers_to_scenario
         } + esgf_dataset_properties($dataset),
+        # Series (the variables of the dataset in the output of the simulation)
+        ($series[] | del(.split)),
         # Copies on the data nodes of ESGF, and their services
         esgf_copies_jsonld($dataset; "cmip5"),
         # Simulation
         (
             $simulation + {
                 models: .model,
-                variables: $variables,
-                datasets: [$dataset],
+                variables: [$variables[].iri],
+                series: [$series[]."@id"],
                 description: .description
             } |
             cmip5_simulation_jsonld

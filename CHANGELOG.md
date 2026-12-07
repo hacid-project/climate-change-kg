@@ -9,6 +9,34 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
+- **IRIs, notations and labels composed of keys** (breaking: a major version; `data-sources/keys`, see
+  `data-sources/keys/DECISIONS.md`). Decision of M. Ceriani (2026-12-07, actions 33 and 34 of the paper). The
+  simulations, downscalings, products, experiments and their ensembles have Matrix IRIs, `<kind>;<key>=<value>;...`,
+  with the keys in one order for all the projects (close to the CMIP6 DRS), their outputs `<process>/output`: e.g.
+  `simulation;project=cmip5;institution=MOHC;source=HadGEM2-ES;experiment=rcp45;variant=r1i1p1` for
+  `simulations/cmip5.HadGEM2-ES.rcp45.r1i1p1`, `experiment;project=cmip5;experiment=rcp45` for
+  `mips/cmip5/experiments/rcp45`. Their notation is the IRI after the namespace and their label a text in English
+  (e.g. "HadGEM2-ES rcp45 r1i1p1 (CMIP5, MOHC)"); the description of a CMIP5 experiment is now its comment. The IRIs
+  until 3.0.0 are not kept. The ESGF datasets and the UKCP18 files keep their IRIs.
+  - **Institute in the runs**: the CORDEX-CMIP5 runs of the same model by two institutes (8 until now) are distinct
+    (4,130 runs).
+  - **One output per CMIP5 run**, not per ESGF product (`output1`, `output2`): the product is on the datasets
+    (`cliso:productId`).
+  - **Series** (action 33): the part of the output of a run or product for one variable, a component of the output
+    and a specialization of one variable (`vds:isSpecializationOfVariable`). CMIP5: a series per (run, table,
+    variable), `.../output/series;table=Amon;variable=tas` (104,836), part of its datasets (`dul:hasPart`), or
+    overlapped by them when split between the products (`dul:overlaps`, 2,416); CORDEX-CMIP5: the ESGF dataset is the
+    series; UKCP18: a series per file name without dates (`.../output/series;variable=tas;frequency=day;domain=uk;grid=60km`),
+    made of its files. The datasets no longer hang directly on the outputs.
+  - **UKCP18 products**: the CEDA collection as key; the rescaled CMIP5 members, the EuroCORDEX members (one product
+    per member in place of one dataset or processing per member, frequency and variable, with the treatment of each
+    variable on its series), the derived, probabilistic and indices products of the kind `projection`.
+  - **Shapes** (`shapes/keys.ttl`): the form of the composed IRIs and their notation, and one variable per series;
+    `shape:Dataset` accepts a dataset with series as parts. The CQs that took IRIs as input (models of an experiment,
+    datasets of a simulation, downscalings of a simulation) select the entities by their properties, and go from an
+    output to its datasets through its series; the consolidation reaches the temporal grids of the CMIP5 datasets
+    through the series (`simTimeCoverage.ru`).
+
 - **Grids checked on the data files** (`data-sources/grids/check`, see `data-sources/grids/DECISIONS.md`). Decision of
   M. Ceriani (2026-12-07), lifting that of 2026-12-03: the grids stated by documents are verified on the output files
   (their coordinate axes, read through OPeNDAP from one sample file per group of the pinned ESGF harvest), which also

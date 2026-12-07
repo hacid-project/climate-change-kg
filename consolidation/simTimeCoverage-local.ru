@@ -56,7 +56,9 @@ WHERE {
             GRAPH ?simulationGraph {
                 ?simulation vds:hasOutput ?simulationOutput
             }
-            ?simulationOutput dul:hasComponent+/vds:dependsOnVariable ?temporalDS.
+            # (the datasets and files below the outputs; a CMIP5 series is part of
+            # its datasets, or overlaps them, which hold the temporal grid)
+            ?simulationOutput dul:hasComponent+/(^dul:hasPart|^dul:overlaps)?/vds:dependsOnVariable ?temporalDS.
             ?temporalDS
                 vds:basedOnDimensionalSpace+ dimension:time;
                 vds:hasExactBoundingRegion [

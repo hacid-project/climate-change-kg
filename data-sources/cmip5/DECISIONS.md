@@ -20,6 +20,13 @@ each one is applied.
 
 ## Datasets (`mapping/datasets.jq`)
 
+- **IRIs, outputs and series** (since release 4.0.0, `data-sources/keys/DECISIONS.md`): the runs, ensembles and
+  experiments have IRIs composed of their keys (`simulation;project=cmip5;institution=MOHC;source=HadGEM2-ES;experiment=rcp45;variant=r1i1p1`,
+  the institute from the dataset id), labels in English and their IRI path as notation; one output per run, not per
+  ESGF product (the product is on the datasets, `cliso:productId`); a series per (run, table, variable),
+  `<run>/output/series;table=Amon;variable=tas`, component of the output, of which the datasets have parts
+  (`dul:hasPart`), or overlap it when split between `output1` and `output2` (2,416 series, `$split_series`).
+
 - **Port from RML.** The jq mapping reproduces the former RML mapping
   (`rml/cmip5.ttl`, with the functions of `ws-data-rml.py`), checked against
   its committed output (279,288 triples).
@@ -30,7 +37,7 @@ each one is applied.
   as in the RML mapping (`round_datetime` in `esgf.jq`).
 
 - **Spatial grids of the simulations** (`mapping/model-grids.json`, `cmip5_simulation_jsonld`; since release
-  3.0.0). The grid of a simulation (`simulations/<id>/geodetic-grid`, on WGS84, bounded by the whole globe) had no
+  3.0.0). The grid of a simulation (`<simulation>/geodetic-grid`, on WGS84, bounded by the whole globe) had no
   resolution: the ESGF records give only the bounding box, and CMIP5 has no `nominal_resolution`. It now adopts the
   quantizations of the atmospheric grid of the model (decision of M. Ceriani, 2026-12-03: a curated table of the
   model grids), as a `vds:DiscreteDimensionalSpace`, with the grid of the table in its comment.
@@ -101,7 +108,9 @@ Their input keys are documented with each function.
 - **Values from the metadata, not from the ids.** The functions take the
   product, model, experiment and ensemble member from the facets of the
   records, not from the components of the dataset ids (`master_id`), which is
-  only the id of the dataset (its IRI and label). Compared on all the 6,445
+  the id of the dataset (its IRI and label) and, since release 4.0.0, gives
+  the institute of the run (the facet `institute` has e.g. `CCCMA` for
+  `CCCma`; `data-sources/keys/DECISIONS.md`). Compared on all the 6,445
   records, the components of the ids agree with the facets but for:
   - **Model names.** The facet `model` is the name of the model (e.g.
     `CSIRO-Mk3.6.0`, the IRI of the model), the ids have the CMIP5 model id of

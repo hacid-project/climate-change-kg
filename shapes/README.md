@@ -80,6 +80,7 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `ProcessOutput`, `EnsembleComponents` | A process has an output and an ensemble has components, but for the experiments known only from a controlled vocabulary (the CMIP5 experiments without datasets in the sources) |
 | | `SingleSimulation`, `EnsembleSimulation`, `ClimateSimulation`, `GlobalClimateSimulation`, `DynamicalDownscaling`, `DownscalingRun`, `StatisticalDownscaling`, `ProjectionTransformation` | The model of each kind of simulation, its components and the kind of its outputs; the driving simulation of a downscaling; no climate model for a statistical downscaling; inputs and output of a transformation |
 | | `ClimateModel`, `Organization`, `EmissionScenario`, `GlobalWarmingLevel` | Labels, maintainers, codes, values |
+| `keys.ttl` | `ComposedIri`, `Series` | The IRIs composed from keys (`data-sources/keys`): the kind, the keys in their order with unreserved or percent-encoded values, the output, the series and their parts, the rescaled outputs; one notation, the IRI after the namespace. A series (a component of an output that is not an output) is a specialization of exactly one variable |
 | `vocabularies.ttl` | `HazardType`, `Operation`, `InformationRole`, `Method`, `Concept`, `ConceptScheme`, `Classification`, `IndexAggregation` | The controlled vocabularies: labels, descriptions, indicators, roles, schemes, the time aggregations of the indices |
 
 The shapes use SHACL Core, SPARQL-based constraints (`sh:sparql`, SHACL-SPARQL) where a check compares several
