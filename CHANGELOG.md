@@ -33,6 +33,10 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Website
 
+- **CQ15 (`list-domain-grids`) gives the unit of each resolution** (`website/_data/cqs.json`): with the grids of the
+  regional models on a map projection, a domain has grids with a resolution in metres beside those in degrees (on
+  Europe, on a local build of 2026-12-07: 7 rows, with `EUR-44/ALADIN52` and `EUR-44/ALARO-0` at 50,000 m; 5 rows
+  before).
 - **Competency questions without the artefacts of inference** (`website/_data/cqs.json`), found by running the queries
   on the endpoint with release 3.0.0 (2026-12-05). CQ1 (`list-climate-models`) keeps only the most specific type of a
   model: HadREM3-RA11M was listed twice, as a convection-permitting model and as a local climate model, its
