@@ -114,7 +114,8 @@ any IRI). Checked by `shapes/keys.ttl` (`shape:Series`).
   records on `esgf.nci.org.au` of NCAR and NSF-DOE-NCAR models, monthly `Omon` and `OImon`, e.g.
   `cmip5.output1.NCAR.CCSM4.rcp85.mon.ocean.Omon.r4i1p1`; 3 `unsolicited` `AmonExtras` records of GFDL-ESM2M on the
   GFDL node), and 22 `fx` records of GFDL models whose one file is a `gridspec` grid description, not a variable
-  (`cmip5/DECISIONS.md`).
+  (`cmip5/DECISIONS.md`). The 66 without files are kept in the KG for now, as the harvest lists them (decision of
+  M. Ceriani, 2026-12-07).
   Counted on the mapping (2026-12-07): 104,836 series, 775 runs, 190 ensembles.
 - **CORDEX-CMIP5**: the ESGF dataset is the series (one variable per dataset in the DRS, master ids unique with the
   institute in the run): a component of the output of its run, a specialization of the variable of its id (also the
