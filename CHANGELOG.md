@@ -44,6 +44,9 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   ensembles by 51 models, 104,836 series; 1,983 dynamical and 82 statistical CORDEX-CMIP5 downscalings); the table of
   the named graphs is generated from the release (`graphs` of `releases.json`, with the triples formatted by
   `release.py`), in place of counts written by hand.
+- **Ontology quality page** (`website/ontology-quality.md`, action 60 of the paper): the structural metrics and the OOPS!
+  pitfalls of VDS 2.2.0, CliSO 3.0.2 and DnS Workflows 1.0.2, with the full responses of OOPS!
+  (`website/assets/ontology-quality/`), at the URL given by the paper (`https://w3id.org/climate-change-kg/ontology-quality`).
 
 ### Deployment
 
