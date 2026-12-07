@@ -136,31 +136,6 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
 } |
 
 (
-    {
-        "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/datasets/\(.id)",
-        "@type": [
-            if $collection == "land-prob"
-                then "cliso:ProbabilisticProjection"
-                else "cliso:SingleProjection"
-            end,
-            # its kind of distribution representation, as its variable
-            (VARIABLES::distribution_representation_type | values),
-            # based on a global warming level, as the output of its derivation
-            # (the land-derived datasets of gwl2 and gwl4, and the land-prob
-            # datasets of a level in a scenario)
-            ($gwl | values | "cliso:GlobalWarmingLevelBasedProjection")
-        ],
-        id_label: "ukcp18.\(.id[:-3])",
-        gwl: $gwl,
-        single_dependent_variable: VARIABLES::variable_iri,
-        independent_variable: [
-            UKCP18_TIME::dataset_to_variable($time_interval),
-            $spatial_grid_map[.domain][.resolution]
-        ],
-        specialization_criterion: [
-            $time_interval | TIME::specialization
-        ]
-    },
     if $collection == "land-cpm" then
         SIMULATIONS::dataset_to_cpm_simulation
     elif $collection == "land-rcm" then
@@ -234,9 +209,32 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         } + ($series_properties | del(.is_rescaled_version_of))
     ),
     $ensemble_rescaled[],
-    # The dataset, part of the series
+    # The dataset (a file), part of its series
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/datasets/\(.id)",
+        "@type": [
+            if $collection == "land-prob"
+                then "cliso:ProbabilisticProjection"
+                else "cliso:SingleProjection"
+            end,
+            # its kind of distribution representation, as its variable
+            (VARIABLES::distribution_representation_type | values),
+            # based on a global warming level, as the output of its derivation
+            # (the land-derived datasets of gwl2 and gwl4, and the land-prob
+            # datasets of a level in a scenario)
+            ($gwl | values | "cliso:GlobalWarmingLevelBasedProjection")
+        ],
+        id_label: "ukcp18.\(.id[:-3])",
+        gwl: $gwl,
+        single_dependent_variable: VARIABLES::variable_iri,
+        independent_variable: [
+            UKCP18_TIME::dataset_to_variable($time_interval),
+            $spatial_grid_map[.domain][.resolution]
+        ],
+        specialization_criterion: [
+            $time_interval | TIME::specialization
+        ],
+        # part of its series
         is_part_of: {"@id": $series.iri}
     }
 ) |
