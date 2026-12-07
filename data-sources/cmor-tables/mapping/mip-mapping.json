@@ -138,6 +138,7 @@
                     "hcice": "sihc",
                     "hflssi": "sifllatstop",
                     "hfssi": "siflsenstop",
+                    "pr": "sipr",
                     "rldssi": "sifllwdtop",
                     "rlussi": "sifllwutop",
                     "rsdssi": "siflswdtop",

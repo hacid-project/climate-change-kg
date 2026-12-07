@@ -1,0 +1,1002 @@
+project	group	variable	units	standard_names
+cmip5	3hr albs	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.12/albs	1|1.0|proportion of time	surface_albedo
+cmip5	3hr clt	https://w3id.org/climate-change-kg/data/variables/mip/clt	%	cloud_area_fraction
+cmip5	3hr hfls	https://w3id.org/climate-change-kg/data/variables/mip/hfls	W m-2|W.m-2	surface_upward_latent_heat_flux
+cmip5	3hr hfss	https://w3id.org/climate-change-kg/data/variables/mip/hfss	W m-2|W.m-2	surface_upward_sensible_heat_flux
+cmip5	3hr huss	https://w3id.org/climate-change-kg/data/variables/mip/huss	1|1.0|proportion of time	specific_humidity
+cmip5	3hr mrro	https://w3id.org/climate-change-kg/data/variables/mip/mrro	kg m-2 s-1|kg.m-2.s-1	runoff_flux
+cmip5	3hr mrros	https://w3id.org/climate-change-kg/data/variables/mip/mrros	kg m-2 s-1|kg.m-2.s-1	surface_runoff_flux
+cmip5	3hr mrsos	https://w3id.org/climate-change-kg/data/variables/mip/mrsos	kg m-2|kg.m-2	mass_content_of_water_in_soil_layer
+cmip5	3hr pr	https://w3id.org/climate-change-kg/data/variables/mip/pr	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cmip5	3hr prc	https://w3id.org/climate-change-kg/data/variables/mip/prc	kg m-2 s-1|kg.m-2.s-1	convective_precipitation_flux
+cmip5	3hr prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cmip5	3hr ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cmip5	3hr rlds	https://w3id.org/climate-change-kg/data/variables/mip/rlds	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air
+cmip5	3hr rldscs	https://w3id.org/climate-change-kg/data/variables/mip/rldscs	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air_assuming_clear_sky
+cmip5	3hr rlus	https://w3id.org/climate-change-kg/data/variables/mip/rlus	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air
+cmip5	3hr rluscs	https://w3id.org/climate-change-kg/data/variables/mip/rsuscs	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	3hr rsds	https://w3id.org/climate-change-kg/data/variables/mip/rsds	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air
+cmip5	3hr rsdscs	https://w3id.org/climate-change-kg/data/variables/mip/rsdscs	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	3hr rsdsdiff	https://w3id.org/climate-change-kg/data/variables/mip/rsdsdiff	W m-2|W.m-2	surface_diffuse_downwelling_shortwave_flux_in_air
+cmip5	3hr rsus	https://w3id.org/climate-change-kg/data/variables/mip/rsus	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air
+cmip5	3hr rsuscs	https://w3id.org/climate-change-kg/data/variables/mip/rsuscs	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	3hr swit	https://w3id.org/climate-change-kg/data/variables/cmip5/CNRM-CM5/swit	1|1.0|proportion of time	
+cmip5	3hr tas	https://w3id.org/climate-change-kg/data/variables/mip/tas	K	air_temperature
+cmip5	3hr tslsi	https://w3id.org/climate-change-kg/data/variables/mip/tslsi	K	surface_temperature
+cmip5	3hr tso	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.13/tso	K	sea_surface_temperature
+cmip5	3hr uas	https://w3id.org/climate-change-kg/data/variables/mip/uas	m s-1|m.s-1	eastward_wind
+cmip5	3hr vas	https://w3id.org/climate-change-kg/data/variables/mip/vas	m s-1|m.s-1	northward_wind
+cmip5	6hrLev hus	https://w3id.org/climate-change-kg/data/variables/mip/hus	1|1.0|proportion of time	specific_humidity
+cmip5	6hrLev ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cmip5	6hrLev psl	https://w3id.org/climate-change-kg/data/variables/mip/psl	Pa	air_pressure_at_mean_sea_level
+cmip5	6hrLev ta	https://w3id.org/climate-change-kg/data/variables/mip/ta	K	air_temperature
+cmip5	6hrLev ua	https://w3id.org/climate-change-kg/data/variables/mip/ua	m s-1|m.s-1	eastward_wind
+cmip5	6hrLev va	https://w3id.org/climate-change-kg/data/variables/mip/va	m s-1|m.s-1	northward_wind
+cmip5	6hrPlev hus	https://w3id.org/climate-change-kg/data/variables/mip/hus	1|1.0|proportion of time	specific_humidity
+cmip5	6hrPlev ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cmip5	6hrPlev psl	https://w3id.org/climate-change-kg/data/variables/mip/psl	Pa	air_pressure_at_mean_sea_level
+cmip5	6hrPlev ta	https://w3id.org/climate-change-kg/data/variables/mip/ta	K	air_temperature
+cmip5	6hrPlev ua	https://w3id.org/climate-change-kg/data/variables/mip/ua	m s-1|m.s-1	eastward_wind
+cmip5	6hrPlev va	https://w3id.org/climate-change-kg/data/variables/mip/va	m s-1|m.s-1	northward_wind
+cmip5	Amon ccb	https://w3id.org/climate-change-kg/data/variables/mip/ccb	Pa	air_pressure_at_convective_cloud_base
+cmip5	Amon cct	https://w3id.org/climate-change-kg/data/variables/mip/cct	Pa	air_pressure_at_convective_cloud_top
+cmip5	Amon cfc113global	https://w3id.org/climate-change-kg/data/variables/mip/cfc113global	1e-12|10*-12	mole_fraction_of_cfc113_in_air
+cmip5	Amon cfc11global	https://w3id.org/climate-change-kg/data/variables/mip/cfc11global	1e-12|10*-12	mole_fraction_of_cfc11_in_air
+cmip5	Amon cfc12global	https://w3id.org/climate-change-kg/data/variables/mip/cfc12global	1e-12|10*-12	mole_fraction_of_cfc12_in_air
+cmip5	Amon ch4	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/ch4	1e-09|1e-9|10*-9	mole_fraction_of_methane_in_air
+cmip5	Amon ch4global	https://w3id.org/climate-change-kg/data/variables/mip/ch4global	1e-09|1e-9|10*-9	mole_fraction_of_methane_in_air
+cmip5	Amon ci	https://w3id.org/climate-change-kg/data/variables/mip/ci	1|1.0|proportion of time	convection_time_fraction
+cmip5	Amon cl	https://w3id.org/climate-change-kg/data/variables/mip/cl	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	Amon cli	https://w3id.org/climate-change-kg/data/variables/mip/cli	kg kg-1|kg.kg-1	mass_fraction_of_cloud_ice_in_air
+cmip5	Amon clivi	https://w3id.org/climate-change-kg/data/variables/mip/clivi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_ice
+cmip5	Amon clt	https://w3id.org/climate-change-kg/data/variables/mip/clt	%	cloud_area_fraction
+cmip5	Amon clw	https://w3id.org/climate-change-kg/data/variables/mip/clw	kg kg-1|kg.kg-1	mass_fraction_of_cloud_liquid_water_in_air
+cmip5	Amon clwvi	https://w3id.org/climate-change-kg/data/variables/mip/clwvi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_condensed_water
+cmip5	Amon co2	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/co2	1e-06|1e-6|10*-6	mole_fraction_of_carbon_dioxide_in_air
+cmip5	Amon co2mass	https://w3id.org/climate-change-kg/data/variables/mip/co2mass	kg	atmosphere_mass_of_carbon_dioxide
+cmip5	Amon evspsbl	https://w3id.org/climate-change-kg/data/variables/mip/evspsbl	kg m-2 s-1|kg.m-2.s-1	water_evapotranspiration_flux
+cmip5	Amon fco2antt	https://w3id.org/climate-change-kg/data/variables/mip/fco2antt	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_carbon_dioxide_expressed_as_carbon_due_to_anthropogenic_emission
+cmip5	Amon fco2fos	https://w3id.org/climate-change-kg/data/variables/mip/fco2fos	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_fossil_fuel_combustion
+cmip5	Amon fco2nat	https://w3id.org/climate-change-kg/data/variables/mip/fco2nat	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_natural_sources
+cmip5	Amon hcfc22global	https://w3id.org/climate-change-kg/data/variables/mip/hcfc22global	1e-12|10*-12	mole_fraction_of_hcfc22_in_air
+cmip5	Amon hfls	https://w3id.org/climate-change-kg/data/variables/mip/hfls	W m-2|W.m-2	surface_upward_latent_heat_flux
+cmip5	Amon hfss	https://w3id.org/climate-change-kg/data/variables/mip/hfss	W m-2|W.m-2	surface_upward_sensible_heat_flux
+cmip5	Amon hur	https://w3id.org/climate-change-kg/data/variables/mip/hur	%	relative_humidity
+cmip5	Amon hurs	https://w3id.org/climate-change-kg/data/variables/mip/hurs	%	relative_humidity
+cmip5	Amon hus	https://w3id.org/climate-change-kg/data/variables/mip/hus19	1|1.0|proportion of time	specific_humidity
+cmip5	Amon huss	https://w3id.org/climate-change-kg/data/variables/mip/huss	1|1.0|proportion of time	specific_humidity
+cmip5	Amon mc	https://w3id.org/climate-change-kg/data/variables/mip/mc	kg m-2 s-1|kg.m-2.s-1	atmosphere_net_upward_convective_mass_flux
+cmip5	Amon n2o	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/n2o	1e-09|1e-9|10*-9	mole_fraction_of_nitrous_oxide_in_air
+cmip5	Amon n2oglobal	https://w3id.org/climate-change-kg/data/variables/mip/n2oglobal	1e-09|1e-9|10*-9	mole_fraction_of_nitrous_oxide_in_air
+cmip5	Amon pr	https://w3id.org/climate-change-kg/data/variables/mip/pr	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cmip5	Amon prc	https://w3id.org/climate-change-kg/data/variables/mip/prc	kg m-2 s-1|kg.m-2.s-1	convective_precipitation_flux
+cmip5	Amon prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cmip5	Amon prw	https://w3id.org/climate-change-kg/data/variables/mip/prw	kg m-2|kg.m-2	atmosphere_mass_content_of_water_vapor
+cmip5	Amon ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cmip5	Amon psl	https://w3id.org/climate-change-kg/data/variables/mip/psl	Pa	air_pressure_at_mean_sea_level
+cmip5	Amon rlds	https://w3id.org/climate-change-kg/data/variables/mip/rlds	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air
+cmip5	Amon rldscs	https://w3id.org/climate-change-kg/data/variables/mip/rldscs	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air_assuming_clear_sky
+cmip5	Amon rlus	https://w3id.org/climate-change-kg/data/variables/mip/rlus	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air
+cmip5	Amon rlut	https://w3id.org/climate-change-kg/data/variables/mip/rlut	W m-2|W.m-2	toa_outgoing_longwave_flux
+cmip5	Amon rlutcs	https://w3id.org/climate-change-kg/data/variables/mip/rlutcs	W m-2|W.m-2	toa_outgoing_longwave_flux_assuming_clear_sky
+cmip5	Amon rsds	https://w3id.org/climate-change-kg/data/variables/mip/rsds	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air
+cmip5	Amon rsdscs	https://w3id.org/climate-change-kg/data/variables/mip/rsdscs	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	Amon rsdt	https://w3id.org/climate-change-kg/data/variables/mip/rsdt	W m-2|W.m-2	toa_incoming_shortwave_flux
+cmip5	Amon rsus	https://w3id.org/climate-change-kg/data/variables/mip/rsus	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air
+cmip5	Amon rsuscs	https://w3id.org/climate-change-kg/data/variables/mip/rsuscs	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	Amon rsut	https://w3id.org/climate-change-kg/data/variables/mip/rsut	W m-2|W.m-2	toa_outgoing_shortwave_flux
+cmip5	Amon rsutcs	https://w3id.org/climate-change-kg/data/variables/mip/rsutcs	W m-2|W.m-2	toa_outgoing_shortwave_flux_assuming_clear_sky
+cmip5	Amon rtmt	https://w3id.org/climate-change-kg/data/variables/mip/rtmt	W m-2|W.m-2	net_downward_radiative_flux_at_top_of_atmosphere_model
+cmip5	Amon sbl	https://w3id.org/climate-change-kg/data/variables/mip/sbl	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_water_vapor_due_to_sublimation_of_surface_snow_and_ice
+cmip5	Amon sci	https://w3id.org/climate-change-kg/data/variables/mip/sci	1|1.0|proportion of time	shallow_convection_time_fraction
+cmip5	Amon sfcWind	https://w3id.org/climate-change-kg/data/variables/mip/sfcWind	m s-1|m.s-1	wind_speed
+cmip5	Amon ta	https://w3id.org/climate-change-kg/data/variables/mip/ta	K	air_temperature
+cmip5	Amon tas	https://w3id.org/climate-change-kg/data/variables/mip/tas	K	air_temperature
+cmip5	Amon tasmax	https://w3id.org/climate-change-kg/data/variables/mip/tasmax	K	air_temperature
+cmip5	Amon tasmin	https://w3id.org/climate-change-kg/data/variables/mip/tasmin	K	air_temperature
+cmip5	Amon tauu	https://w3id.org/climate-change-kg/data/variables/mip/tauu	Pa	surface_downward_eastward_stress
+cmip5	Amon tauv	https://w3id.org/climate-change-kg/data/variables/mip/tauv	Pa	surface_downward_northward_stress
+cmip5	Amon tro3	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tro3	1e-09|1e-9|10*-9	mole_fraction_of_ozone_in_air
+cmip5	Amon ts	https://w3id.org/climate-change-kg/data/variables/mip/ts	K	surface_temperature
+cmip5	Amon ua	https://w3id.org/climate-change-kg/data/variables/mip/ua19	m s-1|m.s-1	eastward_wind
+cmip5	Amon uas	https://w3id.org/climate-change-kg/data/variables/mip/uas	m s-1|m.s-1	eastward_wind
+cmip5	Amon va	https://w3id.org/climate-change-kg/data/variables/mip/va19	m s-1|m.s-1	northward_wind
+cmip5	Amon vas	https://w3id.org/climate-change-kg/data/variables/mip/vas	m s-1|m.s-1	northward_wind
+cmip5	Amon wap	https://w3id.org/climate-change-kg/data/variables/mip/wap	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cmip5	Amon zg	https://w3id.org/climate-change-kg/data/variables/mip/zg	m	geopotential_height
+cmip5	AmonExtras rh	https://w3id.org/climate-change-kg/data/variables/mip/rh	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_heterotrophic_respiration
+cmip5	AmonExtras rtoa	https://w3id.org/climate-change-kg/data/variables/cmip5/GFDL-CM2.1/rtoa	W m-2|W.m-2	toa_net_downward_radiative_flux
+cmip5	LImon hfdsn	https://w3id.org/climate-change-kg/data/variables/mip/hfdsn	W m-2|W.m-2	surface_downward_heat_flux_in_snow
+cmip5	LImon lwsnl	https://w3id.org/climate-change-kg/data/variables/mip/lwsnl	kg m-2|kg.m-2	liquid_water_content_of_surface_snow
+cmip5	LImon mrfso	https://w3id.org/climate-change-kg/data/variables/mip/mrfso	kg m-2|kg.m-2	soil_frozen_water_content
+cmip5	LImon sbl	https://w3id.org/climate-change-kg/data/variables/mip/sbl	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_water_vapor_due_to_sublimation_of_surface_snow_and_ice
+cmip5	LImon snc	https://w3id.org/climate-change-kg/data/variables/mip/snc	%	surface_snow_area_fraction
+cmip5	LImon snd	https://w3id.org/climate-change-kg/data/variables/mip/snd	m	surface_snow_thickness
+cmip5	LImon snm	https://w3id.org/climate-change-kg/data/variables/mip/snm	kg m-2 s-1|kg.m-2.s-1	surface_snow_melt_flux
+cmip5	LImon snw	https://w3id.org/climate-change-kg/data/variables/mip/snw	kg m-2|kg.m-2	surface_snow_amount
+cmip5	LImon sootsn	https://w3id.org/climate-change-kg/data/variables/mip/sootsn	kg m-2|kg.m-2	soot_content_of_surface_snow
+cmip5	LImon tsn	https://w3id.org/climate-change-kg/data/variables/mip/tsn	K	temperature_in_surface_snow
+cmip5	Lmon baresoilFrac	https://w3id.org/climate-change-kg/data/variables/mip/baresoilFrac	%	area_fraction
+cmip5	Lmon burntArea	https://w3id.org/climate-change-kg/data/variables/mip/burntFractionAll	%	area_fraction
+cmip5	Lmon c3PftFrac	https://w3id.org/climate-change-kg/data/variables/mip/c3PftFrac	%	area_fraction
+cmip5	Lmon c4PftFrac	https://w3id.org/climate-change-kg/data/variables/mip/c4PftFrac	%	area_fraction
+cmip5	Lmon cCwd	https://w3id.org/climate-change-kg/data/variables/mip/cCwd	kg m-2|kg.m-2	wood_debris_mass_content_of_carbon
+cmip5	Lmon cLeaf	https://w3id.org/climate-change-kg/data/variables/mip/cLeaf	kg m-2|kg.m-2	leaf_mass_content_of_carbon
+cmip5	Lmon cLitter	https://w3id.org/climate-change-kg/data/variables/mip/cLitter	kg m-2|kg.m-2	litter_mass_content_of_carbon
+cmip5	Lmon cLitterAbove	https://w3id.org/climate-change-kg/data/variables/mip/cLitterAbove	kg m-2|kg.m-2	surface_litter_mass_content_of_carbon
+cmip5	Lmon cLitterBelow	https://w3id.org/climate-change-kg/data/variables/mip/cLitterBelow	kg m-2|kg.m-2	subsurface_litter_mass_content_of_carbon
+cmip5	Lmon cMisc	https://w3id.org/climate-change-kg/data/variables/mip/cMisc	kg m-2|kg.m-2	miscellaneous_living_matter_mass_content_of_carbon
+cmip5	Lmon cProduct	https://w3id.org/climate-change-kg/data/variables/mip/cProduct	kg m-2|kg.m-2	carbon_mass_content_of_forestry_and_agricultural_products
+cmip5	Lmon cRoot	https://w3id.org/climate-change-kg/data/variables/mip/cRoot	kg m-2|kg.m-2	root_mass_content_of_carbon
+cmip5	Lmon cSoil	https://w3id.org/climate-change-kg/data/variables/mip/cSoil	kg m-2|kg.m-2	soil_mass_content_of_carbon
+cmip5	Lmon cSoilFast	https://w3id.org/climate-change-kg/data/variables/mip/cSoilFast	kg m-2|kg.m-2	fast_soil_pool_mass_content_of_carbon
+cmip5	Lmon cSoilMedium	https://w3id.org/climate-change-kg/data/variables/mip/cSoilMedium	kg m-2|kg.m-2	medium_soil_pool_mass_content_of_carbon
+cmip5	Lmon cSoilSlow	https://w3id.org/climate-change-kg/data/variables/mip/cSoilSlow	kg m-2|kg.m-2	slow_soil_pool_mass_content_of_carbon
+cmip5	Lmon cVeg	https://w3id.org/climate-change-kg/data/variables/mip/cVeg	kg m-2|kg.m-2	vegetation_mass_content_of_carbon
+cmip5	Lmon cWood	https://w3id.org/climate-change-kg/data/variables/mip/cWood	kg m-2|kg.m-2	stem_mass_content_of_carbon
+cmip5	Lmon cropFrac	https://w3id.org/climate-change-kg/data/variables/mip/cropFrac	%	area_fraction
+cmip5	Lmon evspsblsoi	https://w3id.org/climate-change-kg/data/variables/mip/evspsblsoi	kg m-2 s-1|kg.m-2.s-1	water_evaporation_flux_from_soil
+cmip5	Lmon evspsblveg	https://w3id.org/climate-change-kg/data/variables/mip/evspsblveg	kg m-2 s-1|kg.m-2.s-1	water_evaporation_flux_from_canopy
+cmip5	Lmon fFire	https://w3id.org/climate-change-kg/data/variables/mip/fFire	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_fires_excluding_anthropogenic_land_use_change
+cmip5	Lmon fGrazing	https://w3id.org/climate-change-kg/data/variables/mip/fGrazing	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_grazing
+cmip5	Lmon fHarvest	https://w3id.org/climate-change-kg/data/variables/mip/fHarvest	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_crop_harvesting
+cmip5	Lmon fLitterSoil	https://w3id.org/climate-change-kg/data/variables/mip/fLitterSoil	kg m-2 s-1|kg.m-2.s-1	carbon_mass_flux_into_soil_from_litter
+cmip5	Lmon fLuc	https://w3id.org/climate-change-kg/data/variables/mip/fLuc	kg m-2 s-1|kg.m-2.s-1	surface_net_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_anthropogenic_land_use_change
+cmip5	Lmon fVegLitter	https://w3id.org/climate-change-kg/data/variables/mip/fVegLitter	kg m-2 s-1|kg.m-2.s-1	mass_flux_of_carbon_into_litter_from_vegetation
+cmip5	Lmon fVegSoil	https://w3id.org/climate-change-kg/data/variables/mip/fVegSoil	kg m-2 s-1|kg.m-2.s-1	carbon_mass_flux_into_soil_from_vegetation_excluding_litter
+cmip5	Lmon gpp	https://w3id.org/climate-change-kg/data/variables/mip/gpp	kg m-2 s-1|kg.m-2.s-1	gross_primary_productivity_of_biomass_expressed_as_carbon
+cmip5	Lmon grassFrac	https://w3id.org/climate-change-kg/data/variables/mip/grassFrac	%	area_fraction
+cmip5	Lmon lai	https://w3id.org/climate-change-kg/data/variables/mip/lai	1|1.0|proportion of time	leaf_area_index
+cmip5	Lmon landCoverFrac	https://w3id.org/climate-change-kg/data/variables/mip/landCoverFrac	%	area_fraction
+cmip5	Lmon mrfso	https://w3id.org/climate-change-kg/data/variables/mip/mrfso	kg m-2|kg.m-2	soil_frozen_water_content
+cmip5	Lmon mrlsl	https://w3id.org/climate-change-kg/data/variables/mip/mrsol	kg m-2|kg.m-2	mass_content_of_water_in_soil_layer
+cmip5	Lmon mrlso	https://w3id.org/climate-change-kg/data/variables/mip/mrlso	kg m-2|kg.m-2	liquid_water_content_of_soil_layer
+cmip5	Lmon mrro	https://w3id.org/climate-change-kg/data/variables/mip/mrro	kg m-2 s-1|kg.m-2.s-1	runoff_flux
+cmip5	Lmon mrros	https://w3id.org/climate-change-kg/data/variables/mip/mrros	kg m-2 s-1|kg.m-2.s-1	surface_runoff_flux
+cmip5	Lmon mrso	https://w3id.org/climate-change-kg/data/variables/mip/mrso	kg m-2|kg.m-2	mass_content_of_water_in_soil
+cmip5	Lmon mrsos	https://w3id.org/climate-change-kg/data/variables/mip/mrsos	kg m-2|kg.m-2	mass_content_of_water_in_soil_layer
+cmip5	Lmon nbp	https://w3id.org/climate-change-kg/data/variables/mip/nbp	kg m-2 s-1|kg.m-2.s-1	surface_net_downward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_all_land_processes
+cmip5	Lmon nep	https://w3id.org/climate-change-kg/data/variables/mip/nep	kg m-2 s-1|kg.m-2.s-1	surface_net_downward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_all_land_processes_excluding_anthropogenic_land_use_change
+cmip5	Lmon npp	https://w3id.org/climate-change-kg/data/variables/mip/npp	kg m-2 s-1|kg.m-2.s-1	net_primary_productivity_of_biomass_expressed_as_carbon
+cmip5	Lmon nppLeaf	https://w3id.org/climate-change-kg/data/variables/mip/nppLeaf	kg m-2 s-1|kg.m-2.s-1	net_primary_productivity_of_biomass_expressed_as_carbon_accumulated_in_leaves
+cmip5	Lmon nppRoot	https://w3id.org/climate-change-kg/data/variables/mip/nppRoot	kg m-2 s-1|kg.m-2.s-1	net_primary_productivity_of_biomass_expressed_as_carbon_accumulated_in_roots
+cmip5	Lmon nppWood	https://w3id.org/climate-change-kg/data/variables/mip/nppWood	kg m-2 s-1|kg.m-2.s-1	net_primary_productivity_of_biomass_expressed_as_carbon_accumulated_in_wood
+cmip5	Lmon pastureFrac	https://w3id.org/climate-change-kg/data/variables/mip/pastureFrac	%	area_fraction
+cmip5	Lmon prveg	https://w3id.org/climate-change-kg/data/variables/mip/prveg	kg m-2 s-1|kg.m-2.s-1	precipitation_flux_onto_canopy
+cmip5	Lmon rGrowth	https://w3id.org/climate-change-kg/data/variables/mip/rGrowth	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_plant_respiration_for_biomass_growth
+cmip5	Lmon rMaint	https://w3id.org/climate-change-kg/data/variables/mip/rMaint	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_plant_respiration_for_biomass_maintenance
+cmip5	Lmon ra	https://w3id.org/climate-change-kg/data/variables/mip/ra	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_plant_respiration
+cmip5	Lmon residualFrac	https://w3id.org/climate-change-kg/data/variables/mip/residualFrac	%	area_fraction
+cmip5	Lmon rh	https://w3id.org/climate-change-kg/data/variables/mip/rh	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_heterotrophic_respiration
+cmip5	Lmon shrubFrac	https://w3id.org/climate-change-kg/data/variables/mip/shrubFrac	%	area_fraction
+cmip5	Lmon tran	https://w3id.org/climate-change-kg/data/variables/mip/tran	kg m-2 s-1|kg.m-2.s-1	transpiration_flux
+cmip5	Lmon treeFrac	https://w3id.org/climate-change-kg/data/variables/mip/treeFrac	%	area_fraction
+cmip5	Lmon treeFracPrimDec	https://w3id.org/climate-change-kg/data/variables/mip/treeFracPrimDec	%	area_fraction
+cmip5	Lmon treeFracPrimEver	https://w3id.org/climate-change-kg/data/variables/mip/treeFracPrimEver	%	area_fraction
+cmip5	Lmon treeFracSecDec	https://w3id.org/climate-change-kg/data/variables/mip/treeFracSecDec	%	area_fraction
+cmip5	Lmon treeFracSecEver	https://w3id.org/climate-change-kg/data/variables/mip/treeFracSecEver	%	area_fraction
+cmip5	Lmon tsl	https://w3id.org/climate-change-kg/data/variables/mip/tsl	K	soil_temperature
+cmip5	OImon ageice	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/ageice	year|years|yr|a	age_of_sea_ice
+cmip5	OImon bmelt	https://w3id.org/climate-change-kg/data/variables/mip/sidmassmeltbot	kg m-2 s-1|kg.m-2.s-1	tendency_of_sea_ice_amount_due_to_basal_melting
+cmip5	OImon divice	https://w3id.org/climate-change-kg/data/variables/mip/sidivvel	s-1	divergence_of_sea_ice_velocity
+cmip5	OImon evap	https://w3id.org/climate-change-kg/data/variables/mip/sidmassevapsubl	kg m-2 s-1|kg.m-2.s-1	water_evapotranspiration_flux
+cmip5	OImon grCongel	https://w3id.org/climate-change-kg/data/variables/mip/sidmassgrowthbot	kg m-2 s-1|kg.m-2.s-1	tendency_of_sea_ice_amount_due_to_congelation_ice_accumulation
+cmip5	OImon grFrazil	https://w3id.org/climate-change-kg/data/variables/mip/sidmassgrowthwat	kg m-2 s-1|kg.m-2.s-1	tendency_of_sea_ice_amount_due_to_frazil_ice_accumulation_in_leads
+cmip5	OImon grLateral	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/grLateral	kg m-2 s-1|kg.m-2.s-1	tendency_of_sea_ice_amount_due_to_lateral_growth_of_ice_floes
+cmip5	OImon hcice	https://w3id.org/climate-change-kg/data/variables/mip/sihc	J m-2|J.m-2	sea_ice_temperature_expressed_as_heat_content
+cmip5	OImon hflssi	https://w3id.org/climate-change-kg/data/variables/mip/sifllatstop	W m-2|W.m-2	surface_upward_latent_heat_flux
+cmip5	OImon hfssi	https://w3id.org/climate-change-kg/data/variables/mip/siflsenstop	W m-2|W.m-2	surface_upward_sensible_heat_flux
+cmip5	OImon ialb	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/ialb	1|1.0|proportion of time	sea_ice_albedo
+cmip5	OImon pr	https://w3id.org/climate-change-kg/data/variables/mip/pr	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cmip5	OImon prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cmip5	OImon ridgice	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/ridgice	s-1	tendency_of_sea_ice_area_fraction_due_to_ridging
+cmip5	OImon rldssi	https://w3id.org/climate-change-kg/data/variables/mip/sifllwdtop	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air
+cmip5	OImon rlussi	https://w3id.org/climate-change-kg/data/variables/mip/sifllwutop	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air
+cmip5	OImon rsdssi	https://w3id.org/climate-change-kg/data/variables/mip/siflswdtop	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air
+cmip5	OImon rsussi	https://w3id.org/climate-change-kg/data/variables/mip/siflswutop	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air
+cmip5	OImon sblsi	https://w3id.org/climate-change-kg/data/variables/mip/sndmasssubl	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_water_vapor_due_to_sublimation_of_surface_snow_and_ice
+cmip5	OImon sic	https://w3id.org/climate-change-kg/data/variables/mip/siconc	%	sea_ice_area_fraction
+cmip5	OImon sim	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sim	kg m-2|kg.m-2	sea_ice_and_surface_snow_amount
+cmip5	OImon sit	https://w3id.org/climate-change-kg/data/variables/mip/sivol	m	sea_ice_thickness
+cmip5	OImon snc	https://w3id.org/climate-change-kg/data/variables/mip/snc	%	surface_snow_area_fraction
+cmip5	OImon snd	https://w3id.org/climate-change-kg/data/variables/mip/snd	m	surface_snow_thickness
+cmip5	OImon snoToIce	https://w3id.org/climate-change-kg/data/variables/mip/sidmasssi	kg m-2 s-1|kg.m-2.s-1	tendency_of_sea_ice_amount_due_to_conversion_of_snow_to_sea_ice
+cmip5	OImon snomelt	https://w3id.org/climate-change-kg/data/variables/mip/sndmassmelt	kg m-2 s-1|kg.m-2.s-1	surface_snow_melt_flux
+cmip5	OImon ssi	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/ssi	psu|{psu}	sea_ice_salinity
+cmip5	OImon strairx	https://w3id.org/climate-change-kg/data/variables/mip/sistrxdtop	N m-2|N.m-2	surface_downward_x_stress
+cmip5	OImon strairy	https://w3id.org/climate-change-kg/data/variables/mip/sistrydtop	N m-2|N.m-2	surface_downward_y_stress
+cmip5	OImon streng	https://w3id.org/climate-change-kg/data/variables/mip/sicompstren	N m-1|N.m-1	compressive_strength_of_sea_ice
+cmip5	OImon strocnx	https://w3id.org/climate-change-kg/data/variables/mip/sistrxubot	N m-2|N.m-2	upward_x_stress_at_sea_ice_base
+cmip5	OImon strocny	https://w3id.org/climate-change-kg/data/variables/mip/sistryubot	N m-2|N.m-2	upward_y_stress_at_sea_ice_base
+cmip5	OImon tmelt	https://w3id.org/climate-change-kg/data/variables/mip/sidmassmelttop	kg m-2 s-1|kg.m-2.s-1	tendency_of_sea_ice_amount_due_to_surface_melting
+cmip5	OImon transifs	https://w3id.org/climate-change-kg/data/variables/mip/simassacrossline	kg s-1|kg.s-1	sea_ice_transport_across_line
+cmip5	OImon transix	https://w3id.org/climate-change-kg/data/variables/mip/sidmasstranx	kg s-1|kg.s-1	sea_ice_x_transport
+cmip5	OImon transiy	https://w3id.org/climate-change-kg/data/variables/mip/sidmasstrany	kg s-1|kg.s-1	sea_ice_y_transport
+cmip5	OImon tsice	https://w3id.org/climate-change-kg/data/variables/mip/sitemptop	K	sea_ice_surface_temperature
+cmip5	OImon tsnint	https://w3id.org/climate-change-kg/data/variables/mip/sitempsnic	K	sea_ice_surface_temperature
+cmip5	Oclim difmxybo	https://w3id.org/climate-change-kg/data/variables/mip/difmxybo	m4 s-1|m4.s-1	ocean_momentum_xy_biharmonic_diffusivity
+cmip5	Oclim difmxylo	https://w3id.org/climate-change-kg/data/variables/mip/difmxylo	m2 s-1|m2.s-1	ocean_momentum_xy_laplacian_diffusivity
+cmip5	Oclim diftrblo	https://w3id.org/climate-change-kg/data/variables/mip/diftrblo	m2 s-1|m2.s-1	ocean_tracer_laplacian_diffusivity_due_to_parameterized_mesoscale_eddy_advection
+cmip5	Oclim diftrelo	https://w3id.org/climate-change-kg/data/variables/mip/diftrelo	m2 s-1|m2.s-1	ocean_tracer_epineutral_laplacian_diffusivity
+cmip5	Oclim difvho	https://w3id.org/climate-change-kg/data/variables/mip/difvho	m2 s-1|m2.s-1	ocean_vertical_heat_diffusivity
+cmip5	Oclim difvmbo	https://w3id.org/climate-change-kg/data/variables/mip/difvmbo	m2 s-1|m2.s-1	ocean_vertical_momentum_diffusivity_due_to_background
+cmip5	Oclim difvmo	https://w3id.org/climate-change-kg/data/variables/mip/difvmo	m2 s-1|m2.s-1	ocean_vertical_momentum_diffusivity
+cmip5	Oclim difvmto	https://w3id.org/climate-change-kg/data/variables/mip/difvmto	m2 s-1|m2.s-1	ocean_vertical_momentum_diffusivity_due_to_tides
+cmip5	Oclim difvso	https://w3id.org/climate-change-kg/data/variables/mip/difvso	m2 s-1|m2.s-1	ocean_vertical_salt_diffusivity
+cmip5	Oclim difvtrbo	https://w3id.org/climate-change-kg/data/variables/mip/difvtrbo	m2 s-1|m2.s-1	ocean_vertical_tracer_diffusivity_due_to_background
+cmip5	Oclim difvtrto	https://w3id.org/climate-change-kg/data/variables/mip/difvtrto	m2 s-1|m2.s-1	ocean_vertical_tracer_diffusivity_due_to_tides
+cmip5	Oclim dispkevfo	https://w3id.org/climate-change-kg/data/variables/mip/dispkevfo	W m-2|W.m-2	ocean_kinetic_energy_dissipation_per_unit_area_due_to_vertical_friction
+cmip5	Oclim dispkexyfo	https://w3id.org/climate-change-kg/data/variables/mip/dispkexyfo	W m-2|W.m-2	ocean_kinetic_energy_dissipation_per_unit_area_due_to_xy_friction
+cmip5	Oclim tnkebto	https://w3id.org/climate-change-kg/data/variables/mip/tnkebto	W m-2|W.m-2	tendency_of_ocean_eddy_kinetic_energy_content_due_to_parameterized_eddy_advection
+cmip5	Oclim tnpeo	https://w3id.org/climate-change-kg/data/variables/mip/tnpeo	W m-2|W.m-2	tendency_of_ocean_potential_energy_content
+cmip5	Oclim tnpeot	https://w3id.org/climate-change-kg/data/variables/mip/tnpeot	W m-2|W.m-2	tendency_of_ocean_potential_energy_content_due_to_tides
+cmip5	Oclim tnpeotb	https://w3id.org/climate-change-kg/data/variables/mip/tnpeotb	W m-2|W.m-2	tendency_of_ocean_potential_energy_content_due_to_background
+cmip5	Omon agessc	https://w3id.org/climate-change-kg/data/variables/mip/agessc	year|years|yr|a	sea_water_age_since_surface_contact
+cmip5	Omon arag	https://w3id.org/climate-change-kg/data/variables/mip/arag	mol / m³|mol m-3|mol.m-3	mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water
+cmip5	Omon bacc	https://w3id.org/climate-change-kg/data/variables/mip/bacc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_bacteria_expressed_as_carbon_in_sea_water
+cmip5	Omon bfe	https://w3id.org/climate-change-kg/data/variables/mip/bfe	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_organic_matter_expressed_as_iron_in_sea_water
+cmip5	Omon bsi	https://w3id.org/climate-change-kg/data/variables/mip/bsi	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_matter_expressed_as_silicon_in_sea_water
+cmip5	Omon calc	https://w3id.org/climate-change-kg/data/variables/mip/calc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_calcite_expressed_as_carbon_in_sea_water
+cmip5	Omon cfc11	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/cfc11	mol kg-1|mol.kg-1	moles_of_cfc11_per_unit_mass_in_sea_water
+cmip5	Omon chl	https://w3id.org/climate-change-kg/data/variables/mip/chl	kg m-3|kg.m-3	mass_concentration_of_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Omon chlcalc	https://w3id.org/climate-change-kg/data/variables/mip/chlcalc	kg m-3|kg.m-3	mass_concentration_of_calcareous_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Omon chldiat	https://w3id.org/climate-change-kg/data/variables/mip/chldiat	kg m-3|kg.m-3	mass_concentration_of_diatoms_expressed_as_chlorophyll_in_sea_water
+cmip5	Omon chldiaz	https://w3id.org/climate-change-kg/data/variables/mip/chldiaz	kg m-3|kg.m-3	mass_concentration_of_diazotrophic_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Omon chlmisc	https://w3id.org/climate-change-kg/data/variables/mip/chlmisc	kg m-3|kg.m-3	mass_concentration_of_miscellaneous_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Omon chlpico	https://w3id.org/climate-change-kg/data/variables/mip/chlpico	kg m-3|kg.m-3	mass_concentration_of_picophytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Omon co3	https://w3id.org/climate-change-kg/data/variables/mip/co3	mol / m³|mol m-3|mol.m-3	mole_concentration_of_carbonate_expressed_as_carbon_in_sea_water
+cmip5	Omon co3satarag	https://w3id.org/climate-change-kg/data/variables/mip/co3satarag	mol / m³|mol m-3|mol.m-3	mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_aragonite_in_sea_water
+cmip5	Omon co3satcalc	https://w3id.org/climate-change-kg/data/variables/mip/co3satcalc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_calcite_in_sea_water
+cmip5	Omon detoc	https://w3id.org/climate-change-kg/data/variables/mip/detoc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_organic_detritus_expressed_as_carbon_in_sea_water
+cmip5	Omon dfe	https://w3id.org/climate-change-kg/data/variables/mip/dfe	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_iron_in_sea_water
+cmip5	Omon dissic	https://w3id.org/climate-change-kg/data/variables/mip/dissic	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_inorganic_carbon_in_sea_water
+cmip5	Omon dissoc	https://w3id.org/climate-change-kg/data/variables/mip/dissoc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_organic_carbon_in_sea_water
+cmip5	Omon dms	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/dms	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dimethyl_sulfide_in_sea_water
+cmip5	Omon dpco2	https://w3id.org/climate-change-kg/data/variables/mip/dpco2	Pa	surface_carbon_dioxide_partial_pressure_difference_between_sea_water_and_air
+cmip5	Omon dpo2	https://w3id.org/climate-change-kg/data/variables/mip/dpo2	Pa	surface_molecular_oxygen_partial_pressure_difference_between_sea_water_and_air
+cmip5	Omon eparag100	https://w3id.org/climate-change-kg/data/variables/mip/eparag100	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_aragonite_expressed_as_carbon_in_sea_water
+cmip5	Omon epc100	https://w3id.org/climate-change-kg/data/variables/mip/epc100	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_organic_matter_expressed_as_carbon_in_sea_water
+cmip5	Omon epcalc100	https://w3id.org/climate-change-kg/data/variables/mip/epcalc100	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_calcite_expressed_as_carbon_in_sea_water
+cmip5	Omon epfe100	https://w3id.org/climate-change-kg/data/variables/mip/epfe100	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_iron_in_sea_water
+cmip5	Omon epsi100	https://w3id.org/climate-change-kg/data/variables/mip/epsi100	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_silicon_in_sea_water
+cmip5	Omon evs	https://w3id.org/climate-change-kg/data/variables/mip/evs	kg m-2 s-1|kg.m-2.s-1	water_evapotranspiration_flux
+cmip5	Omon fbddtalk	https://w3id.org/climate-change-kg/data/variables/mip/fbddtalk	mol m-2 s-1|mol.m-2.s-1	integral_wrt_depth_of_tendency_of_sea_water_alkalinity_expressed_as_mole_equivalent_due_to_biological_processes
+cmip5	Omon fbddtdic	https://w3id.org/climate-change-kg/data/variables/mip/fbddtdic	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_carbon_due_to_biological_processes
+cmip5	Omon fbddtdife	https://w3id.org/climate-change-kg/data/variables/mip/fbddtdife	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_iron_due_to_biological_processes
+cmip5	Omon fbddtdin	https://w3id.org/climate-change-kg/data/variables/mip/fbddtdin	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_nitrogen_due_to_biological_processes
+cmip5	Omon fbddtdip	https://w3id.org/climate-change-kg/data/variables/mip/fbddtdip	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_phosphorus_due_to_biological_processes
+cmip5	Omon fbddtdisi	https://w3id.org/climate-change-kg/data/variables/mip/fbddtdisi	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_silicon_due_to_biological_processes
+cmip5	Omon fddtalk	https://w3id.org/climate-change-kg/data/variables/mip/fddtalk	mol m-2 s-1|mol.m-2.s-1	integral_wrt_depth_of_tendency_of_sea_water_alkalinity_expressed_as_mole_equivalent
+cmip5	Omon fddtdic	https://w3id.org/climate-change-kg/data/variables/mip/fddtdic	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_carbon
+cmip5	Omon fddtdife	https://w3id.org/climate-change-kg/data/variables/mip/fddtdife	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_iron
+cmip5	Omon fddtdin	https://w3id.org/climate-change-kg/data/variables/mip/fddtdin	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_nitrogen
+cmip5	Omon fddtdip	https://w3id.org/climate-change-kg/data/variables/mip/fddtdip	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_phosphorus
+cmip5	Omon fddtdisi	https://w3id.org/climate-change-kg/data/variables/mip/fddtdisi	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_dissolved_inorganic_silicon
+cmip5	Omon fgco2	https://w3id.org/climate-change-kg/data/variables/mip/fgco2	kg m-2 s-1|kg.m-2.s-1	surface_downward_mass_flux_of_carbon_dioxide_expressed_as_carbon
+cmip5	Omon fgdms	https://w3id.org/climate-change-kg/data/variables/mip/fgdms	mol m-2 s-1|mol.m-2.s-1	surface_upward_mole_flux_of_dimethyl_sulfide
+cmip5	Omon fgo2	https://w3id.org/climate-change-kg/data/variables/mip/fgo2	mol m-2 s-1|mol.m-2.s-1	surface_downward_mole_flux_of_molecular_oxygen
+cmip5	Omon ficeberg	https://w3id.org/climate-change-kg/data/variables/mip/ficeberg	kg m-2 s-1|kg.m-2.s-1	water_flux_into_sea_water_from_icebergs
+cmip5	Omon frc	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/frc	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_carbon_due_to_sedimentation
+cmip5	Omon frfe	https://w3id.org/climate-change-kg/data/variables/mip/frfe	mol m-2 s-1|mol.m-2.s-1	minus_tendency_of_ocean_mole_content_of_iron_due_to_sedimentation
+cmip5	Omon friver	https://w3id.org/climate-change-kg/data/variables/mip/friver	kg m-2 s-1|kg.m-2.s-1	water_flux_into_sea_water_from_rivers
+cmip5	Omon frn	https://w3id.org/climate-change-kg/data/variables/mip/frn	mol m-2 s-1|mol.m-2.s-1	minus_tendency_of_ocean_mole_content_of_elemental_nitrogen_due_to_denitrification_and_sedimentation
+cmip5	Omon fsc	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/fsc	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_carbon_due_to_runoff_and_sediment_dissolution
+cmip5	Omon fsfe	https://w3id.org/climate-change-kg/data/variables/mip/fsfe	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_iron_due_to_deposition_and_runoff_and_sediment_dissolution
+cmip5	Omon fsitherm	https://w3id.org/climate-change-kg/data/variables/mip/fsitherm	kg m-2 s-1|kg.m-2.s-1	water_flux_into_sea_water_due_to_sea_ice_thermodynamics
+cmip5	Omon fsn	https://w3id.org/climate-change-kg/data/variables/mip/fsn	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_elemental_nitrogen_due_to_deposition_and_fixation_and_runoff
+cmip5	Omon hfbasin	https://w3id.org/climate-change-kg/data/variables/mip/hfbasin	W	northward_ocean_heat_transport
+cmip5	Omon hfbasinba	https://w3id.org/climate-change-kg/data/variables/mip/hfbasinpadv	W	northward_ocean_heat_transport_due_to_parameterized_eddy_advection
+cmip5	Omon hfbasindiff	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/hfbasindiff	W	northward_ocean_heat_transport_due_to_diffusion
+cmip5	Omon hfcorr	https://w3id.org/climate-change-kg/data/variables/mip/hfcorr	W m-2|W.m-2	heat_flux_into_sea_water_due_to_flux_adjustment
+cmip5	Omon hfds	https://w3id.org/climate-change-kg/data/variables/mip/hfds	W m-2|W.m-2	surface_downward_heat_flux_in_sea_water
+cmip5	Omon hfevapds	https://w3id.org/climate-change-kg/data/variables/mip/hfevapds	W m-2|W.m-2	temperature_flux_due_to_evaporation_expressed_as_heat_flux_out_of_sea_water
+cmip5	Omon hfibthermds	https://w3id.org/climate-change-kg/data/variables/mip/hfibthermds	W m-2|W.m-2	heat_flux_into_sea_water_due_to_iceberg_thermodynamics
+cmip5	Omon hfls	https://w3id.org/climate-change-kg/data/variables/mip/hflso	W m-2|W.m-2	surface_downward_latent_heat_flux
+cmip5	Omon hfrainds	https://w3id.org/climate-change-kg/data/variables/mip/hfrainds	W m-2|W.m-2	temperature_flux_due_to_rainfall_expressed_as_heat_flux_into_sea_water
+cmip5	Omon hfrunoffds	https://w3id.org/climate-change-kg/data/variables/mip/hfrunoffds	W m-2|W.m-2	temperature_flux_due_to_runoff_expressed_as_heat_flux_into_sea_water
+cmip5	Omon hfsifrazil	https://w3id.org/climate-change-kg/data/variables/mip/hfsifrazil	W m-2|W.m-2	heat_flux_into_sea_water_due_to_freezing_of_frazil_ice
+cmip5	Omon hfsifrazil2d	https://w3id.org/climate-change-kg/data/variables/mip/hfsifrazil2d	W m-2|W.m-2	heat_flux_into_sea_water_due_to_freezing_of_frazil_ice
+cmip5	Omon hfsithermds	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/hfsithermds	W m-2|W.m-2	heat_flux_into_sea_water_due_to_sea_ice_thermodynamics
+cmip5	Omon hfsithermds2d	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/hfsithermds	W m-2|W.m-2	heat_flux_into_sea_water_due_to_sea_ice_thermodynamics
+cmip5	Omon hfsnthermds	https://w3id.org/climate-change-kg/data/variables/mip/hfsnthermds	W m-2|W.m-2	heat_flux_into_sea_water_due_to_snow_thermodynamics
+cmip5	Omon hfss	https://w3id.org/climate-change-kg/data/variables/mip/hfsso	W m-2|W.m-2	surface_downward_sensible_heat_flux
+cmip5	Omon hfx	https://w3id.org/climate-change-kg/data/variables/mip/hfx	W	ocean_heat_x_transport
+cmip5	Omon hfxba	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/hfxba	W	ocean_heat_x_transport_due_to_parameterized_eddy_advection
+cmip5	Omon hfxdiff	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/hfxdiff	W	ocean_heat_x_transport_due_to_diffusion
+cmip5	Omon hfy	https://w3id.org/climate-change-kg/data/variables/mip/hfy	W	ocean_heat_y_transport
+cmip5	Omon hfyba	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/hfyba	W	ocean_heat_y_transport_due_to_parameterized_eddy_advection
+cmip5	Omon hfydiff	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/hfydiff	W	ocean_heat_y_transport_due_to_diffusion
+cmip5	Omon htovgyre	https://w3id.org/climate-change-kg/data/variables/mip/htovgyre	W	northward_ocean_heat_transport_due_to_gyre
+cmip5	Omon htovovrt	https://w3id.org/climate-change-kg/data/variables/mip/htovovrt	W	northward_ocean_heat_transport_due_to_overturning
+cmip5	Omon intdic	https://w3id.org/climate-change-kg/data/variables/mip/intdic	kg m-2|kg.m-2	ocean_mass_content_of_dissolved_inorganic_carbon
+cmip5	Omon intparag	https://w3id.org/climate-change-kg/data/variables/mip/intparag	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_aragonite_expressed_as_carbon_due_to_biological_production
+cmip5	Omon intpbfe	https://w3id.org/climate-change-kg/data/variables/mip/intpbfe	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_iron_due_to_biological_production
+cmip5	Omon intpbsi	https://w3id.org/climate-change-kg/data/variables/mip/intpbsi	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_silicon_due_to_biological_production
+cmip5	Omon intpcalc	https://w3id.org/climate-change-kg/data/variables/mip/intppcalc	mol m-2 s-1|mol.m-2.s-1	net_primary_mole_productivity_of_biomass_expressed_as_carbon_by_calcareous_phytoplankton
+cmip5	Omon intpcalcite	https://w3id.org/climate-change-kg/data/variables/mip/intpcalcite	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_calcite_expressed_as_carbon_due_to_biological_production
+cmip5	Omon intpdiat	https://w3id.org/climate-change-kg/data/variables/mip/intppdiat	mol m-2 s-1|mol.m-2.s-1	net_primary_mole_productivity_of_biomass_expressed_as_carbon_by_diatoms
+cmip5	Omon intpdiaz	https://w3id.org/climate-change-kg/data/variables/mip/intppdiaz	mol m-2 s-1|mol.m-2.s-1	net_primary_mole_productivity_of_biomass_expressed_as_carbon_by_diazotrophic_phytoplankton
+cmip5	Omon intpmisc	https://w3id.org/climate-change-kg/data/variables/mip/intppmisc	mol m-2 s-1|mol.m-2.s-1	net_primary_mole_productivity_of_biomass_expressed_as_carbon_by_miscellaneous_phytoplankton
+cmip5	Omon intpn2	https://w3id.org/climate-change-kg/data/variables/mip/intpn2	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_elemental_nitrogen_due_to_fixation
+cmip5	Omon intpnitrate	https://w3id.org/climate-change-kg/data/variables/mip/intppnitrate	mol m-2 s-1|mol.m-2.s-1	net_primary_mole_productivity_of_biomass_expressed_as_carbon_due_to_nitrate_utilization
+cmip5	Omon intpp	https://w3id.org/climate-change-kg/data/variables/mip/intpp	mol m-2 s-1|mol.m-2.s-1	net_primary_mole_productivity_of_biomass_expressed_as_carbon_by_phytoplankton
+cmip5	Omon intppico	https://w3id.org/climate-change-kg/data/variables/mip/intpppico	mol m-2 s-1|mol.m-2.s-1	net_primary_mole_productivity_of_biomass_expressed_as_carbon_by_picophytoplankton
+cmip5	Omon masscello	https://w3id.org/climate-change-kg/data/variables/mip/masscello	kg m-2|kg.m-2	sea_water_mass_per_unit_area
+cmip5	Omon masso	https://w3id.org/climate-change-kg/data/variables/mip/masso	kg	sea_water_mass
+cmip5	Omon mfo	https://w3id.org/climate-change-kg/data/variables/mip/mfo	kg s-1|kg.s-1	sea_water_transport_across_line
+cmip5	Omon mlotst	https://w3id.org/climate-change-kg/data/variables/mip/mlotst	m	ocean_mixed_layer_thickness_defined_by_sigma_t
+cmip5	Omon mlotstsq	https://w3id.org/climate-change-kg/data/variables/mip/mlotstsq	m2	square_of_ocean_mixed_layer_thickness_defined_by_sigma_t
+cmip5	Omon msftbarot	https://w3id.org/climate-change-kg/data/variables/mip/msftbarot	kg s-1|kg.s-1	ocean_barotropic_mass_streamfunction
+cmip5	Omon msftmrhoz	https://w3id.org/climate-change-kg/data/variables/mip/msftmrho	kg s-1|kg.s-1	ocean_meridional_overturning_mass_streamfunction
+cmip5	Omon msftmrhozba	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/msftmrhozba	kg s-1|kg.s-1	ocean_meridional_overturning_mass_streamfunction_due_to_parameterized_eddy_advection
+cmip5	Omon msftmyz	https://w3id.org/climate-change-kg/data/variables/mip/msftmz	kg s-1|kg.s-1	ocean_meridional_overturning_mass_streamfunction
+cmip5	Omon msftmyzba	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/msftmyzba	kg s-1|kg.s-1	ocean_meridional_overturning_mass_streamfunction_due_to_parameterized_eddy_advection
+cmip5	Omon msftyrhoz	https://w3id.org/climate-change-kg/data/variables/mip/msftyrho	kg s-1|kg.s-1	ocean_y_overturning_mass_streamfunction
+cmip5	Omon msftyrhozba	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/msftyrhozba	kg s-1|kg.s-1	ocean_y_overturning_mass_streamfunction_due_to_parameterized_eddy_advection
+cmip5	Omon msftyyz	https://w3id.org/climate-change-kg/data/variables/mip/msftyz	kg s-1|kg.s-1	ocean_y_overturning_mass_streamfunction
+cmip5	Omon msftyyzba	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/msftyyzba	kg s-1|kg.s-1	ocean_y_overturning_mass_streamfunction_due_to_parameterized_eddy_advection
+cmip5	Omon nh4	https://w3id.org/climate-change-kg/data/variables/mip/nh4	mol / m³|mol m-3|mol.m-3	mole_concentration_of_ammonium_in_sea_water
+cmip5	Omon no3	https://w3id.org/climate-change-kg/data/variables/mip/no3	mol / m³|mol m-3|mol.m-3	mole_concentration_of_nitrate_in_sea_water
+cmip5	Omon o2	https://w3id.org/climate-change-kg/data/variables/mip/o2	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_molecular_oxygen_in_sea_water
+cmip5	Omon o2min	https://w3id.org/climate-change-kg/data/variables/mip/o2min	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_molecular_oxygen_in_sea_water_at_shallowest_local_minimum_in_vertical_profile
+cmip5	Omon omldamax	https://w3id.org/climate-change-kg/data/variables/mip/omldamax	m	ocean_mixed_layer_thickness_defined_by_mixing_scheme
+cmip5	Omon omlmax	https://w3id.org/climate-change-kg/data/variables/mip/omldamax	m	ocean_mixed_layer_thickness_defined_by_mixing_scheme
+cmip5	Omon pbo	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/pbo	dbar	sea_water_pressure_at_sea_floor
+cmip5	Omon ph	https://w3id.org/climate-change-kg/data/variables/mip/ph	1|1.0|proportion of time	sea_water_ph_reported_on_total_scale
+cmip5	Omon phyc	https://w3id.org/climate-change-kg/data/variables/mip/phyc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon phycalc	https://w3id.org/climate-change-kg/data/variables/mip/phycalc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_calcareous_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon phydiat	https://w3id.org/climate-change-kg/data/variables/mip/phydiat	mol / m³|mol m-3|mol.m-3	mole_concentration_of_diatoms_expressed_as_carbon_in_sea_water
+cmip5	Omon phydiaz	https://w3id.org/climate-change-kg/data/variables/mip/phydiaz	mol / m³|mol m-3|mol.m-3	mole_concentration_of_diazotrophic_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon phyfe	https://w3id.org/climate-change-kg/data/variables/mip/phyfe	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_iron_in_sea_water
+cmip5	Omon phymisc	https://w3id.org/climate-change-kg/data/variables/mip/phymisc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_miscellaneous_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon phyn	https://w3id.org/climate-change-kg/data/variables/mip/phyn	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_nitrogen_in_sea_water
+cmip5	Omon phyp	https://w3id.org/climate-change-kg/data/variables/mip/phyp	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_phosphorus_in_sea_water
+cmip5	Omon phypico	https://w3id.org/climate-change-kg/data/variables/mip/phypico	mol / m³|mol m-3|mol.m-3	mole_concentration_of_picophytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon physi	https://w3id.org/climate-change-kg/data/variables/mip/physi	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_silicon_in_sea_water
+cmip5	Omon po4	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/po4	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phosphate_in_sea_water
+cmip5	Omon pon	https://w3id.org/climate-change-kg/data/variables/mip/pon	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_organic_matter_expressed_as_nitrogen_in_sea_water
+cmip5	Omon pop	https://w3id.org/climate-change-kg/data/variables/mip/pop	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_organic_matter_expressed_as_phosphorus_in_sea_water
+cmip5	Omon pr	https://w3id.org/climate-change-kg/data/variables/mip/prra	kg m-2 s-1|kg.m-2.s-1	rainfall_flux
+cmip5	Omon prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cmip5	Omon pso	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/pso	dbar	sea_water_pressure_at_sea_water_surface
+cmip5	Omon rhopoto	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/rhopoto	kg m-3|kg.m-3	sea_water_potential_density
+cmip5	Omon rlds	https://w3id.org/climate-change-kg/data/variables/mip/rlntds	W m-2|W.m-2	surface_net_downward_longwave_flux
+cmip5	Omon rsds	https://w3id.org/climate-change-kg/data/variables/mip/rsdo	W m-2|W.m-2	downwelling_shortwave_flux_in_sea_water
+cmip5	Omon rsntds	https://w3id.org/climate-change-kg/data/variables/mip/rsntds	W m-2|W.m-2	net_downward_shortwave_flux_at_sea_water_surface
+cmip5	Omon sfdsi	https://w3id.org/climate-change-kg/data/variables/mip/sfdsi	kg m-2 s-1|kg.m-2.s-1	downward_sea_ice_basal_salt_flux
+cmip5	Omon sfriver	https://w3id.org/climate-change-kg/data/variables/mip/sfriver	kg m-2 s-1|kg.m-2.s-1	salt_flux_into_sea_water_from_rivers
+cmip5	Omon si	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/si	mol / m³|mol m-3|mol.m-3	mole_concentration_of_silicate_in_sea_water
+cmip5	Omon so	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/so	psu|{psu}	sea_water_salinity
+cmip5	Omon soga	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/soga	psu|{psu}	sea_water_salinity
+cmip5	Omon sos	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sos	psu|{psu}	sea_surface_salinity
+cmip5	Omon spco2	https://w3id.org/climate-change-kg/data/variables/mip/spco2	Pa	surface_partial_pressure_of_carbon_dioxide_in_sea_water
+cmip5	Omon talk	https://w3id.org/climate-change-kg/data/variables/mip/talk	mol / m³|mol m-3|mol.m-3	sea_water_alkalinity_expressed_as_mole_equivalent
+cmip5	Omon tauucorr	https://w3id.org/climate-change-kg/data/variables/mip/tauucorr	N m-2|N.m-2	downward_x_stress_correction_at_sea_water_surface
+cmip5	Omon tauuo	https://w3id.org/climate-change-kg/data/variables/mip/tauuo	N m-2|N.m-2	downward_x_stress_at_sea_water_surface
+cmip5	Omon tauvcorr	https://w3id.org/climate-change-kg/data/variables/mip/tauvcorr	N m-2|N.m-2	downward_y_stress_correction_at_sea_water_surface
+cmip5	Omon tauvo	https://w3id.org/climate-change-kg/data/variables/mip/tauvo	N m-2|N.m-2	downward_y_stress_at_sea_water_surface
+cmip5	Omon thetao	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/thetao	K	sea_water_potential_temperature
+cmip5	Omon thetaoga	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/thetaoga	K	sea_water_potential_temperature
+cmip5	Omon thkcello	https://w3id.org/climate-change-kg/data/variables/mip/thkcello	m	cell_thickness
+cmip5	Omon tos	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.19/tos	K	sea_surface_temperature
+cmip5	Omon tossq	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tossq	K2|degC2|°C2	square_of_sea_surface_temperature
+cmip5	Omon umo	https://w3id.org/climate-change-kg/data/variables/mip/umo	kg s-1|kg.s-1	ocean_mass_x_transport
+cmip5	Omon uo	https://w3id.org/climate-change-kg/data/variables/mip/uo	m s-1|m.s-1	sea_water_x_velocity
+cmip5	Omon vmo	https://w3id.org/climate-change-kg/data/variables/mip/vmo	kg s-1|kg.s-1	ocean_mass_y_transport
+cmip5	Omon vo	https://w3id.org/climate-change-kg/data/variables/mip/vo	m s-1|m.s-1	sea_water_y_velocity
+cmip5	Omon volo	https://w3id.org/climate-change-kg/data/variables/mip/volo	m3	sea_water_volume
+cmip5	Omon vsf	https://w3id.org/climate-change-kg/data/variables/mip/vsf	kg m-2 s-1|kg.m-2.s-1	virtual_salt_flux_into_sea_water
+cmip5	Omon vsfcorr	https://w3id.org/climate-change-kg/data/variables/mip/vsfcorr	kg m-2 s-1|kg.m-2.s-1	virtual_salt_flux_correction
+cmip5	Omon vsfevap	https://w3id.org/climate-change-kg/data/variables/mip/vsfevap	kg m-2 s-1|kg.m-2.s-1	virtual_salt_flux_into_sea_water_due_to_evaporation
+cmip5	Omon vsfpr	https://w3id.org/climate-change-kg/data/variables/mip/vsfpr	kg m-2 s-1|kg.m-2.s-1	virtual_salt_flux_into_sea_water_due_to_rainfall
+cmip5	Omon vsfriver	https://w3id.org/climate-change-kg/data/variables/mip/vsfriver	kg m-2 s-1|kg.m-2.s-1	virtual_salt_flux_into_sea_water_from_rivers
+cmip5	Omon vsfsit	https://w3id.org/climate-change-kg/data/variables/mip/vsfsit	kg m-2 s-1|kg.m-2.s-1	virtual_salt_flux_into_sea_water_due_to_sea_ice_thermodynamics
+cmip5	Omon wfcorr	https://w3id.org/climate-change-kg/data/variables/mip/wfcorr	kg m-2 s-1|kg.m-2.s-1	water_flux_into_sea_water_due_to_flux_adjustment
+cmip5	Omon wfo	https://w3id.org/climate-change-kg/data/variables/mip/wfo	kg m-2 s-1|kg.m-2.s-1	water_flux_into_sea_water
+cmip5	Omon wfonocorr	https://w3id.org/climate-change-kg/data/variables/mip/wfonocorr	kg m-2 s-1|kg.m-2.s-1	water_flux_into_sea_water_without_flux_correction
+cmip5	Omon wmo	https://w3id.org/climate-change-kg/data/variables/mip/wmo	kg s-1|kg.s-1	upward_ocean_mass_transport
+cmip5	Omon wmosq	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/wmosq	kg2 s-2|kg2.s-2	square_of_upward_ocean_mass_transport
+cmip5	Omon zmeso	https://w3id.org/climate-change-kg/data/variables/mip/zmeso	mol / m³|mol m-3|mol.m-3	mole_concentration_of_mesozooplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon zmicro	https://w3id.org/climate-change-kg/data/variables/mip/zmicro	mol / m³|mol m-3|mol.m-3	mole_concentration_of_microzooplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon zo2min	https://w3id.org/climate-change-kg/data/variables/mip/zo2min	m	depth_at_shallowest_local_minimum_in_vertical_profile_of_mole_concentration_of_dissolved_molecular_oxygen_in_sea_water
+cmip5	Omon zooc	https://w3id.org/climate-change-kg/data/variables/mip/zooc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_zooplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon zoocmisc	https://w3id.org/climate-change-kg/data/variables/mip/zmiscos	mol / m³|mol m-3|mol.m-3	mole_concentration_of_miscellaneous_zooplankton_expressed_as_carbon_in_sea_water
+cmip5	Omon zos	https://w3id.org/climate-change-kg/data/variables/mip/zos	m	sea_surface_height_above_geoid
+cmip5	Omon zosga	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/zosga	m	global_average_sea_level_change
+cmip5	Omon zossga	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/zossga	m	global_average_steric_sea_level_change
+cmip5	Omon zossq	https://w3id.org/climate-change-kg/data/variables/mip/zossq	m2	square_of_sea_surface_height_above_geoid
+cmip5	Omon zostoga	https://w3id.org/climate-change-kg/data/variables/mip/zostoga	m	global_average_thermosteric_sea_level_change
+cmip5	Omon zsatarag	https://w3id.org/climate-change-kg/data/variables/mip/zsatarag	m	minimum_depth_of_aragonite_undersaturation_in_sea_water
+cmip5	Omon zsatcalc	https://w3id.org/climate-change-kg/data/variables/mip/zsatcalc	m	minimum_depth_of_calcite_undersaturation_in_sea_water
+cmip5	OmonExtras epn100	https://w3id.org/climate-change-kg/data/variables/mip/epn100	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_organic_nitrogen_in_sea_water
+cmip5	OmonExtras epp100	https://w3id.org/climate-change-kg/data/variables/mip/epp100	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_organic_phosphorus_in_sea_water
+cmip5	OmonExtras intpbp	https://w3id.org/climate-change-kg/data/variables/mip/intpbp	mol m-2 s-1|mol.m-2.s-1	tendency_of_ocean_mole_content_of_phosphorus_due_to_biological_production
+cmip5	OmonExtras wo	https://w3id.org/climate-change-kg/data/variables/mip/wo	m s-1|m.s-1	upward_sea_water_velocity
+cmip5	Oyr arag	https://w3id.org/climate-change-kg/data/variables/mip/arag	mol / m³|mol m-3|mol.m-3	mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water
+cmip5	Oyr bacc	https://w3id.org/climate-change-kg/data/variables/mip/bacc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_bacteria_expressed_as_carbon_in_sea_water
+cmip5	Oyr bddtalk	https://w3id.org/climate-change-kg/data/variables/mip/bddtalk	mol m-3 s-1|mol.m-3.s-1	tendency_of_sea_water_alkalinity_expressed_as_mole_equivalent_due_to_biological_processes
+cmip5	Oyr bddtdic	https://w3id.org/climate-change-kg/data/variables/mip/bddtdic	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_inorganic_carbon_in_sea_water_due_to_biological_processes
+cmip5	Oyr bddtdife	https://w3id.org/climate-change-kg/data/variables/mip/bddtdife	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_inorganic_iron_in_sea_water_due_to_biological_processes
+cmip5	Oyr bddtdin	https://w3id.org/climate-change-kg/data/variables/mip/bddtdin	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_inorganic_nitrogen_in_sea_water_due_to_biological_processes
+cmip5	Oyr bddtdip	https://w3id.org/climate-change-kg/data/variables/mip/bddtdip	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_inorganic_phosphorus_in_sea_water_due_to_biological_processes
+cmip5	Oyr bddtdisi	https://w3id.org/climate-change-kg/data/variables/mip/bddtdisi	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_inorganic_silicon_in_sea_water_due_to_biological_processes
+cmip5	Oyr bfe	https://w3id.org/climate-change-kg/data/variables/mip/bfe	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_organic_matter_expressed_as_iron_in_sea_water
+cmip5	Oyr bsi	https://w3id.org/climate-change-kg/data/variables/mip/bsi	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_matter_expressed_as_silicon_in_sea_water
+cmip5	Oyr calc	https://w3id.org/climate-change-kg/data/variables/mip/calc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_calcite_expressed_as_carbon_in_sea_water
+cmip5	Oyr chl	https://w3id.org/climate-change-kg/data/variables/mip/chl	kg m-3|kg.m-3	mass_concentration_of_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Oyr chlcalc	https://w3id.org/climate-change-kg/data/variables/mip/chlcalc	kg m-3|kg.m-3	mass_concentration_of_calcareous_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Oyr chldiat	https://w3id.org/climate-change-kg/data/variables/mip/chldiat	kg m-3|kg.m-3	mass_concentration_of_diatoms_expressed_as_chlorophyll_in_sea_water
+cmip5	Oyr chldiaz	https://w3id.org/climate-change-kg/data/variables/mip/chldiaz	kg m-3|kg.m-3	mass_concentration_of_diazotrophic_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Oyr chlmisc	https://w3id.org/climate-change-kg/data/variables/mip/chlmisc	kg m-3|kg.m-3	mass_concentration_of_miscellaneous_phytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Oyr chlpico	https://w3id.org/climate-change-kg/data/variables/mip/chlpico	kg m-3|kg.m-3	mass_concentration_of_picophytoplankton_expressed_as_chlorophyll_in_sea_water
+cmip5	Oyr co3	https://w3id.org/climate-change-kg/data/variables/mip/co3	mol / m³|mol m-3|mol.m-3	mole_concentration_of_carbonate_expressed_as_carbon_in_sea_water
+cmip5	Oyr co3satarag	https://w3id.org/climate-change-kg/data/variables/mip/co3satarag	mol / m³|mol m-3|mol.m-3	mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_aragonite_in_sea_water
+cmip5	Oyr co3satcalc	https://w3id.org/climate-change-kg/data/variables/mip/co3satcalc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_calcite_in_sea_water
+cmip5	Oyr darag	https://w3id.org/climate-change-kg/data/variables/mip/darag	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water_due_to_dissolution
+cmip5	Oyr dcalc	https://w3id.org/climate-change-kg/data/variables/mip/dcalc	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_calcite_expressed_as_carbon_in_sea_water_due_to_dissolution
+cmip5	Oyr detoc	https://w3id.org/climate-change-kg/data/variables/mip/detoc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_organic_detritus_expressed_as_carbon_in_sea_water
+cmip5	Oyr dfe	https://w3id.org/climate-change-kg/data/variables/mip/dfe	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_iron_in_sea_water
+cmip5	Oyr dissic	https://w3id.org/climate-change-kg/data/variables/mip/dissic	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_inorganic_carbon_in_sea_water
+cmip5	Oyr dissoc	https://w3id.org/climate-change-kg/data/variables/mip/dissoc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_organic_carbon_in_sea_water
+cmip5	Oyr dpocdtdiaz	https://w3id.org/climate-change-kg/data/variables/mip/ppdiaz	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_net_primary_production_by_diazotrophic_phytoplankton
+cmip5	Oyr dpocdtpico	https://w3id.org/climate-change-kg/data/variables/mip/pppico	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_net_primary_production_by_picophytoplankton
+cmip5	Oyr exparag	https://w3id.org/climate-change-kg/data/variables/mip/exparag	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_aragonite_expressed_as_carbon_in_sea_water
+cmip5	Oyr expc	https://w3id.org/climate-change-kg/data/variables/mip/expc	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_organic_matter_expressed_as_carbon_in_sea_water
+cmip5	Oyr expcalc	https://w3id.org/climate-change-kg/data/variables/mip/expcalc	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_calcite_expressed_as_carbon_in_sea_water
+cmip5	Oyr expcfe	https://w3id.org/climate-change-kg/data/variables/mip/expfe	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_iron_in_sea_water
+cmip5	Oyr expn	https://w3id.org/climate-change-kg/data/variables/mip/expn	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_organic_nitrogen_in_sea_water
+cmip5	Oyr expp	https://w3id.org/climate-change-kg/data/variables/mip/expp	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_organic_phosphorus_in_sea_water
+cmip5	Oyr expsi	https://w3id.org/climate-change-kg/data/variables/mip/expsi	mol m-2 s-1|mol.m-2.s-1	sinking_mole_flux_of_particulate_silicon_in_sea_water
+cmip5	Oyr fediss	https://w3id.org/climate-change-kg/data/variables/mip/fediss	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_iron_in_sea_water_due_to_dissolution_from_inorganic_particles
+cmip5	Oyr fescav	https://w3id.org/climate-change-kg/data/variables/mip/fescav	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_iron_in_sea_water_due_to_scavenging_by_inorganic_particles
+cmip5	Oyr graz	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/graz	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_dissolved_iron_in_sea_water_due_to_grazing_of_phytoplankton
+cmip5	Oyr nh4	https://w3id.org/climate-change-kg/data/variables/mip/nh4	mol / m³|mol m-3|mol.m-3	mole_concentration_of_ammonium_in_sea_water
+cmip5	Oyr no3	https://w3id.org/climate-change-kg/data/variables/mip/no3	mol / m³|mol m-3|mol.m-3	mole_concentration_of_nitrate_in_sea_water
+cmip5	Oyr o2	https://w3id.org/climate-change-kg/data/variables/mip/o2	mol / m³|mol m-3|mol.m-3	mole_concentration_of_dissolved_molecular_oxygen_in_sea_water
+cmip5	Oyr parag	https://w3id.org/climate-change-kg/data/variables/mip/parag	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water_due_to_biological_production
+cmip5	Oyr pbfe	https://w3id.org/climate-change-kg/data/variables/mip/pbfe	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_iron_in_sea_water_due_to_biological_production
+cmip5	Oyr pbsi	https://w3id.org/climate-change-kg/data/variables/mip/pbsi	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_silicon_in_sea_water_due_to_biological_production
+cmip5	Oyr pcalc	https://w3id.org/climate-change-kg/data/variables/mip/pcalc	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_calcite_expressed_as_carbon_in_sea_water_due_to_biological_production
+cmip5	Oyr pdi	https://w3id.org/climate-change-kg/data/variables/mip/ppdiat	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_net_primary_production_by_diatoms
+cmip5	Oyr ph	https://w3id.org/climate-change-kg/data/variables/mip/ph	1|1.0|proportion of time	sea_water_ph_reported_on_total_scale
+cmip5	Oyr phyc	https://w3id.org/climate-change-kg/data/variables/mip/phyc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr phycalc	https://w3id.org/climate-change-kg/data/variables/mip/phycalc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_calcareous_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr phydiat	https://w3id.org/climate-change-kg/data/variables/mip/phydiat	mol / m³|mol m-3|mol.m-3	mole_concentration_of_diatoms_expressed_as_carbon_in_sea_water
+cmip5	Oyr phydiaz	https://w3id.org/climate-change-kg/data/variables/mip/phydiaz	mol / m³|mol m-3|mol.m-3	mole_concentration_of_diazotrophic_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr phyfe	https://w3id.org/climate-change-kg/data/variables/mip/phyfe	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_iron_in_sea_water
+cmip5	Oyr phymisc	https://w3id.org/climate-change-kg/data/variables/mip/phymisc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_miscellaneous_phytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr phyn	https://w3id.org/climate-change-kg/data/variables/mip/phyn	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_nitrogen_in_sea_water
+cmip5	Oyr phyp	https://w3id.org/climate-change-kg/data/variables/mip/phyp	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_phosphorus_in_sea_water
+cmip5	Oyr phypico	https://w3id.org/climate-change-kg/data/variables/mip/phypico	mol / m³|mol m-3|mol.m-3	mole_concentration_of_picophytoplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr phypmisc	https://w3id.org/climate-change-kg/data/variables/mip/ppmisc	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_net_primary_production_by_miscellaneous_phytoplankton
+cmip5	Oyr physi	https://w3id.org/climate-change-kg/data/variables/mip/physi	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phytoplankton_expressed_as_silicon_in_sea_water
+cmip5	Oyr pnitrate	https://w3id.org/climate-change-kg/data/variables/mip/pnitrate	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_nitrate_utilization
+cmip5	Oyr po4	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/po4	mol / m³|mol m-3|mol.m-3	mole_concentration_of_phosphate_in_sea_water
+cmip5	Oyr pon	https://w3id.org/climate-change-kg/data/variables/mip/pon	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_organic_matter_expressed_as_nitrogen_in_sea_water
+cmip5	Oyr pop	https://w3id.org/climate-change-kg/data/variables/mip/pop	mol / m³|mol m-3|mol.m-3	mole_concentration_of_particulate_organic_matter_expressed_as_phosphorus_in_sea_water
+cmip5	Oyr pp	https://w3id.org/climate-change-kg/data/variables/mip/pp	mol m-3 s-1|mol.m-3.s-1	tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_net_primary_production
+cmip5	Oyr si	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/si	mol / m³|mol m-3|mol.m-3	mole_concentration_of_silicate_in_sea_water
+cmip5	Oyr talk	https://w3id.org/climate-change-kg/data/variables/mip/talk	mol / m³|mol m-3|mol.m-3	sea_water_alkalinity_expressed_as_mole_equivalent
+cmip5	Oyr zmeso	https://w3id.org/climate-change-kg/data/variables/mip/zmeso	mol / m³|mol m-3|mol.m-3	mole_concentration_of_mesozooplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr zmicro	https://w3id.org/climate-change-kg/data/variables/mip/zmicro	mol / m³|mol m-3|mol.m-3	mole_concentration_of_microzooplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr zooc	https://w3id.org/climate-change-kg/data/variables/mip/zooc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_zooplankton_expressed_as_carbon_in_sea_water
+cmip5	Oyr zoocmisc	https://w3id.org/climate-change-kg/data/variables/mip/zmisc	mol / m³|mol m-3|mol.m-3	mole_concentration_of_miscellaneous_zooplankton_expressed_as_carbon_in_sea_water
+cmip5	OyrExtras pbp	https://w3id.org/climate-change-kg/data/variables/cmip5/GFDL-ESM2M/pbp	mol m-3 s-1|mol.m-3.s-1	
+cmip5	aero abs550aer	https://w3id.org/climate-change-kg/data/variables/mip/abs550aer	1|1.0|proportion of time	atmosphere_absorption_optical_thickness_due_to_ambient_aerosol_particles
+cmip5	aero cdnc	https://w3id.org/climate-change-kg/data/variables/mip/cdnc	m-3	number_concentration_of_cloud_liquid_water_particles_in_air
+cmip5	aero cldnci	https://w3id.org/climate-change-kg/data/variables/mip/cldnci	m-3	number_concentration_of_ice_crystals_in_air_at_ice_cloud_top
+cmip5	aero cldncl	https://w3id.org/climate-change-kg/data/variables/mip/cldncl	m-3	number_concentration_of_cloud_liquid_water_particles_in_air_at_liquid_water_cloud_top
+cmip5	aero cldnvi	https://w3id.org/climate-change-kg/data/variables/mip/cldnvi	m-2	atmosphere_number_content_of_cloud_droplets
+cmip5	aero concaerh2o	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concaerh2o	kg m-3|kg.m-3	mass_concentration_of_water_in_ambient_aerosol_particles_in_air
+cmip5	aero concbb	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concbb	kg m-3|kg.m-3	mass_concentration_of_biomass_burning_dry_aerosol_particles_in_air
+cmip5	aero concbc	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concbc	kg m-3|kg.m-3	mass_concentration_of_elemental_carbon_dry_aerosol_particles_in_air
+cmip5	aero conccn	https://w3id.org/climate-change-kg/data/variables/mip/conccn	m-3	number_concentration_of_ambient_aerosol_particles_in_air
+cmip5	aero concdms	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concdms	1|1.0|proportion of time	mole_fraction_of_dimethyl_sulfide_in_air
+cmip5	aero concdust	https://w3id.org/climate-change-kg/data/variables/mip/concdust	kg m-3|kg.m-3	mass_concentration_of_dust_dry_aerosol_particles_in_air
+cmip5	aero concnh4	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concnh4	kg m-3|kg.m-3	mass_concentration_of_ammonium_dry_aerosol_particles_in_air
+cmip5	aero concno3	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concno3	kg m-3|kg.m-3	mass_concentration_of_nitrate_dry_aerosol_particles_in_air
+cmip5	aero concoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concoa	kg m-3|kg.m-3	mass_concentration_of_particulate_organic_matter_dry_aerosol_particles_in_air
+cmip5	aero concpoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concpoa	kg m-3|kg.m-3	mass_concentration_of_primary_particulate_organic_matter_dry_aerosol_particles_in_air
+cmip5	aero concso2	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concso2	1|1.0|proportion of time	mole_fraction_of_sulfur_dioxide_in_air
+cmip5	aero concso4	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concso4	kg m-3|kg.m-3	mass_concentration_of_sulfate_dry_aerosol_particles_in_air
+cmip5	aero concsoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concsoa	kg m-3|kg.m-3	mass_concentration_of_secondary_particulate_organic_matter_dry_aerosol_particles_in_air
+cmip5	aero concss	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/concss	kg m-3|kg.m-3	mass_concentration_of_sea_salt_dry_aerosol_particles_in_air
+cmip5	aero drybc	https://w3id.org/climate-change-kg/data/variables/mip/drybc	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_elemental_carbon_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero drydms	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/drydms	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_dimethyl_sulfide_due_to_dry_deposition
+cmip5	aero drydust	https://w3id.org/climate-change-kg/data/variables/mip/drydust	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero drynh3	https://w3id.org/climate-change-kg/data/variables/mip/drynh3	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_ammonia_due_to_dry_deposition
+cmip5	aero drynh4	https://w3id.org/climate-change-kg/data/variables/mip/drynh4	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero dryoa	https://w3id.org/climate-change-kg/data/variables/mip/dryoa	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero drypoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/drypoa	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_primary_particulate_organic_matter_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero dryso2	https://w3id.org/climate-change-kg/data/variables/mip/dryso2	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_dry_deposition
+cmip5	aero dryso4	https://w3id.org/climate-change-kg/data/variables/mip/dryso4	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_sulfate_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero drysoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/drysoa	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_secondary_particulate_organic_matter_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero dryss	https://w3id.org/climate-change-kg/data/variables/mip/dryss	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_particles_due_to_dry_deposition
+cmip5	aero ec550aer	https://w3id.org/climate-change-kg/data/variables/mip/ec550aer	m-1	volume_extinction_coefficient_of_radiative_flux_in_air_due_to_ambient_aerosol_particles
+cmip5	aero emibb	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/emibb	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_primary_particulate_organic_matter_dry_aerosol_particles_due_to_emission
+cmip5	aero emibc	https://w3id.org/climate-change-kg/data/variables/mip/emibc	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_elemental_carbon_dry_aerosol_particles_due_to_emission
+cmip5	aero emidms	https://w3id.org/climate-change-kg/data/variables/mip/emidms	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_dimethyl_sulfide_due_to_emission
+cmip5	aero emidust	https://w3id.org/climate-change-kg/data/variables/mip/emidust	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_particles_due_to_emission
+cmip5	aero eminh3	https://w3id.org/climate-change-kg/data/variables/mip/eminh3	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_ammonia_due_to_emission
+cmip5	aero emioa	https://w3id.org/climate-change-kg/data/variables/mip/emioa	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_particles_due_to_net_chemical_production_and_emission
+cmip5	aero emipoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/emipoa	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_primary_particulate_organic_matter_dry_aerosol_particles_due_to_emission
+cmip5	aero emiso2	https://w3id.org/climate-change-kg/data/variables/mip/emiso2	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_emission
+cmip5	aero emiso4	https://w3id.org/climate-change-kg/data/variables/mip/emiso4	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_sulfate_dry_aerosol_particles_due_to_emission
+cmip5	aero emiss	https://w3id.org/climate-change-kg/data/variables/mip/emiss	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_particles_due_to_emission
+cmip5	aero inc	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/inc	m-3	number_concentration_of_ice_crystals_in_air
+cmip5	aero loadbc	https://w3id.org/climate-change-kg/data/variables/mip/loadbc	kg m-2|kg.m-2	atmosphere_mass_content_of_elemental_carbon_dry_aerosol_particles
+cmip5	aero loaddust	https://w3id.org/climate-change-kg/data/variables/mip/loaddust	kg m-2|kg.m-2	atmosphere_mass_content_of_dust_dry_aerosol_particles
+cmip5	aero loadnh4	https://w3id.org/climate-change-kg/data/variables/mip/loadnh4	kg m-2|kg.m-2	atmosphere_mass_content_of_ammonium_dry_aerosol_particles
+cmip5	aero loadno3	https://w3id.org/climate-change-kg/data/variables/mip/loadno3	kg m-2|kg.m-2	atmosphere_mass_content_of_nitrate_dry_aerosol_particles
+cmip5	aero loadoa	https://w3id.org/climate-change-kg/data/variables/mip/loadoa	kg m-2|kg.m-2	atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_particles
+cmip5	aero loadpoa	https://w3id.org/climate-change-kg/data/variables/mip/loadpoa	kg m-2|kg.m-2	atmosphere_mass_content_of_primary_particulate_organic_matter_dry_aerosol_particles
+cmip5	aero loadso4	https://w3id.org/climate-change-kg/data/variables/mip/loadso4	kg m-2|kg.m-2	atmosphere_mass_content_of_sulfate_dry_aerosol_particles
+cmip5	aero loadsoa	https://w3id.org/climate-change-kg/data/variables/mip/loadsoa	kg m-2|kg.m-2	atmosphere_mass_content_of_secondary_particulate_organic_matter_dry_aerosol_particles
+cmip5	aero loadss	https://w3id.org/climate-change-kg/data/variables/mip/loadss	kg m-2|kg.m-2	atmosphere_mass_content_of_sea_salt_dry_aerosol_particles
+cmip5	aero od550aer	https://w3id.org/climate-change-kg/data/variables/mip/od550aer	1|1.0|proportion of time	atmosphere_optical_thickness_due_to_ambient_aerosol_particles
+cmip5	aero od550lt1aer	https://w3id.org/climate-change-kg/data/variables/mip/od550lt1aer	1|1.0|proportion of time	atmosphere_optical_thickness_due_to_pm1_ambient_aerosol_particles
+cmip5	aero od870aer	https://w3id.org/climate-change-kg/data/variables/mip/od870aer	1|1.0|proportion of time	atmosphere_optical_thickness_due_to_ambient_aerosol_particles
+cmip5	aero ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cmip5	aero reffclwc	https://w3id.org/climate-change-kg/data/variables/mip/reffclwc	m	effective_radius_of_convective_cloud_liquid_water_particles
+cmip5	aero reffclws	https://w3id.org/climate-change-kg/data/variables/mip/reffclws	m	effective_radius_of_stratiform_cloud_liquid_water_particles
+cmip5	aero reffclwtop	https://w3id.org/climate-change-kg/data/variables/mip/reffclwtop	m	effective_radius_of_cloud_liquid_water_particles_at_liquid_water_cloud_top
+cmip5	aero rsdscsdiff	https://w3id.org/climate-change-kg/data/variables/mip/rsdscsdiff	W m-2|W.m-2	surface_diffuse_downwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	aero rsdsdiff	https://w3id.org/climate-change-kg/data/variables/mip/rsdsdiff	W m-2|W.m-2	surface_diffuse_downwelling_shortwave_flux_in_air
+cmip5	aero sconcbc	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sconcbc	kg m-3|kg.m-3	mass_concentration_of_elemental_carbon_dry_aerosol_particles_in_air
+cmip5	aero sconcdust	https://w3id.org/climate-change-kg/data/variables/mip/sconcdust	kg m-3|kg.m-3	mass_concentration_of_dust_dry_aerosol_particles_in_air
+cmip5	aero sconcnh4	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sconcnh4	kg m-3|kg.m-3	mass_concentration_of_ammonium_dry_aerosol_particles_in_air
+cmip5	aero sconcno3	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sconcno3	kg m-3|kg.m-3	mass_concentration_of_nitrate_dry_aerosol_particles_in_air
+cmip5	aero sconcoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sconcoa	kg m-3|kg.m-3	mass_concentration_of_particulate_organic_matter_dry_aerosol_particles_in_air
+cmip5	aero sconcpoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sconcpoa	kg m-3|kg.m-3	mass_concentration_of_primary_particulate_organic_matter_dry_aerosol_particles_in_air
+cmip5	aero sconcso4	https://w3id.org/climate-change-kg/data/variables/mip/sconcso4	kg m-3|kg.m-3	mass_concentration_of_sulfate_dry_aerosol_particles_in_air
+cmip5	aero sconcsoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/sconcsoa	kg m-3|kg.m-3	mass_concentration_of_secondary_particulate_organic_matter_dry_aerosol_particles_in_air
+cmip5	aero sconcss	https://w3id.org/climate-change-kg/data/variables/mip/sconcss	kg m-3|kg.m-3	mass_concentration_of_sea_salt_dry_aerosol_particles_in_air
+cmip5	aero wetbc	https://w3id.org/climate-change-kg/data/variables/mip/wetbc	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_elemental_carbon_dry_aerosol_particles_due_to_wet_deposition
+cmip5	aero wetdms	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/wetdms	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_dimethyl_sulfide_due_to_wet_deposition
+cmip5	aero wetdust	https://w3id.org/climate-change-kg/data/variables/mip/wetdust	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_particles_due_to_wet_deposition
+cmip5	aero wetnh4	https://w3id.org/climate-change-kg/data/variables/mip/wetnh4	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_particles_due_to_wet_deposition
+cmip5	aero wetoa	https://w3id.org/climate-change-kg/data/variables/mip/wetoa	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_particles_due_to_wet_deposition
+cmip5	aero wetpoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/wetpoa	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_primary_particulate_organic_matter_dry_aerosol_particles_due_to_wet_deposition
+cmip5	aero wetso2	https://w3id.org/climate-change-kg/data/variables/mip/wetso2	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_wet_deposition
+cmip5	aero wetso4	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/wetso4	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_sulfate_dry_aerosol_particles_expressed_as_sulfur_due_to_wet_deposition
+cmip5	aero wetsoa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/wetsoa	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_secondary_particulate_organic_matter_dry_aerosol_particles_due_to_wet_deposition
+cmip5	aero wetss	https://w3id.org/climate-change-kg/data/variables/mip/wetss	kg m-2 s-1|kg.m-2.s-1	minus_tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_particles_due_to_wet_deposition
+cmip5	cfDay albisccp	https://w3id.org/climate-change-kg/data/variables/mip/albisccp	1|1.0|proportion of time	cloud_albedo
+cmip5	cfDay ccb	https://w3id.org/climate-change-kg/data/variables/mip/ccb	Pa	air_pressure_at_convective_cloud_base
+cmip5	cfDay cct	https://w3id.org/climate-change-kg/data/variables/mip/cct	Pa	air_pressure_at_convective_cloud_top
+cmip5	cfDay cl	https://w3id.org/climate-change-kg/data/variables/mip/cl	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfDay clcalipso	https://w3id.org/climate-change-kg/data/variables/mip/clcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfDay clhcalipso	https://w3id.org/climate-change-kg/data/variables/mip/clhcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfDay cli	https://w3id.org/climate-change-kg/data/variables/mip/cli	kg kg-1|kg.kg-1	mass_fraction_of_cloud_ice_in_air
+cmip5	cfDay clisccp	https://w3id.org/climate-change-kg/data/variables/mip/clisccp	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfDay clivi	https://w3id.org/climate-change-kg/data/variables/mip/clivi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_ice
+cmip5	cfDay cllcalipso	https://w3id.org/climate-change-kg/data/variables/mip/cllcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfDay clmcalipso	https://w3id.org/climate-change-kg/data/variables/mip/clmcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfDay clt	https://w3id.org/climate-change-kg/data/variables/mip/clt	%	cloud_area_fraction
+cmip5	cfDay cltcalipso	https://w3id.org/climate-change-kg/data/variables/mip/cltcalipso	%	cloud_area_fraction
+cmip5	cfDay cltisccp	https://w3id.org/climate-change-kg/data/variables/mip/cltisccp	%	cloud_area_fraction
+cmip5	cfDay clw	https://w3id.org/climate-change-kg/data/variables/mip/clw	kg kg-1|kg.kg-1	mass_fraction_of_cloud_liquid_water_in_air
+cmip5	cfDay clwvi	https://w3id.org/climate-change-kg/data/variables/mip/clwvi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_condensed_water
+cmip5	cfDay hfls	https://w3id.org/climate-change-kg/data/variables/mip/hfls	W m-2|W.m-2	surface_upward_latent_heat_flux
+cmip5	cfDay hfss	https://w3id.org/climate-change-kg/data/variables/mip/hfss	W m-2|W.m-2	surface_upward_sensible_heat_flux
+cmip5	cfDay hur	https://w3id.org/climate-change-kg/data/variables/mip/hur	%	relative_humidity
+cmip5	cfDay hus	https://w3id.org/climate-change-kg/data/variables/mip/hus	1|1.0|proportion of time	specific_humidity
+cmip5	cfDay huss	https://w3id.org/climate-change-kg/data/variables/mip/huss	1|1.0|proportion of time	specific_humidity
+cmip5	cfDay mc	https://w3id.org/climate-change-kg/data/variables/mip/mc	kg m-2 s-1|kg.m-2.s-1	atmosphere_net_upward_convective_mass_flux
+cmip5	cfDay parasolRefl	https://w3id.org/climate-change-kg/data/variables/mip/parasolRefl	1|1.0|proportion of time	toa_bidirectional_reflectance
+cmip5	cfDay pctisccp	https://w3id.org/climate-change-kg/data/variables/mip/pctisccp	Pa	air_pressure_at_cloud_top
+cmip5	cfDay pfull	https://w3id.org/climate-change-kg/data/variables/mip/pfull	Pa	air_pressure
+cmip5	cfDay phalf	https://w3id.org/climate-change-kg/data/variables/mip/phalf	Pa	air_pressure
+cmip5	cfDay pr	https://w3id.org/climate-change-kg/data/variables/mip/pr	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cmip5	cfDay prc	https://w3id.org/climate-change-kg/data/variables/mip/prc	kg m-2 s-1|kg.m-2.s-1	convective_precipitation_flux
+cmip5	cfDay prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cmip5	cfDay ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cmip5	cfDay psl	https://w3id.org/climate-change-kg/data/variables/mip/psl	Pa	air_pressure_at_mean_sea_level
+cmip5	cfDay rhs	https://w3id.org/climate-change-kg/data/variables/mip/hurs	%	relative_humidity
+cmip5	cfDay rhsmax	https://w3id.org/climate-change-kg/data/variables/mip/hursmax	%	relative_humidity
+cmip5	cfDay rhsmin	https://w3id.org/climate-change-kg/data/variables/mip/hursmin	%	relative_humidity
+cmip5	cfDay rlds	https://w3id.org/climate-change-kg/data/variables/mip/rlds	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air
+cmip5	cfDay rldscs	https://w3id.org/climate-change-kg/data/variables/mip/rldscs	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air_assuming_clear_sky
+cmip5	cfDay rlus	https://w3id.org/climate-change-kg/data/variables/mip/rlus	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air
+cmip5	cfDay rlut	https://w3id.org/climate-change-kg/data/variables/mip/rlut	W m-2|W.m-2	toa_outgoing_longwave_flux
+cmip5	cfDay rlutcs	https://w3id.org/climate-change-kg/data/variables/mip/rlutcs	W m-2|W.m-2	toa_outgoing_longwave_flux_assuming_clear_sky
+cmip5	cfDay rsds	https://w3id.org/climate-change-kg/data/variables/mip/rsds	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air
+cmip5	cfDay rsdscs	https://w3id.org/climate-change-kg/data/variables/mip/rsdscs	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	cfDay rsdt	https://w3id.org/climate-change-kg/data/variables/mip/rsdt	W m-2|W.m-2	toa_incoming_shortwave_flux
+cmip5	cfDay rsus	https://w3id.org/climate-change-kg/data/variables/mip/rsus	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air
+cmip5	cfDay rsuscs	https://w3id.org/climate-change-kg/data/variables/mip/rsuscs	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	cfDay rsut	https://w3id.org/climate-change-kg/data/variables/mip/rsut	W m-2|W.m-2	toa_outgoing_shortwave_flux
+cmip5	cfDay rsutcs	https://w3id.org/climate-change-kg/data/variables/mip/rsutcs	W m-2|W.m-2	toa_outgoing_shortwave_flux_assuming_clear_sky
+cmip5	cfDay sfcWind	https://w3id.org/climate-change-kg/data/variables/mip/sfcWind	m s-1|m.s-1	wind_speed
+cmip5	cfDay sfcWindmax	https://w3id.org/climate-change-kg/data/variables/mip/sfcWindmax	m s-1|m.s-1	wind_speed
+cmip5	cfDay ta	https://w3id.org/climate-change-kg/data/variables/mip/ta	K	air_temperature
+cmip5	cfDay ta700	https://w3id.org/climate-change-kg/data/variables/mip/ta700	K	air_temperature
+cmip5	cfDay tas	https://w3id.org/climate-change-kg/data/variables/mip/tas	K	air_temperature
+cmip5	cfDay tasmax	https://w3id.org/climate-change-kg/data/variables/mip/tasmax	K	air_temperature
+cmip5	cfDay tasmin	https://w3id.org/climate-change-kg/data/variables/mip/tasmin	K	air_temperature
+cmip5	cfDay ua	https://w3id.org/climate-change-kg/data/variables/mip/ua	m s-1|m.s-1	eastward_wind
+cmip5	cfDay uas	https://w3id.org/climate-change-kg/data/variables/mip/uas	m s-1|m.s-1	eastward_wind
+cmip5	cfDay va	https://w3id.org/climate-change-kg/data/variables/mip/va	m s-1|m.s-1	northward_wind
+cmip5	cfDay vas	https://w3id.org/climate-change-kg/data/variables/mip/vas	m s-1|m.s-1	northward_wind
+cmip5	cfDay wap	https://w3id.org/climate-change-kg/data/variables/mip/wap	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cmip5	cfDay wap500	https://w3id.org/climate-change-kg/data/variables/mip/wap500	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cmip5	cfDay zg	https://w3id.org/climate-change-kg/data/variables/mip/zg	m	geopotential_height
+cmip5	cfMon albisccp	https://w3id.org/climate-change-kg/data/variables/mip/albisccp	1|1.0|proportion of time	cloud_albedo
+cmip5	cfMon ccb	https://w3id.org/climate-change-kg/data/variables/mip/ccb	Pa	air_pressure_at_convective_cloud_base
+cmip5	cfMon cct	https://w3id.org/climate-change-kg/data/variables/mip/cct	Pa	air_pressure_at_convective_cloud_top
+cmip5	cfMon ci	https://w3id.org/climate-change-kg/data/variables/mip/ci	1|1.0|proportion of time	convection_time_fraction
+cmip5	cfMon cl	https://w3id.org/climate-change-kg/data/variables/mip/cl	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon clc	https://w3id.org/climate-change-kg/data/variables/mip/clc	%	convective_cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon clcalipso	https://w3id.org/climate-change-kg/data/variables/mip/clcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon clhcalipso	https://w3id.org/climate-change-kg/data/variables/mip/clhcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon cli	https://w3id.org/climate-change-kg/data/variables/mip/cli	kg kg-1|kg.kg-1	mass_fraction_of_cloud_ice_in_air
+cmip5	cfMon clic	https://w3id.org/climate-change-kg/data/variables/mip/clic	1|1.0|proportion of time	mass_fraction_of_convective_cloud_ice_in_air
+cmip5	cfMon clis	https://w3id.org/climate-change-kg/data/variables/mip/clis	1|1.0|proportion of time	mass_fraction_of_stratiform_cloud_ice_in_air
+cmip5	cfMon clisccp	https://w3id.org/climate-change-kg/data/variables/mip/clisccp	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon clivi	https://w3id.org/climate-change-kg/data/variables/mip/clivi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_ice
+cmip5	cfMon cllcalipso	https://w3id.org/climate-change-kg/data/variables/mip/cllcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon clmcalipso	https://w3id.org/climate-change-kg/data/variables/mip/clmcalipso	%	cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon cls	https://w3id.org/climate-change-kg/data/variables/mip/cls	%	stratiform_cloud_area_fraction_in_atmosphere_layer
+cmip5	cfMon clt	https://w3id.org/climate-change-kg/data/variables/mip/clt	%	cloud_area_fraction
+cmip5	cfMon cltcalipso	https://w3id.org/climate-change-kg/data/variables/mip/cltcalipso	%	cloud_area_fraction
+cmip5	cfMon cltisccp	https://w3id.org/climate-change-kg/data/variables/mip/cltisccp	%	cloud_area_fraction
+cmip5	cfMon clw	https://w3id.org/climate-change-kg/data/variables/mip/clw	kg kg-1|kg.kg-1	mass_fraction_of_cloud_liquid_water_in_air
+cmip5	cfMon clwc	https://w3id.org/climate-change-kg/data/variables/mip/clwc	1|1.0|proportion of time	mass_fraction_of_convective_cloud_liquid_water_in_air
+cmip5	cfMon clws	https://w3id.org/climate-change-kg/data/variables/mip/clws	1|1.0|proportion of time	mass_fraction_of_stratiform_cloud_liquid_water_in_air
+cmip5	cfMon clwvi	https://w3id.org/climate-change-kg/data/variables/mip/clwvi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_condensed_water
+cmip5	cfMon co2	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/co2	1e-06|1e-6|10*-6	mole_fraction_of_carbon_dioxide_in_air
+cmip5	cfMon co2mass	https://w3id.org/climate-change-kg/data/variables/mip/co2mass	kg	atmosphere_mass_of_carbon_dioxide
+cmip5	cfMon dmc	https://w3id.org/climate-change-kg/data/variables/mip/dmc	kg m-2 s-1|kg.m-2.s-1	atmosphere_net_upward_deep_convective_mass_flux
+cmip5	cfMon evisct	https://w3id.org/climate-change-kg/data/variables/mip/edt	m2 s-1|m2.s-1	atmosphere_heat_diffusivity
+cmip5	cfMon eviscu	https://w3id.org/climate-change-kg/data/variables/mip/evu	m2 s-1|m2.s-1	atmosphere_momentum_diffusivity
+cmip5	cfMon evspsbl	https://w3id.org/climate-change-kg/data/variables/mip/evspsbl	kg m-2 s-1|kg.m-2.s-1	water_evapotranspiration_flux
+cmip5	cfMon fco2antt	https://w3id.org/climate-change-kg/data/variables/mip/fco2antt	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_carbon_dioxide_expressed_as_carbon_due_to_anthropogenic_emission
+cmip5	cfMon fco2nat	https://w3id.org/climate-change-kg/data/variables/mip/fco2nat	kg m-2 s-1|kg.m-2.s-1	surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_natural_sources
+cmip5	cfMon fgco2	https://w3id.org/climate-change-kg/data/variables/mip/fgco2	kg m-2 s-1|kg.m-2.s-1	surface_downward_mass_flux_of_carbon_dioxide_expressed_as_carbon
+cmip5	cfMon fgo2	https://w3id.org/climate-change-kg/data/variables/mip/fgo2	mol m-2 s-1|mol.m-2.s-1	surface_downward_mole_flux_of_molecular_oxygen
+cmip5	cfMon hfls	https://w3id.org/climate-change-kg/data/variables/mip/hfls	W m-2|W.m-2	surface_upward_latent_heat_flux
+cmip5	cfMon hfss	https://w3id.org/climate-change-kg/data/variables/mip/hfss	W m-2|W.m-2	surface_upward_sensible_heat_flux
+cmip5	cfMon hur	https://w3id.org/climate-change-kg/data/variables/mip/hur	%	relative_humidity
+cmip5	cfMon hurs	https://w3id.org/climate-change-kg/data/variables/mip/hurs	%	relative_humidity
+cmip5	cfMon hus	https://w3id.org/climate-change-kg/data/variables/mip/hus	1|1.0|proportion of time	specific_humidity
+cmip5	cfMon huss	https://w3id.org/climate-change-kg/data/variables/mip/huss	1|1.0|proportion of time	specific_humidity
+cmip5	cfMon mc	https://w3id.org/climate-change-kg/data/variables/mip/mc	kg m-2 s-1|kg.m-2.s-1	atmosphere_net_upward_convective_mass_flux
+cmip5	cfMon mcd	https://w3id.org/climate-change-kg/data/variables/mip/mcd	kg m-2 s-1|kg.m-2.s-1	atmosphere_downdraft_convective_mass_flux
+cmip5	cfMon mcu	https://w3id.org/climate-change-kg/data/variables/mip/mcu	kg m-2 s-1|kg.m-2.s-1	atmosphere_updraft_convective_mass_flux
+cmip5	cfMon parasolRefl	https://w3id.org/climate-change-kg/data/variables/mip/parasolRefl	1|1.0|proportion of time	toa_bidirectional_reflectance
+cmip5	cfMon pctisccp	https://w3id.org/climate-change-kg/data/variables/mip/pctisccp	Pa	air_pressure_at_cloud_top
+cmip5	cfMon pr	https://w3id.org/climate-change-kg/data/variables/mip/pr	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cmip5	cfMon prc	https://w3id.org/climate-change-kg/data/variables/mip/prc	kg m-2 s-1|kg.m-2.s-1	convective_precipitation_flux
+cmip5	cfMon prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cmip5	cfMon prw	https://w3id.org/climate-change-kg/data/variables/mip/prw	kg m-2|kg.m-2	atmosphere_mass_content_of_water_vapor
+cmip5	cfMon ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cmip5	cfMon psl	https://w3id.org/climate-change-kg/data/variables/mip/psl	Pa	air_pressure_at_mean_sea_level
+cmip5	cfMon rld	https://w3id.org/climate-change-kg/data/variables/mip/rld	W m-2|W.m-2	downwelling_longwave_flux_in_air
+cmip5	cfMon rldcs	https://w3id.org/climate-change-kg/data/variables/mip/rldcs	W m-2|W.m-2	downwelling_longwave_flux_in_air_assuming_clear_sky
+cmip5	cfMon rlds	https://w3id.org/climate-change-kg/data/variables/mip/rlds	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air
+cmip5	cfMon rldscs	https://w3id.org/climate-change-kg/data/variables/mip/rldscs	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air_assuming_clear_sky
+cmip5	cfMon rlu	https://w3id.org/climate-change-kg/data/variables/mip/rlu	W m-2|W.m-2	upwelling_longwave_flux_in_air
+cmip5	cfMon rlucs	https://w3id.org/climate-change-kg/data/variables/mip/rlucs	W m-2|W.m-2	upwelling_longwave_flux_in_air_assuming_clear_sky
+cmip5	cfMon rlus	https://w3id.org/climate-change-kg/data/variables/mip/rlus	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air
+cmip5	cfMon rlut	https://w3id.org/climate-change-kg/data/variables/mip/rlut	W m-2|W.m-2	toa_outgoing_longwave_flux
+cmip5	cfMon rlutcs	https://w3id.org/climate-change-kg/data/variables/mip/rlutcs	W m-2|W.m-2	toa_outgoing_longwave_flux_assuming_clear_sky
+cmip5	cfMon rsd	https://w3id.org/climate-change-kg/data/variables/mip/rsd	W m-2|W.m-2	downwelling_shortwave_flux_in_air
+cmip5	cfMon rsdcs	https://w3id.org/climate-change-kg/data/variables/mip/rsdcs	W m-2|W.m-2	downwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	cfMon rsds	https://w3id.org/climate-change-kg/data/variables/mip/rsds	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air
+cmip5	cfMon rsdscs	https://w3id.org/climate-change-kg/data/variables/mip/rsdscs	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	cfMon rsdt	https://w3id.org/climate-change-kg/data/variables/mip/rsdt	W m-2|W.m-2	toa_incoming_shortwave_flux
+cmip5	cfMon rsu	https://w3id.org/climate-change-kg/data/variables/mip/rsu	W m-2|W.m-2	upwelling_shortwave_flux_in_air
+cmip5	cfMon rsucs	https://w3id.org/climate-change-kg/data/variables/mip/rsucs	W m-2|W.m-2	upwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	cfMon rsus	https://w3id.org/climate-change-kg/data/variables/mip/rsus	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air
+cmip5	cfMon rsuscs	https://w3id.org/climate-change-kg/data/variables/mip/rsuscs	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air_assuming_clear_sky
+cmip5	cfMon rsut	https://w3id.org/climate-change-kg/data/variables/mip/rsut	W m-2|W.m-2	toa_outgoing_shortwave_flux
+cmip5	cfMon rsutcs	https://w3id.org/climate-change-kg/data/variables/mip/rsutcs	W m-2|W.m-2	toa_outgoing_shortwave_flux_assuming_clear_sky
+cmip5	cfMon rtmt	https://w3id.org/climate-change-kg/data/variables/mip/rtmt	W m-2|W.m-2	net_downward_radiative_flux_at_top_of_atmosphere_model
+cmip5	cfMon sbl	https://w3id.org/climate-change-kg/data/variables/mip/sbl	kg m-2 s-1|kg.m-2.s-1	tendency_of_atmosphere_mass_content_of_water_vapor_due_to_sublimation_of_surface_snow_and_ice
+cmip5	cfMon sci	https://w3id.org/climate-change-kg/data/variables/mip/sci	1|1.0|proportion of time	shallow_convection_time_fraction
+cmip5	cfMon sfcWind	https://w3id.org/climate-change-kg/data/variables/mip/sfcWind	m s-1|m.s-1	wind_speed
+cmip5	cfMon smc	https://w3id.org/climate-change-kg/data/variables/mip/smc	kg m-2 s-1|kg.m-2.s-1	atmosphere_net_upward_shallow_convective_mass_flux
+cmip5	cfMon spco2	https://w3id.org/climate-change-kg/data/variables/mip/spco2	Pa	surface_partial_pressure_of_carbon_dioxide_in_sea_water
+cmip5	cfMon ta	https://w3id.org/climate-change-kg/data/variables/mip/ta	K	air_temperature
+cmip5	cfMon tas	https://w3id.org/climate-change-kg/data/variables/mip/tas	K	air_temperature
+cmip5	cfMon tasmax	https://w3id.org/climate-change-kg/data/variables/mip/tasmax	K	air_temperature
+cmip5	cfMon tasmin	https://w3id.org/climate-change-kg/data/variables/mip/tasmin	K	air_temperature
+cmip5	cfMon tauu	https://w3id.org/climate-change-kg/data/variables/mip/tauu	Pa	surface_downward_eastward_stress
+cmip5	cfMon tauv	https://w3id.org/climate-change-kg/data/variables/mip/tauv	Pa	surface_downward_northward_stress
+cmip5	cfMon tnhus	https://w3id.org/climate-change-kg/data/variables/mip/tnhus	s-1	tendency_of_specific_humidity
+cmip5	cfMon tnhusa	https://w3id.org/climate-change-kg/data/variables/mip/tnhusa	s-1	tendency_of_specific_humidity_due_to_advection
+cmip5	cfMon tnhusc	https://w3id.org/climate-change-kg/data/variables/mip/tnhusc	s-1	tendency_of_specific_humidity_due_to_convection
+cmip5	cfMon tnhusd	https://w3id.org/climate-change-kg/data/variables/mip/tnhusd	s-1	tendency_of_specific_humidity_due_to_diffusion
+cmip5	cfMon tnhusmp	https://w3id.org/climate-change-kg/data/variables/mip/tnhusmp	s-1	tendency_of_specific_humidity_due_to_model_physics
+cmip5	cfMon tnhusscpbl	https://w3id.org/climate-change-kg/data/variables/mip/tnhusscpbl	s-1	tendency_of_specific_humidity_due_to_stratiform_cloud_and_precipitation_and_boundary_layer_mixing
+cmip5	cfMon tnsccwa	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tnsccwa	s-1	tendency_of_mass_fraction_of_stratiform_cloud_condensed_water_in_air_due_to_advection
+cmip5	cfMon tnsccwacr	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tnsccwacr	s-1	tendency_of_mass_fraction_of_stratiform_cloud_condensed_water_in_air_due_to_autoconversion_to_rain
+cmip5	cfMon tnsccwce	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tnsccwce	s-1	tendency_of_mass_fraction_of_stratiform_cloud_condensed_water_in_air_due_to_condensation_and_evaporation
+cmip5	cfMon tnsccwif	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tnsccwif	s-1	tendency_of_mass_fraction_of_stratiform_cloud_condensed_water_in_air_due_to_icefall
+cmip5	cfMon tnsclwcd	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tnsclwcd	s-1	tendency_of_mass_fraction_of_stratiform_cloud_liquid_water_in_air_due_to_convective_detrainment
+cmip5	cfMon tnsclwce	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tnsclwce	s-1	tendency_of_mass_fraction_of_stratiform_cloud_liquid_water_in_air_due_to_condensation_and_evaporation
+cmip5	cfMon tnt	https://w3id.org/climate-change-kg/data/variables/mip/tnt	K s-1|K.s-1	tendency_of_air_temperature
+cmip5	cfMon tnta	https://w3id.org/climate-change-kg/data/variables/mip/tnta	K s-1|K.s-1	tendency_of_air_temperature_due_to_advection
+cmip5	cfMon tntc	https://w3id.org/climate-change-kg/data/variables/mip/tntc	K s-1|K.s-1	tendency_of_air_temperature_due_to_convection
+cmip5	cfMon tntmp	https://w3id.org/climate-change-kg/data/variables/mip/tntmp	K s-1|K.s-1	tendency_of_air_temperature_due_to_model_physics
+cmip5	cfMon tntr	https://w3id.org/climate-change-kg/data/variables/mip/tntr	K s-1|K.s-1	tendency_of_air_temperature_due_to_radiative_heating
+cmip5	cfMon tntscpbl	https://w3id.org/climate-change-kg/data/variables/mip/tntscpbl	K s-1|K.s-1	tendency_of_air_temperature_due_to_stratiform_cloud_and_precipitation_and_boundary_layer_mixing
+cmip5	cfMon tro3	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tro3	1e-09|1e-9|10*-9	mole_fraction_of_ozone_in_air
+cmip5	cfMon ts	https://w3id.org/climate-change-kg/data/variables/mip/ts	K	surface_temperature
+cmip5	cfMon ua	https://w3id.org/climate-change-kg/data/variables/mip/ua	m s-1|m.s-1	eastward_wind
+cmip5	cfMon uas	https://w3id.org/climate-change-kg/data/variables/mip/uas	m s-1|m.s-1	eastward_wind
+cmip5	cfMon va	https://w3id.org/climate-change-kg/data/variables/mip/va	m s-1|m.s-1	northward_wind
+cmip5	cfMon vas	https://w3id.org/climate-change-kg/data/variables/mip/vas	m s-1|m.s-1	northward_wind
+cmip5	cfMon wap	https://w3id.org/climate-change-kg/data/variables/mip/wap	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cmip5	cfMon zg	https://w3id.org/climate-change-kg/data/variables/mip/zg	m	geopotential_height
+cmip5	day clt	https://w3id.org/climate-change-kg/data/variables/mip/clt	%	cloud_area_fraction
+cmip5	day hfls	https://w3id.org/climate-change-kg/data/variables/mip/hfls	W m-2|W.m-2	surface_upward_latent_heat_flux
+cmip5	day hfss	https://w3id.org/climate-change-kg/data/variables/mip/hfss	W m-2|W.m-2	surface_upward_sensible_heat_flux
+cmip5	day hur	https://w3id.org/climate-change-kg/data/variables/mip/hur	%	relative_humidity
+cmip5	day hus	https://w3id.org/climate-change-kg/data/variables/mip/hus8	1|1.0|proportion of time	specific_humidity
+cmip5	day huss	https://w3id.org/climate-change-kg/data/variables/mip/huss	1|1.0|proportion of time	specific_humidity
+cmip5	day mrro	https://w3id.org/climate-change-kg/data/variables/mip/mrro	kg m-2 s-1|kg.m-2.s-1	runoff_flux
+cmip5	day mrsos	https://w3id.org/climate-change-kg/data/variables/mip/mrsos	kg m-2|kg.m-2	mass_content_of_water_in_soil_layer
+cmip5	day omldamax	https://w3id.org/climate-change-kg/data/variables/mip/omldamax	m	ocean_mixed_layer_thickness_defined_by_mixing_scheme
+cmip5	day omlmax	https://w3id.org/climate-change-kg/data/variables/mip/omldamax	m	ocean_mixed_layer_thickness_defined_by_mixing_scheme
+cmip5	day pr	https://w3id.org/climate-change-kg/data/variables/mip/pr	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cmip5	day prc	https://w3id.org/climate-change-kg/data/variables/mip/prc	kg m-2 s-1|kg.m-2.s-1	convective_precipitation_flux
+cmip5	day prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cmip5	day psl	https://w3id.org/climate-change-kg/data/variables/mip/psl	Pa	air_pressure_at_mean_sea_level
+cmip5	day rhs	https://w3id.org/climate-change-kg/data/variables/mip/hurs	%	relative_humidity
+cmip5	day rhsmax	https://w3id.org/climate-change-kg/data/variables/mip/hursmax	%	relative_humidity
+cmip5	day rhsmin	https://w3id.org/climate-change-kg/data/variables/mip/hursmin	%	relative_humidity
+cmip5	day rlds	https://w3id.org/climate-change-kg/data/variables/mip/rlds	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air
+cmip5	day rlus	https://w3id.org/climate-change-kg/data/variables/mip/rlus	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air
+cmip5	day rlut	https://w3id.org/climate-change-kg/data/variables/mip/rlut	W m-2|W.m-2	toa_outgoing_longwave_flux
+cmip5	day rsds	https://w3id.org/climate-change-kg/data/variables/mip/rsds	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air
+cmip5	day rsus	https://w3id.org/climate-change-kg/data/variables/mip/rsus	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air
+cmip5	day sfcWind	https://w3id.org/climate-change-kg/data/variables/mip/sfcWind	m s-1|m.s-1	wind_speed
+cmip5	day sfcWindmax	https://w3id.org/climate-change-kg/data/variables/mip/sfcWindmax	m s-1|m.s-1	wind_speed
+cmip5	day sic	https://w3id.org/climate-change-kg/data/variables/mip/siconc	%	sea_ice_area_fraction
+cmip5	day sit	https://w3id.org/climate-change-kg/data/variables/mip/sivol	m	sea_ice_thickness
+cmip5	day snc	https://w3id.org/climate-change-kg/data/variables/mip/snc	%	surface_snow_area_fraction
+cmip5	day snw	https://w3id.org/climate-change-kg/data/variables/mip/snw	kg m-2|kg.m-2	surface_snow_amount
+cmip5	day ta	https://w3id.org/climate-change-kg/data/variables/mip/ta8	K	air_temperature
+cmip5	day tas	https://w3id.org/climate-change-kg/data/variables/mip/tas	K	air_temperature
+cmip5	day tasmax	https://w3id.org/climate-change-kg/data/variables/mip/tasmax	K	air_temperature
+cmip5	day tasmin	https://w3id.org/climate-change-kg/data/variables/mip/tasmin	K	air_temperature
+cmip5	day tos	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.19/tos	K	sea_surface_temperature
+cmip5	day tossq	https://w3id.org/climate-change-kg/data/variables/mip/cmip5/tossq	K2|degC2|°C2	square_of_sea_surface_temperature
+cmip5	day tslsi	https://w3id.org/climate-change-kg/data/variables/mip/tslsi	K	surface_temperature
+cmip5	day ua	https://w3id.org/climate-change-kg/data/variables/mip/ua8	m s-1|m.s-1	eastward_wind
+cmip5	day uas	https://w3id.org/climate-change-kg/data/variables/mip/uas	m s-1|m.s-1	eastward_wind
+cmip5	day usi	https://w3id.org/climate-change-kg/data/variables/mip/siu	m s-1|m.s-1	sea_ice_x_velocity
+cmip5	day va	https://w3id.org/climate-change-kg/data/variables/mip/va8	m s-1|m.s-1	northward_wind
+cmip5	day vas	https://w3id.org/climate-change-kg/data/variables/mip/vas	m s-1|m.s-1	northward_wind
+cmip5	day vsi	https://w3id.org/climate-change-kg/data/variables/mip/siv	m s-1|m.s-1	sea_ice_y_velocity
+cmip5	day wap	https://w3id.org/climate-change-kg/data/variables/mip/wap8	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cmip5	day zg	https://w3id.org/climate-change-kg/data/variables/mip/zg8	m	geopotential_height
+cmip5	fx areacella	https://w3id.org/climate-change-kg/data/variables/mip/areacella	m2	cell_area
+cmip5	fx areacello	https://w3id.org/climate-change-kg/data/variables/mip/areacello	m2	cell_area
+cmip5	fx basin	https://w3id.org/climate-change-kg/data/variables/mip/basin	1|1.0|proportion of time	region
+cmip5	fx deptho	https://w3id.org/climate-change-kg/data/variables/mip/deptho	m	sea_floor_depth_below_geoid
+cmip5	fx hfgeou	https://w3id.org/climate-change-kg/data/variables/mip/hfgeou	W m-2|W.m-2	upward_geothermal_heat_flux_at_sea_floor
+cmip5	fx lm	https://w3id.org/climate-change-kg/data/variables/cmip5/FGOALS-s2/lm	1|1.0|proportion of time	land_binary_mask
+cmip5	fx mrsofc	https://w3id.org/climate-change-kg/data/variables/mip/mrsofc	kg m-2|kg.m-2	soil_moisture_content_at_field_capacity
+cmip5	fx orog	https://w3id.org/climate-change-kg/data/variables/mip/orog	m	surface_altitude
+cmip5	fx orograw	https://w3id.org/climate-change-kg/data/variables/cmip5/CanESM2/orograw	m	surface_altitude
+cmip5	fx rootd	https://w3id.org/climate-change-kg/data/variables/mip/rootd	m	root_depth
+cmip5	fx sftgif	https://w3id.org/climate-change-kg/data/variables/mip/sftgif	%	land_ice_area_fraction
+cmip5	fx sftlf	https://w3id.org/climate-change-kg/data/variables/mip/sftlf	%	land_area_fraction
+cmip5	fx sftof	https://w3id.org/climate-change-kg/data/variables/mip/sftof	%	sea_area_fraction
+cmip5	fx thkcello	https://w3id.org/climate-change-kg/data/variables/mip/thkcello	m	cell_thickness
+cmip5	fx volcello	https://w3id.org/climate-change-kg/data/variables/mip/volcello	m3	sea_water_volume
+cordex	aclwdnt	https://w3id.org/climate-change-kg/data/variables/cordex/aclwdnt	J m-2|J.m-2	
+cordex	alb	https://w3id.org/climate-change-kg/data/variables/cordex/alb	1|1.0|proportion of time	surface_albedo
+cordex	apet	https://w3id.org/climate-change-kg/data/variables/cordex/apet	kg m-2|kg.m-2	water_potential_evapotranspiration_amount
+cordex	areacella	https://w3id.org/climate-change-kg/data/variables/mip/areacella	m2	cell_area
+cordex	cape	https://w3id.org/climate-change-kg/data/variables/cordex/cape	J kg-1|J.kg-1	atmosphere_convective_available_potential_energy
+cordex	cdnc200	https://w3id.org/climate-change-kg/data/variables/cordex/cdnc200	m-3	number_concentration_of_cloud_liquid_water_particles_in_air
+cordex	cdnc500	https://w3id.org/climate-change-kg/data/variables/cordex/cdnc500	m-3	number_concentration_of_cloud_liquid_water_particles_in_air
+cordex	cdnc700	https://w3id.org/climate-change-kg/data/variables/cordex/cdnc700	m-3	number_concentration_of_cloud_liquid_water_particles_in_air
+cordex	cdnc850	https://w3id.org/climate-change-kg/data/variables/cordex/cdnc850	m-3	number_concentration_of_cloud_liquid_water_particles_in_air
+cordex	cdnc925	https://w3id.org/climate-change-kg/data/variables/cordex/cdnc925	m-3	number_concentration_of_cloud_liquid_water_particles_in_air
+cordex	cdnctop	https://w3id.org/climate-change-kg/data/variables/mip/cldncl	m-3	number_concentration_of_cloud_liquid_water_particles_in_air_at_liquid_water_cloud_top
+cordex	clfr200	https://w3id.org/climate-change-kg/data/variables/cordex/clfr200	1|1.0|proportion of time	cloud_area_fraction_in_atmosphere_layer
+cordex	clfr500	https://w3id.org/climate-change-kg/data/variables/cordex/clfr500	1|1.0|proportion of time	cloud_area_fraction_in_atmosphere_layer
+cordex	clfr850	https://w3id.org/climate-change-kg/data/variables/cordex/clfr850	1|1.0|proportion of time	cloud_area_fraction_in_atmosphere_layer
+cordex	clh	https://w3id.org/climate-change-kg/data/variables/cordex/clh	%	cloud_area_fraction_in_atmosphere_layer
+cordex	clice200	https://w3id.org/climate-change-kg/data/variables/cordex/clice200	1|1.0|proportion of time	mass_fraction_of_cloud_ice_in_air
+cordex	clice500	https://w3id.org/climate-change-kg/data/variables/cordex/clice500	1|1.0|proportion of time	mass_fraction_of_cloud_ice_in_air
+cordex	clice850	https://w3id.org/climate-change-kg/data/variables/cordex/clice850	1|1.0|proportion of time	mass_fraction_of_cloud_ice_in_air
+cordex	clivi	https://w3id.org/climate-change-kg/data/variables/mip/clivi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_ice
+cordex	cll	https://w3id.org/climate-change-kg/data/variables/cordex/cll	%	cloud_area_fraction_in_atmosphere_layer
+cordex	clm	https://w3id.org/climate-change-kg/data/variables/cordex/clm	%	cloud_area_fraction_in_atmosphere_layer
+cordex	clt	https://w3id.org/climate-change-kg/data/variables/mip/clt	%	cloud_area_fraction
+cordex	cltc100	https://w3id.org/climate-change-kg/data/variables/mip/cltc	%	convective_cloud_area_fraction
+cordex	clwmr200	https://w3id.org/climate-change-kg/data/variables/cordex/clwmr200	1|1.0|proportion of time	mass_fraction_of_cloud_liquid_water_in_air
+cordex	clwmr500	https://w3id.org/climate-change-kg/data/variables/cordex/clwmr500	1|1.0|proportion of time	mass_fraction_of_cloud_liquid_water_in_air
+cordex	clwmr850	https://w3id.org/climate-change-kg/data/variables/cordex/clwmr850	1|1.0|proportion of time	mass_fraction_of_cloud_liquid_water_in_air
+cordex	clwvi	https://w3id.org/climate-change-kg/data/variables/mip/clwvi	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_condensed_water
+cordex	evspsbl	https://w3id.org/climate-change-kg/data/variables/mip/evspsbl	kg m-2 s-1|kg.m-2.s-1	water_evapotranspiration_flux
+cordex	evspsblpot	https://w3id.org/climate-change-kg/data/variables/mip/evspsblpot	kg m-2 s-1|kg.m-2.s-1	water_potential_evaporation_flux
+cordex	hfls	https://w3id.org/climate-change-kg/data/variables/mip/hfls	W m-2|W.m-2	surface_upward_latent_heat_flux
+cordex	hfss	https://w3id.org/climate-change-kg/data/variables/mip/hfss	W m-2|W.m-2	surface_upward_sensible_heat_flux
+cordex	hufs	https://w3id.org/climate-change-kg/data/variables/cordex/hufs	kg m-2 s-1|kg.m-2.s-1	surface_upward_water_vapor_flux_in_air
+cordex	hur200	https://w3id.org/climate-change-kg/data/variables/cordex/WRF341I/hur200/1	1|1.0|proportion of time	
+cordex	hur200	https://w3id.org/climate-change-kg/data/variables/cordex/hur200	%	relative_humidity
+cordex	hur500	https://w3id.org/climate-change-kg/data/variables/cordex/WRF341I/hur500/1	1|1.0|proportion of time	
+cordex	hur500	https://w3id.org/climate-change-kg/data/variables/cordex/hur500	%	relative_humidity
+cordex	hur700	https://w3id.org/climate-change-kg/data/variables/cordex/hur700	%	relative_humidity
+cordex	hur850	https://w3id.org/climate-change-kg/data/variables/cordex/WRF341I/hur850/1	1|1.0|proportion of time	
+cordex	hur850	https://w3id.org/climate-change-kg/data/variables/cordex/hur850	%	relative_humidity
+cordex	hur925	https://w3id.org/climate-change-kg/data/variables/cordex/hur925	%	relative_humidity
+cordex	hurs	https://w3id.org/climate-change-kg/data/variables/cordex/WRF341E/hurs/1	1|1.0|proportion of time	
+cordex	hurs	https://w3id.org/climate-change-kg/data/variables/mip/hurs	%	relative_humidity
+cordex	hus	https://w3id.org/climate-change-kg/data/variables/mip/hus	1|1.0|proportion of time	specific_humidity
+cordex	hus100	https://w3id.org/climate-change-kg/data/variables/cordex/hus100	1|1.0|proportion of time	specific_humidity
+cordex	hus200	https://w3id.org/climate-change-kg/data/variables/cordex/hus200	1|1.0|proportion of time	specific_humidity
+cordex	hus250	https://w3id.org/climate-change-kg/data/variables/cordex/hus250	1|1.0|proportion of time	specific_humidity
+cordex	hus300	https://w3id.org/climate-change-kg/data/variables/cordex/hus300	1|1.0|proportion of time	specific_humidity
+cordex	hus400	https://w3id.org/climate-change-kg/data/variables/cordex/hus400	1|1.0|proportion of time	specific_humidity
+cordex	hus500	https://w3id.org/climate-change-kg/data/variables/cordex/hus500	1|1.0|proportion of time	specific_humidity
+cordex	hus50m	https://w3id.org/climate-change-kg/data/variables/cordex/hus50m	1|1.0|proportion of time	specific_humidity
+cordex	hus600	https://w3id.org/climate-change-kg/data/variables/cordex/hus600	1|1.0|proportion of time	specific_humidity
+cordex	hus700	https://w3id.org/climate-change-kg/data/variables/cordex/hus700	1|1.0|proportion of time	specific_humidity
+cordex	hus850	https://w3id.org/climate-change-kg/data/variables/mip/hus850	1|1.0|proportion of time	specific_humidity
+cordex	hus925	https://w3id.org/climate-change-kg/data/variables/cordex/hus925	1|1.0|proportion of time	specific_humidity
+cordex	hus975	https://w3id.org/climate-change-kg/data/variables/cordex/hus975	1|1.0|proportion of time	specific_humidity
+cordex	huss	https://w3id.org/climate-change-kg/data/variables/mip/huss	1|1.0|proportion of time	specific_humidity
+cordex	icod	https://w3id.org/climate-change-kg/data/variables/cordex/icod	1|1.0|proportion of time	
+cordex	lcod	https://w3id.org/climate-change-kg/data/variables/cordex/lcod	1|1.0|proportion of time	atmosphere_optical_thickness_due_to_cloud_liquid_water
+cordex	lwp	https://w3id.org/climate-change-kg/data/variables/mip/lwp	kg m-2|kg.m-2	atmosphere_mass_content_of_cloud_liquid_water
+cordex	mrfso	https://w3id.org/climate-change-kg/data/variables/mip/mrfso	kg m-2|kg.m-2	soil_frozen_water_content
+cordex	mross	https://w3id.org/climate-change-kg/data/variables/mip/mrrob	kg m-2 s-1|kg.m-2.s-1	subsurface_runoff_flux
+cordex	mrro	https://w3id.org/climate-change-kg/data/variables/mip/mrro	kg m-2 s-1|kg.m-2.s-1	runoff_flux
+cordex	mrros	https://w3id.org/climate-change-kg/data/variables/mip/mrros	kg m-2 s-1|kg.m-2.s-1	surface_runoff_flux
+cordex	mrso	https://w3id.org/climate-change-kg/data/variables/cordex/CCAM/mrso/m3%2Fm3	m3/m3|m3.m-3	
+cordex	mrso	https://w3id.org/climate-change-kg/data/variables/mip/mrso	kg m-2|kg.m-2	mass_content_of_water_in_soil
+cordex	mrsofc	https://w3id.org/climate-change-kg/data/variables/mip/mrsofc	kg m-2|kg.m-2	soil_moisture_content_at_field_capacity
+cordex	mrsol	https://w3id.org/climate-change-kg/data/variables/mip/mrsol	kg m-2|kg.m-2	mass_content_of_water_in_soil_layer
+cordex	mrsosat	https://w3id.org/climate-change-kg/data/variables/cordex/mrsosat	kg m-2|kg.m-2	
+cordex	mrsowp	https://w3id.org/climate-change-kg/data/variables/cordex/mrsowp	kg m-2|kg.m-2	
+cordex	orog	https://w3id.org/climate-change-kg/data/variables/mip/orog	m	surface_altitude
+cordex	pr	https://w3id.org/climate-change-kg/data/variables/cordex/BOM-SDM/pr/mm	mm|mm/period	
+cordex	pr	https://w3id.org/climate-change-kg/data/variables/cordex/BOM-SDM/pr/mm%2Fmonth	mm/month|mm.mo-1	
+cordex	pr	https://w3id.org/climate-change-kg/data/variables/mip/pr	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cordex	pr-bc	https://w3id.org/climate-change-kg/data/variables/cordex/pr-bc	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cordex	pr-fl	https://w3id.org/climate-change-kg/data/variables/cordex/pr-fl	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cordex	prc	https://w3id.org/climate-change-kg/data/variables/mip/prc	kg m-2 s-1|kg.m-2.s-1	convective_precipitation_flux
+cordex	prhmax	https://w3id.org/climate-change-kg/data/variables/mip/prhmax	kg m-2 s-1|kg.m-2.s-1	precipitation_flux
+cordex	prls	https://w3id.org/climate-change-kg/data/variables/cordex/prls	kg m-2 s-1|kg.m-2.s-1	stratiform_precipitation_flux
+cordex	prsn	https://w3id.org/climate-change-kg/data/variables/mip/prsn	kg m-2 s-1|kg.m-2.s-1	snowfall_flux
+cordex	prw	https://w3id.org/climate-change-kg/data/variables/mip/prw	kg m-2|kg.m-2	atmosphere_mass_content_of_water_vapor
+cordex	ps	https://w3id.org/climate-change-kg/data/variables/mip/ps	Pa	surface_air_pressure
+cordex	psl	https://w3id.org/climate-change-kg/data/variables/mip/psl	Pa	air_pressure_at_mean_sea_level
+cordex	reffclwtop	https://w3id.org/climate-change-kg/data/variables/mip/reffclwtop	m	effective_radius_of_cloud_liquid_water_particles_at_liquid_water_cloud_top
+cordex	rlds	https://w3id.org/climate-change-kg/data/variables/mip/rlds	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air
+cordex	rldscs	https://w3id.org/climate-change-kg/data/variables/mip/rldscs	W m-2|W.m-2	surface_downwelling_longwave_flux_in_air_assuming_clear_sky
+cordex	rlus	https://w3id.org/climate-change-kg/data/variables/mip/rlus	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air
+cordex	rluscs	https://w3id.org/climate-change-kg/data/variables/cordex/rluscs	W m-2|W.m-2	surface_upwelling_longwave_flux_in_air_assuming_clear_sky
+cordex	rlut	https://w3id.org/climate-change-kg/data/variables/mip/rlut	W m-2|W.m-2	toa_outgoing_longwave_flux
+cordex	rlutcs	https://w3id.org/climate-change-kg/data/variables/mip/rlutcs	W m-2|W.m-2	toa_outgoing_longwave_flux_assuming_clear_sky
+cordex	rootd	https://w3id.org/climate-change-kg/data/variables/mip/rootd	m	root_depth
+cordex	rsds	https://w3id.org/climate-change-kg/data/variables/mip/rsds	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air
+cordex	rsdscs	https://w3id.org/climate-change-kg/data/variables/mip/rsdscs	W m-2|W.m-2	surface_downwelling_shortwave_flux_in_air_assuming_clear_sky
+cordex	rsdt	https://w3id.org/climate-change-kg/data/variables/mip/rsdt	W m-2|W.m-2	toa_incoming_shortwave_flux
+cordex	rsus	https://w3id.org/climate-change-kg/data/variables/mip/rsus	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air
+cordex	rsuscs	https://w3id.org/climate-change-kg/data/variables/mip/rsuscs	W m-2|W.m-2	surface_upwelling_shortwave_flux_in_air_assuming_clear_sky
+cordex	rsut	https://w3id.org/climate-change-kg/data/variables/mip/rsut	W m-2|W.m-2	toa_outgoing_shortwave_flux
+cordex	rsutcs	https://w3id.org/climate-change-kg/data/variables/mip/rsutcs	W m-2|W.m-2	toa_outgoing_shortwave_flux_assuming_clear_sky
+cordex	sfcWind	https://w3id.org/climate-change-kg/data/variables/mip/sfcWind	m s-1|m.s-1	wind_speed
+cordex	sfcWindmax	https://w3id.org/climate-change-kg/data/variables/mip/sfcWindmax	m s-1|m.s-1	wind_speed
+cordex	sfcWindmaxmax	https://w3id.org/climate-change-kg/data/variables/cordex/sfcWindmaxmax	m s-1|m.s-1	wind_speed
+cordex	sftgif	https://w3id.org/climate-change-kg/data/variables/mip/sftgif	%	land_ice_area_fraction
+cordex	sftlf	https://w3id.org/climate-change-kg/data/variables/cordex/HIRHAM5/sftlf/1	1|1.0|proportion of time	
+cordex	sftlf	https://w3id.org/climate-change-kg/data/variables/mip/sftlf	%	land_area_fraction
+cordex	sic	https://w3id.org/climate-change-kg/data/variables/cordex/WRF341I/sic/1	1|1.0|proportion of time	
+cordex	sic	https://w3id.org/climate-change-kg/data/variables/mip/siconc	%	sea_ice_area_fraction
+cordex	snc	https://w3id.org/climate-change-kg/data/variables/mip/snc	%	surface_snow_area_fraction
+cordex	snd	https://w3id.org/climate-change-kg/data/variables/mip/snd	m	surface_snow_thickness
+cordex	snm	https://w3id.org/climate-change-kg/data/variables/mip/snm	kg m-2 s-1|kg.m-2.s-1	surface_snow_melt_flux
+cordex	snownc	https://w3id.org/climate-change-kg/data/variables/cordex/snownc	mm|mm/period	lwe_thickness_of_stratiform_snowfall_amount
+cordex	snw	https://w3id.org/climate-change-kg/data/variables/cordex/CCAM/snw/m	m	
+cordex	snw	https://w3id.org/climate-change-kg/data/variables/mip/snw	kg m-2|kg.m-2	surface_snow_amount
+cordex	sst	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.19/tos	K	sea_surface_temperature
+cordex	sund	https://w3id.org/climate-change-kg/data/variables/cordex/sund	s	duration_of_sunshine
+cordex	ta	https://w3id.org/climate-change-kg/data/variables/mip/ta	K	air_temperature
+cordex	ta100	https://w3id.org/climate-change-kg/data/variables/cordex/ta100	K	air_temperature
+cordex	ta200	https://w3id.org/climate-change-kg/data/variables/cordex/ta200	K	air_temperature
+cordex	ta250	https://w3id.org/climate-change-kg/data/variables/cordex/ta250	K	air_temperature
+cordex	ta300	https://w3id.org/climate-change-kg/data/variables/cordex/ta300	K	air_temperature
+cordex	ta400	https://w3id.org/climate-change-kg/data/variables/cordex/ta400	K	air_temperature
+cordex	ta500	https://w3id.org/climate-change-kg/data/variables/mip/ta500	K	air_temperature
+cordex	ta50m	https://w3id.org/climate-change-kg/data/variables/cordex/ta50m	K	air_temperature
+cordex	ta600	https://w3id.org/climate-change-kg/data/variables/cordex/ta600	K	air_temperature
+cordex	ta700	https://w3id.org/climate-change-kg/data/variables/mip/ta700	K	air_temperature
+cordex	ta850	https://w3id.org/climate-change-kg/data/variables/mip/ta850	K	air_temperature
+cordex	ta925	https://w3id.org/climate-change-kg/data/variables/cordex/ta925	K	air_temperature
+cordex	ta975	https://w3id.org/climate-change-kg/data/variables/cordex/ta975	K	air_temperature
+cordex	tas	https://w3id.org/climate-change-kg/data/variables/mip/tas	K	air_temperature
+cordex	tasmax	https://w3id.org/climate-change-kg/data/variables/mip/tasmax	K	air_temperature
+cordex	tasmax-bc	https://w3id.org/climate-change-kg/data/variables/cordex/tasmax-bc	K	air_temperature
+cordex	tasmaxts	https://w3id.org/climate-change-kg/data/variables/cordex/tasmaxts	K	air_temperature
+cordex	tasmin	https://w3id.org/climate-change-kg/data/variables/mip/tasmin	K	air_temperature
+cordex	tasmin-bc	https://w3id.org/climate-change-kg/data/variables/cordex/tasmin-bc	K	air_temperature
+cordex	tasmints	https://w3id.org/climate-change-kg/data/variables/cordex/tasmints	K	air_temperature
+cordex	tauu	https://w3id.org/climate-change-kg/data/variables/mip/tauu	Pa	surface_downward_eastward_stress
+cordex	tauv	https://w3id.org/climate-change-kg/data/variables/mip/tauv	Pa	surface_downward_northward_stress
+cordex	tds	https://w3id.org/climate-change-kg/data/variables/mip/tdps	K	dew_point_temperature
+cordex	thetapw1000	https://w3id.org/climate-change-kg/data/variables/cordex/thetapw1000	K	wet_bulb_potential_temperature
+cordex	thetapw700	https://w3id.org/climate-change-kg/data/variables/cordex/thetapw700	K	wet_bulb_potential_temperature
+cordex	thetapw850	https://w3id.org/climate-change-kg/data/variables/cordex/thetapw850	K	wet_bulb_potential_temperature
+cordex	thetapw925	https://w3id.org/climate-change-kg/data/variables/cordex/thetapw925	K	wet_bulb_potential_temperature
+cordex	ts	https://w3id.org/climate-change-kg/data/variables/mip/ts	K	surface_temperature
+cordex	tsmax	https://w3id.org/climate-change-kg/data/variables/cordex/tsmax	K	surface_temperature
+cordex	tsmin	https://w3id.org/climate-change-kg/data/variables/cordex/tsmin	K	surface_temperature
+cordex	u200	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/ua200	m s-1|m.s-1	eastward_wind
+cordex	u500	https://w3id.org/climate-change-kg/data/variables/cordex/ua500	m s-1|m.s-1	eastward_wind
+cordex	u850	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/ua850	m s-1|m.s-1	eastward_wind
+cordex	ua	https://w3id.org/climate-change-kg/data/variables/mip/ua	m s-1|m.s-1	eastward_wind
+cordex	ua	https://w3id.org/climate-change-kg/data/variables/mip/ua19	m s-1|m.s-1	eastward_wind
+cordex	ua100	https://w3id.org/climate-change-kg/data/variables/cordex/ua100	m s-1|m.s-1	eastward_wind
+cordex	ua100m	https://w3id.org/climate-change-kg/data/variables/mip/ua100m	m s-1|m.s-1	eastward_wind
+cordex	ua150m	https://w3id.org/climate-change-kg/data/variables/cordex/ua150m	m s-1|m.s-1	eastward_wind
+cordex	ua200	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/ua200	m s-1|m.s-1	eastward_wind
+cordex	ua200m	https://w3id.org/climate-change-kg/data/variables/cordex/ua200m	m s-1|m.s-1	eastward_wind
+cordex	ua250	https://w3id.org/climate-change-kg/data/variables/cordex/ua250	m s-1|m.s-1	eastward_wind
+cordex	ua250m	https://w3id.org/climate-change-kg/data/variables/cordex/ua250m	m s-1|m.s-1	eastward_wind
+cordex	ua300	https://w3id.org/climate-change-kg/data/variables/cordex/ua300	m s-1|m.s-1	eastward_wind
+cordex	ua400	https://w3id.org/climate-change-kg/data/variables/cordex/ua400	m s-1|m.s-1	eastward_wind
+cordex	ua500	https://w3id.org/climate-change-kg/data/variables/cordex/ua500	m s-1|m.s-1	eastward_wind
+cordex	ua50m	https://w3id.org/climate-change-kg/data/variables/cordex/ua50m	m s-1|m.s-1	eastward_wind
+cordex	ua600	https://w3id.org/climate-change-kg/data/variables/cordex/ua600	m s-1|m.s-1	eastward_wind
+cordex	ua700	https://w3id.org/climate-change-kg/data/variables/cordex/ua700	m s-1|m.s-1	eastward_wind
+cordex	ua850	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/ua850	m s-1|m.s-1	eastward_wind
+cordex	ua925	https://w3id.org/climate-change-kg/data/variables/cordex/ua925	m s-1|m.s-1	eastward_wind
+cordex	ua975	https://w3id.org/climate-change-kg/data/variables/cordex/ua975	m s-1|m.s-1	eastward_wind
+cordex	uas	https://w3id.org/climate-change-kg/data/variables/mip/uas	m s-1|m.s-1	eastward_wind
+cordex	ustar	https://w3id.org/climate-change-kg/data/variables/cordex/ustar	m s-1|m.s-1	magnitude_of_surface_friction_velocity_in_air
+cordex	v200	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/va200	m s-1|m.s-1	northward_wind
+cordex	v500	https://w3id.org/climate-change-kg/data/variables/cordex/va500	m s-1|m.s-1	northward_wind
+cordex	v850	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/va850	m s-1|m.s-1	northward_wind
+cordex	va	https://w3id.org/climate-change-kg/data/variables/mip/va	m s-1|m.s-1	northward_wind
+cordex	va	https://w3id.org/climate-change-kg/data/variables/mip/va19	m s-1|m.s-1	northward_wind
+cordex	va100	https://w3id.org/climate-change-kg/data/variables/cordex/va100	m s-1|m.s-1	northward_wind
+cordex	va100m	https://w3id.org/climate-change-kg/data/variables/mip/va100m	m s-1|m.s-1	northward_wind
+cordex	va150m	https://w3id.org/climate-change-kg/data/variables/cordex/va150m	m s-1|m.s-1	northward_wind
+cordex	va200	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/va200	m s-1|m.s-1	northward_wind
+cordex	va200m	https://w3id.org/climate-change-kg/data/variables/cordex/va200m	m s-1|m.s-1	northward_wind
+cordex	va250	https://w3id.org/climate-change-kg/data/variables/cordex/va250	m s-1|m.s-1	northward_wind
+cordex	va250m	https://w3id.org/climate-change-kg/data/variables/cordex/va250m	m s-1|m.s-1	northward_wind
+cordex	va300	https://w3id.org/climate-change-kg/data/variables/cordex/va300	m s-1|m.s-1	northward_wind
+cordex	va400	https://w3id.org/climate-change-kg/data/variables/cordex/va400	m s-1|m.s-1	northward_wind
+cordex	va500	https://w3id.org/climate-change-kg/data/variables/cordex/va500	m s-1|m.s-1	northward_wind
+cordex	va50m	https://w3id.org/climate-change-kg/data/variables/cordex/va50m	m s-1|m.s-1	northward_wind
+cordex	va600	https://w3id.org/climate-change-kg/data/variables/cordex/va600	m s-1|m.s-1	northward_wind
+cordex	va700	https://w3id.org/climate-change-kg/data/variables/cordex/va700	m s-1|m.s-1	northward_wind
+cordex	va850	https://w3id.org/climate-change-kg/data/variables/mip/cmip6/6.0.16/va850	m s-1|m.s-1	northward_wind
+cordex	va925	https://w3id.org/climate-change-kg/data/variables/cordex/va925	m s-1|m.s-1	northward_wind
+cordex	va975	https://w3id.org/climate-change-kg/data/variables/cordex/va975	m s-1|m.s-1	northward_wind
+cordex	vas	https://w3id.org/climate-change-kg/data/variables/mip/vas	m s-1|m.s-1	northward_wind
+cordex	wap200	https://w3id.org/climate-change-kg/data/variables/cordex/wap200	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cordex	wap500	https://w3id.org/climate-change-kg/data/variables/mip/wap500	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cordex	wap700	https://w3id.org/climate-change-kg/data/variables/cordex/wap700	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cordex	wap850	https://w3id.org/climate-change-kg/data/variables/cordex/wap850	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cordex	wap925	https://w3id.org/climate-change-kg/data/variables/cordex/wap925	Pa s-1|Pa.s-1	lagrangian_tendency_of_air_pressure
+cordex	wsgsmax	https://w3id.org/climate-change-kg/data/variables/cordex/wsgsmax	m s-1|m.s-1	wind_speed_of_gust
+cordex	zg	https://w3id.org/climate-change-kg/data/variables/mip/zg	m	geopotential_height
+cordex	zg100	https://w3id.org/climate-change-kg/data/variables/mip/zg100	m	geopotential_height
+cordex	zg100m	https://w3id.org/climate-change-kg/data/variables/cordex/zg100m	m	geopotential_height
+cordex	zg150m	https://w3id.org/climate-change-kg/data/variables/cordex/zg150m	m	geopotential_height
+cordex	zg200	https://w3id.org/climate-change-kg/data/variables/cordex/zg200	m	geopotential_height
+cordex	zg200m	https://w3id.org/climate-change-kg/data/variables/cordex/zg200m	m	geopotential_height
+cordex	zg250	https://w3id.org/climate-change-kg/data/variables/cordex/zg250	m	geopotential_height
+cordex	zg250m	https://w3id.org/climate-change-kg/data/variables/cordex/zg250m	m	geopotential_height
+cordex	zg300	https://w3id.org/climate-change-kg/data/variables/cordex/zg300	m	geopotential_height
+cordex	zg400	https://w3id.org/climate-change-kg/data/variables/cordex/zg400	m	geopotential_height
+cordex	zg500	https://w3id.org/climate-change-kg/data/variables/mip/zg500	m	geopotential_height
+cordex	zg50m	https://w3id.org/climate-change-kg/data/variables/cordex/zg50m	m	geopotential_height
+cordex	zg600	https://w3id.org/climate-change-kg/data/variables/cordex/zg600	m	geopotential_height
+cordex	zg700	https://w3id.org/climate-change-kg/data/variables/cordex/zg700	m	geopotential_height
+cordex	zg850	https://w3id.org/climate-change-kg/data/variables/cordex/zg850	m	geopotential_height
+cordex	zg925	https://w3id.org/climate-change-kg/data/variables/cordex/zg925	m	geopotential_height
+cordex	zg975	https://w3id.org/climate-change-kg/data/variables/cordex/zg975	m	geopotential_height
+cordex	zmla	https://w3id.org/climate-change-kg/data/variables/mip/zmla	m	atmosphere_boundary_layer_thickness
+cordex	zo	https://w3id.org/climate-change-kg/data/variables/cordex/zo	m	surface_roughness_length

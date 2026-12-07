@@ -42,13 +42,12 @@ def main(observed_path, paths):
                 record = json.loads(line)
                 if record.get("retracted"):
                     continue
-                parts = record["instance_id"].split(".")
                 # the variable of the file name (the first variable of a record can be another one, e.g.
                 # lat_bounds)
                 variable = record["title"].split("_")[0]
                 if project == "cmip5":
-                    # cmip5.output1.<inst>.<model>.<exp>.<freq>.<realm>.<table>.<ens>.<version>.<file>
-                    group = f"{parts[7]} {variable}"
+                    # the table of the file name, <variable>_<table>_<model>_..., as some instance ids lack it
+                    group = f"{record['title'].split('_')[1]} {variable}"
                 else:
                     group = variable
                 url = opendap(record)

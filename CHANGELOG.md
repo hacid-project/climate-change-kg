@@ -23,6 +23,12 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   (`dimensions/region`, `area-type`, `soil-pool`); the bins of a quantity (cloud optical thickness, radar
   reflectivity, backscattering ratio, particle radii, solar zenith angle, spectral bands, sea ice thickness) as new
   continua (`data-sources/common-spacetime.ttl`). The singleton axes (scalar coordinates) stay out.
+- **CMIP5 `OImon` `pr` is `sipr`** (action 34, step 4): the rainfall onto the sea ice (`rainfall_flux`) was the MIP
+  variable `pr` (`precipitation_flux`); now the MIP variable `sipr` ("Rainfall Rate over Sea Ice"), a rename of
+  `data-sources/cmor-tables/mapping/mip-mapping.json`. Found by comparing the standard name and the units of sample
+  data files with the variables of the KG (`data-sources/grids/check`, `variables-check.json`; 700 CMIP5 and 125
+  CORDEX-CMIP5 groups read on 2026-12-07); the other misalignments are in the sources (the CMIP5 tables against the
+  later definitions, or files against their tables) and are reported in `data-sources/cmor-tables/DECISIONS.md`.
 
 ## 4.0.0 - 2026-12-07
 

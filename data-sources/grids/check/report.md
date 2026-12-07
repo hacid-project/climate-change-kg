@@ -217,3 +217,67 @@ Groups not read, by the answers of their data nodes:
 - 2: esg-cccr.tropmet.res.in: expired certificate
 - 1: esgf.dwd.de: expired certificate; esgf1.dkrz.de: HTTP Error 404: Not Found
 - 1: esgf.ceda.ac.uk: HTTP Error 404: Not Found
+
+## Variables: standard name and units of the files against the KG and the tables
+
+- **cmip5**: 700 of 713 groups read; standard name: agree 539, alias 123, no-kg 4, no-table 1, source:files 3, source:table 30; units: agree 692, no-kg 4, source:table 4.
+- **cordex**: 125 of 204 groups read; standard name: agree 108, alias 6, no-kg 3, no-table 8; units: agree 116, no-kg 1, no-table 8.
+
+The misalignments (verdicts other than `agree`, `alias` and `no-kg`):
+
+| Project | Group | Attribute | Verdict | File | Table | KG |
+|:--|:--|:--|:--|:--|:--|:--|
+| cmip5 | 3hr rldscs | standard_name | source:files | downwelling_longwave_flux_in_air_assuming_clear_sky | surface_downwelling_longwave_flux_in_air_assuming_clear_sky | surface_downwelling_longwave_flux_in_air_assuming_clear_sky |
+| cmip5 | Amon cli | units | source:table | 1 | 1 | kg kg-1|kg.kg-1 |
+| cmip5 | Amon clw | units | source:table | 1 | 1 | kg kg-1|kg.kg-1 |
+| cmip5 | Lmon mrlso | standard_name | no-table | soil_frozen_water_content | – | liquid_water_content_of_soil_layer |
+| cmip5 | OImon divice | standard_name | source:files | divergence_of_sea_ice velocity | divergence_of_sea_ice_velocity | divergence_of_sea_ice_velocity |
+| cmip5 | OImon pr | standard_name | source:table | rainfall_flux | rainfall_flux | precipitation_flux |
+| cmip5 | OImon tsice | standard_name | source:table | surface_temperature | surface_temperature | sea_ice_surface_temperature |
+| cmip5 | Omon co3satarag | standard_name | source:table | mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_aragonite_in_sea_water |
+| cmip5 | Omon co3satcalc | standard_name | source:table | mole_concentration_of_calcite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_calcite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_calcite_in_sea_water |
+| cmip5 | Omon frfe | standard_name | source:table | tendency_of_ocean_mole_content_of_iron_due_to_sedimentation | tendency_of_ocean_mole_content_of_iron_due_to_sedimentation | minus_tendency_of_ocean_mole_content_of_iron_due_to_sedimentation |
+| cmip5 | Omon frn | standard_name | source:table | tendency_of_ocean_mole_content_of_elemental_nitrogen_due_to_denitrification_and_sedimentation | tendency_of_ocean_mole_content_of_elemental_nitrogen_due_to_denitrification_and_sedimentation | minus_tendency_of_ocean_mole_content_of_elemental_nitrogen_due_to_denitrification_and_sedimentation |
+| cmip5 | Omon o2 | standard_name | source:table | mole_concentration_of_molecular_oxygen_in_sea_water | mole_concentration_of_molecular_oxygen_in_sea_water | mole_concentration_of_dissolved_molecular_oxygen_in_sea_water |
+| cmip5 | Omon tauucorr | standard_name | source:table | surface_downward_x_stress_correction | surface_downward_x_stress_correction | downward_x_stress_correction_at_sea_water_surface |
+| cmip5 | Omon tauuo | standard_name | source:table | surface_downward_x_stress | surface_downward_x_stress | downward_x_stress_at_sea_water_surface |
+| cmip5 | Omon tauvcorr | standard_name | source:table | surface_downward_y_stress_correction | surface_downward_y_stress_correction | downward_y_stress_correction_at_sea_water_surface |
+| cmip5 | Omon tauvo | standard_name | source:table | surface_downward_y_stress | surface_downward_y_stress | downward_y_stress_at_sea_water_surface |
+| cmip5 | Oyr co3satarag | standard_name | source:table | mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_aragonite_in_sea_water |
+| cmip5 | Oyr co3satcalc | standard_name | source:table | mole_concentration_of_calcite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_calcite_expressed_as_carbon_in_sea_water_at_saturation | mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_calcite_in_sea_water |
+| cmip5 | Oyr o2 | standard_name | source:table | mole_concentration_of_molecular_oxygen_in_sea_water | mole_concentration_of_molecular_oxygen_in_sea_water | mole_concentration_of_dissolved_molecular_oxygen_in_sea_water |
+| cmip5 | aero drybc | standard_name | source:table | tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_elemental_carbon_dry_aerosol_particles_due_to_dry_deposition |
+| cmip5 | aero drydust | standard_name | source:table | tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_particles_due_to_dry_deposition |
+| cmip5 | aero drynh3 | standard_name | source:table | tendency_of_atmosphere_mass_content_of_ammonia_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_ammonia_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_ammonia_due_to_dry_deposition |
+| cmip5 | aero drynh4 | standard_name | source:table | tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_particles_due_to_dry_deposition |
+| cmip5 | aero dryoa | standard_name | source:table | tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_particles_due_to_dry_deposition |
+| cmip5 | aero dryso2 | standard_name | source:table | tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_dry_deposition |
+| cmip5 | aero dryso4 | standard_name | source:table | tendency_of_atmosphere_mass_content_of_sulfate_dry_aerosol_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_sulfate_dry_aerosol_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_sulfate_dry_aerosol_particles_due_to_dry_deposition |
+| cmip5 | aero dryss | standard_name | source:table | tendency_of_atmosphere_mass_content_of_seasalt_dry_aerosol_due_to_dry_deposition | tendency_of_atmosphere_mass_content_of_seasalt_dry_aerosol_due_to_dry_deposition | minus_tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_particles_due_to_dry_deposition |
+| cmip5 | aero rsdscsdiff | standard_name | source:files | diffuse_downwelling_shortwave_flux_in_air_assuming_clear_sky | surface_diffuse_downwelling_shortwave_flux_in_air_assuming_clear_sky | surface_diffuse_downwelling_shortwave_flux_in_air_assuming_clear_sky |
+| cmip5 | aero wetbc | standard_name | source:table | tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_wet_deposition | tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_wet_deposition | minus_tendency_of_atmosphere_mass_content_of_elemental_carbon_dry_aerosol_particles_due_to_wet_deposition |
+| cmip5 | aero wetdust | standard_name | source:table | tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_due_to_wet_deposition | tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_due_to_wet_deposition | minus_tendency_of_atmosphere_mass_content_of_dust_dry_aerosol_particles_due_to_wet_deposition |
+| cmip5 | aero wetnh4 | standard_name | source:table | tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_due_to_wet_deposition | tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_due_to_wet_deposition | minus_tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_particles_due_to_wet_deposition |
+| cmip5 | aero wetoa | standard_name | source:table | tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_due_to_wet_deposition | tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_due_to_wet_deposition | minus_tendency_of_atmosphere_mass_content_of_particulate_organic_matter_dry_aerosol_particles_due_to_wet_deposition |
+| cmip5 | aero wetso2 | standard_name | source:table | tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_wet_deposition | tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_wet_deposition | minus_tendency_of_atmosphere_mass_content_of_sulfur_dioxide_due_to_wet_deposition |
+| cmip5 | aero wetss | standard_name | source:table | tendency_of_atmosphere_mass_content_of_seasalt_dry_aerosol_due_to_wet_deposition | tendency_of_atmosphere_mass_content_of_seasalt_dry_aerosol_due_to_wet_deposition | minus_tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_particles_due_to_wet_deposition |
+| cmip5 | cfDay cli | units | source:table | 1 | 1 | kg kg-1|kg.kg-1 |
+| cmip5 | cfDay clw | units | source:table | 1 | 1 | kg kg-1|kg.kg-1 |
+| cmip5 | cfMon clisccp | standard_name | source:table | isccp_cloud_area_fraction | isccp_cloud_area_fraction | cloud_area_fraction_in_atmosphere_layer |
+| cmip5 | day tos | standard_name | source:table | surface_temperature | surface_temperature | sea_surface_temperature |
+| cordex | alb | standard_name | no-table | alb | – | surface_albedo |
+| cordex | alb | units | no-table |  | – | 1|1.0|proportion of time |
+| cordex | apet | standard_name | no-table | Morton APET | – | water_potential_evapotranspiration_amount |
+| cordex | apet | units | no-table | Kg m-2 | – | kg m-2|kg.m-2 |
+| cordex | u200 | standard_name | no-table | None | – | eastward_wind |
+| cordex | u200 | units | no-table | m/s | – | m s-1|m.s-1 |
+| cordex | u500 | standard_name | no-table | None | – | eastward_wind |
+| cordex | u500 | units | no-table | m/s | – | m s-1|m.s-1 |
+| cordex | u850 | standard_name | no-table | None | – | eastward_wind |
+| cordex | u850 | units | no-table | m/s | – | m s-1|m.s-1 |
+| cordex | v200 | standard_name | no-table | None | – | northward_wind |
+| cordex | v200 | units | no-table | m/s | – | m s-1|m.s-1 |
+| cordex | v500 | standard_name | no-table | None | – | northward_wind |
+| cordex | v500 | units | no-table | m/s | – | m s-1|m.s-1 |
+| cordex | v850 | standard_name | no-table | None | – | northward_wind |
+| cordex | v850 | units | no-table | m/s | – | m s-1|m.s-1 |
