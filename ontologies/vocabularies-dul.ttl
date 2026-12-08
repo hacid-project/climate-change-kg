@@ -90,10 +90,10 @@ sources of VDS (vds:DataSource), with their size, role and status (DCAT, ADMS), 
 data nodes (dcat:DataService). SKOS, Dublin Core, DCAT, ADMS and QUDT are not imported (they are not OWL 2 DL): the
 terms are declared here."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:versionInfo "1.3" ;
+    owl:versionInfo "1.4" ;
     dcterms:creator <https://orcid.org/0000-0002-5074-2112> ;
     dcterms:created "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-08"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:seeAlso <https://w3id.org/climate-change-kg> , <http://www.w3.org/2004/02/skos/core> , <http://purl.org/dc/terms/> ,
         <http://www.w3.org/ns/dcat#> , <http://www.w3.org/ns/adms#> , <http://qudt.org/schema/qudt/> .
@@ -178,9 +178,15 @@ dcterms:isVersionOf a owl:ObjectProperty ;
 the CF standard name table) to the vocabulary, an abstract resource (and, for an edition, to its era), the inverse of
 dcat:hasVersion, as for the releases of the KG in its metadata."""@en .
 
+dcterms:isReplacedBy a owl:ObjectProperty ;
+    rdfs:comment """In the KG, from a deprecated resource (owl:deprecated), kept so that its IRI keeps resolving, to the
+resource that replaces it: the global grid of UKCP18 of WGS84 at 60 km, replaced by N216 (the grid of the files of the
+global projections)."""@en .
+
 dcterms:issued a owl:DatatypeProperty ;
-    rdfs:range xsd:date ;
-    rdfs:comment "In the KG, the date of a version of a vocabulary (of the commit of an edition of the CMOR tables)."@en .
+    rdfs:comment """In the KG, the date of a version of a vocabulary (of the commit of an edition of the CMOR tables), an
+xsd:date (checked by shape:VocabularyVersion-issued). No rdfs:range: xsd:date is outside the datatype map of OWL 2,
+so a range would take the ontology out of OWL 2 DL."""@en .
 
 dcterms:source a owl:ObjectProperty ;
     rdfs:comment """In the KG, the source of a version of a vocabulary: the tree of the commit of an edition of the CMOR

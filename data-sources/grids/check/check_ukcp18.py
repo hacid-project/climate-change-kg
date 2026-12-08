@@ -6,14 +6,16 @@ JSON, for each "<collection> <domain> <resolution>" the grid of the KG, what it 
 verdict (`agrees`, `agrees, subset` when the files cover part of the stated grid with its points, `differs`, or
 `no grid` when the files have no horizontal axes and the KG gives none) and the remarks.
 
-The stated grids (from spatial-grids.jq, as of 2026-12-08):
+The stated grids (from spatial-grids.jq, as of 2026-12-08, after the check: each OSGB grid bounded by the rectangle
+of its points, the global projections on N216; see data-sources/grids/DECISIONS.md):
 - 5km, 12km, 25km, 60km on the domain uk: regular grids of the British National Grid (OSGB36, EPSG:27700), steps of
-  5, 12, 25, 60 km, approximately bounded by the area of use of OSGB36 (WGS84 -9.01 to 2.01 E, 49.75 to 61.01 N);
+  5, 12, 25, 60 km, each approximately bounded by the rectangle of WGS84 longitudes and latitudes of its points
+  (OSGB_EXTENTS; up to release 4.1.0, the area of use of OSGB36, -9.01 to 2.01 E, 49.75 to 61.01 N);
 - 2.2km on uk: a grid on rotated pole coordinates (pole 177.5, 37.5), approximate step 2.2 km;
 - 12km on eur: the CORDEX grid EUR-11 (pole 198 = -162, 39.25; 0.11 degrees; 424 x 412 points from -28.375,
   -23.375; data-sources/cordex-domains/data/CORDEX-CMIP5_rotated_grids.json);
 - n216 on uk: N216, global, 0.8333 x 0.5556 degrees (432 x 324);
-- 60km on global: a global grid of WGS84 of approximate step 60 km;
+- 60km on global: N216 (up to release 4.1.0, a global grid of WGS84 of approximate step 60 km, now deprecated);
 - glb (land-prob global): no grid (global means).
 
 Usage: python3 check_ukcp18.py observed-ukcp18.json > ukcp18-check.json
@@ -26,7 +28,9 @@ BNG = {"grid_mapping_name": "transverse_mercator", "latitude_of_projection_origi
        "longitude_of_central_meridian": -2.0, "false_easting": 400000.0, "false_northing": -100000.0,
        "scale_factor_at_central_meridian": 0.9996012717, "semi_major_axis": 6377563.396,
        "semi_minor_axis": 6356256.909}
-OSGB_AREA = {"lon": [-9.01, 2.01], "lat": [49.75, 61.01]}
+# the approximate bounding region of each OSGB grid: longitudes and latitudes (spatial-grids.jq, osgb_extents)
+OSGB_EXTENTS = {5: {"lon": [-12.78, 3.41], "lat": [49.31, 60.53]}, 12: {"lon": [-13.14, 4.66], "lat": [48.68, 60.96]},
+                25: {"lon": [-12.62, 4.59], "lat": [48.83, 60.58]}, 60: {"lon": [-13.14, 4.45], "lat": [48.78, 60.96]}}
 N216 = {"lon_step": 360 / 432, "lat_step": 180 / 324, "lon_first": -180 + 180 / 432, "lat_first": -90 + 90 / 324}
 EUR11 = {"pole": [198.0, 39.25], "step": 0.11, "first": [-28.375, -23.375], "n": [424, 412]}
 
@@ -45,11 +49,13 @@ def osgb(grid, km):
         if not (close(a["step_min"], km * 1000, 1e-3) and close(a["step_max"], km * 1000, 1e-3)):
             differences.append(f"{axis}: step {a['step_min']}..{a['step_max']} m, not {km * 1000}")
     if "lon_range" in grid:
-        lon, lat = grid["lon_range"], grid["lat_range"]
-        if lon[0] < OSGB_AREA["lon"][0] or lon[1] > OSGB_AREA["lon"][1] or lat[0] < OSGB_AREA["lat"][0] \
-                or lat[1] > OSGB_AREA["lat"][1]:
-            remarks.append(f"points beyond the stated approximate bounding region (the area of use of OSGB36, "
-                           f"{OSGB_AREA}): longitude {lon}, latitude {lat}")
+        lon, lat, area = grid["lon_range"], grid["lat_range"], OSGB_EXTENTS[km]
+        if lon[0] < area["lon"][0] or lon[1] > area["lon"][1] or lat[0] < area["lat"][0] or lat[1] > area["lat"][1]:
+            remarks.append(f"points beyond the stated approximate bounding region ({area}): longitude {lon}, "
+                           f"latitude {lat}")
+        else:
+            remarks.append(f"points within the stated approximate bounding region ({area}): longitude {lon}, "
+                           f"latitude {lat}")
     extent = {axis: [grid[axis]["first"], grid[axis]["last"], grid[axis]["n"]] for axis in ("x_axis", "y_axis")}
     remarks.append(f"extent in metres (first, last, number of points): {extent}")
     return differences, remarks, "agrees"
@@ -112,8 +118,7 @@ def main(observed_path):
             elif not all(float(c).is_integer() for c in cells):
                 differences.append(f"points not on those of EUR-11 (offset {cells} cells)")
         elif resolution in ("n216", "60km"):
-            entry["stated"] = ("N216, global, 0.8333 x 0.5556 degrees" if resolution == "n216"
-                               else "a global grid of WGS84, about 60 km")
+            entry["stated"] = "N216, global, 0.8333 x 0.5556 degrees"
             differences, remarks = [], []
             m = grid.get("grid_mapping", {})
             x, y = grid["x_axis"], grid["y_axis"]
@@ -129,8 +134,6 @@ def main(observed_path):
                 verdict = "agrees, subset"
                 remarks.append(f"a window of N216: {x['n']} x {y['n']} points, longitude {x['first']} to {x['last']}, "
                                f"latitude {y['first']} to {y['last']}")
-            if resolution == "60km" and on_n216:
-                remarks.append("the grid of the files is N216 (the grid of the KG for n216), not another grid")
             if "earth_radius" in m:
                 remarks.append(f"spherical Earth of radius {m['earth_radius']} m (the Met Office Unified Model), "
                                "not the ellipsoid of WGS84")

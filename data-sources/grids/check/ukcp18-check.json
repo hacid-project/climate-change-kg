@@ -121,7 +121,7 @@
   },
   "read": "2026-12-08",
   "remarks": [
-   "points beyond the stated approximate bounding region (the area of use of OSGB36, {'lon': [-9.01, 2.01], 'lat': [49.75, 61.01]}): longitude [-12.7738, 3.4064], latitude [49.3137, 60.5267]",
+   "points within the stated approximate bounding region ({'lon': [-12.78, 3.41], 'lat': [49.31, 60.53]}): longitude [-12.7738, 3.4064], latitude [49.3137, 60.5267]",
    "extent in metres (first, last, number of points): {'x_axis': [-197500.0, 697500.0, 180], 'y_axis': [-32500.0, 1182500.0, 244]}"
   ],
   "stated": "OSGB36 / British National Grid, 5 km",
@@ -170,7 +170,7 @@
   },
   "read": "2026-12-08",
   "remarks": [
-   "points beyond the stated approximate bounding region (the area of use of OSGB36, {'lon': [-9.01, 2.01], 'lat': [49.75, 61.01]}): longitude [-13.1375, 4.4383], latitude [48.7896, 60.9531]",
+   "points within the stated approximate bounding region ({'lon': [-13.14, 4.45], 'lat': [48.78, 60.96]}): longitude [-13.1375, 4.4383], latitude [48.7896, 60.9531]",
    "extent in metres (first, last, number of points): {'x_axis': [-210000.0, 750000.0, 17], 'y_axis': [-90000.0, 1230000.0, 23]}"
   ],
   "stated": "OSGB36 / British National Grid, 60 km",
@@ -241,10 +241,9 @@
   "read": "2026-12-08",
   "remarks": [
    "the whole N216 grid (432 x 324 points)",
-   "the grid of the files is N216 (the grid of the KG for n216), not another grid",
    "spherical Earth of radius 6371229.0 m (the Met Office Unified Model), not the ellipsoid of WGS84"
   ],
-  "stated": "a global grid of WGS84, about 60 km",
+  "stated": "N216, global, 0.8333 x 0.5556 degrees",
   "verdict": "agrees"
  },
  "land-gcm uk 60km": {
@@ -290,7 +289,7 @@
   },
   "read": "2026-12-08",
   "remarks": [
-   "points beyond the stated approximate bounding region (the area of use of OSGB36, {'lon': [-9.01, 2.01], 'lat': [49.75, 61.01]}): longitude [-13.1375, 4.4383], latitude [48.7896, 60.9531]",
+   "points within the stated approximate bounding region ({'lon': [-13.14, 4.45], 'lat': [48.78, 60.96]}): longitude [-13.1375, 4.4383], latitude [48.7896, 60.9531]",
    "extent in metres (first, last, number of points): {'x_axis': [-210000.0, 750000.0, 17], 'y_axis': [-90000.0, 1230000.0, 23]}"
   ],
   "stated": "OSGB36 / British National Grid, 60 km",
@@ -348,7 +347,7 @@
   },
   "read": "2026-12-08",
   "remarks": [
-   "points beyond the stated approximate bounding region (the area of use of OSGB36, {'lon': [-9.01, 2.01], 'lat': [49.75, 61.01]}): longitude [-12.6114, 4.5884], latitude [48.8335, 60.5714]",
+   "points within the stated approximate bounding region ({'lon': [-12.62, 4.59], 'lat': [48.83, 60.58]}): longitude [-12.6114, 4.5884], latitude [48.8335, 60.5714]",
    "extent in metres (first, last, number of points): {'x_axis': [-187500.0, 762500.0, 39], 'y_axis': [-87500.0, 1187500.0, 52]}"
   ],
   "stated": "OSGB36 / British National Grid, 25 km",

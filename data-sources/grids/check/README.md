@@ -68,7 +68,10 @@ python3 check_ukcp18.py observed-ukcp18.json > ukcp18-check.json
 
 Run on 2026-12-08: all the 11 groups read (the global means of `land-prob`, `glb`, have no horizontal axes); the
 versions of the metadata were in the archive but one (`land-gcm global 60km`: v20200110 in the metadata, only
-v20200302 in the archive; the file of `latest/` read).
+v20200302 in the archive; the file of `latest/` read). The check is rerun on the grids as changed after it (same
+day: each OSGB grid bounded by the rectangle of its points, the global projections on N216): all agree, the points of
+the 5, 25 and 60 km grids within their rectangles (the 12 km files have no 2-D latitudes and longitudes: its rectangle
+is computed from its coordinates in the National Grid).
 
 ## Variables checked on the data files (action 34 of the paper, step 4; since 2026-12-07)
 

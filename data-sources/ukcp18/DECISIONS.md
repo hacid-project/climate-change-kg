@@ -392,3 +392,12 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   (`vds:hasApproximateBoundingRegion`, not `vds:hasExactBoundingRegion`). It
   is the area where the reference frame is valid, not the extent of the UKCP18
   grids, which is not in the metadata of the datasets.
+- **Grids checked on the data files** (2026-12-08; Decision of M. Ceriani
+  (2026-12-08), see `data-sources/grids/DECISIONS.md`, "UKCP18, checked on
+  2026-12-08"). Each OSGB grid is now bounded approximately by the rectangle of
+  longitudes and latitudes of its points, which reach beyond the area of use
+  of OSGB36 (the sea around the UK); OSGB36 keeps its area of use. The global
+  projections (`land-gcm global 60km`) are on N216, as their files, in place
+  of `ukcp18/grids/WGS84/60km` (up to release 4.1.0), which stays described,
+  deprecated (`owl:deprecated`) and replaced by N216 (`dcterms:isReplacedBy`).
+  The comment of the 2.2 km grid says that it is stretched at its edges.
