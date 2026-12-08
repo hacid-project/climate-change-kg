@@ -1,0 +1,57 @@
+{
+ "ukcp18": {
+  "EuroCORDEX uk 12km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-eurocordex/uk/12km/rcp85/100/clt/ann/v20220530/clt_rcp85_land-eurocordex_uk_12km_100_ann_198012-208011.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-eurocordex/uk/12km/rcp85/100/clt/day/v20220530/clt_rcp85_land-eurocordex_uk_12km_100_day_19801201-19901130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-eurocordex/uk/12km/rcp85/100/hurs/ann/v20220530/hurs_rcp85_land-eurocordex_uk_12km_100_ann_198012-208011.nc"
+  ],
+  "land-cpm uk 2.2km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-cpm/uk/2.2km/rcp85/01/clt/day/v20210615/clt_rcp85_land-cpm_uk_2.2km_01_day_19801201-19811130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-cpm/uk/2.2km/rcp85/01/flashrate/day/v20210615/flashrate_rcp85_land-cpm_uk_2.2km_01_day_19801201-19811130.nc"
+  ],
+  "land-cpm uk 5km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-cpm/uk/5km/rcp85/01/clt/ann/v20230125/clt_rcp85_land-cpm_uk_5km_01_ann_198012-208011.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-cpm/uk/5km/rcp85/01/hurs/ann/v20230125/hurs_rcp85_land-cpm_uk_5km_01_ann_198012-208011.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-cpm/uk/5km/rcp85/01/huss/ann/v20230125/huss_rcp85_land-cpm_uk_5km_01_ann_198012-208011.nc"
+  ],
+  "land-derived uk 60km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-derived/uk/60km/gwl2/01/hurs/ann/v20200501/hurs_gwl2_land-derived_uk_60km_01_ann_300101-305012.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-derived/uk/60km/gwl2/01/pr/ann/v20200501/pr_gwl2_land-derived_uk_60km_01_ann_300101-305012.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-derived/uk/60km/gwl2/01/rss/ann/v20200501/rss_gwl2_land-derived_uk_60km_01_ann_300101-305012.nc"
+  ],
+  "land-derived uk n216": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-derived/uk/n216/gwl2/01/hurs/mon/v20181122/hurs_gwl2_land-derived_uk_n216_01_mon_30010101-30501230.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-derived/uk/n216/gwl2/01/pr/day/v20181122/pr_gwl2_land-derived_uk_n216_01_day_30010101-30501230.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-derived/uk/n216/gwl2/01/rss/mon/v20181122/rss_gwl2_land-derived_uk_n216_01_mon_30010101-30501230.nc"
+  ],
+  "land-gcm global 60km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-gcm/global/60km/rcp26/01/clt/day/latest/clt_rcp26_land-gcm_global_60km_01_day_18991201-19091130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-gcm/global/60km/rcp26/01/hurs/day/latest/hurs_rcp26_land-gcm_global_60km_01_day_18991201-19091130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-gcm/global/60km/rcp26/01/huss/day/latest/huss_rcp26_land-gcm_global_60km_01_day_18991201-19091130.nc"
+  ],
+  "land-gcm uk 60km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-gcm/uk/60km/rcp26/01/clt/ann/v20200302/clt_rcp26_land-gcm_uk_60km_01_ann_189912-209911.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-gcm/uk/60km/rcp26/01/hurs/ann/v20200302/hurs_rcp26_land-gcm_uk_60km_01_ann_189912-209911.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-gcm/uk/60km/rcp26/01/huss/ann/v20200302/huss_rcp26_land-gcm_uk_60km_01_ann_189912-209911.nc"
+  ],
+  "land-prob global glb": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-prob/global/glb/rcp26/cdf/b6190/30y/tasAnom/ann/v20190429/tasAnom_rcp26_land-prob_global_glb_cdf_b6190_30y_ann_18591201-20991130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-prob/global/glb/rcp85/cdf/b8100/1y/tasAnom/ann/v20190429/tasAnom_rcp85_land-prob_global_glb_cdf_b8100_1y_ann_18991201-20991130.nc"
+  ],
+  "land-prob uk 25km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-prob/uk/25km/rcp26/cdf/b6190/30y/cltAnom/ann/v20220425/cltAnom_rcp26_land-prob_uk_25km_cdf_b6190_30y_ann_20091201-20991130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-prob/uk/25km/rcp26/cdf/b6190/30y/hussAnom/ann/v20220425/hussAnom_rcp26_land-prob_uk_25km_cdf_b6190_30y_ann_20091201-20991130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-prob/uk/25km/rcp26/cdf/b6190/30y/prAnom/ann/v20220425/prAnom_rcp26_land-prob_uk_25km_cdf_b6190_30y_ann_20091201-20991130.nc"
+  ],
+  "land-rcm eur 12km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-rcm/eur/12km/rcp85/01/beta/day/v20200531/beta_rcp85_land-rcm_eur_12km_01_day_19801201-19901130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-rcm/eur/12km/rcp85/01/clt/day/v20190731/clt_rcp85_land-rcm_eur_12km_01_day_19801201-19901130.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-rcm/eur/12km/rcp85/01/evspsblsoi/day/v20200531/evspsblsoi_rcp85_land-rcm_eur_12km_01_day_19801201-19901130.nc"
+  ],
+  "land-rcm uk 12km": [
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-rcm/uk/12km/rcp85/01/clt/ann/v20190731/clt_rcp85_land-rcm_uk_12km_01_ann_198012-208011.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-rcm/uk/12km/rcp85/01/hurs/ann/v20190731/hurs_rcp85_land-rcm_uk_12km_01_ann_198012-208011.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/ukcp18/data/land-rcm/uk/12km/rcp85/01/huss/ann/v20190731/huss_rcp85_land-rcm_uk_12km_01_ann_198012-208011.nc"
+  ]
+ }
+}

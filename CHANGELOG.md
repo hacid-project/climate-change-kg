@@ -7,6 +7,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Curation
+
+- **UKCP18 grids checked on the data files** (2026-12-08, `data-sources/grids/check/`: `candidates_ukcp18.py`,
+  `check_ukcp18.py`, `read_grids.py` with the axes of UKCP18; a CEDA access token): all the 11 groups agree with the
+  stated grids. Proposals, pending confirmation, in `data-sources/grids/DECISIONS.md`: the global projections on N216
+  (as their files), the approximate bounding regions of the OSGB grids. No change to the KG yet.
+
 ### Documentation
 
 - **Figures of 4.0.0 corrected**: `publication/releases/v4.0.0.md` and the entry of 4.0.0 in

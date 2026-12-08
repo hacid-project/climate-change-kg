@@ -130,4 +130,29 @@ The tools, their inputs and outputs are in `check/` (`check/README.md`); the res
   projection) and an approximate bounding region (`vds:hasApproximateBoundingRegion`, the rectangle of longitudes and
   latitudes that its points cover): the KG does not model map projections.
 - **Not checked:** the groups whose data nodes did not answer keep their stated grid, unverified (listed in
-  `check/report.md`); the grids of UKCP18 (its files are on CEDA, whose OPeNDAP service answered 500 on 2026-12-07).
+  `check/report.md`).
+- **UKCP18, checked on 2026-12-08** (`check/ukcp18-check.json`; the files are on CEDA, for registered users: read
+  with a CEDA access token, see `check/README.md`, "UKCP18"). One to three sample files of each of the 11 groups of
+  files on a spatial grid (collection, domain, resolution). All agree with the stated grids: the OSGB grids of 5, 12,
+  25 and 60 km are the British National Grid (EPSG:27700: transverse Mercator, origin 49° N 2° W, false easting
+  400 km, false northing -100 km, the Airy 1830 ellipsoid) with exactly those steps; the 2.2 km grid is on the rotated
+  pole 177.5°, 37.5°, with 0.02° in the interior; the 12 km grid of `land-rcm eur` is EUR-11 without its three outer
+  cells on each side (418 × 406 of 424 × 412 points); `land-derived uk n216` is a window of N216 (25 × 22 points);
+  the global means of `land-prob` (`glb`) have no horizontal axes. Remarks, with the proposals they lead to
+  (**proposals, pending the confirmation of M. Ceriani**; they change the KG, so they wait for a release):
+  - the files of the global projections (`land-gcm global 60km`) are on the whole N216 grid (432 × 324 points,
+    0.8333° × 0.5556°), which the KG describes as `ukcp18/grids/N216`, while it gives them another grid,
+    `ukcp18/grids/WGS84/60km` (a global grid of WGS84, about 60 km): **give them N216**, and declare the other grid
+    deprecated (or the same as N216);
+  - the OSGB grids reach beyond the region that bounds them approximately in the KG (the area of use of OSGB36,
+    -9.01° to 2.01° E, 49.75° to 61.01° N): their points go from about -13.1° to 4.6° E and 48.8° to 61.0° N (the
+    60 km grid; the 5 km grid from -12.8° to 3.4° E and 49.3° to 60.5° N): **give each OSGB grid the rectangle of
+    longitudes and latitudes of its points** as its approximate bounding region (as for the grids of the regional
+    models on a map projection, above), or none;
+  - the 2.2 km grid is stretched at its edges (steps up to 0.036°): **say so in its comment** (its resolution stays
+    approximate, 2.2 km).
+  Not a difference: the grids of the Met Office Unified Model (2.2 km, EUR-11 in UKCP18, N216) are on a spherical
+  Earth of radius 6,371,229 m, which the KG does not model (its rotated and regular grids are based on WGS84, as for
+  CMIP5 and CORDEX-CMIP5). Found on the way: the attributes of 72 files of `land-cpm` (`wsgmax10m`, daily, v20220131,
+  regional splits `country` and `river`) give the resolution `2.2km`; the mapping takes the resolution from the file
+  name, so they are in the series of their regional split (checked on the endpoint, 2026-12-08).

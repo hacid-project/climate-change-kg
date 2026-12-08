@@ -19,17 +19,27 @@ the reading is interrupted)
 
 import datetime
 import json
+import os
 import re
 import statistics
 import sys
 import urllib.request
 
 TIMEOUT = 60
-AXES = [("rlon", "rlat"), ("lon", "lat"), ("x", "y")]
+# (the names of CMIP5 and CORDEX, then those of UKCP18: the British National Grid, the rotated pole, longitude and
+# latitude)
+AXES = [("rlon", "rlat"), ("lon", "lat"), ("x", "y"), ("projection_x_coordinate", "projection_y_coordinate"),
+        ("grid_longitude", "grid_latitude"), ("longitude", "latitude")]
+PROJECTED = {"x", "projection_x_coordinate"}
 
 
 def get(url):
-    with urllib.request.urlopen(url, timeout=TIMEOUT) as response:
+    request = urllib.request.Request(url)
+    # the UKCP18 archive of CEDA gives the files to registered users only: a CEDA access token, if set (else a proxy
+    # may add it)
+    if "ceda.ac.uk" in url and os.environ.get("CEDA_TOKEN"):
+        request.add_header("Authorization", "Bearer " + os.environ["CEDA_TOKEN"])
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         return response.read().decode("utf-8", "replace")
 
 
@@ -86,7 +96,7 @@ def read(url):
     else:
         raise ValueError("no 1-D horizontal axes: " + ", ".join(sorted(names)))
     text = get(f"{url}.ascii?{x},{y}")
-    grid = {"x": x, "y": y, "x_axis": describe_axis(unwrap(axis_values(text, x)) if x != "x" else axis_values(text, x)),
+    grid = {"x": x, "y": y, "x_axis": describe_axis(unwrap(axis_values(text, x)) if x not in PROJECTED else axis_values(text, x)),
             "y_axis": describe_axis(axis_values(text, y))}
     das = get(url + ".das")
     mapping = re.search(r"grid_mapping \"(\w+)\"", das)
@@ -98,12 +108,14 @@ def read(url):
             grid[f"{axis}_units"] = units
     # a projected grid (x, y): its extent in longitude and latitude, from the
     # 2-D coordinates of its points
-    if x == "x" and "lat" in dds and "lon" in dds:
-        text = get(f"{url}.ascii?lat,lon")
-        for name in ("lat", "lon"):
+    two_d = next(((la, lo) for la, lo in (("lat", "lon"), ("latitude", "longitude"))
+                  if re.search(r"\b" + la + r"\[\w+ = \d+\]\[", dds) and re.search(r"\b" + lo + r"\[\w+ = \d+\]\[", dds)), None)
+    if x in PROJECTED and two_d:
+        text = get(f"{url}.ascii?{two_d[0]},{two_d[1]}")
+        for name, key in zip(two_d, ("lat", "lon")):
             match = re.search(r"^" + name + r"\.?\w*\[\d+\]\[\d+\]\n(.*?)\n\n", text, re.M | re.S)
             values = [float(v) for line in match.group(1).splitlines() for v in line.split(", ")[1:]]
-            grid[f"{name}_range"] = [round(min(values), 4), round(max(values), 4)]
+            grid[f"{key}_range"] = [round(min(values), 4), round(max(values), 4)]
     return grid
 
 
