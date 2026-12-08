@@ -72,6 +72,12 @@ def context:
                     is_linear_transformation_of: "vds:isLinearTransformationOf",
                     is_equivalent_to: "vds:isEquivalentTo",
                     has_values_on: "vds:hasValuesOn",
+                    # a deprecated resource (an IRI of an earlier release) to
+                    # the one that replaces it
+                    replaced_by: "dcterms:isReplacedBy"
+                },
+                "http://www.w3.org/2001/XMLSchema#boolean": {
+                    deprecated: "http://www.w3.org/2002/07/owl#deprecated"
                 },
                 "http://www.w3.org/2001/XMLSchema#dateTime": {
                     start_datetime: "vds:hasStartDateTime",

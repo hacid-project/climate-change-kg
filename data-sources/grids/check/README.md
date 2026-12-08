@@ -44,6 +44,35 @@ python3 report.py > report.md
 `read_grids.py` given a previous output keeps the groups already read and tries the others again. Python 3 standard
 library only.
 
+## UKCP18 (since 2026-12-08)
+
+The grids of UKCP18 (`data-sources/ukcp18/mapping/spatial-grids.jq`) are checked the same way, on its files in the
+archive of CEDA, which gives them to registered users only: the scripts send `Authorization: Bearer $CEDA_TOKEN` when
+that variable holds a CEDA access token (created at <https://services.ceda.ac.uk/account/token/>, valid 3 days; see
+<https://help.ceda.ac.uk/article/5100-archive-access-tokens>), or rely on a proxy that adds it. Verdicts and remarks in
+`data-sources/grids/DECISIONS.md`.
+
+1. `candidates_ukcp18.py` samples, from the metadata of the UKCP18 files (`ceda_ukcp18_metadata.jsonl`), up to 3
+   files of different variables for each group on a spatial grid (collection, domain, resolution; not the regional
+   splits, nor the circulation indices), and finds their paths by walking the listing of the archive
+   (`https://dap.ceda.ac.uk/badc/ukcp18/data/`): `candidates-ukcp18.json`.
+2. `read_grids.py` reads their axes (it knows the names of UKCP18: `projection_x_coordinate`, `grid_longitude`,
+   `longitude`): `observed-ukcp18.json`.
+3. `check_ukcp18.py` compares them with the stated grids: `ukcp18-check.json`.
+
+```bash
+python3 candidates_ukcp18.py ../../ukcp18/data/ceda_ukcp18_metadata.jsonl > candidates-ukcp18.json
+python3 read_grids.py candidates-ukcp18.json > observed-ukcp18.json
+python3 check_ukcp18.py observed-ukcp18.json > ukcp18-check.json
+```
+
+Run on 2026-12-08: all the 11 groups read (the global means of `land-prob`, `glb`, have no horizontal axes); the
+versions of the metadata were in the archive but one (`land-gcm global 60km`: v20200110 in the metadata, only
+v20200302 in the archive; the file of `latest/` read). The check is rerun on the grids as changed after it (same
+day: each OSGB grid bounded by the rectangle of its points, the global projections on N216): all agree, the points of
+the 5, 25 and 60 km grids within their rectangles (the 12 km files have no 2-D latitudes and longitudes: its rectangle
+is computed from its coordinates in the National Grid).
+
 ## Variables checked on the data files (action 34 of the paper, step 4; since 2026-12-07)
 
 The same tool reads the standard name and the units of the variable of one sample file per group (CMIP5: table and

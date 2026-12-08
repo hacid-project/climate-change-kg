@@ -81,6 +81,17 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
     30 predecessors as `analysis/summary.json`). No link across eras: whether
     CMIP6Plus derives from CMIP6 6.9.33 is not verified, and "latest" does not
     need it.
+  - **No range for `dcterms:issued`** (Decision of M. Ceriani (2026-12-08),
+    action 53 of the paper): `ontologies/vocabularies-dul.ttl` (1.4) no longer
+    declares `dcterms:issued rdfs:range xsd:date` (since `e84e169`, up to
+    release 4.1.0). `xsd:date` is not in the datatype map of OWL 2, so the
+    range took the module out of OWL 2 DL, and HermiT refused it. The date of
+    an edition is still an `xsd:date`, checked by
+    `shape:VocabularyVersion-issued` (`shapes/vocabularies.ttl`), and the
+    comment of the property says so. The typed names of the editions (below)
+    stay: their datatypes are declared (`rdfs:Datatype`) without a definition,
+    the SKOS pattern for notations, on which HermiT cannot reason (a limit of
+    the tool for the consistency check only).
 - **Membership by resolution** (`mapping/edition-members.jq`): each variable
   entry of an edition is resolved as a variable of a dataset of its era
   (`mip_variable_resolution`, with its table, dimensions, standard name and

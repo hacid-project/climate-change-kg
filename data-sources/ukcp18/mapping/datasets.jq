@@ -132,12 +132,18 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
 # the keys of its series (the id without the date interval, see
 # data-sources/keys): the variable, frequency, domain and grid (resolution),
 # and for land-prob the return period, the method, the baseline and the time
-# slice (not a global warming level, which is a key of the product)
+# slice (not a global warming level, which is a key of the product). The
+# circulation indices (land-indices) have no domain nor grid: their metadata
+# give global and 60km, those of the global model they are computed from,
+# while each is one value at each time for a region of its own (the North
+# Atlantic for the jet, Europe and the eastern Atlantic for the weather types,
+# Gibraltar and Iceland for the NAO; checked on their files, 2026-12-08). Up
+# to release 4.1.0 their series had them: see the deprecated series below.
 ._series_keys = {
     variable: .variable,
     frequency: .frequency,
-    domain: .domain,
-    grid: .resolution,
+    domain: (if $collection == "land-indices" then null else .domain end),
+    grid: (if $collection == "land-indices" then null else .resolution end),
     return_period: $id_comp_struct.return_period,
     method: $id_comp_struct.method,
     baseline: $id_comp_struct.baseline,
@@ -223,6 +229,28 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         } + ($series_properties | del(.is_rescaled_version_of))
     ),
     $ensemble_rescaled[],
+    # The series of a circulation index with the keys domain and grid of its
+    # metadata, as up to release 4.1.0: deprecated (kept so that its IRI keeps
+    # resolving), replaced by the series without them (action 66 of the paper;
+    # to drop in the next major release)
+    (
+        if $collection == "land-indices" then
+            (._series_keys + {domain: .domain, grid: .resolution} | {_series_keys: .}) |
+            SIMULATIONS::series_level($level) |
+            # (an information object: not a series any more, so not a
+            # vds:Dataset, which would be counted and checked as one)
+            {
+                "@id": .iri,
+                "@type": "dul:InformationObject",
+                label: "\(.label) (deprecated)",
+                acronym: .path,
+                comment: "The series up to release 4.1.0, with the keys domain and grid of the metadata of its files: deprecated, replaced by the series without them (a circulation index is one value at each time, on no spatial grid).",
+                deprecated: true,
+                replaced_by: $series.iri
+            }
+        else empty
+        end
+    ),
     # The dataset (a file), part of its series
     {
         "@id": @uri "https://w3id.org/climate-change-kg/data/ukcp18/datasets/\(.id)",

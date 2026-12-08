@@ -7,6 +7,41 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **Global projections of UKCP18 on N216** (`data-sources/ukcp18/mapping/spatial-grids.jq`): the datasets of
+  `land-gcm global 60km` depend on `ukcp18/grids/N216`, the grid of their files (checked on 2026-12-08, below), in
+  place of `ukcp18/grids/WGS84/60km`, which stays described, with `owl:deprecated true` and `dcterms:isReplacedBy`
+  N216. Decision of M. Ceriani (2026-12-08), `data-sources/grids/DECISIONS.md`.
+- **Regions of the OSGB grids**: each of the 5, 12, 25 and 60 km grids of UKCP18 is approximately bounded by the
+  rectangle of longitudes and latitudes of its points (e.g. `-13.14,48.78:4.45,60.96` for 60 km), not by the area of
+  use of OSGB36, which they exceed (the sea around the UK); four new `vds:GeodeticRegion`s. OSGB36 keeps its area of
+  use. The comment of the 2.2 km grid says that it is stretched at its edges (0.02° inside, up to about 0.036°).
+- **Series of the UKCP18 circulation indices without `domain` and `grid`** (`data-sources/ukcp18/mapping/datasets.jq`,
+  action 66 of the paper): the 131 series of `land-indices` lose the keys `domain=global;grid=60km` of their IRIs, which
+  said that they were on the global 60 km grid while each is one value at each time for a region of its own (checked
+  on their files, 2026-12-08). Their IRIs up to 4.1.0 stay as deprecated resources (`owl:deprecated`,
+  `dcterms:isReplacedBy` the new series), to be dropped in the next major release. Decision of M. Ceriani
+  (2026-12-08), `data-sources/ukcp18/DECISIONS.md`; a fix of the IRIs of 4.0.0, so in a minor release.
+- **`dcterms:issued` without range** (`ontologies/vocabularies-dul.ttl` 1.4, action 53 of the paper):
+  `rdfs:range xsd:date` is removed, as `xsd:date` is not in the datatype map of OWL 2 (the module was outside OWL 2
+  DL, and HermiT refused it). The dates of the editions of the CMOR tables are still `xsd:date`, checked by
+  `shape:VocabularyVersion-issued`. Decision of M. Ceriani (2026-12-08), `data-sources/cmor-tables/DECISIONS.md`.
+  The module also declares `dcterms:isReplacedBy` (an object property), for the deprecated grid and series above.
+
+### Curation
+
+- **UKCP18 grids checked on the data files** (2026-12-08, `data-sources/grids/check/`: `candidates_ukcp18.py`,
+  `check_ukcp18.py`, `read_grids.py` with the axes of UKCP18; a CEDA access token): all the 11 groups agree with the
+  stated grids. The remarks led to the changes above (Knowledge graph); the check, rerun on the changed grids
+  (`ukcp18-check.json`), agrees.
+
+### Documentation
+
+- **Figures of 4.0.0 corrected**: `publication/releases/v4.0.0.md` and the entry of 4.0.0 in
+  `website/_data/releases.json` give 615,849 datasets (7,683 CMIP5), not 720,685 (112,519), which counted the CMIP5
+  series as datasets (fixed in `metadata/figures.rq` in 4.1.0). Checked on the dump of 4.0.0 (7,683 CMIP5 datasets).
+
 ### Deployment
 
 - **The IRIs as the canonical URLs of the entity pages**: `"canonicalIri": true` in `deployment/kgserve/config.json`
