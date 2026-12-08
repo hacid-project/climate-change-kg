@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 4.2.0 - 2026-12-08
+
 ### Knowledge graph
 
 - **Global projections of UKCP18 on N216** (`data-sources/ukcp18/mapping/spatial-grids.jq`): the datasets of
