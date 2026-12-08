@@ -40,7 +40,11 @@ run had an output per ESGF product (`output1`, `output2`), a partition of the pu
   CORDEX-CMIP5 and UKCP18).
 - **Keys of a series**, in this order: `table` (CMIP5), `variable`, `frequency`, `domain` and `grid` (UKCP18 domain and
   resolution), `return_period`, `method`, `baseline` and `period` (UKCP18 land-prob; `period` is the time slice, a
-  global warming level being a key of the product).
+  global warming level being a key of the product). The series of the UKCP18 circulation indices (`land-indices`)
+  have no `domain` and no `grid` (since 2026-12-08, Decision of M. Ceriani: see `data-sources/ukcp18/DECISIONS.md`,
+  "No spatial grid for the circulation indices"); their IRIs up to release 4.1.0, with `domain=global;grid=60km`, are
+  kept as deprecated resources (`owl:deprecated`, `dcterms:isReplacedBy` the new series), to drop in the next major
+  release.
 - **Omission means "all"**: an ensemble has the keys of its members but those that vary among them. A CMIP5 ensemble
   has no `institution` and no `variant`; the CORDEX-CMIP5 ensemble over the driving members has no `institution` and
   no `driving_variant`, the ensemble over the driving models no `driving_source` either; the UKCP18 ensembles of a

@@ -181,7 +181,8 @@ dcat:hasVersion, as for the releases of the KG in its metadata."""@en .
 dcterms:isReplacedBy a owl:ObjectProperty ;
     rdfs:comment """In the KG, from a deprecated resource (owl:deprecated), kept so that its IRI keeps resolving, to the
 resource that replaces it: the global grid of UKCP18 of WGS84 at 60 km, replaced by N216 (the grid of the files of the
-global projections)."""@en .
+global projections), and the series of the UKCP18 circulation indices with the keys domain=global;grid=60km in their
+IRIs, replaced by the series without them (up to release 4.1.0)."""@en .
 
 dcterms:issued a owl:DatatypeProperty ;
     rdfs:comment """In the KG, the date of a version of a vocabulary (of the commit of an edition of the CMOR tables), an

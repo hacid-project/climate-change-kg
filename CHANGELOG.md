@@ -17,11 +17,17 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   rectangle of longitudes and latitudes of its points (e.g. `-13.14,48.78:4.45,60.96` for 60 km), not by the area of
   use of OSGB36, which they exceed (the sea around the UK); four new `vds:GeodeticRegion`s. OSGB36 keeps its area of
   use. The comment of the 2.2 km grid says that it is stretched at its edges (0.02° inside, up to about 0.036°).
+- **Series of the UKCP18 circulation indices without `domain` and `grid`** (`data-sources/ukcp18/mapping/datasets.jq`,
+  action 66 of the paper): the 131 series of `land-indices` lose the keys `domain=global;grid=60km` of their IRIs, which
+  said that they were on the global 60 km grid while each is one value at each time for a region of its own (checked
+  on their files, 2026-12-08). Their IRIs up to 4.1.0 stay as deprecated resources (`owl:deprecated`,
+  `dcterms:isReplacedBy` the new series), to be dropped in the next major release. Decision of M. Ceriani
+  (2026-12-08), `data-sources/ukcp18/DECISIONS.md`; a fix of the IRIs of 4.0.0, so in a minor release.
 - **`dcterms:issued` without range** (`ontologies/vocabularies-dul.ttl` 1.4, action 53 of the paper):
   `rdfs:range xsd:date` is removed, as `xsd:date` is not in the datatype map of OWL 2 (the module was outside OWL 2
   DL, and HermiT refused it). The dates of the editions of the CMOR tables are still `xsd:date`, checked by
   `shape:VocabularyVersion-issued`. Decision of M. Ceriani (2026-12-08), `data-sources/cmor-tables/DECISIONS.md`.
-  The module also declares `dcterms:isReplacedBy` (an object property), for the deprecated grid above.
+  The module also declares `dcterms:isReplacedBy` (an object property), for the deprecated grid and series above.
 
 ### Curation
 

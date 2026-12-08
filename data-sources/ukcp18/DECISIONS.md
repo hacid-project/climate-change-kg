@@ -196,7 +196,17 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   the global model the indices are computed from), so that their IRIs do not change. Their keys `domain=global` and
   `grid=60km` are misleading (one value for the North Atlantic and Europe, on no grid), but dropping them changes the
   IRIs of 131 series, a breaking change: decision of M. Ceriani (2026-12-08), to be done in the next major release
-  (action 66 of the paper), not in a minor one.
+  (action 66 of the paper), not in a minor one. **Revised: Decision of M. Ceriani (2026-12-08)**, done in release
+  4.2.0, as a fix of the IRIs restructured in 4.0.0: the series of `land-indices` have no keys `domain` and `grid`
+  (e.g. `projection;project=ukcp18;collection=land-indices;experiment=rcp85;member=01/output/series;variable=jetlat;frequency=day`),
+  and their IRIs up to 4.1.0 (`...;frequency=day;domain=global;grid=60km`) stay, with a label and a comment,
+  `owl:deprecated true` and `dcterms:isReplacedBy` the new series, so that they keep resolving; they are to be dropped
+  in the next major release. Their files, read on 2026-12-08 with a CEDA access token (OPeNDAP, member 01 of rcp85,
+  v20200910), confirm one value at each time, with no spatial axes, each index on a region of its own (scalar
+  latitude and longitude with bounds): `jetlat` and `jetstr` 15° to 70° N, 60.4° W to 0.4° E, at 850 hPa; `wtype8`
+  and `wtype30` 32.5° to 72.5° N, 32.5° W to 22.5° E; `naodjf` the pressure gradient between Gibraltar and Iceland
+  (its description); their title is "UKCP18 land projections - European Circulation Indices". The region is a
+  property of the index, not a key of the series, so it is not given.
 - **EuroCORDEX per member** (since release 4.0.0): one product per EuroCORDEX member (`100` and up, a CORDEX-CMIP5 run
   pair, historical and rcp85) from the outputs of its CORDEX-CMIP5 runs, in place of one UKCP18 dataset or processing
   per (member, frequency, variable) (`ukcp18/EuroCORDEX/datasets/<CORDEX id>`, `ukcp18/EuroCORDEX/processing/<CORDEX
