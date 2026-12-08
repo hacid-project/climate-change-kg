@@ -176,26 +176,27 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   `return_period`, `method`, `baseline`, `period`), a component of the output of its run or product; on a grid other
   than that of the model, the series (no longer the file) is a rescaled version of the output and part of the
   rescaled output of the ensemble (`<ensemble output>/rescaled;domain=uk;grid=river`).
-- **Dimensions of the series** (since 2026-12-07, action 58 of the paper; proposal, pending the confirmation of
-  M. Ceriani). A series depends (`vds:dependsOnVariable`) on the temporal grid of its frequency, with no interval
-  (`dimensions/time/reference-frames/gregorian/quantized/<grid>`, e.g. `.../quantized/regular/P1Y`, the Gregorian
-  calendar with the quantization of its files: its files depend on the same grid on their own interval,
-  `.../regions/<interval>/quantized/<grid>`), and on its spatial grid, if any. Until 4.0.0 a series depended only on
-  its spatial grid, so the 60 series of global means of `land-prob` (`grid=glb`) depended on nothing (the warnings
-  of `shape:VariableDataset-dimension`). The CORDEX-CMIP5 datasets (series) already depend on a temporal grid; the
-  CMIP5 series do not (their frequency is that of their table).
-- **No spatial grid for the circulation indices** (since 2026-12-07, action 52 of the paper; proposal, pending the
-  confirmation of M. Ceriani). The datasets of `land-indices` (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`)
-  have `domain` `global` and `resolution` `60km` in their metadata, which gave them the global 60 km grid; but each is
-  one value for the North Atlantic and Europe at each time (their variables depend on the time only, see "Dimensions
-  of the local variables"). Their series and files now depend on the time only. Checked on 2026-12-07 on the sizes of
-  the files in the CEDA archive (`data.ceda.ac.uk`, `land-indices/rcp85/01/jetlat/day/v20200910`): 12,107,384 bytes
-  for 200 years of daily values, about 166 bytes a day, far less than a global 60 km field; the headers could not be
-  read (CEDA's OPeNDAP and download answered `302 Unauthenticated` on 2026-12-07). The keys of their series keep
-  `grid=60km` (the resolution of the metadata, that of the global model the indices are computed from), so that their
-  IRIs do not change. Their keys `domain=global` and `grid=60km` are misleading (one value for the North Atlantic and
-  Europe, on no grid), but dropping them changes the IRIs of 131 series, a breaking change: decision of M. Ceriani
-  (2026-12-08), to be done in the next major release (action 66 of the paper), not in a minor one.
+- **Dimensions of the series** (since 2026-12-07, action 58 of the paper; decision of M. Ceriani (2026-12-08: merge of
+  hacid-project/climate-change-kg#88, released in 4.1.0)). A series depends (`vds:dependsOnVariable`) on the temporal
+  grid of its frequency, with no interval (`dimensions/time/reference-frames/gregorian/quantized/<grid>`, e.g.
+  `.../quantized/regular/P1Y`, the Gregorian calendar with the quantization of its files: its files depend on the same
+  grid on their own interval, `.../regions/<interval>/quantized/<grid>`), and on its spatial grid, if any. Until 4.0.0
+  a series depended only on its spatial grid, so the 60 series of global means of `land-prob` (`grid=glb`) depended on
+  nothing (the warnings of `shape:VariableDataset-dimension`). The CORDEX-CMIP5 datasets (series) already depend on a
+  temporal grid; the CMIP5 series do not (their frequency is that of their table).
+- **No spatial grid for the circulation indices** (since 2026-12-07, action 52 of the paper; decision of M. Ceriani
+  (2026-12-08: merge of hacid-project/climate-change-kg#88, released in 4.1.0)). The datasets of `land-indices`
+  (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`) have `domain` `global` and `resolution` `60km` in their
+  metadata, which gave them the global 60 km grid; but each is one value for the North Atlantic and Europe at each
+  time (their variables depend on the time only, see "Dimensions of the local variables"). Their series and files now
+  depend on the time only. Checked on 2026-12-07 on the sizes of the files in the CEDA archive (`data.ceda.ac.uk`,
+  `land-indices/rcp85/01/jetlat/day/v20200910`): 12,107,384 bytes for 200 years of daily values, about 166 bytes a
+  day, far less than a global 60 km field; the headers could not be read (CEDA's OPeNDAP and download answered `302
+  Unauthenticated` on 2026-12-07). The keys of their series keep `grid=60km` (the resolution of the metadata, that of
+  the global model the indices are computed from), so that their IRIs do not change. Their keys `domain=global` and
+  `grid=60km` are misleading (one value for the North Atlantic and Europe, on no grid), but dropping them changes the
+  IRIs of 131 series, a breaking change: decision of M. Ceriani (2026-12-08), to be done in the next major release
+  (action 66 of the paper), not in a minor one.
 - **EuroCORDEX per member** (since release 4.0.0): one product per EuroCORDEX member (`100` and up, a CORDEX-CMIP5 run
   pair, historical and rcp85) from the outputs of its CORDEX-CMIP5 runs, in place of one UKCP18 dataset or processing
   per (member, frequency, variable) (`ukcp18/EuroCORDEX/datasets/<CORDEX id>`, `ukcp18/EuroCORDEX/processing/<CORDEX

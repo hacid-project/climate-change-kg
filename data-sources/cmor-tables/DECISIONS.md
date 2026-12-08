@@ -158,10 +158,11 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
   are not used: they say how the values are aggregated over an axis that is
   then absent from the dimensions, so they add no dependency (they could
   describe the aggregations).
-- **The other axes** (since 2026-12-07, action 52 of the paper; proposal,
-  pending the confirmation of M. Ceriani; the axes checked on
-  `CMIP6_coordinate.json` of 6.8.31). Every axis of the tables along which a
-  variable varies is now a dependency; only the scalar coordinates are not:
+- **The other axes** (since 2026-12-07, action 52 of the paper; decision of M.
+  Ceriani (2026-12-08: merge of hacid-project/climate-change-kg#88, released
+  in 4.1.0); the axes checked on `CMIP6_coordinate.json` of 6.8.31). Every
+  axis of the tables along which a variable varies is now a dependency; only
+  the scalar coordinates are not:
   - soil and snow levels (`sdepth`, `snowdepth`: depths below the surface) as
     `dimensions/elevation`, as the ocean levels (`olevel`);
   - ocean density levels (`rho`, `sea_water_potential_density`) as the new
