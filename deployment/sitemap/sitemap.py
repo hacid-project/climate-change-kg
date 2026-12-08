@@ -20,6 +20,8 @@ import io
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from xml.sax.saxutils import escape
@@ -27,9 +29,18 @@ from xml.sax.saxutils import escape
 DATA = "https://w3id.org/climate-change-kg/data/"
 KG = "https://w3id.org/climate-change-kg"
 PER_FILE = 50000
+# Pauses (seconds) before each new try of a query that failed or of a slice whose count did not match: on keng in
+# December 2026 each query took about 15 s, but under load one went past the timeout of the gateway of the endpoint
+# (HTTP 504 on 2026-12-08), and the whole sitemap failed
+RETRY_PAUSES = [60, 300]
 HERE = os.path.dirname(os.path.abspath(__file__))
 # The characters of the IRIs kept as they are in the URLs (the Matrix IRIs: ';', '='); the others are percent-encoded
 SAFE = "/;=:@!$&'()*+,-._~%"
+
+
+class Retry(Exception):
+    """A failure that a new try may not have: an error of the gateway or the server, a timeout, a lost connection,
+    a slice whose count did not match"""
 
 
 def select(endpoint, query):
@@ -38,10 +49,29 @@ def select(endpoint, query):
         data=urllib.parse.urlencode({"query": query}).encode(),
         headers={"Accept": "text/csv", "Content-Type": "application/x-www-form-urlencoded"},
     )
-    with urllib.request.urlopen(request, timeout=1800) as response:
-        rows = csv.reader(io.TextIOWrapper(response, encoding="utf-8", newline=""))
-        next(rows)
-        return [row[0] for row in rows if row]
+    try:
+        with urllib.request.urlopen(request, timeout=1800) as response:
+            rows = csv.reader(io.TextIOWrapper(response, encoding="utf-8", newline=""))
+            next(rows)
+            return [row[0] for row in rows if row]
+    except urllib.error.HTTPError as e:
+        if e.code >= 500:
+            raise Retry(f"HTTP {e.code} {e.reason}") from e
+        raise
+    except (urllib.error.URLError, TimeoutError, ConnectionError, StopIteration) as e:
+        raise Retry(repr(e)) from e
+
+
+def retried(what, function, *args):
+    """function(*args), tried again after each pause of RETRY_PAUSES if it fails with Retry"""
+    for pause in RETRY_PAUSES + [None]:
+        try:
+            return function(*args)
+        except Retry as e:
+            if pause is None:
+                sys.exit(f"sitemap.py: {what}: {e}; tried {len(RETRY_PAUSES) + 1} times, the sitemap is left as it is")
+            print(f"sitemap.py: {what}: {e}; trying again in {pause} s", flush=True)
+            time.sleep(pause)
 
 
 # The slices of the entities queried one at a time (prefixes of the paths under DATA; "" is the rest): each slice is the
@@ -58,23 +88,30 @@ def slice_filter(prefix):
     return f"FILTER({condition})"
 
 
+def slice_entities(endpoint, query):
+    """The entities of a slice, checked against their count, as the endpoint returns what it found until its timeout
+    as if it were the whole result"""
+    found = select(endpoint, query)
+    count = select(endpoint, query.replace("SELECT DISTINCT ?entity", "SELECT (COUNT(DISTINCT ?entity) AS ?n)", 1))
+    if not count:
+        raise Retry("no count (timeout of the endpoint?)")
+    if len(set(found)) != int(count[0]):
+        raise Retry(f"{len(set(found))} entities, but {count[0]} counted (timeout of the endpoint?)")
+    return found
+
+
 def entities_of(endpoint, template):
-    """The entities of all the slices; each slice is checked against the count of its entities, as the endpoint
-    returns what it found until its timeout as if it were the whole result"""
+    """The entities of all the slices"""
     result = []
     for prefix in SLICES:
         query = re.sub(r"^\s*# SLICE\s*$", "  " + slice_filter(prefix), template, count=1, flags=re.M)
-        found = select(endpoint, query)
-        count = select(endpoint, query.replace("SELECT DISTINCT ?entity", "SELECT (COUNT(DISTINCT ?entity) AS ?n)", 1))
-        if len(set(found)) != int(count[0]):
-            sys.exit(f"sitemap.py: slice {prefix!r}: {len(set(found))} entities, but {count[0]} counted (timeout of "
-                     "the endpoint? make the slices smaller); the sitemap is left as it is")
-        result.extend(found)
+        result.extend(retried(f"slice {prefix!r}", slice_entities, endpoint, query))
     return sorted(set(result))
 
 
 def last_change(endpoint):
-    values = select(endpoint, f"SELECT ?modified WHERE {{ <{KG}> <http://purl.org/dc/terms/modified> ?modified }}")
+    values = retried("date of the KG", select, endpoint,
+                     f"SELECT ?modified WHERE {{ <{KG}> <http://purl.org/dc/terms/modified> ?modified }}")
     if not values:
         sys.exit(f"sitemap.py: no dct:modified of <{KG}> on {endpoint} (is the KG loaded?)")
     # W3C datetime, as the sitemap protocol wants it (e.g. 2026-12-07T16:45:52Z)

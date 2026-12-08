@@ -315,11 +315,18 @@ URL is the date of the last change of the KG (`dct:modified` of `https://w3id.or
 Listed: every typed entity of the data (`https://w3id.org/climate-change-kg/data/...`), but the UKCP18 files (about
 462,000, reached from the pages of their series), the parts of a series by period, the time intervals of the files,
 the resources under a CMIP5 dataset and the fragments. On release 4.0.0 (tried on 2026-12-07 on the public endpoint):
-382,323 URLs in 8 parts, among them 154,247 datasets of CMIP5 and CORDEX-CMIP5, 207,998 series of the outputs,
+382,323 URLs in 8 parts (on 4.1.0, 382,347, tried on 2026-12-08), among them 154,247 datasets of CMIP5 and CORDEX-CMIP5, 207,998 series of the outputs,
 the simulations, ensembles, experiments, downscalings and products with their outputs, and the vocabularies
 (variables, indices, models, grids, units). The endpoint stops a query at its timeout and returns what it found until
 then, so the script queries the entities by slices of their IRIs (`SLICES` in `sitemap.py`) and checks each slice
-against its count: if a slice no longer fits in the timeout, it fails and leaves the sitemap as it was.
+against its count. Each query scans all the typed entities (about 15 s each on keng in December 2026, whatever the size
+of its slice), so under load one can go past the timeout of the gateway of the endpoint (`HTTP 504` on 2026-12-08, and
+the sitemap of 4.1.0 was not written until the next run): a query that fails with an error of the server, the gateway
+or the connection, or a slice whose count does not match, is tried again after 1 minute and then after 5 minutes
+(`RETRY_PAUSES`). If the third try fails too, the script fails and leaves the sitemap as it was, and the timer tries
+again 6 hours later. To see the last runs: `systemctl list-timers kg-sitemap.timer` and
+`sudo journalctl -u kg-sitemap.service --since today` (the log needs `sudo` or the group `systemd-journal`); to run it
+at once: `sudo systemctl start kg-sitemap.service`.
 
 Once it is installed (`sudo deployment/install.sh front`, for nginx and `robots.txt`, then `sudo deployment/install.sh
 sitemap`), add `https://keng.istc.cnr.it/climate-change-kg/` as a property of Google Search Console (a URL prefix,
