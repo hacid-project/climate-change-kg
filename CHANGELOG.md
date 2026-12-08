@@ -9,48 +9,48 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
-- **Time of the UKCP18 series** (action 58 of the paper; proposal, pending the confirmation of M. Ceriani): every
+- **Time of the UKCP18 series**: every
   UKCP18 series depends on the temporal grid of its frequency, with no interval
   (`dimensions/time/reference-frames/gregorian/quantized/<grid>`), as its files do on their interval. The 60 series of
   global means of `land-prob` (`grid=glb`) no longer depend on nothing (warnings of `shape:VariableDataset-dimension`).
-- **No spatial grid for the UKCP18 circulation indices** (action 52; proposal): the series and files of `land-indices`
+- **No spatial grid for the UKCP18 circulation indices**: the series and files of `land-indices`
   (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`, one value for the North Atlantic and Europe at each time) no
   longer depend on the global 60 km grid of their metadata; their IRIs keep `grid=60km`
   (`data-sources/ukcp18/DECISIONS.md`).
-- **The other axes of the MIP variables** (action 52; proposal, `data-sources/cmor-tables/DECISIONS.md`): soil and
+- **The other axes of the MIP variables**: soil and
   snow levels as the elevation; ocean density levels as the new dimension `dimensions/sea-water-potential-density`;
   the latitudes of the ocean grid (`grid_latitude`) as the latitude; the categorical axes as new discrete dimensions
   (`dimensions/region`, `area-type`, `soil-pool`); the bins of a quantity (cloud optical thickness, radar
   reflectivity, backscattering ratio, particle radii, solar zenith angle, spectral bands, sea ice thickness) as new
   continua (`data-sources/common-spacetime.ttl`). The singleton axes (scalar coordinates) stay out.
-- **CMIP5 `OImon` `pr` is `sipr`** (action 34, step 4): the rainfall onto the sea ice (`rainfall_flux`) was the MIP
+- **CMIP5 `OImon` `pr` is `sipr`**: the rainfall onto the sea ice (`rainfall_flux`) was the MIP
   variable `pr` (`precipitation_flux`); now the MIP variable `sipr` ("Rainfall Rate over Sea Ice"), a rename of
   `data-sources/cmor-tables/mapping/mip-mapping.json`. Found by comparing the standard name and the units of sample
   data files with the variables of the KG (`data-sources/grids/check`, `variables-check.json`; 700 CMIP5 and 125
   CORDEX-CMIP5 groups read on 2026-12-07); the other misalignments are in the sources (the CMIP5 tables against the
   later definitions, or files against their tables) and are reported in `data-sources/cmor-tables/DECISIONS.md`.
-- **Validation** (local build of 2026-12-07 with these changes): 0 violations, 25 warnings, 10 infos (release 4.0.0:
+- **Validation**: 0 violations, 25 warnings, 10 infos (release 4.0.0:
   0, 85, 10); the 60 warnings of `shape:VariableDataset-dimension` are gone, and the new dimensions, the time spaces of
   the UKCP18 series and the `sipr` rename add no result.
 
 ### Website
 
-- **Dataset count** (action 57 of the paper): `metadata/figures.rq` counted as CMIP5 datasets also the 104,836 series
+- **Dataset count**: `metadata/figures.rq` counted as CMIP5 datasets also the 104,836 series
   of the outputs (4.0.0: 720,685 datasets, 112,519 CMIP5); it now counts the records of ESGF (`.../data/datasets/`),
   as the paper does: 615,849 datasets, 7,683 CMIP5 on the KG of 4.0.0 (checked 2026-12-07). The release texts of 4.0.0
   (release notes, GitHub release, Zenodo, `website/_data/releases.json`) still give the old count.
-- **Sources page** (action 56): the rows of the CMIP5 and CORDEX-CMIP5 datasets cite the ESGF metadata harvest (version
+- **Sources page**: the rows of the CMIP5 and CORDEX-CMIP5 datasets cite the ESGF metadata harvest (version
   and DOI from the release) in place of the snapshots, with the counts of 4.0.0 (775 CMIP5 simulations in 190
   ensembles by 51 models, 104,836 series; 1,983 dynamical and 82 statistical CORDEX-CMIP5 downscalings); the table of
   the named graphs is generated from the release (`graphs` of `releases.json`, with the triples formatted by
   `release.py`), in place of counts written by hand.
-- **Ontology quality page** (`website/ontology-quality.md`, action 60 of the paper): the structural metrics and the OOPS!
+- **Ontology quality page** (`website/ontology-quality.md`): the structural metrics and the OOPS!
   pitfalls of VDS 2.2.0, CliSO 3.0.2 and DnS Workflows 1.0.2, with the full responses of OOPS!
   (`website/assets/ontology-quality/`), at the URL given by the paper (`https://w3id.org/climate-change-kg/ontology-quality`).
 
 ### Deployment
 
-- **Sitemap** (action 55): `deployment/sitemap/sitemap.py` writes the sitemap of the pages of the entities from the
+- **Sitemap**: `deployment/sitemap/sitemap.py` writes the sitemap of the pages of the entities from the
   endpoint (382,323 URLs on 4.0.0: all the typed entities of the data but the UKCP18 files and some details), renewed
   by a systemd timer after each new release; nginx serves it at `/climate-change-kg/sitemap.xml`, and `robots.txt`
   points to it (`install.sh sitemap`, `install.sh front`; `deployment/README.md`, "Sitemap").
