@@ -193,7 +193,9 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   for 200 years of daily values, about 166 bytes a day, far less than a global 60 km field; the headers could not be
   read (CEDA's OPeNDAP and download answered `302 Unauthenticated` on 2026-12-07). The keys of their series keep
   `grid=60km` (the resolution of the metadata, that of the global model the indices are computed from), so that their
-  IRIs do not change.
+  IRIs do not change. Their keys `domain=global` and `grid=60km` are misleading (one value for the North Atlantic and
+  Europe, on no grid), but dropping them changes the IRIs of 131 series, a breaking change: decision of M. Ceriani
+  (2026-12-08), to be done in the next major release (action 66 of the paper), not in a minor one.
 - **EuroCORDEX per member** (since release 4.0.0): one product per EuroCORDEX member (`100` and up, a CORDEX-CMIP5 run
   pair, historical and rcp85) from the outputs of its CORDEX-CMIP5 runs, in place of one UKCP18 dataset or processing
   per (member, frequency, variable) (`ukcp18/EuroCORDEX/datasets/<CORDEX id>`, `ukcp18/EuroCORDEX/processing/<CORDEX
