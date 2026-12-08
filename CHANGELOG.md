@@ -7,6 +7,12 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Documentation
+
+- **Figures of 4.0.0 corrected**: `publication/releases/v4.0.0.md` and the entry of 4.0.0 in
+  `website/_data/releases.json` give 615,849 datasets (7,683 CMIP5), not 720,685 (112,519), which counted the CMIP5
+  series as datasets (fixed in `metadata/figures.rq` in 4.1.0). Checked on the dump of 4.0.0 (7,683 CMIP5 datasets).
+
 ### Deployment
 
 - **The IRIs as the canonical URLs of the entity pages**: `"canonicalIri": true` in `deployment/kgserve/config.json`
