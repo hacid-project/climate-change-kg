@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 4.1.0 - 2026-12-08
+
 ### Knowledge graph
 
 - **Time of the UKCP18 series**: every
