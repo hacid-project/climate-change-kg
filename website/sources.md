@@ -9,7 +9,7 @@ search_exclude: true
 
 This page gives the technical details of how each data source is integrated in the Climate Change Knowledge Graph: the versions used, what is taken from each source and how it is represented, and the named graphs. For an overview of what the knowledge graph contains, see [Content](content).
 
-Every source is taken at a fixed version (a release, a git commit or a snapshot published on Zenodo), so that each version of the knowledge graph can be rebuilt from the same inputs.
+Every source is taken at a fixed version (a release, a git commit, or a snapshot or harvest published on Zenodo), so that each version of the knowledge graph can be rebuilt from the same inputs.
 
 The figures below refer to the current build of the knowledge graph, made by the [ingestion workflow](https://github.com/hacid-project/climate-change-kg) from the inputs listed for each source.
 
@@ -17,22 +17,22 @@ The figures below refer to the current build of the knowledge graph, made by the
 
 {% assign release = site.data.releases.current %}
 {% assign sources = release.sources %}
-The versions and the numbers of datasets are those of release {{ release.version }} ({{ release.date }}).
+The versions and the numbers of datasets are those of release {{ release.version }} ({{ release.date }}); the other counts of the sources (simulations, ensembles, models) were checked on release 4.0.0 (2026-12-07).
 
 | Source | Version used | Content in the KG |
 |:-------|:-------------|:------------------|
 | [CF Standard Name Table](https://cfconventions.org/Data/cf-standard-names/) | version {{ sources.cf_standard_names_version }} | 5,095 standard variables (600 aliases as alternative names) |
-| CMOR tables ([CMIP5](https://github.com/PCMDI/cmip5-cmor-tables), [CMIP6](https://github.com/PCMDI/cmip6-cmor-tables), [CMIP6Plus](https://github.com/PCMDI/mip-cmor-tables)) | current edition {{ sources.cmor_tables_current }}; {{ sources.cmor_tables_previous_editions }} earlier editions for the previous variables | 1,323 MIP variables, 146 previous variables |
+| CMOR tables ([CMIP5](https://github.com/PCMDI/cmip5-cmor-tables), [CMIP6](https://github.com/PCMDI/cmip6-cmor-tables), [CMIP6Plus](https://github.com/PCMDI/mip-cmor-tables)) | current edition {{ sources.cmor_tables_current }}; {{ sources.cmor_tables_previous_editions }} earlier editions for the previous variables | 1,323 MIP variables, 150 previous variables |
 | [Climdex/Climpact indices](https://www.climdex.org/learn/indices/) | table of the Climpact user guide (v3.2/v3.3), indices by sector of climdex.org | 79 indices: the 63 of Climdex (the table of the Climpact user guide), classified in 9 sectors; the specialisations of its 5 heatwave indices by the method used to compute them (EHF, Tx90 and Tn90: 15 indices, e.g. HWN_EHF, the heatwave number by the Excess Heat Factor); and ETR (Extreme Temperature Range), added to the table, an indicator of a hazard type |
 | Climate indices and hazards (curated in HACID) | — | 90 indices from ETCCDI (4), Climate-ADAPT (32, and 24 anomalies of them with respect to a baseline or as change), Copernicus C3S (6), UK-CRI (48); 42 hazard types, with 292 links to 109 indices |
 | Climate service process (curated in HACID) | — | 81 operations, 60 methods, 11 schemes of values |
 | Emissions scenarios and global warming levels | — | 8 RCPs and SRES A1B, 5 SSPs, 10 global warming levels (1.5 to 6 °C) |
 | CMIP5 experiments and institutions ([ESGF publisher configuration](https://github.com/ESGF/config)) | commit `{{ sources.esgf_config_commit }}` | 102 experiments, 27 institutions, 63 models |
-| CMIP5 datasets (ESGF search, [{{ sources.cmip5_snapshot_doi }}](https://doi.org/{{ sources.cmip5_snapshot_doi }})) | snapshot | {{ release.formatted.cmip5_datasets }} datasets of 5 experiments, 641 simulations in 152 ensembles, 41 global models |
+| CMIP5 datasets ([ESGF metadata harvest](https://github.com/hacid-project/esgf-metadata-harvest), [{{ sources.esgf_harvest_doi }}](https://doi.org/{{ sources.esgf_harvest_doi }})) | harvest {{ sources.esgf_harvest_version }} | {{ release.formatted.cmip5_datasets }} datasets of 5 experiments, with 104,836 series (one per output, table and variable); 775 simulations (including those of the fixed fields) in 190 ensembles, by 51 global models |
 | [CORDEX-CMIP5 domains and grids](https://github.com/WCRP-CORDEX/domain-tables) | commit `{{ sources.cordex_domains_commit }}` | 14 domains, 53 grids (rotated and regular) |
 | CORDEX regional models ([IS-ENES Data](https://is-enes-data.github.io/CORDEX_RCMs_info.txt)) | commit `{{ sources.cordex_rcms_commit }}` | 101 regional models, 60 institutions |
-| CORDEX-CMIP5 datasets (ESGF search, [{{ sources.cordex_cmip5_snapshot_doi }}](https://doi.org/{{ sources.cordex_cmip5_snapshot_doi }})) | snapshot | {{ release.formatted.cordex_cmip5_datasets }} datasets, 2,041 downscalings (1,959 dynamical, by 43 regional models, and 82 statistical, by 2 statistical models), of which 2,037 downscale 155 CMIP5 simulations and 4 the ERA-Interim reanalysis (evaluation runs) |
-| UKCP18 datasets (CEDA, [{{ sources.ukcp18_snapshot_doi }}](https://doi.org/{{ sources.ukcp18_snapshot_doi }})) | snapshot | {{ release.formatted.ukcp18_datasets }} datasets (56,453 probabilistic), 30 global, 16 regional and 16 convection-permitting simulations, linked to 47 CMIP5 and 128 CORDEX-CMIP5 simulations |
+| CORDEX-CMIP5 datasets ([ESGF metadata harvest](https://github.com/hacid-project/esgf-metadata-harvest), [{{ sources.esgf_harvest_doi }}](https://doi.org/{{ sources.esgf_harvest_doi }})) | harvest {{ sources.esgf_harvest_version }} | {{ release.formatted.cordex_cmip5_datasets }} datasets, 1,983 dynamical downscalings by regional models and 82 statistical downscalings by 2 statistical models (BOM-SDM, DeepESD-EE), of CMIP5 simulations or, for the evaluation runs, of the ERA-Interim reanalysis |
+| UKCP18 datasets (CEDA, [{{ sources.ukcp18_snapshot_doi }}](https://doi.org/{{ sources.ukcp18_snapshot_doi }})) | snapshot | {{ release.formatted.ukcp18_datasets }} datasets (56,448 probabilistic), 30 global, 16 regional and 16 convection-permitting simulations, linked to the CMIP5 and CORDEX-CMIP5 simulations and datasets they come from |
 
 Overall, the knowledge graph has {{ release.triples_about }} triples ({{ release.formatted.triples }}, without inferred ones), describing {{ release.formatted.simulations }} simulations ({{ release.formatted.global_simulations }} global simulations and {{ release.formatted.downscalings }} dynamical downscalings) that use {{ release.formatted.models }} climate models, and {{ release.formatted.datasets }} datasets.
 
@@ -63,19 +63,8 @@ Each source is loaded in its own named graph; the default graph of the SPARQL en
 
 | Named graph | Content | Triples |
 |:------------|:--------|--------:|
-| `https://w3id.org/vds`, `https://w3id.org/cliso`, `https://w3id.org/dnswf`, `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul` | the ontologies, and the SKOS and Dublin Core terms aligned to DUL | 3,720 |
-| `https://w3id.org/climate-change-kg/data` | collections, dimensions, scenarios, global warming levels | 209 |
-| `https://w3id.org/climate-change-kg/data/cf` | CF standard names | 31,578 |
-| `https://w3id.org/climate-change-kg/data/cmor-tables` | MIP variables and previous variables | 16,757 |
-| `https://w3id.org/climate-change-kg/data/climdex` | Climdex indices and sectors | 1,571 |
-| `https://w3id.org/climate-change-kg/data/mohc-cvs` | indices, hazards, operations and methods curated in HACID | 2,815 |
-| `https://w3id.org/climate-change-kg/data/cmip5/cvs` | CMIP5 experiments, institutions and models | 884 |
-| `https://w3id.org/climate-change-kg/data/cmip5/datasets` | CMIP5 datasets | 282,822 |
-| `https://w3id.org/climate-change-kg/data/cordex/cvs` | CORDEX domains, grids and regional models | 1,576 |
-| `https://w3id.org/climate-change-kg/data/cordex-cmip5/datasets` | CORDEX-CMIP5 datasets | 1,557,129 |
-| `https://w3id.org/climate-change-kg/data/ukcp18` | UKCP18 datasets | 3,777,065 |
-| `https://w3id.org/climate-change-kg/data/indices`, `.../data/variables` | collections merged by the consolidation | 6,770 |
-| `https://w3id.org/climate-change-kg/data/kg` | metadata of the knowledge graph | 2,269 |
+{% for graph in release.graphs %}| `{{ graph.name }}` | {{ graph.title }} | {{ graph.triples_formatted | default: graph.triples }} |
+{% endfor %}
 
 ## Decisions on the sources
 

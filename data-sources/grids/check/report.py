@@ -87,3 +87,29 @@ for e in cordex.values():
 print("Groups not read, by the answers of their data nodes:\n")
 for text, n in by_node.most_common():
     print(f"- {n}: {text}")
+
+# The variables checked on the data files (variables-check.json, see README.md)
+variables_path = os.path.join(HERE, "variables-check.json")
+if os.path.exists(variables_path):
+    observed_variables = json.load(open(os.path.join(HERE, "observed-variables.json")))
+    checked = json.load(open(variables_path))
+    print("\n## Variables: standard name and units of the files against the KG and the tables\n")
+    for project, groups in checked.items():
+        read = sum("attributes" in g for g in observed_variables.get(project, {}).values())
+        total = len(observed_variables.get(project, {}))
+        sn = collections.Counter(g["standard_name"] for g in groups.values())
+        un = collections.Counter(g["units"] for g in groups.values())
+        print(f"- **{project}**: {read} of {total} groups read; standard name: "
+              + ", ".join(f"{k} {v}" for k, v in sorted(sn.items())) + "; units: "
+              + ", ".join(f"{k} {v}" for k, v in sorted(un.items())) + ".")
+    print("\nThe misalignments (verdicts other than `agree`, `alias` and `no-kg`):\n")
+    print("| Project | Group | Attribute | Verdict | File | Table | KG |")
+    print("|:--|:--|:--|:--|:--|:--|:--|")
+    for project, groups in checked.items():
+        for group, g in sorted(groups.items()):
+            for attribute, key in (("standard_name", "standard_names"), ("units", "units")):
+                if g[attribute] in ("agree", "alias", "no-kg"):
+                    continue
+                table = "; ".join(sorted({t[attribute] for t in g["table"]})) or "–"
+                kg = "; ".join(sorted({k[key] for k in g["kg"]})) or "–"
+                print(f"| {project} | {group} | {attribute} | {g[attribute]} | {g['file'][attribute]} | {table} | {kg} |")

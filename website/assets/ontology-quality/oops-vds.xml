@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oops:OOPSResponse xmlns:oops="http://www.oeg-upm.net/oops">
+<oops:Pitfall>
+<oops:Code>P04</oops:Code><oops:Name>Creating unconnected ontology elements</oops:Name>
+<oops:Description>Ontology elements (classes, object properties and datatype properties) are created isolated, with no relation to the rest of the ontology.	</oops:Description>
+<oops:Importance>Minor</oops:Importance>
+<oops:NumberAffectedElements>1</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.opengis.net/ont/geosparql#Geometry</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P08</oops:Code><oops:Name>Missing annotations</oops:Name>
+<oops:Description>This pitfall consists in creating an ontology element and failing to provide human readable annotations attached to it. Consequently, ontology elements lack annotation properties that label them (e.g. rdfs:label, lemon:LexicalEntry, skos:prefLabel or skos:altLabel) or that define them (e.g. rdfs:comment or dc:description). This pitfall is related to the guidelines provided in [5].	</oops:Description>
+<oops:Importance>Minor</oops:Importance>
+<oops:NumberAffectedElements>23</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.opengis.net/ont/geosparql#Geometry</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#DesignedSubstance</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#SpatioTemporalRegion</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasInScope</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesWhole</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesPart</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeIndexedRelation</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#ObjectAggregate</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationEntity</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizesSelfInformation</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#BiologicalObject</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#WorkflowExecution</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Community</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#FunctionalSubstance</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#ChemicalObject</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Narrative</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Set</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isEventIncludedIn</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isObjectIncludedIn</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTimeIncludedIn</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isCharacterizedBy</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isActionIncludedIn</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isAgentIncludedIn</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P11</oops:Code><oops:Name>Missing domain or range in properties</oops:Name>
+<oops:Description>Object and/or datatype properties without domain or range (or none of them) are included in the ontology. 	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>14</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizesSelfInformation</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesPart</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesWhole</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPropertPartOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasProperPart</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasDataValue</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasParameterDataValue</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasResolutionValue</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasPointValue</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasOffsetValue</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasRegionValue</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasInPeriodResolutionValue</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasPeriodValue</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P13</oops:Code><oops:Name>Inverse relationships not explicitly declared</oops:Name>
+<oops:Description>This pitfall appears when any relationship (except for those that are defined as symmetric properties using owl:SymmetricProperty) does not have an inverse relationship (owl:inverseOf) defined within the ontology.	</oops:Description>
+<oops:Importance>Minor</oops:Importance>
+<oops:NumberAffectedElements>4</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:NoInverseSuggestion>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasInScope</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesPart</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizesSelfInformation</oops:AffectedElement>
+</oops:NoInverseSuggestion>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P20</oops:Code><oops:Name>Misusing ontology annotations</oops:Name>
+<oops:Description>The contents of some annotation properties are swapped or misused. This pitfall might affect annotation properties related to natural language information (for example, annotations for naming such as rdfs:label or for providing descriptions such as rdfs:comment). Other types of annotation could also be affected as temporal, versioning information, among others.	</oops:Description>
+<oops:Importance>Minor</oops:Importance>
+<oops:NumberAffectedElements>1</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isAgentInvolvedIn</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P24</oops:Code><oops:Name>Using recursive definitions</oops:Name>
+<oops:Description>An ontology element (a class, an object property or a datatype property) is used in its own definition. Some examples of this would be: (a) the definition of a class as the enumeration of several classes including itself;  (b) the appearance of a class within its owl:equivalentClass or rdfs:subClassOf axioms; (c) the appearance of an object property in its rdfs:domain or range rdfs:range definitions; or (d) the appearance of a datatype property in its rdfs:domain definition.	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>22</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Region</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#SocialObject</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Parameter</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Quality</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/FiniteVariable</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/DeterministicVariable</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/Variable</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#farFrom</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#sameSettingAs</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRelatedToDescription</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRelatedToConcept</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#coparticipatesWith</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasCommonBoundary</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#overlaps</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#nearTo</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P25</oops:Code><oops:Name>Defining a relationship as inverse to itself</oops:Name>
+<oops:Description>A relationship is defined as inverse of itself. In this case, this relationship could have been defined as owl:SymmetricProperty instead.	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>8</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#farFrom</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#sameSettingAs</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRelatedToDescription</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRelatedToConcept</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#coparticipatesWith</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasCommonBoundary</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#overlaps</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#nearTo</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P26</oops:Code><oops:Name>Defining inverse relationships for a symmetric one</oops:Name>
+<oops:Description>A symmetric object property (owl:SymmetricProperty) is defined as inverse of another object property (using owl:inverseOf).	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>8</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#nearTo</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#overlaps</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasCommonBoundary</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#coparticipatesWith</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRelatedToConcept</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRelatedToDescription</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#sameSettingAs</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#farFrom</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P30</oops:Code><oops:Name>Equivalent classes not explicitly declared</oops:Name>
+<oops:Description>This pitfall consists in missing the definition of equivalent classes (owl:equivalentClass) in case of duplicated concepts. When an ontology reuses terms from other ontologies, classes that have the same meaning should be defined as equivalent in order to benefit the interoperability between both ontologies.	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>4</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:MightBeEquivalentClass>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Design</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Pattern</oops:AffectedElement>
+</oops:MightBeEquivalentClass>
+<oops:MightBeEquivalentClass>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Project</oops:AffectedElement>
+</oops:MightBeEquivalentClass>
+<oops:MightBeEquivalentClass>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Place</oops:AffectedElement>
+</oops:MightBeEquivalentClass>
+<oops:MightBeEquivalentClass>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Design</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Plan</oops:AffectedElement>
+</oops:MightBeEquivalentClass>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Suggestion>
+<oops:Name>SUGGESTION: symmetric or transitive object properties.</oops:Name>
+<oops:Description>The domain and range axioms are equal for each of the following object properties. Could they be symmetric or transitive?</oops:Description>
+<oops:NumberAffectedElements>22</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>https://w3id.org/vds/isSubDimensionalSpaceOf</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasSubDimensionalSpace</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/basedOnDimensionalSpace</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/isBasisOfDimensionalSpace</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#expands</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isConstituentOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSuperordinatedTo</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasInScope</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isLocationOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#directlyFollows</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSubordinatedTo</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPreconditionOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#directlyPrecedes</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasLocation</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasConstituent</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPrecondition</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isComponentOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPostconditionOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isExpandedIn</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPostcondition</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasComponent</oops:AffectedElement>
+</oops:Affects>
+</oops:Suggestion>
+</oops:OOPSResponse>

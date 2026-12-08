@@ -149,7 +149,8 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
   `_no_geodetic_axes`). Not mapped: the singleton axes (scalar coordinates,
   e.g. `height2m`, `p850`, `depth0m`), the categorical axes (`basin`,
   `landUse`, `tau`, `spectband`, `type*`, ...) and the soil and density levels
-  (`sdepth`, `rho`): to be decided. On the current edition (cmip6plus
+  (`sdepth`, `rho`): to be decided (mapped since 2026-12-07, see the next
+  point). On the current edition (cmip6plus
   `v6.5.0.4`, 1,323 variables): 120 variables gain dimensions, none lose any
   (air pressure 93, latitude 40, elevation 8; 34 of them depended only on the
   time); the stations add no variable, as those variables are also on grids in
@@ -157,6 +158,40 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
   are not used: they say how the values are aggregated over an axis that is
   then absent from the dimensions, so they add no dependency (they could
   describe the aggregations).
+- **The other axes** (since 2026-12-07, action 52 of the paper; proposal,
+  pending the confirmation of M. Ceriani; the axes checked on
+  `CMIP6_coordinate.json` of 6.8.31). Every axis of the tables along which a
+  variable varies is now a dependency; only the scalar coordinates are not:
+  - soil and snow levels (`sdepth`, `snowdepth`: depths below the surface) as
+    `dimensions/elevation`, as the ocean levels (`olevel`);
+  - ocean density levels (`rho`, `sea_water_potential_density`) as the new
+    dimension `dimensions/sea-water-potential-density`, for the reason given
+    for the pressure levels (the depth of a density surface varies with place
+    and time);
+  - the latitudes of the ocean model grid (`grid_latitude`, of the meridional
+    overturning, `msftyrho`, `msftyz`, ...) as `dimensions/geodetic-lat`;
+  - the categorical axes, as new discrete dimensions
+    (`vds:DiscreteDimensionalSpace`): `dimensions/region` (`basin`, `oline`,
+    `siline`, standard name `region`), `dimensions/area-type` (`landUse`,
+    `vegtype`, `area_type`), `dimensions/soil-pool` (`soilpools`, no
+    standard name);
+  - the bins of a quantity (histograms, size and thickness distributions,
+    spectral bands), as new continua named after the standard name of the
+    axis: `atmosphere-optical-thickness-due-to-cloud` (`tau`),
+    `equivalent-reflectivity-factor` (`dbze`), `backscattering-ratio`
+    (`scatratio`), `effective-radius-of-cloud-liquid-water-particle`
+    (`effectRadLi`), `effective-radius-of-convective-cloud-ice-particle`
+    (`effectRadIc`), `solar-zenith-angle` (`sza5`),
+    `sensor-band-central-radiation-wavenumber` (`spectband`),
+    `sea-ice-thickness` (`iceband`).
+
+  The new dimensions are declared in `data-sources/common-spacetime.ttl`. Not
+  mapped: the singleton axes (with a `value` in the coordinate table:
+  `height2m`, `p850`, `depth0m`, `lambda550nm`, `typesi`, `sdepth1`,
+  `olayer100m`, ...), scalar coordinates: the variable is given at one value
+  of the axis and does not vary along it; `vertices` (the corners of the
+  cells, in `vertices_latitude` and `vertices_longitude`, not a dimension);
+  `yant` and `ygre`, which come with `xant` and `xgre` (`geodetic`).
 - The same mapping (`variables_jsonld`, with the collection as parameter) is
   used for the variables defined locally from tables in the same format (the
   CORDEX standard output, see `data-sources/cordex-cmip5/DECISIONS.md`).
@@ -208,6 +243,43 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
   same variable as the one of the CF name it is linked to, with the unit corrected. The unit of a MIP variable is
   compared with the canonical unit by dimension only: a unit of the same dimension (e.g. `g kg-1` for a mass
   fraction of canonical unit 1) is a conversion, not an error.
+
+- **Standard names and units of the data files** (2026-12-07, action 34 of the paper, step 4; the tool and its
+  results in `data-sources/grids/check`, README section "Variables checked on the data files"). The `standard_name`
+  and `units` of the variable of one sample file per group (CMIP5: table and variable; CORDEX-CMIP5: variable), read
+  through OPeNDAP (`.das`) on 2026-12-07, compared with the variable of the series in the KG (release 4.0.0) and with
+  the table of the project. Read: 700 of 713 CMIP5 groups and 125 of 204 CORDEX-CMIP5 groups (the others only on data
+  nodes that did not answer). One file per group is a sample: a misalignment of the files is that of the model
+  sampled, not of every model. As decided by M. Ceriani (2026-12-07), each misalignment is traced to its origin:
+  - **Agree**: CMIP5 539 standard names (123 more by a CF alias of the name of the KG) and 692 units; CORDEX-CMIP5 108
+    standard names (6 more by an alias) and 116 units.
+  - **In the mapping (fixed)**: CMIP5 `OImon` `pr`, "Surface Rainfall Rate into the Sea Ice Portion of the Grid Cell"
+    (`rainfall_flux`), was the MIP variable `pr` (`precipitation_flux`): now `sipr` (SImon, "Rainfall Rate over Sea
+    Ice", `rainfall_flux`), a rename of `mapping/mip-mapping.json` as for the other variables of `OImon`. `OImon`
+    `prsn` (snowfall onto the sea ice) stays `prsn`: same standard name, and no variable of the later editions is
+    restricted to the sea ice.
+  - **In the CMIP5 table, against the later definition the KG uses (reported)**: 30 standard names and 4 units, where
+    the file follows the CMIP5 table and the variable of the KG (of the CMIP6 editions) has another name: the dry and
+    wet deposition of aerosols (`drybc`, `drydust`, `drynh3`, `drynh4`, `dryoa`, `dryso2`, `dryso4`, `dryss`, `wet*`:
+    `tendency_of_atmosphere_mass_content_of_..._due_to_dry_deposition`, now `minus_tendency_..._particles_...`, the
+    sign made explicit), the ocean surface stresses (`tauuo`, `tauvo`, `tauucorr`, `tauvcorr`: `surface_downward_x_stress`,
+    now `downward_x_stress_at_sea_water_surface`), `o2` (`..._of_molecular_oxygen_...`, now `dissolved`), `co3satarag`
+    and `co3satcalc` (`..._of_aragonite_..._at_saturation`, now `..._carbonate_..._at_equilibrium_with_pure_aragonite_...`),
+    `frfe` and `frn` (now `minus_tendency`), `clisccp` (`isccp_cloud_area_fraction`, now
+    `cloud_area_fraction_in_atmosphere_layer`), `OImon` `tsice` (`surface_temperature`, now `sitemptop`,
+    `sea_ice_surface_temperature`), `day` `tos` (`surface_temperature`, now `sea_surface_temperature`); units: `cli`
+    and `clw` (`Amon`, `cfDay`: `1`, now `kg kg-1`, the same dimension). The variables are the same (the later
+    editions renamed them), so the series keep the variable of the KG.
+  - **In the files, against their table (reported)**: CMIP5 `3hr` `rldscs` (MIROC5) and `aero` `rsdscsdiff`
+    (GFDL-CM3), without the `surface_` of the table's name; `OImon` `divice` (MRI-CGCM3),
+    `divergence_of_sea_ice velocity` with a space; `Lmon` `mrlso` (inmcm4), a variable outside the CMIP5 tables
+    whose files give `soil_frozen_water_content` (the name of `mrfso`) while the KG has the MIP variable `mrlso`
+    (`liquid_water_content_of_soil_layer`) by its name. CORDEX-CMIP5: files outside the CORDEX standard output
+    (on NCI, `AUS-44` UNSW-WRF360J and `AUS-44i` CSIRO-CCAM): `alb` (standard name `alb`, no units), `apet`
+    (`Morton APET`, `Kg m-2`), `u200`, `u500`, `u850`, `v200`, `v500`, `v850` (no standard name, `m/s`); the KG maps
+    them to its CORDEX or MIP variables by name (`data-sources/cordex-cmip5`).
+  - **No variable in the KG**: the CMIP5 fixed fields and grid specifications (`atmos` `sftlf`, `gridspec`), and the
+    CORDEX-CMIP5 `emiss`, `mrsosat`, `mrsowp` (no series).
 
 ## Labels and realms (`mapping/variables-jsonld.jq`)
 

@@ -1,0 +1,13 @@
+# Every 6 hours (a new release is loaded by the sync of knowledge-graph-serve within an hour of its
+# publication on Zenodo), and 10 minutes after a boot. Installed by deployment/install.sh sitemap.
+[Unit]
+Description=Sitemap of the Climate Change Knowledge Graph, every 6 hours
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=6h
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

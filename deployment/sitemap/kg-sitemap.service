@@ -1,0 +1,19 @@
+# Writes the sitemap of the pages of the entities of the KG (sitemap.py), from the endpoint of
+# knowledge-graph-serve, in /srv/kgserve/sitemap, served by nginx. Run by kg-sitemap.timer; does nothing
+# if the KG has not changed since the last sitemap. Installed in /etc/systemd/system/ by
+# deployment/install.sh sitemap.
+[Unit]
+Description=Sitemap of the Climate Change Knowledge Graph
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+ExecStart=/usr/bin/python3 /usr/local/lib/kg-sitemap/sitemap.py --endpoint http://127.0.0.1:8081/sparql --out /srv/kgserve/sitemap
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/kgserve/sitemap
+PrivateTmp=yes

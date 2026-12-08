@@ -79,7 +79,10 @@ The public paths:
 | `kgserve/compose.keng.yaml` | `/srv/kgserve/climate-change-kg/compose.keng.yaml`: settings of this server (Workbench port, rotation of the container logs) |
 | `kgserve/compose.env` | `/srv/kgserve/climate-change-kg/.env`: the compose files used (GraphDB), the project name, the port (`127.0.0.1:8081`) |
 | `nginx/keng-http.conf` | `/etc/nginx/sites-available/`: port 80, the challenges of Let's Encrypt and the redirect to HTTPS |
-| `nginx/keng-https.conf` | `/etc/nginx/sites-available/`: port 443, the KG and the old paths |
+| `nginx/keng-https.conf` | `/etc/nginx/sites-available/`: port 443, the KG and the old paths, `robots.txt` and the sitemap |
+| `nginx/robots.txt` | `/var/www/keng/robots.txt` (by `install.sh front`): the sitemap, and the SPARQL endpoint and editor kept out of crawling |
+| `sitemap/sitemap.py`, `sitemap/sitemap.rq` | `/usr/local/lib/kg-sitemap/` (by `install.sh sitemap`): writes the sitemap of the pages of the entities in `/srv/kgserve/sitemap` |
+| `sitemap/kg-sitemap.service`, `sitemap/kg-sitemap.timer` | `/etc/systemd/system/` (by `install.sh sitemap`): runs `sitemap.py` every 6 hours |
 
 `/srv/kgserve/climate-change-kg` is a clone of knowledge-graph-serve, at the commit given in `install.sh`. The data are
 in its `data/` folder: `data/store` for GraphDB, `data/sync` for the state of the sync and the downloaded release.
@@ -241,6 +244,8 @@ files; `sudo` is needed unless your user is in the group `docker`.
 | Change the configuration of the KG | edit `deployment/kgserve/config.json` here, commit, pull on the server, run `sudo deployment/install.sh kgserve` (it restarts the sync and the linked data; with a new `inference`, the sync recreates the GraphDB repository and loads the release again) |
 | Update knowledge-graph-serve | set `KGSERVE_REF` in `install.sh` to the new commit, commit, pull on the server, run `sudo deployment/install.sh kgserve` |
 | Change the nginx sites | edit `deployment/nginx/`, commit, pull on the server, run `sudo deployment/install.sh front` |
+| Install or update the sitemap | pull on the server, run `sudo deployment/install.sh sitemap` (see [Sitemap](#sitemap)) |
+| Write the sitemap now | `sudo systemctl start kg-sitemap.service`; its log: `journalctl -u kg-sitemap` |
 | Check the certificate | `sudo certbot certificates`; `sudo certbot renew --dry-run` tests the renewal |
 | Use the GraphDB Workbench | open a tunnel to port 7201 from your computer ([SSH tunnels](#ssh-tunnels)), then <http://localhost:7201/> (repository `kg`) |
 | Give GraphDB more memory | add `environment: {GDB_JAVA_OPTS: -Xmx6g}` to `store` in `kgserve/compose.keng.yaml`, then run `install.sh kgserve` |
@@ -296,6 +301,30 @@ ssh -N keng-tunnel
 On Windows 10 and 11, the same commands work in PowerShell, with the OpenSSH client that comes with Windows.
 
 The ports answer only once knowledge-graph-serve runs on keng (`install.sh kgserve`).
+
+## Sitemap
+
+For search engines, `https://keng.istc.cnr.it/climate-change-kg/sitemap.xml` lists the pages of the entities of the
+KG (`https://keng.istc.cnr.it/climate-change-kg/id/...`, where `w3id.org` sends their IRIs), and `robots.txt`, at the
+root of the host, points to it. `sitemap/sitemap.py` asks the endpoint of knowledge-graph-serve (`127.0.0.1:8081`)
+for the entities of `sitemap/sitemap.rq`, and writes the index `sitemap.xml` and its gzipped parts
+`sitemap-<n>.xml.gz` (at most 50,000 URLs each) in `/srv/kgserve/sitemap`, which nginx serves. The `lastmod` of every
+URL is the date of the last change of the KG (`dct:modified` of `https://w3id.org/climate-change-kg`). The timer
+`kg-sitemap` runs it every 6 hours: it writes a new sitemap only when a new release has been loaded.
+
+Listed: every typed entity of the data (`https://w3id.org/climate-change-kg/data/...`), but the UKCP18 files (about
+462,000, reached from the pages of their series), the parts of a series by period, the time intervals of the files,
+the resources under a CMIP5 dataset and the fragments. On release 4.0.0 (tried on 2026-12-07 on the public endpoint):
+382,323 URLs in 8 parts, among them 154,247 datasets of CMIP5 and CORDEX-CMIP5, 207,998 series of the outputs,
+the simulations, ensembles, experiments, downscalings and products with their outputs, and the vocabularies
+(variables, indices, models, grids, units). The endpoint stops a query at its timeout and returns what it found until
+then, so the script queries the entities by slices of their IRIs (`SLICES` in `sitemap.py`) and checks each slice
+against its count: if a slice no longer fits in the timeout, it fails and leaves the sitemap as it was.
+
+Once it is installed (`sudo deployment/install.sh front`, for nginx and `robots.txt`, then `sudo deployment/install.sh
+sitemap`), add `https://keng.istc.cnr.it/climate-change-kg/` as a property of Google Search Console (a URL prefix,
+verified for example by an HTML file in `/var/www/keng/`, served by an `alias` like that of `robots.txt`), and submit
+the sitemap there; Bing Webmaster Tools can import the property from Google.
 
 ## The cases endpoint
 

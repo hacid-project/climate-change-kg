@@ -1,0 +1,9 @@
+# keng.istc.cnr.it: the Climate Change Knowledge Graph. Installed in /var/www/keng/ by
+# deployment/install.sh front. The pages of the entities are listed in the sitemap; the SPARQL
+# endpoint and its editor are not pages to crawl.
+User-agent: *
+Disallow: /climate-change-kg/sparql
+Disallow: /climate-change-kg/sparql-ui/
+Allow: /
+
+Sitemap: https://keng.istc.cnr.it/climate-change-kg/sitemap.xml

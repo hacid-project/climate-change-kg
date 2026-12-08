@@ -3,6 +3,7 @@
 #
 #   sudo deployment/install.sh kgserve   knowledge-graph-serve (Docker), on 127.0.0.1:8081
 #   sudo deployment/install.sh front     nginx on ports 80 and 443, and the certificate
+#   sudo deployment/install.sh sitemap   the sitemap of the pages of the entities (a systemd timer)
 #
 # Both can be run again at any time: they bring the server in line with the files of this
 # folder (e.g. after changing kgserve/config.json or KGSERVE_REF).
@@ -72,8 +73,9 @@ $others"
     apt-get update -q >/dev/null
     apt-get install -y -q nginx certbot >/dev/null
 
-    step "Installing the nginx sites"
-    install -d -m 755 "$WEBROOT"
+    step "Installing the nginx sites and robots.txt"
+    install -d -m 755 "$WEBROOT" /var/www/keng
+    install -m 644 "$HERE/nginx/robots.txt" /var/www/keng/robots.txt
     install -m 644 "$HERE/nginx/keng-http.conf" "$HERE/nginx/keng-https.conf" /etc/nginx/sites-available/
     rm -f /etc/nginx/sites-enabled/default
     ln -sfn ../sites-available/keng-http.conf /etc/nginx/sites-enabled/keng-http.conf
@@ -127,9 +129,30 @@ $others"
     echo "https://$DOMAIN/climate-change-kg/ is served by nginx; the certificate renews automatically."
 }
 
+install_sitemap() {
+    command -v python3 >/dev/null || die "python3 is not installed"
+    step "Installing sitemap.py and its query in /usr/local/lib/kg-sitemap"
+    install -d -m 755 /usr/local/lib/kg-sitemap
+    install -m 644 "$HERE/sitemap/sitemap.py" "$HERE/sitemap/sitemap.rq" /usr/local/lib/kg-sitemap/
+    install -d -m 755 -o www-data -g www-data /srv/kgserve/sitemap
+
+    step "Installing and starting the timer kg-sitemap"
+    install -m 644 "$HERE/sitemap/kg-sitemap.service" "$HERE/sitemap/kg-sitemap.timer" /etc/systemd/system/
+    systemctl daemon-reload
+    systemctl enable --now --quiet kg-sitemap.timer
+
+    step "Writing the sitemap now (a few minutes)"
+    systemctl start kg-sitemap.service || die "the sitemap failed: see journalctl -u kg-sitemap"
+    journalctl -u kg-sitemap --no-pager -n 3 -o cat
+
+    echo
+    echo "https://$DOMAIN/climate-change-kg/sitemap.xml is renewed every 6 hours (systemctl list-timers kg-sitemap.timer)."
+}
+
 [ "$(id -u)" -eq 0 ] || die "run it as root (sudo)"
 case "${1:-}" in
     kgserve) install_kgserve ;;
     front) install_front ;;
-    *) die "usage: $0 kgserve|front" ;;
+    sitemap) install_sitemap ;;
+    *) die "usage: $0 kgserve|front|sitemap" ;;
 esac
