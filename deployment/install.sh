@@ -15,7 +15,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 DOMAIN=keng.istc.cnr.it
 # knowledge-graph-serve, at a reviewed commit (update it to deploy a newer version).
 KGSERVE_REPO=https://github.com/miguel76/knowledge-graph-serve.git
-KGSERVE_REF="${KGSERVE_REF:-8ad2a166620adf51a2ff536b2c17b9d704741cb7}"
+KGSERVE_REF="${KGSERVE_REF:-7900a1653996ffdede77fd44d9803ccabc258aac}"
 KGSERVE_DIR="${KGSERVE_DIR:-/srv/kgserve/climate-change-kg}"
 # Where nginx answers the HTTP challenges of Let's Encrypt.
 WEBROOT=/var/www/letsencrypt

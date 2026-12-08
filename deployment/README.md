@@ -29,7 +29,7 @@ folder sets up the server: Ubuntu 24.04 LTS, 16 GB of RAM, 28.5 GB of disk.
   with this configuration (`kgserve/config.json`):
 
   ```json
-  {"zenodo": "10.5281/zenodo.24305088", "inference": "rdfsplus-optimized", "describeInferred": false, "excludeFiles": ["void.ttl"]}
+  {"zenodo": "10.5281/zenodo.24305088", "inference": "rdfsplus-optimized", "describeInferred": false, "excludeFiles": ["void.ttl"], "canonicalIri": true}
   ```
 
   The concept DOI always resolves to the latest release: the sync checks the record every hour and loads a new release
@@ -40,6 +40,8 @@ folder sets up the server: Ubuntu 24.04 LTS, 16 GB of RAM, 28.5 GB of disk.
   the dump already holds the same description as the graph `https://w3id.org/climate-change-kg/data/kg`. Loaded
   too, it would be a second copy in a graph of its own (`https://doi.org/10.5281/zenodo.24305088#void.ttl`, the
   default `triplesGraph` of knowledge-graph-serve), counted in the statistics of the endpoint.
+  With `canonicalIri`, the page of an entity declares its IRI as its canonical URL, for search engines (see
+  "Sitemap").
 
 ## What changes from climate-change-kg-docker
 
@@ -328,10 +330,17 @@ again 6 hours later. To see the last runs: `systemctl list-timers kg-sitemap.tim
 `sudo journalctl -u kg-sitemap.service --since today` (the log needs `sudo` or the group `systemd-journal`); to run it
 at once: `sudo systemctl start kg-sitemap.service`.
 
-Once it is installed (`sudo deployment/install.sh front`, for nginx and `robots.txt`, then `sudo deployment/install.sh
-sitemap`), add `https://keng.istc.cnr.it/climate-change-kg/` as a property of Google Search Console (a URL prefix,
-verified for example by an HTML file in `/var/www/keng/`, served by an `alias` like that of `robots.txt`), and submit
-the sitemap there; Bing Webmaster Tools can import the property from Google.
+Search engines find the sitemap in `robots.txt` (`sudo deployment/install.sh front`, for nginx and `robots.txt`, then
+`sudo deployment/install.sh sitemap`): Google Search Console or Bing Webmaster Tools are not needed (they only add
+reports of how the sitemap was read).
+
+The sitemap lists the URLs of the pages on keng: a sitemap may list only the URLs of its own host, or of another host
+whose `robots.txt` points to it (sitemaps.org protocol, "Sitemaps & Cross Submits", checked on 2026-12-08), and
+`https://w3id.org/robots.txt` is not ours. So that search engines index the IRIs
+(`https://w3id.org/climate-change-kg/data/...`) rather than the URLs of keng, every page declares its IRI as its
+canonical URL (`<link rel="canonical">`, `"canonicalIri": true` in `kgserve/config.json`, an option of
+knowledge-graph-serve since 7900a16); the redirect of w3id.org is a 303, which Google does not take as a sign that its target is the URL to index (Google, "Redirects and
+Google Search", checked on 2026-12-08).
 
 ## The cases endpoint
 
