@@ -199,9 +199,11 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   (action 66 of the paper), not in a minor one. **Revised: Decision of M. Ceriani (2026-12-08)**, done in release
   4.2.0, as a fix of the IRIs restructured in 4.0.0: the series of `land-indices` have no keys `domain` and `grid`
   (e.g. `projection;project=ukcp18;collection=land-indices;experiment=rcp85;member=01/output/series;variable=jetlat;frequency=day`),
-  and their IRIs up to 4.1.0 (`...;frequency=day;domain=global;grid=60km`) stay, with a label and a comment,
-  `owl:deprecated true` and `dcterms:isReplacedBy` the new series, so that they keep resolving; they are to be dropped
-  in the next major release. Their files, read on 2026-12-08 with a CEDA access token (OPeNDAP, member 01 of rcp85,
+  and their IRIs up to 4.1.0 (`...;frequency=day;domain=global;grid=60km`) stay, with a label, their notation and a
+  comment, `owl:deprecated true` and `dcterms:isReplacedBy` the new series, so that they keep resolving; they are to
+  be dropped in the next major release. They are typed `dul:InformationObject`, not as series (`vds:Dataset`,
+  `cliso:SingleProjection`), so that they are neither counted nor checked as datasets (the shapes require a type and,
+  for a composed IRI, a notation). Their files, read on 2026-12-08 with a CEDA access token (OPeNDAP, member 01 of rcp85,
   v20200910), confirm one value at each time, with no spatial axes, each index on a region of its own (scalar
   latitude and longitude with bounds): `jetlat` and `jetstr` 15° to 70° N, 60.4° W to 0.4° E, at 850 hPa; `wtype8`
   and `wtype30` 32.5° to 72.5° N, 32.5° W to 22.5° E; `naodjf` the pressure gradient between Gibraltar and Iceland

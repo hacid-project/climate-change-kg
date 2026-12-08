@@ -237,9 +237,13 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         if $collection == "land-indices" then
             (._series_keys + {domain: .domain, grid: .resolution} | {_series_keys: .}) |
             SIMULATIONS::series_level($level) |
+            # (an information object: not a series any more, so not a
+            # vds:Dataset, which would be counted and checked as one)
             {
                 "@id": .iri,
+                "@type": "dul:InformationObject",
                 label: "\(.label) (deprecated)",
+                acronym: .path,
                 comment: "The series up to release 4.1.0, with the keys domain and grid of the metadata of its files: deprecated, replaced by the series without them (a circulation index is one value at each time, on no spatial grid).",
                 deprecated: true,
                 replaced_by: $series.iri
