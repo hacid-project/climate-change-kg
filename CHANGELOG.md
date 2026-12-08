@@ -7,6 +7,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Deployment
+
+- **Retries of the sitemap**: `deployment/sitemap/sitemap.py` tries again a query that fails with an error of the
+  server, the gateway or the connection, or a slice whose count does not match, after 1 and then 5 minutes; on
+  2026-12-08 one query went past the timeout of the gateway of the endpoint (`HTTP 504`) and the sitemap of 4.1.0 was
+  not written. The log of the runs is described in `deployment/README.md` ("Sitemap").
+
 ## 4.1.0 - 2026-12-08
 
 ### Knowledge graph
