@@ -9,6 +9,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Deployment
 
+- **The IRIs as the canonical URLs of the entity pages**: `"canonicalIri": true` in `deployment/kgserve/config.json`
+  and knowledge-graph-serve 7900a16 (`KGSERVE_REF`), which has that option: every entity page declares its IRI
+  (`https://w3id.org/climate-change-kg/data/...`) as its canonical URL (`<link rel="canonical">`), so that search
+  engines index the IRIs rather than the URLs of keng. `deployment/README.md`, "Sitemap": Search Console is not needed.
+
+### Deployment
+
 - **Retries of the sitemap**: `deployment/sitemap/sitemap.py` tries again a query that fails with an error of the
   server, the gateway or the connection, or a slice whose count does not match, after 1 and then 5 minutes; on
   2026-12-08 one query went past the timeout of the gateway of the endpoint (`HTTP 504`) and the sitemap of 4.1.0 was
