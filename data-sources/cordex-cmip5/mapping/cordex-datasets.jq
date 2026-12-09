@@ -246,7 +246,9 @@ def cordex_dataset_part_jsonld:
 # domain, of the experiments of the domain, of their outputs, and of
 # CORDEX-CMIP5 and its output, with their labels and notations (see
 # cordex_simulation_iris). Their spatial grid is the CORDEX grid of the domain
-# (cordex_grid_iri), if any. Also the nodes of the driving CMIP5 simulation
+# (cordex_grid_iri), if any: that of the files of the run; an output pooling
+# runs on different grids gets the grid of the domain once all the records are
+# loaded (consolidation/CORDEX-pooled-grids.ru). Also the nodes of the driving CMIP5 simulation
 # (cmip5_simulation_jsonld) and of the driving model (cmip5_model_jsonld, with
 # its name, cmip5_model_name, without its institutes), if any.
 #

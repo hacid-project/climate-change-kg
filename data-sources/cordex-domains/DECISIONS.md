@@ -132,8 +132,12 @@ in `data-sources/grids/check/report.md`).
   another institute with the same model on the same domain, whose files were not read, keep the grid of the domain,
   unverified. Two cases: `NAM-22` CRCM5 of UQAM (on the grid of the files of OURANOS from 4.0.0 to 4.2.0, back on the
   grid of `NAM-22`) and `SEA-22` RegCM4-7 of ICTP (9 runs; the grid of RU-CORE applies to RU-CORE only)
-  (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). As the outputs of the experiments
-  already did, an output that pools runs on two grids depends on both: the outputs of the driving ensembles and
-  ensembles of CRCM5 on `NAM-22` and of RegCM4-7 on `SEA-22` with runs of both institutes (6 and 6, checked on the
-  build of 2026-12-09) depend on the grid of the domain and on that of the model (proposal, pending the confirmation
-  of M. Ceriani).
+  (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). 
+- **Outputs pooling runs on different grids.** Decision of M. Ceriani (2026-12-09): an output depends on one spatial
+  grid only, as several would count as several spatial dimensions. An output that pools runs on different grids (of
+  a driving ensemble, an ensemble, an experiment or the experiments of a domain) is on the grid of the domain; one
+  whose runs are all on the same grid keeps it (`consolidation/CORDEX-pooled-grids.ru`, once all the records are
+  loaded, as the mapping maps each page of the search results on its own). On the build of 2026-12-09, 50 outputs:
+  the 34 outputs of experiments that pooled the grids of the domain and of its regional models since 4.0.0, the 4 of
+  `SEA-22` with its new grids, and 12 ensembles that pool runs of two institutes (6 of CRCM5 on `NAM-22`, 6 of
+  RegCM4-7 on `SEA-22`).

@@ -20,9 +20,12 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   Ceriani, 2026-12-09; `cordex_grid_iri` in `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `institutes` in
   `rcm-grids.json`): another institute with the same model on the same domain, whose files could not be read, keeps
   the grid of the domain. The simulations of CRCM5 of UQAM on `NAM-22`, on the grid of the files of OURANOS since
-  4.0.0, are back on the grid of `NAM-22`; those of RegCM4-7 of ICTP on `SEA-22` stay on it. The outputs of the 12
-  ensembles of these two models that pool the runs of both institutes depend on both grids, as the outputs of the
-  experiments do.
+  4.0.0, are back on the grid of `NAM-22`; those of RegCM4-7 of ICTP on `SEA-22` stay on it.
+- **An output of CORDEX-CMIP5 that pools runs on different grids is on the grid of the domain** (decision of M.
+  Ceriani, 2026-12-09; `consolidation/CORDEX-pooled-grids.ru`): it no longer depends on each of the grids of its
+  runs, as on several spatial dimensions. 50 outputs: 34 outputs of experiments (on the grids of the domain and of
+  its regional models since 4.0.0), the 4 of `SEA-22`, and 12 ensembles of CRCM5 on `NAM-22` and RegCM4-7 on
+  `SEA-22` with runs of two institutes. The outputs whose runs are all on the same grid keep it.
 
 ### Deployment
 
