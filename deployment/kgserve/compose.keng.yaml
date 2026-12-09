@@ -34,15 +34,3 @@ services:
 
   web:
     <<: *logging
-    # nginx resolves "store" and "linked-data" once, when it starts. When an update recreates
-    # one of them (a new image or new settings), the container gets another address, and nginx
-    # kept the old one: on 2026-12-09, after the store was recreated with a new GDB_JAVA_OPTS,
-    # every SPARQL request answered 502 Bad Gateway while the pages worked. With restart: true,
-    # Compose restarts web whenever it recreates or restarts one of these services.
-    depends_on:
-      store:
-        condition: service_started
-        restart: true
-      linked-data:
-        condition: service_started
-        restart: true

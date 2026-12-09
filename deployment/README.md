@@ -263,12 +263,14 @@ was dropped, and the commit failed with `transaction with id ... not registered`
 served). `compose.keng.yaml` sets the timeout to 7200 s (`GDB_JAVA_OPTS`). If the error comes back with a longer
 upload, raise it.
 
-**SPARQL answers 502 while the pages work.** nginx (the `web` service) looks up the addresses of `store` and
-`linked-data` once, when it starts. When an update recreates one of them, it gets another address, and nginx keeps
-sending requests to the old one: on 2026-12-09, after `install.sh kgserve` recreated the store with the new
-`GDB_JAVA_OPTS`, every SPARQL request answered 502 Bad Gateway. `compose.keng.yaml` now makes Compose restart `web`
-whenever it recreates or restarts one of the two (`depends_on` with `restart: true`). If it happens anyway, run
-`sudo docker compose restart web` in the directory of knowledge-graph-serve.
+**SPARQL answers 502 while the pages work.** Up to knowledge-graph-serve `7900a16`, nginx (the `web` service) looked
+up the addresses of `store` and `linked-data` once, when it started: on 2026-12-09, after `install.sh kgserve`
+recreated the store with the new `GDB_JAVA_OPTS`, the store got another address and every SPARQL request answered 502
+Bad Gateway, until `web` was restarted. Since `ec3eb9c` (miguel76/knowledge-graph-serve#9) nginx looks them up again
+at most every 10 s, so recreating the store needs no restart. nginx reads its configuration (`nginx/` of
+knowledge-graph-serve) only when it starts: `install.sh kgserve` restarts `web` when a new `KGSERVE_REF` changes it.
+If the 502 comes back, run `sudo docker compose restart web` in the directory of knowledge-graph-serve, and look at
+`sudo docker compose logs web`.
 
 ## SSH tunnels
 
