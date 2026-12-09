@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 4.3.0 - 2026-12-09
+
 ### Knowledge graph
 
 - **Two more CORDEX-CMIP5 grids read on the data files** (action 51 of the paper, 2026-12-09): the groups not read
