@@ -49,7 +49,7 @@ In release {{ release.version }} ({{ release.date }}, [{{ release.doi }}](https:
 - metadata from the [UK Climate Projections 2018 (UKCP18)](https://www.metoffice.gov.uk/research/approach/collaboration/ukcp) of the Met Office: global, regional and local (convection-permitting) projections, probabilistic projections, derived projections and indices, including projections at global warming levels.
 
 For all of them, the knowledge graph describes which model produced each simulation, under which scenario, which variables each dataset provides, and with which spatial and temporal coverage and resolution.
-It also connects the projections of the different projects: the chains of downscalings from global to regional to local simulations, and the datasets derived from other datasets (e.g., regridded, aggregated or converted to other units).
+It also connects the projections of the different projects: the chains of downscalings from global to regional to convection-permitting simulations, and the datasets derived from other datasets (e.g., regridded, aggregated or converted to other units).
 
 ## Climate service process
 

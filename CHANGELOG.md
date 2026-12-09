@@ -7,6 +7,14 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Website
+
+- **CQ14 says convection-permitting rather than local** (`website/_data/cqs.json`, `website/content.md`; comment of
+  F. Fung on the paper, 2026-11-27: "local" is the name of the UKCP18 projections at 2.2 km, not a general term): the
+  question and the description of `list-downscaling-chains` speak of convection-permitting simulations, and the
+  variables of the query are `?cp_simulation` and `?cp_model` (were `?local_simulation` and `?local_model`). Same
+  results.
+
 ## 4.3.0 - 2026-12-09
 
 ### Knowledge graph

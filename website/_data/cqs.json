@@ -204,13 +204,13 @@
       "id": "CQ14",
       "category": "projections",
       "title": "Downscaling chains",
-      "question": "Which chains of successive downscalings exist, from a global simulation through regional to local simulations, and which model is used at each step?",
+      "question": "Which chains of successive downscalings exist, from a global simulation through regional to convection-permitting simulations, and which model is used at each step?",
       "queries": [
         {
           "id": "list-downscaling-chains",
           "title": "List downscaling chains",
-          "description": "List the two-step downscaling chains (global, then regional, then local simulation), with the model used at each step.",
-          "query": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX cliso: <https://w3id.org/cliso/>\n\nSELECT\n    ?global_simulation ?global_model\n    ?regional_simulation ?regional_model\n    ?local_simulation ?local_model\nWHERE {\n    ?local_simulation cliso:isDownscalingOf ?regional_simulation;\n        cliso:usesModel ?local_model.\n    ?regional_simulation cliso:isDownscalingOf ?global_simulation;\n        cliso:usesModel ?regional_model.\n    ?global_simulation cliso:usesModel ?global_model.\n    FILTER NOT EXISTS { ?global_simulation cliso:isDownscalingOf ?any }\n}\nORDER BY ?global_simulation ?regional_simulation ?local_simulation\n"
+          "description": "List the two-step downscaling chains (global, then regional, then convection-permitting simulation), with the model used at each step.",
+          "query": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX cliso: <https://w3id.org/cliso/>\n\nSELECT\n    ?global_simulation ?global_model\n    ?regional_simulation ?regional_model\n    ?cp_simulation ?cp_model\nWHERE {\n    ?cp_simulation cliso:isDownscalingOf ?regional_simulation;\n        cliso:usesModel ?cp_model.\n    ?regional_simulation cliso:isDownscalingOf ?global_simulation;\n        cliso:usesModel ?regional_model.\n    ?global_simulation cliso:usesModel ?global_model.\n    FILTER NOT EXISTS { ?global_simulation cliso:isDownscalingOf ?any }\n}\nORDER BY ?global_simulation ?regional_simulation ?cp_simulation\n"
         }
       ]
     },
