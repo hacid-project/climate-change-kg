@@ -7,6 +7,14 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Deployment
+
+- **Transaction timeout of GraphDB**: `deployment/kgserve/compose.keng.yaml` sets
+  `-Drdf4j.server.txn.registry.timeout=7200` in `GDB_JAVA_OPTS` of the store, with the heap of 4 GB it had. The load
+  of 4.2.0 failed five times on 2026-12-09 at the commit ("transaction with id ... not registered"): GraphDB did not
+  answer the pings of the sync during the 27-minute upload of the dump, and dropped the transaction after 60 s
+  without a touch. See `deployment/README.md`, "Operations".
+
 ## 4.2.0 - 2026-12-08
 
 ### Knowledge graph
