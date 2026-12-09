@@ -14,6 +14,9 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   of 4.2.0 failed five times on 2026-12-09 at the commit ("transaction with id ... not registered"): GraphDB did not
   answer the pings of the sync during the 27-minute upload of the dump, and dropped the transaction after 60 s
   without a touch. See `deployment/README.md`, "Operations".
+- **nginx restarted with the store**: in `deployment/kgserve/compose.keng.yaml`, `web` depends on `store` and
+  `linked-data` with `restart: true`. nginx resolves their names once, when it starts: after `install.sh kgserve`
+  recreated the store on 2026-12-09, the SPARQL endpoint answered 502 Bad Gateway until `web` was restarted.
 
 ## 4.2.0 - 2026-12-08
 

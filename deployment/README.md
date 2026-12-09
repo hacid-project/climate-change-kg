@@ -263,6 +263,13 @@ was dropped, and the commit failed with `transaction with id ... not registered`
 served). `compose.keng.yaml` sets the timeout to 7200 s (`GDB_JAVA_OPTS`). If the error comes back with a longer
 upload, raise it.
 
+**SPARQL answers 502 while the pages work.** nginx (the `web` service) looks up the addresses of `store` and
+`linked-data` once, when it starts. When an update recreates one of them, it gets another address, and nginx keeps
+sending requests to the old one: on 2026-12-09, after `install.sh kgserve` recreated the store with the new
+`GDB_JAVA_OPTS`, every SPARQL request answered 502 Bad Gateway. `compose.keng.yaml` now makes Compose restart `web`
+whenever it recreates or restarts one of the two (`depends_on` with `restart: true`). If it happens anyway, run
+`sudo docker compose restart web` in the directory of knowledge-graph-serve.
+
 ## SSH tunnels
 
 Two ports answer on the server only, not on the internet:
