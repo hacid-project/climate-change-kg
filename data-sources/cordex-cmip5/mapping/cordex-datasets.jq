@@ -77,26 +77,33 @@ def cordex_model_jsonld:
 
 # IRI of the CORDEX grid of the files of a regional model on a domain (input:
 # the domain, e.g. EUR-11; $rcm_name: the regional model, e.g. RACMO22E, or
-# null): the grid of the files of that model on that domain where it is not
-# the grid of the domain (<domain>/<rcm_name>, from the files: see
-# data-sources/cordex-domains/mapping/rcm-grids.json), otherwise the grid of
-# the domain; null for a domain not among the grids of the KG ($grids,
-# {<domain or domain/rcm_name>: true}: the domain tables, the supplementary
+# null; $institute: the institute that ran it, or null): the grid of the files
+# of that model on that domain where it is not the grid of the domain
+# (<domain>/<rcm_name>, from the files: see
+# data-sources/cordex-domains/mapping/rcm-grids.json), for the institutes whose
+# files were read on it; otherwise (another institute, whose files were not
+# read: decision of M. Ceriani, 2026-12-09) the grid of the domain; null for a
+# domain not among the grids of the KG ($grids, {<domain>: true,
+# <domain/rcm_name>: [<institute>, ...]}: the domain tables, the supplementary
 # grids, e.g. AUS, ARC-22, SAM-20, and the grids of the regional models; see
 # data-sources/cordex-domains); without $grids (null), any domain with a
 # resolution in its name (e.g. EUR-11, not AUS)
-def cordex_grid_iri($grids; $rcm_name):
+def cordex_grid_iri($grids; $rcm_name; $institute):
     if $grids == null then
         (if test("-") then ns + "cordex/grids/\(.)" else null end)
-    elif $rcm_name != null and $grids["\(.)/\($rcm_name)"] then ns + "cordex/grids/\(.)/\($rcm_name)"
+    elif $rcm_name != null and ($grids["\(.)/\($rcm_name)"] | type == "array" and index([$institute]) != null)
+    then ns + "cordex/grids/\(.)/\($rcm_name)"
     elif $grids[.] then ns + "cordex/grids/\(.)"
     else null
     end;
+def cordex_grid_iri($grids; $rcm_name): cordex_grid_iri($grids; $rcm_name; null);
 
 # The grids of the KG (input: the CORDEX-CMIP5 grids, as
 # data-sources/cordex-domains/data/CORDEX-CMIP5.json) as {<domain>: true} and
-# {<domain>/<rcm_name>: true}, for cordex_grid_iri
-def cordex_grids: map({key: (.CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end)), value: true}) | from_entries;
+# {<domain>/<rcm_name>: [<institute>, ...]} (the institutes whose files were
+# read on that grid), for cordex_grid_iri
+def cordex_grids: map({key: (.CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end)),
+    value: (if .rcm_name then (.institutes // [.institute]) else true end)}) | from_entries;
 
 # Reference to a node (null without IRI)
 def _id_or_null($iri): if $iri != null then id($iri) else null end;
@@ -168,7 +175,7 @@ def cordex_simulation_iris:
                 {model: $driving_model, $experiment, $ensemble} | cmip5_simulation_iri
             else null end
         ),
-        grid: ($domain | cordex_grid_iri($grids; $rcm_name))
+        grid: ($domain | cordex_grid_iri($grids; $rcm_name; $institute))
     } |
     . + {
         simulation: .run.iri,
@@ -239,7 +246,9 @@ def cordex_dataset_part_jsonld:
 # domain, of the experiments of the domain, of their outputs, and of
 # CORDEX-CMIP5 and its output, with their labels and notations (see
 # cordex_simulation_iris). Their spatial grid is the CORDEX grid of the domain
-# (cordex_grid_iri), if any. Also the nodes of the driving CMIP5 simulation
+# (cordex_grid_iri), if any: that of the files of the run; an output pooling
+# runs on different grids gets the grid of the domain once all the records are
+# loaded (consolidation/CORDEX-pooled-grids.ru). Also the nodes of the driving CMIP5 simulation
 # (cmip5_simulation_jsonld) and of the driving model (cmip5_model_jsonld, with
 # its name, cmip5_model_name, without its institutes), if any.
 #
@@ -440,7 +449,8 @@ def cordex_dataset_jsonld($variables; $grids):
     temporal_grid as $time |
     ($time | temporal_iris) as $time_iris |
     (.rcm_name[0]) as $rcm_name |
-    (.domain[0] | cordex_grid_iri($grids; $rcm_name)) as $grid |
+    (.master_id | split(".")[3]) as $institute |
+    (.domain[0] | cordex_grid_iri($grids; $rcm_name; $institute)) as $grid |
     (
         # Dataset
         {

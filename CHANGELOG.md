@@ -7,6 +7,26 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **Two more CORDEX-CMIP5 grids read on the data files** (action 51 of the paper, 2026-12-09): the groups not read
+  before were tried again, and `esg-dn1.ru.ac.th` answered for `SEA-22` RU-CORE RegCM4-3 and RegCM4-7, whose files
+  are on a Mercator grid with steps of 25 km (253 × 191 points), not on the rotated grid of `SEA-22`. They get grids
+  of their own, `cordex/grids/SEA-22/RegCM4-3` and `cordex/grids/SEA-22/RegCM4-7`
+  (`data-sources/cordex-domains/mapping/rcm-grids.json`, 21 grids), and their simulations and datasets refer to them,
+  as for the 19 grids of 4.0.0. The other 67 groups still do not answer, and none has a copy on another data node.
+  `data-sources/cordex-domains/DECISIONS.md`.
+- **The grid of the files of a regional model only for the institutes whose files were read** (decision of M.
+  Ceriani, 2026-12-09; `cordex_grid_iri` in `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `institutes` in
+  `rcm-grids.json`): another institute with the same model on the same domain, whose files could not be read, keeps
+  the grid of the domain. The simulations of CRCM5 of UQAM on `NAM-22`, on the grid of the files of OURANOS since
+  4.0.0, are back on the grid of `NAM-22`; those of RegCM4-7 of ICTP on `SEA-22` stay on it.
+- **An output of CORDEX-CMIP5 that pools runs on different grids is on the grid of the domain** (decision of M.
+  Ceriani, 2026-12-09; `consolidation/CORDEX-pooled-grids.ru`): it no longer depends on each of the grids of its
+  runs, as on several spatial dimensions. 50 outputs: 34 outputs of experiments (on the grids of the domain and of
+  its regional models since 4.0.0), the 4 of `SEA-22`, and 12 ensembles of CRCM5 on `NAM-22` and RegCM4-7 on
+  `SEA-22` with runs of two institutes. The outputs whose runs are all on the same grid keep it.
+
 ### Deployment
 
 - **Transaction timeout of GraphDB**: `deployment/kgserve/compose.keng.yaml` sets

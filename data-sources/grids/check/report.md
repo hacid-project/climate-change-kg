@@ -62,7 +62,7 @@ Axes: added 33, agrees 63, approximate 4, differs 1, refined 1.
 
 ## CORDEX-CMIP5 grids (`cordex-check.json`)
 
-Groups (domain, institute, regional model): 137; agrees 49, differs 19, not read 69.
+Groups (domain, institute, regional model): 137; agrees 49, differs 21, not read 67.
 
 | Domain | Institute, model | Table | Verdict | Differences, notes or errors | Data node |
 |:--|:--|:--|:--|:--|:--|
@@ -191,8 +191,8 @@ Groups (domain, institute, regional model): 137; agrees 49, differs 19, not read
 | SAM-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | SEA-22 | GERICS REMO2015 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | SEA-22 | ICTP RegCM4-7 | domain tables | not read | esgf-ictp.hpc.cineca.it: HTTP Error 404: |  |
-| SEA-22 | RU-CORE RegCM4-3 | domain tables | not read | esg-dn1.ru.ac.th: HTTP Error 503: Service Unavailable |  |
-| SEA-22 | RU-CORE RegCM4-7 | domain tables | not read | esg-dn1.ru.ac.th: HTTP Error 503: Service Unavailable |  |
+| SEA-22 | RU-CORE RegCM4-3 | domain tables | differs | coordinates x, y (no grid mapping), not rotated | esg-dn1.ru.ac.th |
+| SEA-22 | RU-CORE RegCM4-7 | domain tables | differs | coordinates x, y (mercator), not rotated | esg-dn1.ru.ac.th |
 | SEA-22 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | WAS-22 | CLMcom-ETH COSMO-crCLIM-v1-1 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | WAS-22 | GERICS REMO2015 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
@@ -204,7 +204,7 @@ Groups (domain, institute, regional model): 137; agrees 49, differs 19, not read
 | WAS-44i | MPI-CSC REMO2009 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | WAS-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 
-Grids of the files of regional models in the KG (`data-sources/cordex-domains/mapping/rcm-grids.json`): 19; conflicts: 0.
+Grids of the files of regional models in the KG (`data-sources/cordex-domains/mapping/rcm-grids.json`): 21; conflicts: 0.
 
 Groups not read, by the answers of their data nodes:
 
@@ -213,7 +213,6 @@ Groups not read, by the answers of their data nodes:
 - 10: esgf-ictp.hpc.cineca.it: HTTP Error 404:
 - 3: esg1.umr-cnrm.fr: HTTP Error 503: Service Unavailable
 - 2: vesg.ipsl.upmc.fr: HTTP Error 404: Not Found
-- 2: esg-dn1.ru.ac.th: HTTP Error 503: Service Unavailable
 - 2: esg-cccr.tropmet.res.in: expired certificate
 - 1: esgf.dwd.de: expired certificate; esgf1.dkrz.de: HTTP Error 404: Not Found
 - 1: esgf.ceda.ac.uk: HTTP Error 404: Not Found
