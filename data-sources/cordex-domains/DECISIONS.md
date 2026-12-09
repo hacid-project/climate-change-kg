@@ -132,4 +132,8 @@ in `data-sources/grids/check/report.md`).
   another institute with the same model on the same domain, whose files were not read, keep the grid of the domain,
   unverified. Two cases: `NAM-22` CRCM5 of UQAM (on the grid of the files of OURANOS from 4.0.0 to 4.2.0, back on the
   grid of `NAM-22`) and `SEA-22` RegCM4-7 of ICTP (9 runs; the grid of RU-CORE applies to RU-CORE only)
-  (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`).
+  (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). As the outputs of the experiments
+  already did, an output that pools runs on two grids depends on both: the outputs of the driving ensembles and
+  ensembles of CRCM5 on `NAM-22` and of RegCM4-7 on `SEA-22` with runs of both institutes (6 and 6, checked on the
+  build of 2026-12-09) depend on the grid of the domain and on that of the model (proposal, pending the confirmation
+  of M. Ceriani).
