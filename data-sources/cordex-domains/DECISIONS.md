@@ -94,8 +94,8 @@ in `data-sources/grids/check/report.md`).
 - **Grids of the files** (`mapping/rcm-grids.json`, made by `data-sources/grids/check/integrate_cordex.py`). Of the
   137 groups of files (domain, institute, regional model) of the ESGF records, 70 were read (68 on 2026-12-06/07, 2
   more on 2026-12-09): 49 are on the grid of their domain, 21 are not. A domain and regional model whose files are not on the grid of the domain has its own
-  grid, `cordex/grids/<domain>/<rcm_name>` (e.g. `AUS-44/WRF360J`), part of the same domain, and its simulations and
-  datasets refer to it (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). The differences:
+  grid, `cordex/grids/<domain>/<rcm_name>` (e.g. `AUS-44/WRF360J`), part of the same domain, and the simulations and
+  datasets of the institutes whose files were read refer to it (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). The differences:
   - another pole (`AUS-44` WRF360J and WRF360K, 147.63° 60.31° in place of 141.38° 60.31°; `CAM-22`, `CAM-44`
     CRCM5, 113.975° 75.75° in place of 113.98° 75.74°);
   - fewer or more points, or a shifted first point, on the rotated coordinates of the domain (`AUS-44` WRF360L,
@@ -127,9 +127,9 @@ in `data-sources/grids/check/report.md`).
   2026-12-09 for the files of each group, gives no replica, and only two groups with files on a second data node of
   their own (`EUR-11` CLMcom CCLM4-8-17 also on `esgf.dwd.de`, `NAM-22` UQAM CRCM5 also on `cordexesg.dmi.dk`), which
   do not answer either.
-- **Unread files of a model whose grid was read** (proposal, pending the confirmation of M. Ceriani, 2026-12-09). The
-  grid of a regional model on a domain is that of its files (`<domain>/<rcm_name>`), whoever ran it: so the
-  simulations of an institute whose files were not read take the grid read on the files of another institute with
-  the same model on the same domain, unverified. Two cases: `NAM-22` CRCM5 (UQAM, not read, on the grid of the files
-  of OURANOS, since 2026-12-07) and, since 2026-12-09, `SEA-22` RegCM4-7 (ICTP, 9 runs, not read, on the grid of the
-  files of RU-CORE). The alternative would keep them on the grid of the domain, also unverified.
+- **Unread files of a model whose grid was read.** Decision of M. Ceriani (2026-12-09): the grid read on the files
+  of an institute is that of its simulations only (`institutes` in `mapping/rcm-grids.json`); the simulations of
+  another institute with the same model on the same domain, whose files were not read, keep the grid of the domain,
+  unverified. Two cases: `NAM-22` CRCM5 of UQAM (on the grid of the files of OURANOS from 4.0.0 to 4.2.0, back on the
+  grid of `NAM-22`) and `SEA-22` RegCM4-7 of ICTP (9 runs; the grid of RU-CORE applies to RU-CORE only)
+  (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`).

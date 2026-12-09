@@ -4,6 +4,9 @@
     {
       "rcm_name": "RRCM",
       "institute": "MGO",
+      "institutes": [
+        "MGO"
+      ],
       "domain_id": "ARC-44",
       "region": "11",
       "domain": "Arctic",
@@ -23,6 +26,9 @@
     {
       "rcm_name": "WRF360J",
       "institute": "UNSW",
+      "institutes": [
+        "UNSW"
+      ],
       "domain_id": "AUS-44",
       "region": "9",
       "domain": "Australasia",
@@ -43,6 +49,9 @@
     {
       "rcm_name": "WRF360K",
       "institute": "UNSW",
+      "institutes": [
+        "UNSW"
+      ],
       "domain_id": "AUS-44",
       "region": "9",
       "domain": "Australasia",
@@ -63,6 +72,9 @@
     {
       "rcm_name": "WRF360L",
       "institute": "UNSW",
+      "institutes": [
+        "UNSW"
+      ],
       "domain_id": "AUS-44",
       "region": "9",
       "domain": "Australasia",
@@ -83,6 +95,9 @@
     {
       "rcm_name": "CCAM-1704",
       "institute": "CSIRO",
+      "institutes": [
+        "CSIRO"
+      ],
       "domain_id": "AUS-44i",
       "region": "9",
       "domain": "Australasia",
@@ -103,6 +118,9 @@
     {
       "rcm_name": "WRF360J",
       "institute": "UNSW",
+      "institutes": [
+        "UNSW"
+      ],
       "domain_id": "AUS-44i",
       "region": "9",
       "domain": "Australasia",
@@ -123,6 +141,9 @@
     {
       "rcm_name": "WRF360K",
       "institute": "UNSW",
+      "institutes": [
+        "UNSW"
+      ],
       "domain_id": "AUS-44i",
       "region": "9",
       "domain": "Australasia",
@@ -143,6 +164,9 @@
     {
       "rcm_name": "CRCM5",
       "institute": "OURANOS",
+      "institutes": [
+        "OURANOS"
+      ],
       "domain_id": "CAM-22",
       "region": "2",
       "domain": "Central America",
@@ -163,6 +187,9 @@
     {
       "rcm_name": "CRCM5",
       "institute": "OURANOS",
+      "institutes": [
+        "OURANOS"
+      ],
       "domain_id": "CAM-44",
       "region": "2",
       "domain": "Central America",
@@ -183,6 +210,9 @@
     {
       "rcm_name": "RCA4",
       "institute": "SMHI",
+      "institutes": [
+        "SMHI"
+      ],
       "domain_id": "CAM-44",
       "region": "2",
       "domain": "Central America",
@@ -203,6 +233,9 @@
     {
       "rcm_name": "RegCM4-3",
       "institute": "ICTP",
+      "institutes": [
+        "ICTP"
+      ],
       "domain_id": "CAM-44",
       "region": "2",
       "domain": "Central America",
@@ -222,6 +255,9 @@
     {
       "rcm_name": "RegCM4-3",
       "institute": "BOUN",
+      "institutes": [
+        "BOUN"
+      ],
       "domain_id": "CAS-44",
       "region": "8",
       "domain": "Central Asia",
@@ -241,6 +277,9 @@
     {
       "rcm_name": "ALADIN52",
       "institute": "HMS",
+      "institutes": [
+        "HMS"
+      ],
       "domain_id": "EUR-44",
       "region": "4",
       "domain": "Europe",
@@ -260,6 +299,9 @@
     {
       "rcm_name": "ALARO-0",
       "institute": "RMIB-UGent",
+      "institutes": [
+        "RMIB-UGent"
+      ],
       "domain_id": "EUR-44",
       "region": "4",
       "domain": "Europe",
@@ -279,6 +321,9 @@
     {
       "rcm_name": "RegCM4-3",
       "institute": "BOUN",
+      "institutes": [
+        "BOUN"
+      ],
       "domain_id": "MNA-44",
       "region": "13",
       "domain": "Middle East and North Africa",
@@ -298,6 +343,9 @@
     {
       "rcm_name": "CRCM5",
       "institute": "OURANOS",
+      "institutes": [
+        "OURANOS"
+      ],
       "domain_id": "NAM-22",
       "region": "3",
       "domain": "North America",
@@ -318,6 +366,9 @@
     {
       "rcm_name": "CanRCM4",
       "institute": "CCCma",
+      "institutes": [
+        "CCCma"
+      ],
       "domain_id": "NAM-22",
       "region": "3",
       "domain": "North America",
@@ -338,6 +389,9 @@
     {
       "rcm_name": "CRCM5",
       "institute": "UQAM",
+      "institutes": [
+        "UQAM"
+      ],
       "domain_id": "NAM-44",
       "region": "3",
       "domain": "North America",
@@ -358,6 +412,9 @@
     {
       "rcm_name": "CanRCM4",
       "institute": "CCCma",
+      "institutes": [
+        "CCCma"
+      ],
       "domain_id": "NAM-44",
       "region": "3",
       "domain": "North America",
@@ -378,6 +435,9 @@
     {
       "rcm_name": "RegCM4-3",
       "institute": "RU-CORE",
+      "institutes": [
+        "RU-CORE"
+      ],
       "domain_id": "SEA-22",
       "region": "14",
       "domain": "South East Asia",
@@ -397,6 +457,9 @@
     {
       "rcm_name": "RegCM4-7",
       "institute": "RU-CORE",
+      "institutes": [
+        "RU-CORE"
+      ],
       "domain_id": "SEA-22",
       "region": "14",
       "domain": "South East Asia",

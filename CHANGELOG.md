@@ -16,6 +16,11 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   (`data-sources/cordex-domains/mapping/rcm-grids.json`, 21 grids), and their simulations and datasets refer to them,
   as for the 19 grids of 4.0.0. The other 67 groups still do not answer, and none has a copy on another data node.
   `data-sources/cordex-domains/DECISIONS.md`.
+- **The grid of the files of a regional model only for the institutes whose files were read** (decision of M.
+  Ceriani, 2026-12-09; `cordex_grid_iri` in `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `institutes` in
+  `rcm-grids.json`): another institute with the same model on the same domain, whose files could not be read, keeps
+  the grid of the domain. The simulations of CRCM5 of UQAM on `NAM-22`, on the grid of the files of OURANOS since
+  4.0.0, are back on the grid of `NAM-22`; those of RegCM4-7 of ICTP on `SEA-22` stay on it.
 
 ### Deployment
 

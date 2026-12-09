@@ -11,7 +11,10 @@ each domain and regional model (as the simulations of the KG, by the name of
 the model, without its institute) whose files differ from the grid of the
 domain, with the columns of the domain tables and:
 
-- rcm_name, institute: the regional model and the institute whose files were read;
+- rcm_name, institute: the regional model and the (first) institute whose files were read;
+- institutes: all the institutes whose files of that model on that domain were read (all on this grid): the
+  grid is that of their simulations only; the simulations of another institute with the same model on the same
+  domain, whose files were not read, keep the grid of the domain (decision of M. Ceriani, 2026-12-09);
 - type: rotated, regular, or projected (x, y on a map projection);
 - for a projected grid: projection (its name and parameters), nx, ny, dx, dy
   (the steps in metres), and ll_lon, ll_lat, ur_lon, ur_lat the region of
@@ -100,8 +103,8 @@ def main(check_path, rotated_path, regular_path, supplementary_path):
         x, y = record["x_axis"], record["y_axis"]
         mapping = record.get("grid_mapping", {})
         name, region = names[domain]
-        row = {"rcm_name": rcm, "institute": institute, "domain_id": domain, "region": region, "domain": name,
-               "CORDEX_domain": domain}
+        row = {"rcm_name": rcm, "institute": institute, "institutes": sorted(i for i, _ in differing),
+               "domain_id": domain, "region": region, "domain": name, "CORDEX_domain": domain}
         if record["x"] == "x" and "lon_range" not in record:
             conflicts.append({"domain": domain, "rcm_name": rcm, "incomplete": "projected grid without its extent"})
             continue
