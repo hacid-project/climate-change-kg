@@ -250,10 +250,18 @@ files; `sudo` is needed unless your user is in the group `docker`.
 | Write the sitemap now | `sudo systemctl start kg-sitemap.service`; its log: `journalctl -u kg-sitemap` |
 | Check the certificate | `sudo certbot certificates`; `sudo certbot renew --dry-run` tests the renewal |
 | Use the GraphDB Workbench | open a tunnel to port 7201 from your computer ([SSH tunnels](#ssh-tunnels)), then <http://localhost:7201/> (repository `kg`) |
-| Give GraphDB more memory | add `environment: {GDB_JAVA_OPTS: -Xmx6g}` to `store` in `kgserve/compose.keng.yaml`, then run `install.sh kgserve` |
+| Give GraphDB more memory | change `-Xmx4g` in `GDB_JAVA_OPTS` of `store` in `kgserve/compose.keng.yaml` (keep the rest of the value), then run `install.sh kgserve` |
 | Logs of the web server | `/var/log/nginx/` (rotated by logrotate); the container logs are rotated by Docker (`compose.keng.yaml`) |
 
 After a reboot, nginx, certbot.timer and Docker start by themselves, and Docker restarts the containers.
+
+**Transaction timeout of GraphDB.** The sync replaces the KG in one GraphDB transaction, and GraphDB forgets a
+transaction that no request has touched for `rdf4j.server.txn.registry.timeout` seconds (60 by default, in RDF4J's
+`ActiveTransactionRegistry`). The sync pings it, but GraphDB does not answer the pings while the dump is being
+uploaded into the transaction: the upload of 4.2.0 took 27 minutes (2026-12-09), the pings timed out, the transaction
+was dropped, and the commit failed with `transaction with id ... not registered` (five hourly attempts, 4.1.0 still
+served). `compose.keng.yaml` sets the timeout to 7200 s (`GDB_JAVA_OPTS`). If the error comes back with a longer
+upload, raise it.
 
 ## SSH tunnels
 

@@ -16,6 +16,15 @@ services:
     # that it does not clash with the GraphDB of climate-change-kg-docker (7200).
     ports: !override
       - "127.0.0.1:7201:7200"
+    environment:
+      # The heap of compose.graphdb.yaml (this value replaces it), and how long GraphDB keeps an
+      # idle transaction: 2 hours, not the 60 s of RDF4J. The sync replaces the KG in one
+      # transaction, and GraphDB does not answer its pings while the dump is uploaded (27
+      # minutes for 4.2.0 on 2026-12-09, the pings timing out): with 60 s, it dropped the
+      # transaction during the upload, and the commit failed with "transaction with id ...
+      # not registered" (RDF4J ActiveTransactionRegistry, property
+      # rdf4j.server.txn.registry.timeout, in seconds).
+      GDB_JAVA_OPTS: -Xmx4g -Drdf4j.server.txn.registry.timeout=7200
 
   sync:
     <<: *logging
