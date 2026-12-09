@@ -15,7 +15,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 DOMAIN=keng.istc.cnr.it
 # knowledge-graph-serve, at a reviewed commit (update it to deploy a newer version).
 KGSERVE_REPO=https://github.com/miguel76/knowledge-graph-serve.git
-KGSERVE_REF="${KGSERVE_REF:-7900a1653996ffdede77fd44d9803ccabc258aac}"
+KGSERVE_REF="${KGSERVE_REF:-ec3eb9cf870188ed16cea7dbee4d83f91c0cc88b}"
 KGSERVE_DIR="${KGSERVE_DIR:-/srv/kgserve/climate-change-kg}"
 # Where nginx answers the HTTP challenges of Let's Encrypt.
 WEBROOT=/var/www/letsencrypt
@@ -32,9 +32,15 @@ install_kgserve() {
         mkdir -p "$(dirname "$KGSERVE_DIR")"
         git clone --quiet "$KGSERVE_REPO" "$KGSERVE_DIR"
     fi
+    local previous_ref
+    previous_ref=$(git -C "$KGSERVE_DIR" rev-parse HEAD)
     step "Checking out knowledge-graph-serve $KGSERVE_REF"
     git -C "$KGSERVE_DIR" fetch --quiet origin
     git -C "$KGSERVE_DIR" checkout --quiet --detach "$KGSERVE_REF"
+    # nginx (the service web) reads its configuration, mounted from nginx/, only when it starts,
+    # and Compose does not recreate it when a mounted file changes.
+    local nginx_changed=no
+    git -C "$KGSERVE_DIR" diff --quiet "$previous_ref" HEAD -- nginx || nginx_changed=yes
 
     # Without it, Docker would create a directory in its place.
     [ -s "$KGSERVE_DIR/graphdb.license" ] ||
@@ -55,6 +61,10 @@ install_kgserve() {
         # The services read config.json when they start.
         step "config.json changed: restarting sync and linked-data"
         (cd "$KGSERVE_DIR" && docker compose restart sync linked-data)
+    fi
+    if [ "$nginx_changed" = yes ]; then
+        step "The configuration of nginx changed: restarting web"
+        (cd "$KGSERVE_DIR" && docker compose restart web)
     fi
 
     echo
