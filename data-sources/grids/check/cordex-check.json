@@ -5005,21 +5005,163 @@
  "SEA-22 RU-CORE RegCM4-3": {
   "domain": "SEA-22",
   "table": "domain tables",
-  "verdict": "not read",
-  "errors": [
-   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable"
+  "file": "http://esg-dn1.ru.ac.th/thredds/dodsC/cordex/cordex/output/SEA-22/RU-CORE/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/ICTP-RegCM4-3/v4/3hr/tas/v201701/tas_SEA-22_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_ICTP-RegCM4-3_v4_3hr_1950010200-1950020100.nc",
+  "data_node": "esg-dn1.ru.ac.th",
+  "read": "2026-12-09",
+  "grid": {
+   "grid_mapping": {
+    "variable": "rcm_map"
+   },
+   "lat_range": [
+    -14.8144,
+    26.9569
+   ],
+   "lon_range": [
+    89.4891,
+    146.5109
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": -3150000.0,
+    "last": 3150000.0,
+    "n": 253,
+    "step_max": 25000.0,
+    "step_median": 25000.0,
+    "step_min": 25000.0
+   },
+   "x_units": "m",
+   "y": "y",
+   "y_axis": {
+    "first": -2375000.0,
+    "last": 2375000.0,
+    "n": 191,
+    "step_max": 25000.0,
+    "step_median": 25000.0,
+    "step_min": 25000.0
+   },
+   "y_units": "m"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": null,
+   "pole": null,
+   "n": [
+    253,
+    191
+   ],
+   "first": [
+    -3150000.0,
+    -2375000.0
+   ],
+   "last": [
+    3150000.0,
+    2375000.0
+   ],
+   "step": [
+    25000.0,
+    25000.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "264",
+   "nlat": "194",
+   "ll_lon": "89.26",
+   "ll_lat": "-15.18",
+   "dlon": "0.22",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (no grid mapping), not rotated"
   ]
  },
  "SEA-22 RU-CORE RegCM4-7": {
   "domain": "SEA-22",
   "table": "domain tables",
-  "verdict": "not read",
-  "errors": [
-   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-   "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable"
+  "file": "http://esg-dn1.ru.ac.th/thredds/dodsC/cordex/cordex/output/SEA-22/RU-CORE/ICHEC-EC-EARTH/historical/r1i1p1/ICTP-RegCM4-7/v0/3hr/tas/v201801/tas_SEA-22_ICHEC-EC-EARTH_historical_r1i1p1_ICTP-RegCM4.7_v0_3hr_1969120100-1970010100.nc",
+  "data_node": "esg-dn1.ru.ac.th",
+  "read": "2026-12-09",
+  "grid": {
+   "grid_mapping": {
+    "CoordinateAxisTypes": "GeoX GeoY",
+    "CoordinateTransformType": "Projection",
+    "false_easting": -12500.0,
+    "false_northing": -12500.0,
+    "grid_mapping_name": "mercator",
+    "inverse_flattening": 0.0,
+    "latitude_of_projection_origin": 6.5,
+    "longitude_of_projection_origin": 118.0,
+    "proj4_params": "+proj=merc +lat_ts=6.50 +lon_0=118.00 +x_0=-12500. +y_0=-12500. +ellps=sphere +a=6371229. +b=6371229. +units=m +no_defs",
+    "semi_major_axis": 6371229.0,
+    "standard_parallel": 6.5,
+    "strlen": 0.0,
+    "variable": "crs"
+   },
+   "lat_range": [
+    -14.8144,
+    26.9569
+   ],
+   "lon_range": [
+    89.4891,
+    146.5109
+   ],
+   "x": "x",
+   "x_axis": {
+    "first": -3150000.0,
+    "last": 3150000.0,
+    "n": 253,
+    "step_max": 25000.0,
+    "step_median": 25000.0,
+    "step_min": 25000.0
+   },
+   "x_units": "m",
+   "y": "y",
+   "y_axis": {
+    "first": -2375000.0,
+    "last": 2375000.0,
+    "n": 191,
+    "step_max": 25000.0,
+    "step_median": 25000.0,
+    "step_min": 25000.0
+   },
+   "y_units": "m"
+  },
+  "observed": {
+   "axes": "x, y",
+   "grid_mapping": "mercator",
+   "pole": null,
+   "n": [
+    253,
+    191
+   ],
+   "first": [
+    -3150000.0,
+    -2375000.0
+   ],
+   "last": [
+    3150000.0,
+    2375000.0
+   ],
+   "step": [
+    25000.0,
+    25000.0
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "264",
+   "nlat": "194",
+   "ll_lon": "89.26",
+   "ll_lat": "-15.18",
+   "dlon": "0.22",
+   "pollon": "180.0",
+   "pollat": "90.0"
+  },
+  "verdict": "differs",
+  "differences": [
+   "coordinates x, y (mercator), not rotated"
   ]
  },
  "SEA-22 SMHI RCA4": {

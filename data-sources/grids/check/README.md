@@ -42,7 +42,10 @@ python3 report.py > report.md
 ```
 
 `read_grids.py` given a previous output keeps the groups already read and tries the others again. Python 3 standard
-library only.
+library only. Runs: 2026-12-06/07 (68 of the 137 CORDEX groups read, all the 51 CMIP5 models), the evening of
+2026-12-07 (no change), 2026-12-09 (2 more CORDEX groups, `SEA-22` RU-CORE RegCM4-3 and RegCM4-7; 67 not read, see
+`data-sources/cordex-domains/DECISIONS.md`); after a run, `check_cordex.py`, `integrate_cordex.py` and `report.py`
+are run again (`integrate_cmip5.py` only if a CMIP5 model was read).
 
 ## UKCP18 (since 2026-12-08)
 

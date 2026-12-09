@@ -50,7 +50,9 @@ def metres(value, units):
 
 
 def projection(mapping):
-    name = mapping.get("grid_mapping_name", "unknown projection")
+    if "grid_mapping_name" not in mapping:
+        return "a map projection not stated in the files (no grid mapping)"
+    name = mapping["grid_mapping_name"]
     parameters = ", ".join(f"{k} {fmt(v) if isinstance(v, float) else v}" for k, v in mapping.items()
                            if k not in ("variable", "grid_mapping_name", "strlen") and not k.startswith("_"))
     return name.replace("_", " ") + (f" projection ({parameters})" if parameters else " projection")

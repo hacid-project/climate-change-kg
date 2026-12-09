@@ -1444,7 +1444,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AFR-22 GERICS REMO2015": {
    "errors": [
@@ -1452,7 +1452,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AFR-22 ICTP RegCM4-7": {
    "errors": [
@@ -1460,7 +1460,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AFR-44 CCCma CanRCM4": {
    "data_node": "psl.noaa.gov",
@@ -1500,7 +1500,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AFR-44 DMI HIRHAM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -1533,7 +1533,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AFR-44 ICTP RegCM4-3": {
    "errors": [
@@ -1541,7 +1541,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AFR-44 KNMI RACMO22T": {
    "data_node": "cordexesg.dmi.dk",
@@ -1581,7 +1581,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AFR-44 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -1768,7 +1768,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "ANT-44i CSIRO CCAM-2008": {
    "data_node": "esgf.nci.org.au",
@@ -1858,7 +1858,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "ARC-44 CCCma CanRCM4": {
    "data_node": "psl.noaa.gov",
@@ -2035,7 +2035,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "ARC-44i AWI HIRHAM5": {
    "errors": [
@@ -2043,7 +2043,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "ARC-44i MGO RRCM": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -2151,7 +2151,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AUS-22 GERICS REMO2015": {
    "errors": [
@@ -2159,7 +2159,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AUS-22 ICTP RegCM4-7": {
    "errors": [
@@ -2167,7 +2167,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AUS-44 CLMcom CCLM4-8-17-CLM3-5": {
    "errors": [
@@ -2175,7 +2175,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "AUS-44 UNSW WRF360J": {
    "data_node": "esgf.nci.org.au",
@@ -2451,7 +2451,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "CAM-22 ICTP RegCM4-7": {
    "errors": [
@@ -2459,7 +2459,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "CAM-22 OURANOS CRCM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -2638,7 +2638,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "CAS-22 RMIB-UGent ALARO-0": {
    "errors": [
@@ -2646,7 +2646,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "CAS-44 BOUN RegCM4-3": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -2704,7 +2704,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EAS-22 ICTP RegCM4-4": {
    "errors": [
@@ -2712,7 +2712,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EAS-44 CLMcom CCLM5-0-2": {
    "errors": [
@@ -2720,7 +2720,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EAS-44 DMI HIRHAM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -2756,7 +2756,7 @@
     "esgf.dwd.de: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 CLMcom-ETH COSMO-crCLIM-v1-1": {
    "errors": [
@@ -2764,7 +2764,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 CNRM ALADIN53": {
    "errors": [
@@ -2772,7 +2772,7 @@
     "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
     "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 CNRM ALADIN63": {
    "errors": [
@@ -2780,7 +2780,7 @@
     "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
     "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 DMI HIRHAM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -2820,7 +2820,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 ICTP RegCM4-6": {
    "errors": [
@@ -2828,7 +2828,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 IPSL WRF381P": {
    "errors": [
@@ -2836,7 +2836,7 @@
     "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found",
     "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 KNMI RACMO22E": {
    "data_node": "cordexesg.dmi.dk",
@@ -2876,7 +2876,7 @@
     "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found",
     "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 MPI-CSC REMO2009": {
    "errors": [
@@ -2884,7 +2884,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 RMIB-UGent ALARO-0": {
    "errors": [
@@ -2892,7 +2892,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -2932,7 +2932,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-11i SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -2965,7 +2965,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-44 CLMcom CCLM4-8-17": {
    "errors": [
@@ -2973,7 +2973,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-44 CNRM ALADIN53": {
    "errors": [
@@ -2981,7 +2981,7 @@
     "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable",
     "esg1.umr-cnrm.fr: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-44 DMI HIRHAM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -3021,7 +3021,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-44 HMS ALADIN52": {
    "data_node": "cordexesg.dmi.dk",
@@ -3072,7 +3072,7 @@
     "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found",
     "vesg.ipsl.upmc.fr: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-44 KNMI RACMO22E": {
    "data_node": "cordexesg.dmi.dk",
@@ -3112,7 +3112,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-44 RMIB-UGent ALARO-0": {
    "data_node": "cordexesg.dmi.dk",
@@ -3195,7 +3195,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "EUR-44i HMS ALADIN52": {
    "data_node": "cordexesg.dmi.dk",
@@ -3278,7 +3278,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "MNA-22 CLMcom-CMCC CCLM4-21-2": {
    "errors": [
@@ -3286,7 +3286,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "MNA-22 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -3401,7 +3401,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "MNA-44 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -3500,7 +3500,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-22 ISU RegCM4": {
    "errors": [
@@ -3508,7 +3508,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-22 NCAR RegCM4": {
    "errors": [
@@ -3516,7 +3516,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-22 NCAR WRF": {
    "errors": [
@@ -3524,7 +3524,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-22 OURANOS CRCM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -3564,7 +3564,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-22 UQAM CRCM5": {
    "errors": [
@@ -3572,7 +3572,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-44 CCCma CanRCM4": {
    "data_node": "psl.noaa.gov",
@@ -3644,7 +3644,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-44 NCAR RegCM4": {
    "errors": [
@@ -3652,7 +3652,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-44 NCAR WRF": {
    "errors": [
@@ -3660,7 +3660,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-44 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -3700,7 +3700,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "NAM-44 UQAM CRCM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -3791,7 +3791,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "SAM-22 ICTP RegCM4-7": {
    "errors": [
@@ -3799,7 +3799,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "SAM-44 ICTP RegCM4-3": {
    "errors": [
@@ -3807,7 +3807,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "SAM-44 MPI-CSC REMO2009": {
    "errors": [
@@ -3815,7 +3815,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "SAM-44 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -3855,7 +3855,7 @@
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
     "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "SAM-44i SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -3888,7 +3888,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "SEA-22 ICTP RegCM4-7": {
    "errors": [
@@ -3896,23 +3896,95 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "SEA-22 RU-CORE RegCM4-3": {
-   "errors": [
-    "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-    "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-    "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-07"
+   "data_node": "esg-dn1.ru.ac.th",
+   "file": "http://esg-dn1.ru.ac.th/thredds/dodsC/cordex/cordex/output/SEA-22/RU-CORE/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/ICTP-RegCM4-3/v4/3hr/tas/v201701/tas_SEA-22_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_ICTP-RegCM4-3_v4_3hr_1950010200-1950020100.nc",
+   "grid": {
+    "grid_mapping": {
+     "variable": "rcm_map"
+    },
+    "lat_range": [
+     -14.8144,
+     26.9569
+    ],
+    "lon_range": [
+     89.4891,
+     146.5109
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": -3150000.0,
+     "last": 3150000.0,
+     "n": 253,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": -2375000.0,
+     "last": 2375000.0,
+     "n": 191,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-09"
   },
   "SEA-22 RU-CORE RegCM4-7": {
-   "errors": [
-    "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-    "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable",
-    "esg-dn1.ru.ac.th: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-07"
+   "data_node": "esg-dn1.ru.ac.th",
+   "file": "http://esg-dn1.ru.ac.th/thredds/dodsC/cordex/cordex/output/SEA-22/RU-CORE/ICHEC-EC-EARTH/historical/r1i1p1/ICTP-RegCM4-7/v0/3hr/tas/v201801/tas_SEA-22_ICHEC-EC-EARTH_historical_r1i1p1_ICTP-RegCM4.7_v0_3hr_1969120100-1970010100.nc",
+   "grid": {
+    "grid_mapping": {
+     "CoordinateAxisTypes": "GeoX GeoY",
+     "CoordinateTransformType": "Projection",
+     "false_easting": -12500.0,
+     "false_northing": -12500.0,
+     "grid_mapping_name": "mercator",
+     "inverse_flattening": 0.0,
+     "latitude_of_projection_origin": 6.5,
+     "longitude_of_projection_origin": 118.0,
+     "proj4_params": "+proj=merc +lat_ts=6.50 +lon_0=118.00 +x_0=-12500. +y_0=-12500. +ellps=sphere +a=6371229. +b=6371229. +units=m +no_defs",
+     "semi_major_axis": 6371229.0,
+     "standard_parallel": 6.5,
+     "strlen": 0.0,
+     "variable": "crs"
+    },
+    "lat_range": [
+     -14.8144,
+     26.9569
+    ],
+    "lon_range": [
+     89.4891,
+     146.5109
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": -3150000.0,
+     "last": 3150000.0,
+     "n": 253,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": -2375000.0,
+     "last": 2375000.0,
+     "n": 191,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-09"
   },
   "SEA-22 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -3952,7 +4024,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "WAS-22 GERICS REMO2015": {
    "errors": [
@@ -3960,7 +4032,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "WAS-22 ORNL RegCM4-7": {
    "errors": [
@@ -3968,7 +4040,7 @@
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: ",
     "esgf-ictp.hpc.cineca.it: HTTPError: HTTP Error 404: "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "WAS-44 IITM RegCM4-4": {
    "errors": [
@@ -3976,7 +4048,7 @@
     "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain ",
     "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "WAS-44 MPI-CSC REMO2009": {
    "errors": [
@@ -3984,7 +4056,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "WAS-44 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -4024,7 +4096,7 @@
     "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain ",
     "esg-cccr.tropmet.res.in: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain "
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "WAS-44i MPI-CSC REMO2009": {
    "errors": [
@@ -4032,7 +4104,7 @@
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
     "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
    ],
-   "read": "2026-12-07"
+   "read": "2026-12-09"
   },
   "WAS-44i SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",

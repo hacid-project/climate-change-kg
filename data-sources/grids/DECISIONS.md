@@ -124,7 +124,7 @@ The tools, their inputs and outputs are in `check/` (`check/README.md`); the res
   GFDL-CM3 runs on a C48 cubed sphere (~200 km in AR5), but its output is on a 2.5° × 2° grid.
 - **Grids of the files of a regional model.** Where the files of a CORDEX-CMIP5 regional model are not on the grid of
   their domain (another pole, other points, or a map projection), that model on that domain has its own grid
-  (`data-sources/cordex-domains/mapping/rcm-grids.json`, 19 on 2026-12-07; see
+  (`data-sources/cordex-domains/mapping/rcm-grids.json`, 19 on 2026-12-07, 21 since 2026-12-09; see
   `data-sources/cordex-domains/DECISIONS.md`). A projected grid (polar stereographic, Mercator, Lambert conformal
   conic; x and y in metres) is a grid of WGS84 with an exact resolution in metres (its step on the plane of the
   projection) and an approximate bounding region (`vds:hasApproximateBoundingRegion`, the rectangle of longitudes and

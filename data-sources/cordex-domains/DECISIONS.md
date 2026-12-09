@@ -92,8 +92,8 @@ in `data-sources/grids/check/report.md`).
     from 112.0° -44.5°. Not stated by a document either (searched 2026-12-07; the National Hydrological Projections,
     GMD 17, 2755, 2024, give only "~5 km"): read on the files.
 - **Grids of the files** (`mapping/rcm-grids.json`, made by `data-sources/grids/check/integrate_cordex.py`). Of the
-  137 groups of files (domain, institute, regional model) of the ESGF records, 68 were read: 49 are on the grid of
-  their domain, 19 are not. A domain and regional model whose files are not on the grid of the domain has its own
+  137 groups of files (domain, institute, regional model) of the ESGF records, 70 were read (68 on 2026-12-06/07, 2
+  more on 2026-12-09): 49 are on the grid of their domain, 21 are not. A domain and regional model whose files are not on the grid of the domain has its own
   grid, `cordex/grids/<domain>/<rcm_name>` (e.g. `AUS-44/WRF360J`), part of the same domain, and its simulations and
   datasets refer to it (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). The differences:
   - another pole (`AUS-44` WRF360J and WRF360K, 147.63° 60.31° in place of 141.38° 60.31°; `CAM-22`, `CAM-44`
@@ -102,16 +102,34 @@ in `data-sources/grids/check/report.md`).
     `CAM-44` RCA4, `NAM-22` and `NAM-44` CRCM5 and CanRCM4) or on the regular grid of the domain (`AUS-44i`);
   - a map projection in place of rotated coordinates (`ARC-44` RRCM, polar stereographic; `CAM-44` RegCM4-3,
     Mercator; `CAS-44` and `MNA-44` RegCM4-3, rotated Mercator; `EUR-44` ALADIN52 and ALARO-0, Lambert conformal
-    conic), all with steps of 50 km. A projected grid is a grid of WGS84 with an exact resolution of 50,000 m and
+    conic), all with steps of 50 km; and, read on 2026-12-09, `SEA-22` RegCM4-3 and RegCM4-7 of RU-CORE, Mercator
+    with steps of 25 km (253 × 191 points, 89.49° to 146.51° E, 14.81° S to 26.96° N; the files of RegCM4-3 have
+    no grid mapping, but their x, y and the 2-D coordinates of their points are those of the files of RegCM4-7,
+    whose grid mapping is Mercator, origin 118° E 6.5° N). A projected grid is a grid of WGS84 with an exact
+    resolution in metres (its step: 50,000 or 25,000) and
     an approximate bounding region, the rectangle of longitudes and latitudes that its points cover (from their
     2-D coordinates); its projection and parameters are in its comment.
   When several institutes ran the same regional model on a domain and their files disagree, the grid of the domain
   is kept (`conflicts`, none on 2026-12-07).
 - **Not differences.** A pole at latitude 90° with another longitude (0° in place of 180°: `AFR-44` RACMO22T and
-  CRCM5) leaves the points where they are; a file without its grid mapping (`AFR-44`, `ARC-44`, `EAS-44` HIRHAM5)
-  has the coordinates of the domain. Both are noted in the report, and the grid of the domain kept.
+  CRCM5) leaves the points where they are; a file without its grid mapping but with the rotated coordinates of
+  the domain (`AFR-44`, `ARC-44`, `EAS-44` HIRHAM5) has the coordinates of the domain (not so a file with x, y in
+  metres and no grid mapping, such as `SEA-22` RegCM4-3 of RU-CORE: it is on a map projection). Both are noted in the report, and the grid of the domain kept.
 - **Not read.** 69 groups, whose data nodes did not answer on 2026-12-06/07 (`esgf1.dkrz.de` and ICTP: 404;
   `data.meteo.unican.es` and others: 503; DWD and IITM: expired certificates, not bypassed), keep the grid of their
   domain, unverified (listed in the report). Tried again on the evening of 2026-12-07 (`read_grids.py` with the
   previous readings, action 51 of the paper): the same 69 groups failed with the same answers (DKRZ 404 also on
-  `esgf3.dkrz.de` for the same paths); the readings are unchanged.
+  `esgf3.dkrz.de` for the same paths); the readings are unchanged. Tried again on 2026-12-09: 2 groups read
+  (`SEA-22` RU-CORE RegCM4-3 and RegCM4-7, on `esg-dn1.ru.ac.th`, which answered 503 before; both on a grid of their
+  own, above); 67 still not read, with the same answers (`esgf1.dkrz.de`, ICTP, IPSL and CEDA: 404;
+  `data.meteo.unican.es` and CNRM: 503; DWD: expired certificate; IITM: self-signed certificate). None of these groups
+  has a copy on another data node: the index of NCI (with the shards of CEDA, DKRZ, IPSL, LiU and NOAA), searched on
+  2026-12-09 for the files of each group, gives no replica, and only two groups with files on a second data node of
+  their own (`EUR-11` CLMcom CCLM4-8-17 also on `esgf.dwd.de`, `NAM-22` UQAM CRCM5 also on `cordexesg.dmi.dk`), which
+  do not answer either.
+- **Unread files of a model whose grid was read** (proposal, pending the confirmation of M. Ceriani, 2026-12-09). The
+  grid of a regional model on a domain is that of its files (`<domain>/<rcm_name>`), whoever ran it: so the
+  simulations of an institute whose files were not read take the grid read on the files of another institute with
+  the same model on the same domain, unverified. Two cases: `NAM-22` CRCM5 (UQAM, not read, on the grid of the files
+  of OURANOS, since 2026-12-07) and, since 2026-12-09, `SEA-22` RegCM4-7 (ICTP, 9 runs, not read, on the grid of the
+  files of RU-CORE). The alternative would keep them on the grid of the domain, also unverified.
