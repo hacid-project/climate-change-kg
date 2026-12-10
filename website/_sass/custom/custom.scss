@@ -1,0 +1,6 @@
+// The notes of the example queries (the callout `notes` of _config.yml): on a grey background, to set them apart
+// from the description of the query
+p.notes,
+blockquote.notes {
+  background-color: $grey-lt-100;
+}

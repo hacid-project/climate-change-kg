@@ -10,7 +10,7 @@ just_the_docs:
 callouts:
   notes:
     title: Notes
-    color: grey-lt
+    color: grey-dk
 
 # aux_links:
 #   Template Repository: https://github.com/just-the-docs/just-the-docs-template

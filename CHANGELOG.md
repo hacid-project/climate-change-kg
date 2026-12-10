@@ -17,7 +17,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **The example queries set their notes apart from their intent** (`website/_data/cqs.json`,
   `website/example-queries.md`, `website/_config.yml`): the `description` of a query states only what it asks for,
   and what helps to read it or its results (how the knowledge graph represents the information, what the query
-  relies on) is in a new, optional `notes` key, shown after the query in a callout. Nine queries have notes
+  relies on) is in a new, optional `notes` key, shown after the query in a grey callout with the title "Notes"
+  (`website/_sass/custom/custom.scss` for the background). Nine queries have notes
   (CQ9, CQ11, CQ12, CQ15, CQ18 to CQ20, CQ22, CQ23); the description of `filter-simulations` (CQ11) is now that of
   the query in the paper. The queries themselves are unchanged.
 - **Each example query in its own code block**: the queries of CQ19 and CQ23 did not end with a line break, so the
