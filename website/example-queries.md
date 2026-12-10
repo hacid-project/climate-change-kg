@@ -30,7 +30,13 @@ Each query answers one of the [competency questions](competency-questions) that 
 {{ query.description }}
 
 ```sparql
-{{ query.query }}```
+{{ query.query | rstrip }}
+```
+{%- if query.notes %}
+
+{: .notes }
+{{ query.notes }}
+{%- endif %}
 {%- endfor -%}
 {%- endif -%}
 {%- endfor -%}
