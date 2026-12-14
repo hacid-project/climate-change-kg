@@ -10,10 +10,11 @@ The ontology network of the Climate Change Knowledge Graph has three modules, al
 Ontology) and [DnS Workflows](https://w3id.org/dnswf). Besides the [competency questions](competency-questions), each
 answered by SPARQL queries on the knowledge graph, and the consistency checks with HermiT described in the paper, the
 modules were checked for common modelling pitfalls with [OOPS!](https://oops.linkeddata.es/), and are described here by
-structural metrics. Versions: VDS 2.3.0 (whose axioms are those of 2.2.0, checked on 3 December 2026), CliSO 3.1.0
-(checked on 11 December 2026) and DnS Workflows 1.0.2 (checked on 2 December 2026), those used by the knowledge graph.
-VDS 2.2.0, CliSO 3.0.2 and DnS Workflows 1.0.2 fixed the minor pitfalls that the same check found in the previous
-versions (VDS 2.0.1, CliSO 3.0.1, DnS Workflows 1.0.1); CliSO 3.1.0 adds 36 terms, which raise no pitfall.
+structural metrics. Versions: VDS 2.3.1 (whose axioms are those of 2.2.0, checked on 3 December 2026), CliSO 3.1.1
+(checked as 3.1.0 on 11 December 2026: 3.1.1 only imports SKOS, in place of declaring two of its terms) and DnS
+Workflows 1.0.2 (checked on 2 December 2026), those used by the knowledge graph. VDS 2.2.0, CliSO 3.0.2 and DnS
+Workflows 1.0.2 fixed the minor pitfalls that the same check found in the previous versions (VDS 2.0.1, CliSO 3.0.1, DnS
+Workflows 1.0.1); CliSO 3.1.0 adds 36 terms, which raise no pitfall.
 
 ## Structural metrics
 
@@ -21,12 +22,14 @@ Computed with the OWL API (3.4.3) on the axioms of each module, without its impo
 
 | Module | Classes | Object properties | Datatype properties | Axioms | Logical axioms | Annotation assertions | DUL terms used | DL expressivity (module) | DL expressivity (with imports) |
 |:--|--:|--:|--:|--:|--:|--:|--:|:--|:--|
-| VDS 2.3.0 | 50 | 93 | 11 | 1,116 | 456 | 493 | 20 | SRIQ(D) | SRIQ(D) |
-| CliSO 3.1.0 | 54 | 62 | 1 | 777 | 293 | 353 | 18 | ALCHI(D) | SRIQ(D) |
+| VDS 2.3.1 | 50 | 93 | 11 | 1,116 | 456 | 493 | 20 | SRIQ(D) | SRIQ(D) |
+| CliSO 3.1.1 | 54 | 62 | 1 | 775 | 295 | 351 | 18 | ALCHI(D) | SRIQ(D) |
 | DnS Workflows 1.0.2 | 6 | 12 | 0 | 147 | 47 | 74 | 7 | ALHI | SRIQ(D) |
 
 CliSO also uses seven terms of VDS (datasets, variables and data-generating processes, with their inputs and outputs).
-DUL adds 605 logical axioms to the imports closure of each module.
+DUL adds 605 logical axioms to the imports closure of each module, and SKOS, which CliSO imports (the subset that the
+W3C publishes for OWL DL), 41 to that of CliSO; CliSO maps two of its classes to SOSA with SKOS mapping relations,
+which are object property assertions on the classes punned as individuals.
 
 | Logical axioms by type | VDS | CliSO | DnS Workflows |
 |:--|--:|--:|--:|
@@ -40,6 +43,7 @@ DUL adds 605 logical axioms to the imports closure of each module.
 | Domain (object / datatype) | 93 / 11 | 62 / 1 | 11 / 0 |
 | Range (object / datatype) | 93 / 5 | 62 / 1 | 11 / 0 |
 | Functional, symmetric, transitive | 1, 3, 1 | 0 | 0 |
+| Object property assertions | 0 | 2 | 0 |
 
 ## Modelling pitfalls (OOPS!)
 

@@ -101,18 +101,22 @@ ontologies:
   # graph_names.csv: VDS (variables, dimensional spaces, datasets), CliSO
   # (climate services), DnS Workflows (operations and information roles), and
   # DOLCE+DnS Ultralite 3.34, which they import (the copy kept in the
-  # repository of VDS). The optional doi of each is cited by the release
-  # metadata in place of its commit.
+  # repository of VDS), and SKOS, which CliSO and ontologies/vocabularies-dul.ttl
+  # import (the subset of SKOS for OWL DL published by the W3C, the copy kept in
+  # the repository of CliSO). The optional doi of each is cited by the release
+  # metadata in place of its commit (not for the copies of DUL and SKOS).
   vds:
     repo: https://github.com/hacid-project/vds.git
-    version: a07920a034dc7d380cb23eb37acaeebdc4fa90a6  # v2.3.0
+    # v2.3.1 to be released (branch claude/vds-skos-import): replace with the
+    # commit of the tag v2.3.1, and add the doi of the version
+    version: b6dfb054dccd35d4814a007e73bfee21cc138a2c
     path: vds.owl
-    doi: 10.5281/zenodo.25098313
   cliso:
     repo: https://github.com/hacid-project/cliso.git
-    version: b7200a2b4984bff6233418be7893034ba3f9710b  # v3.1.0
+    # v3.1.1 to be released (branch claude/cliso-skos-import): replace with the
+    # commit of the tag v3.1.1, and add the doi of the version
+    version: d02f3b04adbfb5bbf1d2691d330c59e6513143ee
     path: cliso.owl
-    doi: 10.5281/zenodo.25098274
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
     version: ab6bf89d9abf2be40ab14240a8bd83aee73b031b  # v1.0.2
@@ -120,8 +124,12 @@ ontologies:
     doi: 10.5281/zenodo.24750514
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: a07920a034dc7d380cb23eb37acaeebdc4fa90a6  # v2.3.0 (DUL unchanged)
+    version: b6dfb054dccd35d4814a007e73bfee21cc138a2c  # as vds (DUL unchanged)
     path: imports/DUL.owl
+  skos:
+    repo: https://github.com/hacid-project/cliso.git
+    version: d02f3b04adbfb5bbf1d2691d330c59e6513143ee  # as cliso
+    path: imports/skos-owl1-dl.rdf
 
 consolidate:
   # Location of the TDB2 dataset of the KG as loaded from the RDF files, before

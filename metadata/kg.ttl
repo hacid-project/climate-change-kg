@@ -122,9 +122,14 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
     dcterms:description "The foundational ontology on which VDS, CliSO and DnS Workflows are based (version 3.34): entities, events, objects, collections, concepts, descriptions, situations, roles and their general relations."@en ;
     prov:wasDerivedFrom <sources/ontologies/dul> .
 
+<http://www.w3.org/2004/02/skos/core#graph> a void:Dataset ;
+    dcterms:title "SKOS: Simple Knowledge Organization System (OWL DL subset)"@en ;
+    dcterms:description "The SKOS vocabulary, imported by CliSO and by the module of the SKOS and Dublin Core terms of the KG: the subset that the W3C publishes for OWL DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf), without the range of skos:memberList and the sub-properties of rdfs:label and skos:note."@en ;
+    prov:wasDerivedFrom <sources/ontologies/skos> .
+
 <https://w3id.org/climate-change-kg/onto/vocabularies-dul#graph> a void:Dataset ;
     dcterms:title "SKOS and Dublin Core terms, aligned to DOLCE+DnS Ultralite"@en ;
-    dcterms:description "The terms of SKOS and Dublin Core used by the KG (alternative labels, definitions, codes, concept schemes and their members, identifiers), declared and aligned to DUL (ontologies/vocabularies-dul.ttl of the workflow)."@en .
+    dcterms:description "The terms of SKOS and Dublin Core used by the KG (alternative labels, definitions, notes, codes, concept schemes and their members, mappings, identifiers), declared (SKOS being imported) and aligned to DUL (ontologies/vocabularies-dul.ttl of the workflow)."@en .
 
 <https://w3id.org/climate-change-kg/data#graph> a void:Dataset ;
     dcterms:title "Common entities"@en ;

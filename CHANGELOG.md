@@ -9,14 +9,23 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
-- **VDS 2.3.0 and CliSO 3.1.0** (`config/config.yaml`, with the DOIs of the versions on Zenodo,
-  10.5281/zenodo.25098313 and 10.5281/zenodo.25098274): the named graphs of the ontologies are those of the new
-  versions. VDS 2.3.0 adds a separate module of alignments (not loaded) and leaves the axioms of `vds.owl` as they
-  were; CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction), removes
-  none, and declares `skos:closeMatch` an annotation property, as `ontologies/vocabularies-dul.ttl` (1.5) now does for
-  the links of the methods to Wikidata (as an object property, the KG would not be in OWL 2 DL). DUL is unchanged
-  (the copy of VDS 2.3.0). The ontologies of the KG with the hazard types and methods are in OWL 2 DL and consistent
-  (OWL API 3.4.3, HermiT). DnS Workflows stays at 1.0.2.
+- **VDS 2.3.1, CliSO 3.1.1 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
+  are those of the new versions. VDS 2.3.0 adds a separate module of alignments (not loaded) and leaves the axioms of
+  `vds.owl` as they were; 2.3.1 makes that module import SKOS. CliSO 3.1.0 adds 36 terms (requests and risk
+  assessments, observational datasets, bias correction) and removes none; 3.1.1 imports SKOS, in place of declaring
+  `skos:closeMatch` and `skos:relatedMatch` as annotation properties (SKOS defines them as object properties).
+  `ontologies/vocabularies-dul.ttl` (1.5) imports SKOS too, and declares its terms with the kinds SKOS gives them. SKOS
+  is a new named graph, `http://www.w3.org/2004/02/skos/core`: the subset of SKOS that the W3C publishes for OWL DL,
+  copied from the repository of CliSO, as DUL is from that of VDS (the full schema is not in OWL 2 DL; the subset also
+  leaves out the sub-properties of `rdfs:label` and `skos:note`, so that the endpoint keeps the alternative labels
+  apart from the labels, and the definitions apart from the notes). With RDFS inference, the resources linked by
+  `skos:exactMatch` and `skos:closeMatch` (units of measure, physical dimensions, CF standard names, organisations,
+  methods, and the external resources they are linked to) are SKOS concepts, and the links of `skos:exactMatch` also
+  of `skos:closeMatch`; no concept scheme is linked so, which SKOS makes disjoint from concepts. DUL is unchanged.
+  The ontologies of the KG with the hazard types and methods are in OWL 2 DL and consistent (OWL API 3.4.3, HermiT).
+  DnS Workflows stays at 1.0.2. **Before the release:** pin the commits of the tags `v2.3.1` of VDS and `v3.1.1` of
+  CliSO (now those of the branches `claude/vds-skos-import` and `claude/cliso-skos-import`), with the DOIs of the
+  versions.
 - **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
   `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
   the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
@@ -32,8 +41,7 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   which referred to the order of the spreadsheet), with the works they cite as `dcterms:references`; the note of
   curation of `Flash flooding` is `skos:editorialNote`; `Flash flooding` is `dul:isRelatedToConcept` to the types of
   flooding it can be (fluvial, surface water and coastal). The methods have when they are applied as `skos:scopeNote`
-  (15), an example of use as `skos:example` (1), and `skos:closeMatch` (an annotation property, see above) to the
-  items of Wikidata of the statistics or fields they are about (10). The nine methods of the category "Statistical analyses" are specializations of a new
+  (15), an example of use as `skos:example` (1), and `skos:closeMatch` to the items of Wikidata of the statistics or fields they are about (10). The nine methods of the category "Statistical analyses" are specializations of a new
   method, `methods:StatisticalAnalysis`, itself a specialization of the root: 61 methods (were 60), the IRIs of the
   others unchanged. The terms are declared in `ontologies/vocabularies-dul.ttl`, and a generic shape checks that the
   notes are in English (`shape:Resource-note`). `data-sources/mohc-cvs/DECISIONS.md`, "Notes, related types, levels
@@ -41,10 +49,11 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Website
 
-- **Ontology quality of VDS 2.3.0 and CliSO 3.1.0** (`website/ontology-quality.md`): the structural metrics of CliSO
-  3.1.0 (54 classes, 62 object properties, 777 axioms; computed as before, which gives again the figures of 3.0.2), the
-  same as those of 2.2.0 for VDS 2.3.0, and the response of OOPS! on CliSO 3.1.0
-  (`website/assets/ontology-quality/oops-cliso.xml`, from the repository of CliSO), identical on the terms of CliSO.
+- **Ontology quality of VDS 2.3.1 and CliSO 3.1.1** (`website/ontology-quality.md`): the structural metrics of CliSO
+  3.1.1 (54 classes, 62 object properties, 775 axioms, of which 2 object property assertions, its SKOS mappings;
+  computed as before, which gives again the figures of 3.0.2), the same as those of 2.2.0 for VDS 2.3.1, and the
+  response of OOPS! on CliSO 3.1.0 (`website/assets/ontology-quality/oops-cliso.xml`, from the repository of CliSO),
+  identical on the terms of CliSO. The named graph of SKOS in `website/data-access.md` and `website/data-model.md`.
 - **CQ14 says convection-permitting rather than local** (`website/_data/cqs.json`, `website/content.md`; comment of
   F. Fung on the paper, 2026-11-27: "local" is the name of the UKCP18 projections at 2.2 km, not a general term): the
   question and the description of `list-downscaling-chains` speak of convection-permitting simulations, and the

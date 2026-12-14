@@ -163,8 +163,8 @@ these keys were dropped as the definitions were.
   (2019) https://doi.org/...`): `skos:example` (the key is `Example` in the
   data, without the prefix "Example: "), and its URL also `dcterms:references`.
 - **Items of Wikidata** (`WikidataRefs`, 10 methods): `skos:closeMatch` to the
-  entity (`http://www.wikidata.org/entity/Q...`), an annotation property as
-  CliSO 3.1.0 declares it, not `skos:exactMatch`: most
+  entity (`http://www.wikidata.org/entity/Q...`), an object property as SKOS
+  defines it (SKOS is imported), not `skos:exactMatch`: most
   items are the statistic that the method computes (e.g. `Mean`, Q19033,
   arithmetic mean; `Thresholds`, Q3754024, critical value) or, for three, the
   field it belongs to (descriptive statistics, time series analysis,
