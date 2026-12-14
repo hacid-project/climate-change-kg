@@ -7,6 +7,16 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
+  `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
+  the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
+  They now have one: 40 of the 41 hazard types (all but `Flooding`) and the 59 methods. The sources of the
+  definitions are `dcterms:source`, to the URLs they give (43 for the 40 hazard types, 70 for 56 methods; the rest of
+  the text of the references of the methods is not mapped), and the aliases of the hazard types `skos:altLabel` (4
+  hazard types). `data-sources/mohc-cvs/DECISIONS.md`, "Definitions".
+
 ### Website
 
 - **CQ14 says convection-permitting rather than local** (`website/_data/cqs.json`, `website/content.md`; comment of

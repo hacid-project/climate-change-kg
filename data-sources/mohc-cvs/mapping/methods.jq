@@ -18,6 +18,12 @@ walk((
     .Label = .Name |
     ."@id" = @uri "methods:\($method_id)" |
     del(.Name) |
+    # The sources of the definition: the URLs in its references, which may also
+    # name the work or say how the definition was adapted (see DECISIONS.md,
+    # "Definitions")
+    if .DefinitionSources then
+        .DefinitionSources |= [.[] | scan("https?://[^\\s]+") | sub("[).,;]+$"; "")]
+    end |
     if .ApplicableToOperations then
         .ApplicableToOperations |= map(operation_id | @uri "ops:\(.)")
     end
@@ -57,6 +63,14 @@ walk((
         Alias: {
             "@id": "skos:altLabel",
             "@language": "en"
+        },
+        Definition: {
+            "@id": "skos:definition",
+            "@language": "en"
+        },
+        DefinitionSources: {
+            "@id": "dcterms:source",
+            "@type": "@id"
         },
         Methods: {
             "@id": "dul:isSpecializedBy",

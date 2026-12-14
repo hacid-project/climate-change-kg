@@ -9,6 +9,8 @@ walk((
     ."@type" = "cliso:HazardType" |
     .Label = .Name |
     ."@id" = @uri "hazards:\($hazard_id)" |
+    # The source of the definition: its URL (see DECISIONS.md, "Definitions")
+    if .DefinitionSource then .DefinitionSource |= [scan("https?://[^\\s]+") | sub("[).,;]+$"; "")] end |
     if .AssociatedIndices then
         .AssociatedIndices |= [
             to_entries | .[] |
@@ -50,6 +52,9 @@ walk((
         Id: "@id",
         Label: {"@id": "rdfs:label", "@language": "en"},
         Description: {"@id": "rdfs:comment", "@language": "en"},
+        Definition: {"@id": "skos:definition", "@language": "en"},
+        DefinitionSource: {"@id": "dcterms:source", "@type": "@id"},
+        Aliases: {"@id": "skos:altLabel", "@language": "en"},
         Specializations: "dul:isSpecializedBy",
         AssociatedIndices: {
             "@id": "cliso:hasIndicator",

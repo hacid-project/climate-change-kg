@@ -101,6 +101,27 @@ methods, operations) to the KG.
   an operation, is `Quantify uncertainty` (the operation of that name;
   inferred, to confirm with the Met Office co-authors).
 
+## Definitions (`mapping/hazards.jq`, `mapping/methods.jq`)
+
+- **Definitions of the hazard types and methods** (since the release after
+  4.3.0; before, the keys were not in the JSON-LD contexts and were dropped,
+  while the definitions of the indices were mapped):
+  `Definition` is `skos:definition` (in English), as for the indices; 40 of
+  the 41 hazard types (all but `Flooding`) and all 59 methods have one.
+- **Sources of the definitions** (`DefinitionSource` of a hazard type, one
+  string; `DefinitionSources` of a method, a list): `dcterms:source`, to the
+  URLs they give (43 for the 40 hazard types, 70 for 56 methods). The strings of
+  the methods are often references (e.g. `Cannon et al. (2015)
+  https://doi.org/...`), may join two sources (`... + ...`) or say how the
+  definition was adapted (`(modified to remove references to raster
+  processing)`): only their URLs are kept (trailing `).,;` removed), the rest
+  of the text is not mapped. Three methods have no source.
+- **Aliases of the hazard types** (`Aliases`): `skos:altLabel` (in English),
+  as the `Alias` of the methods; 4 hazard types have them.
+- **Not mapped**: the `Commentary` (notes of the experts on the indices),
+  `OverarchingType` and `RelatedTo` of the hazard types; the `WikidataRefs`,
+  `Category` and `Usage` of the methods.
+
 ## Validation
 
 The Snakemake rules give byte-identical outputs to the JSON-LD previously kept
