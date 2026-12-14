@@ -12,10 +12,24 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
   `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
   the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
-  They now have one: 40 of the 41 hazard types (all but `Flooding`) and the 59 methods. The sources of the
+  They now have one: 40 of the 41 hazard types (all but `Flooding`) and 59 of the 60 methods (all but the
+  new `Statistical analysis`, below). The sources of the
   definitions are `dcterms:source`, to the URLs they give (43 for the 40 hazard types, 70 for 56 methods; the rest of
   the text of the references of the methods is not mapped), and the aliases of the hazard types `skos:altLabel` (4
   hazard types). `data-sources/mohc-cvs/DECISIONS.md`, "Definitions".
+- **The notes of the experts on the hazard types and methods, and a level of statistical analysis** (decisions of
+  M. Ceriani, 2026-12-14; `data-sources/mohc-cvs/mapping/hazards.jq`, `data-sources/mohc-cvs/mapping/methods.jq`, and
+  the curated files in `data-sources/mohc-cvs/data/`): the other keys that were dropped are now mapped, except
+  `OverarchingType` (of `Flash flooding`, not needed). The notes on the hazard types are `skos:note` (12; two reworded,
+  which referred to the order of the spreadsheet), with the works they cite as `dcterms:references`; the note of
+  curation of `Flash flooding` is `skos:editorialNote`; `Flash flooding` is `dul:isRelatedToConcept` to the types of
+  flooding it can be (fluvial, surface water and coastal). The methods have when they are applied as `skos:scopeNote`
+  (15), an example of use as `skos:example` (1), and `skos:closeMatch` to the items of Wikidata of the statistics or
+  fields they are about (10). The nine methods of the category "Statistical analyses" are specializations of a new
+  method, `methods:StatisticalAnalysis`, itself a specialization of the root: 61 methods (were 60), the IRIs of the
+  others unchanged. The terms are declared in `ontologies/vocabularies-dul.ttl`, and a generic shape checks that the
+  notes are in English (`shape:Resource-note`). `data-sources/mohc-cvs/DECISIONS.md`, "Notes, related types, levels
+  and links".
 
 ### Website
 

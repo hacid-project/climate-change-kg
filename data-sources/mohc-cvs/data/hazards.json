@@ -168,9 +168,13 @@
       },
       {
         "OverarchingType": "Flash flooding",
-        "RelatedTo": "Fluvial, pluvial, coastal flooding",
+        "RelatedTo": [
+          "Fluvial flooding",
+          "Surface water flooding",
+          "Coastal inundation"
+        ],
         "DefinitionSource": "https://www.undrr.org/understanding-disaster-risk/terminology/hips/mh0006",
-        "Commentary": "Everything related to flooding can be put as associated. Flash flooding should not have direct links to indices!",
+        "EditorialNote": "Everything related to flooding can be put as associated. Flash flooding should not have direct links to indices!",
         "Definition": "A flash flood is a flood of short duration with a relatively high peak discharge in which the time interval between the observable causative event and the flood is less than four to six hours. A flash flood is generally characterised by raging torrents after heavy rains, a dam or levee failure or a sudden release of water in a previously stopped passage (i.e., by debris or ice) that rips through riverbeds, urban streets, or mountain canyons sweeping away everything in its path. Steep terrain tends to concentrate runoff into streams very quickly and is often a contributory factor. Changes in soil properties (e.g., burn areas from wildfires), hydrophobic or impervious soils, removal of surface vegetation, and excess runoff from warm rainfall on significant snowpack can also be important contributors.",
         "Name": "Flash flooding"
       }
@@ -348,7 +352,7 @@
             "River Runoff"
           ]
         },
-        "Commentary": "All indices above",
+        "Commentary": "All the indices of hydrological and agricultural drought",
         "Definition": "An unusually rapid onset drought event characterized by a multiweek period of accelerated intensification that culminates in impacts to one or more sectors (agricultural, hydrological, etc.).",
         "Name": "Flash drought"
       },
@@ -416,7 +420,7 @@
             "River Runoff"
           ]
         },
-        "Commentary": "Could be any of the indices associated with drought (as above)",
+        "Commentary": "Could be any of the indices associated with the other types of drought",
         "Definition": "An episodic deficit in water availability that drives ecosystems beyond thresholds of vulnerability, impacts ecosystem services, and triggers feedbacks in natural and/or human systems.",
         "Name": "Ecological drought"
       },

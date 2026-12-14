@@ -63,6 +63,16 @@
 #   dcterms:source       (also) the sources of these definitions, 43 and 70
 #                            URLs
 #   skos:altLabel        (also) 4 hazard types
+# and the notes of the experts on them (2026-12-14):
+#   skos:note             12 notes on hazard types (on the indices that indicate
+#                            them)
+#   skos:editorialNote     1 note of curation (Flash flooding)
+#   skos:scopeNote        15 notes on when to apply a method
+#   skos:example           1 example of use of a method
+#   dcterms:references     5 links to the works cited by the notes and the
+#                            example
+#   skos:closeMatch       10 links from methods to the items of Wikidata of
+#                            the statistics or fields they are about
 # The metadata graph of the KG uses other Dublin Core and DCAT terms, on the
 # description of the KG as a dataset: it is not described by the ontologies of
 # the KG. SKOS, Dublin Core, DCAT and QUDT are not imported (they are not OWL 2
@@ -128,6 +138,29 @@ keeps the alternative labels apart from the labels."""@en .
 
 skos:definition a owl:AnnotationProperty ;
     rdfs:comment "An annotation property, as in SKOS: DUL has no lexical terms."@en .
+
+skos:note a owl:AnnotationProperty ;
+    rdfs:comment """An annotation property, as in SKOS: DUL has no lexical terms. In the KG, a note of the experts on a
+hazard type, on the indices that indicate it."""@en .
+
+skos:editorialNote a owl:AnnotationProperty ;
+    rdfs:comment """An annotation property, as in SKOS (a sub-property of skos:note, which is not stated here, as for
+skos:altLabel). In the KG, a note of the experts on the curation of a hazard type."""@en .
+
+skos:scopeNote a owl:AnnotationProperty ;
+    rdfs:comment """An annotation property, as in SKOS (a sub-property of skos:note, not stated here). In the KG, a note
+of the experts on when a method is applied."""@en .
+
+skos:example a owl:AnnotationProperty ;
+    rdfs:comment """An annotation property, as in SKOS (a sub-property of skos:note, not stated here). In the KG, an
+example of use of a method, as text."""@en .
+
+skos:closeMatch a owl:ObjectProperty ;
+    rdfs:comment """An object property, as SKOS declares it (symmetric, and super-property of skos:exactMatch, which is
+not stated here, so that the endpoint keeps the two apart). In the KG, a method is close to an item of Wikidata (e.g.
+.../wf/methods/Mean and http://www.wikidata.org/entity/Q19033, arithmetic mean): the item is the statistic that the
+method computes, or the field it belongs to, not the method itself. The items of Wikidata are not described in the KG.
+Not placed in DUL: a mapping relation between resources of different vocabularies."""@en .
 
 skos:exactMatch a owl:ObjectProperty ;
     rdfs:comment """An object property, as SKOS declares it (where it is also symmetric and transitive, which is not
@@ -199,6 +232,10 @@ dcterms:source a owl:ObjectProperty ;
     rdfs:comment """In the KG, the source of a version of a vocabulary: the tree of the commit of an edition of the CMOR
 tables in its git repository, the file of a version of the CF standard name table; and the source of the definition
 of a hazard type or method (a web page or a DOI), the definition being the skos:definition of the resource."""@en .
+
+dcterms:references a owl:ObjectProperty ;
+    rdfs:comment """In the KG, a work cited by a note of the experts on a hazard type or by an example of use of a method
+(a web page or a DOI), the note being text of the resource itself (skos:note, skos:example)."""@en .
 
 dcat:Resource a owl:Class ;
     rdfs:comment """A resource of a catalogue (DCAT). In the KG, the vocabularies with versions, as abstract resources:
