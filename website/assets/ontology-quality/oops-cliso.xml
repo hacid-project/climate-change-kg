@@ -185,12 +185,12 @@
 <oops:NumberAffectedElements>24</oops:NumberAffectedElements>
 <oops:Affects>
 <oops:AffectedElement>https://w3id.org/vds/isSubDimensionalSpaceOf</oops:AffectedElement>
-<oops:AffectedElement>https://w3id.org/vds/hasSubDimensionalSpace</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/isBasisOfDimensionalSpace</oops:AffectedElement>
 <oops:AffectedElement>https://w3id.org/cliso/causesPhenomenaOfType</oops:AffectedElement>
-<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith</oops:AffectedElement>
 <oops:AffectedElement>https://w3id.org/vds/basedOnDimensionalSpace</oops:AffectedElement>
 <oops:AffectedElement>https://w3id.org/cliso/isCausedByPhenomenaOfType</oops:AffectedElement>
-<oops:AffectedElement>https://w3id.org/vds/isBasisOfDimensionalSpace</oops:AffectedElement>
+<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith</oops:AffectedElement>
+<oops:AffectedElement>https://w3id.org/vds/hasSubDimensionalSpace</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#expands</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isConstituentOf</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSuperordinatedTo</oops:AffectedElement>

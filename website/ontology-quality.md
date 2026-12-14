@@ -10,9 +10,10 @@ The ontology network of the Climate Change Knowledge Graph has three modules, al
 Ontology) and [DnS Workflows](https://w3id.org/dnswf). Besides the [competency questions](competency-questions), each
 answered by SPARQL queries on the knowledge graph, and the consistency checks with HermiT described in the paper, the
 modules were checked for common modelling pitfalls with [OOPS!](https://oops.linkeddata.es/), and are described here by
-structural metrics. Versions: VDS 2.2.0 (checked on 3 December 2026), CliSO 3.0.2 and DnS Workflows 1.0.2 (checked
-on 2 December 2026), those used by the knowledge graph. They fix the minor pitfalls that the same check found in the
-previous versions (VDS 2.0.1, CliSO 3.0.1, DnS Workflows 1.0.1).
+structural metrics. Versions: VDS 2.3.0 (whose axioms are those of 2.2.0, checked on 3 December 2026), CliSO 3.1.0
+(checked on 11 December 2026) and DnS Workflows 1.0.2 (checked on 2 December 2026), those used by the knowledge graph.
+VDS 2.2.0, CliSO 3.0.2 and DnS Workflows 1.0.2 fixed the minor pitfalls that the same check found in the previous
+versions (VDS 2.0.1, CliSO 3.0.1, DnS Workflows 1.0.1); CliSO 3.1.0 adds 36 terms, which raise no pitfall.
 
 ## Structural metrics
 
@@ -20,30 +21,30 @@ Computed with the OWL API (3.4.3) on the axioms of each module, without its impo
 
 | Module | Classes | Object properties | Datatype properties | Axioms | Logical axioms | Annotation assertions | DUL terms used | DL expressivity (module) | DL expressivity (with imports) |
 |:--|--:|--:|--:|--:|--:|--:|--:|:--|:--|
-| VDS 2.2.0 | 50 | 93 | 11 | 1,116 | 456 | 493 | 20 | SRIQ(D) | SRIQ(D) |
-| CliSO 3.0.2 | 46 | 34 | 1 | 521 | 185 | 243 | 17 | ALCHI(D) | SRIQ(D) |
+| VDS 2.3.0 | 50 | 93 | 11 | 1,116 | 456 | 493 | 20 | SRIQ(D) | SRIQ(D) |
+| CliSO 3.1.0 | 54 | 62 | 1 | 777 | 293 | 353 | 18 | ALCHI(D) | SRIQ(D) |
 | DnS Workflows 1.0.2 | 6 | 12 | 0 | 147 | 47 | 74 | 7 | ALHI | SRIQ(D) |
 
-CliSO also uses six terms of VDS (datasets, variables and data-generating processes, with their inputs and outputs).
+CliSO also uses seven terms of VDS (datasets, variables and data-generating processes, with their inputs and outputs).
 DUL adds 605 logical axioms to the imports closure of each module.
 
 | Logical axioms by type | VDS | CliSO | DnS Workflows |
 |:--|--:|--:|--:|
-| Sub-class | 73 | 63 | 7 |
+| Sub-class | 73 | 73 | 7 |
 | Equivalent classes | 7 | 0 | 0 |
 | Disjoint classes | 6 | 1 | 0 |
-| Sub-property (object) | 111 | 34 | 12 |
+| Sub-property (object) | 111 | 62 | 12 |
 | Sub-property (datatype) | 4 | 0 | 0 |
 | Property chain | 3 | 0 | 0 |
-| Inverse properties | 45 | 17 | 6 |
-| Domain (object / datatype) | 93 / 11 | 34 / 1 | 11 / 0 |
-| Range (object / datatype) | 93 / 5 | 34 / 1 | 11 / 0 |
+| Inverse properties | 45 | 31 | 6 |
+| Domain (object / datatype) | 93 / 11 | 62 / 1 | 11 / 0 |
+| Range (object / datatype) | 93 / 5 | 62 / 1 | 11 / 0 |
 | Functional, symmetric, transitive | 1, 3, 1 | 0 | 0 |
 
 ## Modelling pitfalls (OOPS!)
 
 OOPS! was run on each module with DUL imported (for CliSO, with VDS merged into the submitted file, as OOPS! does not
-load the import of VDS). It reported **no
+load the import of VDS; for VDS, on 2.2.0, whose axioms 2.3.0 keeps). It reported **no
 critical pitfall**. Most of the reported pitfalls concern DUL, which is reused unchanged. Those that concern the terms of
 the modules:
 
@@ -54,10 +55,10 @@ the modules:
 | P30 Equivalent classes not declared | Important | CliSO: `cliso:Projection` (with `dul:Project`), `cliso:Aggregation` (with `dul:Collection`); DnS Workflows: `dnswf:Operation` (with `dul:Process`) | False positives due to similar names |
 | Suggestion: symmetric or transitive properties | - | VDS: `vds:hasSubDimensionalSpace`, `vds:basedOnDimensionalSpace`; CliSO: `cliso:causesPhenomenaOfType` (and their inverses) | Under consideration |
 
-Fixed in the current versions, after the check of the previous ones: the missing inverses of `cliso:hasImpact`,
-`cliso:assertsVulnerabilityToImpactType` and `dnswf:hasOutput` (P13), the label of `vds:Region`, which was the same as
-that of `dul:Region` (P32), and the ranges (domains, for the inverses) of 12 object properties of VDS, which they
-inherited from `dul:hasRegion` (P11).
+Fixed in VDS 2.2.0, CliSO 3.0.2 and DnS Workflows 1.0.2, after the check of the previous versions: the missing inverses
+of `cliso:hasImpact`, `cliso:assertsVulnerabilityToImpactType` and `dnswf:hasOutput` (P13), the label of `vds:Region`,
+which was the same as that of `dul:Region` (P32), and the ranges (domains, for the inverses) of 12 object properties of
+VDS, which they inherited from `dul:hasRegion` (P11).
 
 The full responses of OOPS! are available for [VDS](assets/ontology-quality/oops-vds.xml),
 [CliSO](assets/ontology-quality/oops-cliso.xml) and [DnS Workflows](assets/ontology-quality/oops-dnswf.xml).

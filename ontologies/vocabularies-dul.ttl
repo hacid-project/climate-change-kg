@@ -57,8 +57,8 @@
 #                            data node
 #   dcterms:isPartOf       (also) from the service of a project to the data node
 #   dcat:byteSize          the size of a copy in bytes
-# and, since the release after 4.3.0, the definitions of the hazard types and
-# methods (data-sources/mohc-cvs, 2026-12-14):
+# and, since version 1.5, the definitions of the hazard types and methods
+# (data-sources/mohc-cvs, 2026-12-14):
 #   skos:definition      (also) 40 hazard types and 59 methods
 #   dcterms:source       (also) the sources of these definitions, 43 and 70
 #                            URLs
@@ -103,13 +103,14 @@ standard name table) are concept schemes, related to the vocabulary and to each 
 (sub-properties of the Dublin Core and PROV ones): relations between descriptions, without a place in DUL, except the
 parts of a vocabulary (dcterms:hasPart, a dul:hasPart). The copies of a dataset on the data nodes of ESGF are data
 sources of VDS (vds:DataSource), with their size, role and status (DCAT, ADMS), and accessed through the services of the
-data nodes (dcat:DataService). SKOS, Dublin Core, DCAT, ADMS and QUDT are not imported (they are not OWL 2 DL): the
+data nodes (dcat:DataService). The notes of the experts on the hazard types and methods are annotations (SKOS
+notes), and the methods are close to items of Wikidata (skos:closeMatch, an annotation property as in CliSO 3.1). SKOS, Dublin Core, DCAT, ADMS and QUDT are not imported (they are not OWL 2 DL): the
 terms are declared here."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:versionInfo "1.4" ;
+    owl:versionInfo "1.5" ;
     dcterms:creator <https://orcid.org/0000-0002-5074-2112> ;
     dcterms:created "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-08"^^xsd:date ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:seeAlso <https://w3id.org/climate-change-kg> , <http://www.w3.org/2004/02/skos/core> , <http://purl.org/dc/terms/> ,
         <http://www.w3.org/ns/dcat#> , <http://www.w3.org/ns/adms#> , <http://qudt.org/schema/qudt/> .
@@ -155,12 +156,12 @@ skos:example a owl:AnnotationProperty ;
     rdfs:comment """An annotation property, as in SKOS (a sub-property of skos:note, not stated here). In the KG, an
 example of use of a method, as text."""@en .
 
-skos:closeMatch a owl:ObjectProperty ;
-    rdfs:comment """An object property, as SKOS declares it (symmetric, and super-property of skos:exactMatch, which is
-not stated here, so that the endpoint keeps the two apart). In the KG, a method is close to an item of Wikidata (e.g.
+skos:closeMatch a owl:AnnotationProperty ;
+    rdfs:comment """An annotation property, as CliSO (3.1.0) declares it for its alignments, which the KG also loads: a
+term has one kind of entity in OWL 2 DL. SKOS declares it an object property, symmetric and super-property of
+skos:exactMatch; that is not stated here. In the KG, a method is close to an item of Wikidata (e.g.
 .../wf/methods/Mean and http://www.wikidata.org/entity/Q19033, arithmetic mean): the item is the statistic that the
-method computes, or the field it belongs to, not the method itself. The items of Wikidata are not described in the KG.
-Not placed in DUL: a mapping relation between resources of different vocabularies."""@en .
+method computes, or the field it belongs to, not the method itself. The items of Wikidata are not described in the KG."""@en .
 
 skos:exactMatch a owl:ObjectProperty ;
     rdfs:comment """An object property, as SKOS declares it (where it is also symmetric and transitive, which is not
