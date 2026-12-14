@@ -57,6 +57,12 @@
 #                            data node
 #   dcterms:isPartOf       (also) from the service of a project to the data node
 #   dcat:byteSize          the size of a copy in bytes
+# and, since the release after 4.3.0, the definitions of the hazard types and
+# methods (data-sources/mohc-cvs, 2026-12-14):
+#   skos:definition      (also) 40 hazard types and 59 methods
+#   dcterms:source       (also) the sources of these definitions, 43 and 70
+#                            URLs
+#   skos:altLabel        (also) 4 hazard types
 # The metadata graph of the KG uses other Dublin Core and DCAT terms, on the
 # description of the KG as a dataset: it is not described by the ontologies of
 # the KG. SKOS, Dublin Core, DCAT and QUDT are not imported (they are not OWL 2
@@ -191,7 +197,8 @@ so a range would take the ontology out of OWL 2 DL."""@en .
 
 dcterms:source a owl:ObjectProperty ;
     rdfs:comment """In the KG, the source of a version of a vocabulary: the tree of the commit of an edition of the CMOR
-tables in its git repository, the file of a version of the CF standard name table."""@en .
+tables in its git repository, the file of a version of the CF standard name table; and the source of the definition
+of a hazard type or method (a web page or a DOI), the definition being the skos:definition of the resource."""@en .
 
 dcat:Resource a owl:Class ;
     rdfs:comment """A resource of a catalogue (DCAT). In the KG, the vocabularies with versions, as abstract resources:
