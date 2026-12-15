@@ -46,6 +46,17 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   others unchanged. The terms are declared in `ontologies/vocabularies-dul.ttl`, and a generic shape checks that the
   notes are in English (`shape:Resource-note`). `data-sources/mohc-cvs/DECISIONS.md`, "Notes, related types, levels
   and links".
+- **Temporal intervals** (`shapes/spacetime.ttl`, the mappings of CMIP5, CORDEX-CMIP5 and UKCP18,
+  `consolidation/simTimeCoverage.ru`): the intervals with dates are `vds:TemporalInterval`s (were
+  `vds:TemporalRegion`s; their IRIs are unchanged), the class of the next version of VDS for the temporal regions that
+  are intervals, the domain of `vds:hasStartDateTime` and `vds:hasEndDateTime`. `shape:TemporalInterval` requires
+  exactly one start and one end, the start before the end (as `shape:TemporalRegion` did); `shape:TemporalRegion`
+  requires a label, and `shape:TemporalRegion-interval` warns about a temporal region that is not an interval,
+  `vds:TemporalRegion` not being expected to be used directly. The one such region is the mobile interval of the
+  UKCP18 datasets at a global warming level, with made-up dates, whose modelling is not decided
+  (`data-sources/ukcp18/DECISIONS.md`, "Time"). VDS is pinned to a draft of its next version (branch
+  `claude/vds-owl-alignments`), which also moves the alignment to GeoSPARQL out of `vds.owl` and drops the cyclic case
+  from the comment of `vds:Interval`. **Before the release:** pin the tag of that version.
 
 ### Website
 

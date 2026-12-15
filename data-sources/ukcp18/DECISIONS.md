@@ -371,6 +371,19 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   lines once.
 
 
+## Time (`mapping/ukcp18-time.jq`, `mapping/time.jq`)
+
+- **Datasets at a global warming level in a scenario: not decided.** The
+  land-prob datasets of a level in a scenario (`gwl1.5` to `gwl4.0` in place
+  of the time slice, 1,520) have no dates: their metadata give only the time
+  slice, `20y`. They are all on one "mobile" interval
+  (`dimensions/time/reference-frames/gregorian/mobile-regions/P20Y`), with
+  made-up dates (from `0000-01-01T00:00:00Z` to `0020-01-01T00:00:00Z`). It
+  stays a `vds:TemporalRegion`, not a `vds:TemporalInterval` as the other
+  intervals, and the validation warns about it (`shape:TemporalRegion-interval`)
+  until its modelling is decided: the period depends on the projection in
+  which the level is reached, to identify first.
+
 ## Spatial grids (`mapping/spatial-grids.jq`)
 
 - **Resolutions in metres.** The resolutions of the OSGB grids (60, 25, 12 and 5 km) and of the 2.2 km grid on rotated

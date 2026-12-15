@@ -70,7 +70,7 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `MIPVariable-cfDimension` | The unit of a MIP variable has the physical dimension of the canonical unit of the CF variable it specializes (warning; each one found is traced to the CMOR tables or to the mapping, see `data-sources/cmor-tables/DECISIONS.md`) |
 | | `Derivation` | No variable is derived from itself |
 | | `UnitOfMeasure`, `Collection`, `Membership` | One label and one UCUM code per unit (a warning for a unit string not in `data-sources/units`), at most one physical dimension; labels and components of the collections; what has members is a collection |
-| `spacetime.ttl` | `TemporalRegion`, `GeodeticRegion`, `GeodeticPoint` | Start before end, as `xsd:dateTime`; geometries as WKT, with closed polygons |
+| `spacetime.ttl` | `TemporalRegion`, `TemporalRegion-interval`, `TemporalInterval`, `GeodeticRegion`, `GeodeticPoint` | Temporal regions are temporal intervals (warning), with exactly one start and one end, as `xsd:dateTime`, start before end; geometries as WKT, with closed polygons |
 | | `Grid`, `Quantization`, `PeriodicBinning`, `VariableSpecialization` | What a grid is based on, its bounding region and quantizations (at most four: of the space, in degrees and in metres, and of each axis); resolutions (exact or approximate amounts) and periods; region and dimension of a specialization |
 | | `Amount` | An amount (e.g. a resolution in metres) has exactly one number and is measured in exactly one unit of measure (`vds:isMeasuredIn`) |
 | `datasets.ttl` | `Dataset`, `Projection` | Components, variables, grids and specializations of a dataset; no unattached dataset; label, scenario and global warming level of a projection |

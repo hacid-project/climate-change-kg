@@ -502,7 +502,7 @@ def cordex_dataset_jsonld($variables; $grids):
             },
             {
                 "@id": $time_iris.region,
-                "@type": "vds:TemporalRegion",
+                "@type": "vds:TemporalInterval",
                 "vds:hasStartDateTime": (.start | typed("xsd:dateTime")),
                 "vds:hasEndDateTime": (.end | typed("xsd:dateTime")),
                 "rdfs:label": ("Time interval \(.start) - \(.end)" | en),

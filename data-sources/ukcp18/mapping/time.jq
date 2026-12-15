@@ -98,13 +98,18 @@ def variable($interval; $grid):
 def interval($start_datetime; $end_datetime):
     {
         "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/regions/\($start_datetime)-\($end_datetime)",
-        "@type": "vds:TemporalRegion",
+        "@type": "vds:TemporalInterval",
         $start_datetime,
         $end_datetime,
         label: "Time interval \($start_datetime) - \($end_datetime)",
         coment: "Time interval starting at date time \($start_datetime) and ending at date time \($end_datetime)."
     };
 
+# the interval of the datasets at a global warming level in a scenario
+# (land-prob), whose metadata give no dates: one for all the levels and
+# scenarios, with made-up dates (from 0000-01-01). Still a vds:TemporalRegion,
+# and flagged by the validation (shape:TemporalRegion), until their modelling
+# is decided (see DECISIONS.md)
 def mobile_interval($duration):
     (
         $duration |
