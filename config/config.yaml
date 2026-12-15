@@ -107,9 +107,12 @@ ontologies:
   # metadata in place of its commit (not for the copies of DUL and SKOS).
   vds:
     repo: https://github.com/hacid-project/vds.git
-    # v2.3.1 to be released (branch claude/vds-skos-import): replace with the
-    # commit of the tag v2.3.1, and add the doi of the version
-    version: b6dfb054dccd35d4814a007e73bfee21cc138a2c
+    # draft of the next version (branch claude/vds-owl-alignments, on
+    # claude/vds-skos-import, v2.3.1 to be released): vds:TemporalInterval and
+    # vds:hasDurationValue, for the periods at a global warming level in a
+    # scenario of UKCP18. Replace with the commit of the tag of the version,
+    # and add its doi
+    version: 2bc6bcf563ee0b5b1ce0f15efa3f67b6573ce663
     path: vds.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
@@ -124,7 +127,7 @@ ontologies:
     doi: 10.5281/zenodo.24750514
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: b6dfb054dccd35d4814a007e73bfee21cc138a2c  # as vds (DUL unchanged)
+    version: 2bc6bcf563ee0b5b1ce0f15efa3f67b6573ce663  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/cliso.git

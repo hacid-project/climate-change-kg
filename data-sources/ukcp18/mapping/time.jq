@@ -105,22 +105,30 @@ def interval($start_datetime; $end_datetime):
         coment: "Time interval starting at date time \($start_datetime) and ending at date time \($end_datetime)."
     };
 
-def mobile_interval($duration):
-    (
-        $duration |
-        capture("P((?<years>[0-9]+)Y)?((?<months>[0-9]+)M)?((?<days>[0-9]+)D)?") |
-        with_entries(.value |= if . then tonumber else 0 end) |
-        { year: .years, month: .months + 1, day: .days + 1 } |
-        datetime_string
-    ) as $end_datetime |
+# the period of a duration in which global warming is at a level in a scenario
+# (e.g. the 20 years of the probabilistic projections of UKCP18 at a level in a
+# scenario): a temporal interval (vds:TemporalInterval) of which only the
+# duration (vds:hasDurationValue) is given, not the start and the end
+# ($scenario, $gwl: the IRIs of the scenario and of the level; $duration: an
+# xsd:duration of years, e.g. P20Y). It replaces the mobile interval of the
+# duration up to release 4.3.0 (deprecated_mobile_interval_iri), one for all the
+# levels and scenarios, with made-up dates (from 0000-01-01)
+def warming_level_period($scenario; $gwl; $duration):
+    ($scenario | split("/") | last) as $scenario_name |
+    ($gwl | split("/") | last) as $gwl_name |
+    ($duration | capture("^P(?<years>[0-9]+)Y$").years // null) as $years |
+    (if $years then "\($years) years" else $duration end) as $duration_label |
     {
-        "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/mobile-regions/\($duration)",
-        "@type": "vds:TemporalRegion",
-        start_datetime: "0000-01-01T00:00:00Z",
-        $end_datetime,
-        label: "Mobile temporal interval with duration \($duration)",
-        coment: "Time interval with no fixed starting date time and a duration of \($duration)."
+        "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/gwl-periods/\($scenario_name)/\($gwl_name)/\($duration)",
+        "@type": "vds:TemporalInterval",
+        duration_value: $duration,
+        label: "Period of \($duration_label) at \($gwl_name) in \($scenario_name)",
+        comment: "Period of \($duration_label) in which global warming is at the level \($gwl_name) in the scenario \($scenario_name): its duration is given, not its start and end."
     };
+
+# the IRI of the mobile interval of a duration up to release 4.3.0, deprecated
+def deprecated_mobile_interval_iri($duration):
+    "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/mobile-regions/\($duration)";
 
 def specialization:
     {
