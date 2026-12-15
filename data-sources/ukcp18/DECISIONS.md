@@ -371,35 +371,6 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   lines once.
 
 
-## Time (`mapping/ukcp18-time.jq`, `mapping/time.jq`)
-
-- **Periods at a global warming level in a scenario** (decision of M. Ceriani,
-  2026-12-15). The land-prob datasets of a level in a scenario (`gwl1.5` to
-  `gwl4.0` in place of the time slice, 1,520: 19 pairs of level and scenario,
-  no `gwl4.0` for `rcp26`) have no dates: their metadata give only the time
-  slice, `20y`, the period in which global warming is at the level in the
-  scenario. Up to release 4.3.0 they were all on one "mobile" interval
-  (`dimensions/time/reference-frames/gregorian/mobile-regions/P20Y`), with
-  made-up dates (from `0000-01-01T00:00:00Z` to `0020-01-01T00:00:00Z`), as
-  the shape of the temporal regions required a start and an end. Each pair of
-  level and scenario now has its own period (`TIME::warming_level_period`),
-  `dimensions/time/reference-frames/gregorian/gwl-periods/<scenario>/<level>/<duration>`
-  (e.g. `.../gwl-periods/RCP8.5/GWL2/P20Y`, after the IRIs of the scenario and
-  of the level), a `vds:TemporalInterval` with its duration
-  (`vds:hasDurationValue "P20Y"^^xsd:duration`) and no start and end, which the
-  metadata do not give; the datasets are specialized on it, and their time
-  bounded by it, as the datasets with dates are on their intervals. The
-  duration is in the IRI, as another source could take a period of another
-  duration at the same level in the same scenario. `shape:TemporalRegion`
-  (`shapes/spacetime.ttl`) accepts a temporal region with a duration and no
-  start and end. A dataset with no dates and no level in a scenario with a
-  time slice is not mapped (none in the snapshot of the metadata). The
-  interval, its specialization and the times quantized on it (`.../P20Y`,
-  `.../P20Y/specialization`, `.../P20Y/quantized/regular/P1M` and `P3M`) are
-  kept, deprecated (`owl:deprecated`, an information object), each replaced
-  (`dcterms:isReplacedBy`) by those of the 19 periods; to drop in the next
-  major release.
-
 ## Spatial grids (`mapping/spatial-grids.jq`)
 
 - **Resolutions in metres.** The resolutions of the OSGB grids (60, 25, 12 and 5 km) and of the 2.2 km grid on rotated

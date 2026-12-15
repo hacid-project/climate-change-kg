@@ -114,12 +114,7 @@ else
     .gwl = $id_comp_struct.timeslice_or_gwl
 end |
 
-# its interval: its dates or, at a global warming level in a scenario, the
-# period of the level in the scenario
-UKCP18_TIME::dataset_to_interval(
-    .scenario | SIMULATIONS::scenario_uri;
-    .gwl | SIMULATIONS::gwl_uri
-) as $time_interval |
+UKCP18_TIME::dataset_to_interval as $time_interval |
 
 .scenario |= if . == "a1b" then "sres-a1b" end |
 .id |= sub("_a1b_"; "_sres-a1b_") |
@@ -283,45 +278,7 @@ UKCP18_TIME::dataset_to_interval(
         ],
         # part of its series
         is_part_of: {"@id": $series.iri}
-    },
-    # The mobile interval of 20 years of the datasets at a global warming level
-    # in a scenario, its specialization and its quantized times (one for all
-    # the levels and scenarios, with made-up dates from 0000-01-01), as up to
-    # release 4.3.0: deprecated (kept so that their IRIs keep resolving),
-    # replaced by those of the period at the level in the scenario (to drop in
-    # the next major release)
-    (
-        if $time_interval.duration_value then
-            $time_interval."@id" as $period |
-            TIME::deprecated_mobile_interval_iri($time_interval.duration_value) as $old |
-            "mobile temporal interval with duration \($time_interval.duration_value)" as $old_label |
-            (UKCP18_TIME::dataset_to_variable($time_interval)."@id" | ltrimstr($period)) as $variable_path |
-            {
-                iri: $old,
-                label: "M\($old_label[1:])",
-                replaced_by: $period
-            },
-            {
-                iri: "\($old)/specialization",
-                label: "Specialization on the \($old_label)",
-                replaced_by: "\($period)/specialization"
-            },
-            {
-                iri: "\($old)\($variable_path)",
-                label: "Time on the \($old_label), quantized \($variable_path | ltrimstr("/quantized/"))",
-                replaced_by: "\($period)\($variable_path)"
-            } |
-            {
-                "@id": .iri,
-                "@type": "dul:InformationObject",
-                label: "\(.label) (deprecated)",
-                comment: "Up to release 4.3.0, one for the datasets at all the global warming levels in all the scenarios, with made-up dates (from 0000-01-01): deprecated, replaced by those of the period at each level in each scenario, of which only the duration is given.",
-                deprecated: true,
-                replaced_by: .replaced_by
-            }
-        else empty
-        end
-    )
+    }
 ) |
 clean
 )

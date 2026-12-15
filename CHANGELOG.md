@@ -46,20 +46,6 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   others unchanged. The terms are declared in `ontologies/vocabularies-dul.ttl`, and a generic shape checks that the
   notes are in English (`shape:Resource-note`). `data-sources/mohc-cvs/DECISIONS.md`, "Notes, related types, levels
   and links".
-- **Periods at a global warming level in a scenario** (decision of M. Ceriani, 2026-12-15;
-  `data-sources/ukcp18/mapping/ukcp18-time.jq`, `data-sources/ukcp18/mapping/time.jq`,
-  `data-sources/ukcp18/mapping/datasets.jq`, `shapes/spacetime.ttl`): the 1,520 land-prob datasets of UKCP18 at a level
-  in a scenario, whose metadata give no dates, were all on one mobile interval of 20 years with made-up dates (from
-  `0000-01-01`). Each of the 19 pairs of level and scenario now has its own period,
-  `.../dimensions/time/reference-frames/gregorian/gwl-periods/<scenario>/<level>/P20Y`, a `vds:TemporalInterval` with
-  its duration (`vds:hasDurationValue`) and no start and end. The mobile interval, its specialization and the two
-  times quantized on it are deprecated, replaced by those of the periods. `shape:TemporalRegion` accepts a duration
-  in place of a start and an end. VDS is pinned to a draft of its next version (branch `claude/vds-owl-alignments`),
-  which adds `vds:TemporalInterval` and `vds:hasDurationValue`, and also drops the cyclic case from the comment of
-  `vds:Interval` and moves the alignment to GeoSPARQL (`vds:GeodeticRegion` and `vds:GeodeticPoint` subclasses of
-  `geo:Geometry`) out of `vds.owl`, to be settled; the domain of `vds:hasStartDateTime` and `vds:hasEndDateTime` is
-  now `vds:TemporalInterval`, so that, with RDFS inference, the temporal regions with dates are temporal intervals.
-  **Before the release:** pin the tag of that version. `data-sources/ukcp18/DECISIONS.md`, "Time".
 
 ### Website
 

@@ -86,9 +86,7 @@ def context:
                 "http://www.w3.org/2001/XMLSchema#duration": {
                     resolution_value: "vds:hasResolutionValue",
                     period_value: "vds:hasPeriodValue",
-                    in_period_resolution_value: "vds:hasInPeriodResolutionValue",
-                    # (of the periods at a global warming level in a scenario)
-                    duration_value: "vds:hasDurationValue"
+                    in_period_resolution_value: "vds:hasInPeriodResolutionValue"
                 }
             },
             "@language": {

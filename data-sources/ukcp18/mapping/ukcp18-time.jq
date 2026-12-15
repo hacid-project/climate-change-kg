@@ -7,30 +7,19 @@ def str_to_interval:
     ($dates[1] | TIME::normalize_date(true)) as $end_datetime |
     TIME::interval($start_datetime; $end_datetime);
 
-# the duration of a time slice of UKCP18 (e.g. 20y)
-def str_to_duration:
+def str_to_mobile_interval:
     {
         "1y": "P1Y",
         "20y": "P20Y",
         "30y": "P30Y"
-    }[.];
+    }[.] as $duration |
+    TIME::mobile_interval($duration);
 
-# the interval of a dataset: its dates or, for a dataset at a global warming
-# level in a scenario (land-prob, e.g. gwl2.0 in rcp85), whose metadata give no
-# dates, the period of its time slice (20 years) at that level in that scenario
-# (see DECISIONS.md); none for any other dataset, which is not mapped
-# ($scenario, $gwl: the IRIs of its scenario and of its level, or null; they
-# are given by datasets.jq, as simulations.jq imports this module)
-def dataset_to_interval($scenario; $gwl):
+def dataset_to_interval:
     if .date_interval then
         .date_interval | str_to_interval
     else
-        (.time_slice_type | str_to_duration) as $duration |
-        if $scenario and $gwl and $duration then
-            TIME::warming_level_period($scenario; $gwl; $duration)
-        else
-            "[\(.id)] - No dates, and no global warming level in a scenario with a time slice, not mapped!" | debug | empty
-        end
+        .time_slice_type | str_to_mobile_interval
     end;
 
 # the temporal grid of a frequency of UKCP18 (the step, and for the
