@@ -114,18 +114,18 @@ ontologies:
     # v2.4.0 to be released (branch claude/vds-owl-alignments, after v2.3.1 on
     # claude/vds-skos-import), for vds:TemporalInterval and the alignment
     # module: replace with the commit of the tag v2.4.0, and add its doi
-    version: 123dece58cd641a119b3c60479b4380c96edf0b9
+    version: 85f6a641db2299dc64f35ab36084e9744f265176
     path: vds.owl
   vds_alignments:
     repo: https://github.com/hacid-project/vds.git
-    version: 123dece58cd641a119b3c60479b4380c96edf0b9  # as vds
+    version: 85f6a641db2299dc64f35ab36084e9744f265176  # as vds
     path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
     # v3.1.1 to be released (branch claude/cliso-skos-import, which no longer
     # imports SKOS): replace with the commit of the tag v3.1.1, and add the doi
     # of the version
-    version: 95f37ed42859de72b0e240c5719bf55f431f1728
+    version: e5a0dc388013f3d76c865a1f6198ffd03f5150bb
     path: cliso.owl
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
@@ -136,11 +136,11 @@ ontologies:
     path: dnswf.owl
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 123dece58cd641a119b3c60479b4380c96edf0b9  # as vds (DUL unchanged)
+    version: 85f6a641db2299dc64f35ab36084e9744f265176  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/vds.git
-    version: 123dece58cd641a119b3c60479b4380c96edf0b9  # as vds
+    version: 85f6a641db2299dc64f35ab36084e9744f265176  # as vds
     path: imports/skos-owl1-dl.rdf
 
 consolidate:
