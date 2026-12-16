@@ -67,6 +67,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   (`dimensions/time/quantized/…`). **Deprecated** (`owl:deprecated`, `dcterms:isReplacedBy`): the mobile interval of
   the land-prob ones (`…/gregorian/mobile-regions/P20Y`, with made-up dates), the intervals of the nominal dates of
   the land-derived ones, and their specializations and variables. `data-sources/ukcp18/DECISIONS.md`, "Time".
+- **End of the UKCP18 datasets ending in December** (`data-sources/ukcp18/mapping/time.jq`, `normalize_date`): an end
+  of year and month in December (e.g. `189912-200512`) ended on December 1st of the next year, for January 1st (the
+  year was moved on, not the month). 3,867 datasets on 3 intervals: 225 of land-gcm (`189912-200512`,
+  `189912-200912`, now ending on 2006-01-01 and 2010-01-01) and 3,642 of land-derived at a global warming level (now
+  on `dimensions/time/regions/P50Y`). **Deprecated** (`owl:deprecated`, `dcterms:isReplacedBy`): the two land-gcm
+  intervals with the wrong end, their specializations and the variables on them (6). No coverage of a simulation
+  was on them (4.3.0).
 
 ### Website
 

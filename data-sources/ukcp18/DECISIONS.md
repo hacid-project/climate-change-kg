@@ -404,6 +404,13 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   specializations and their variables are kept as deprecated
   (`owl:deprecated`, `dcterms:isReplacedBy` the new ones), as
   `dul:InformationObject`s, not as regions.
+- **The end of the dates in the file names.** The end is rounded up to the
+  start of the next step: the next day, month or year (`normalize_date` in
+  `mapping/time.jq`). Up to release 4.3.0 an end in December (YYYYMM) was
+  rounded to December 1st of the next year, for January 1st: the intervals of
+  the land-gcm datasets ending in December 2005 and 2009 (`189912-200512`,
+  `189912-200912`), their specializations and their variables are kept as
+  deprecated, replaced by those with the right end.
 - **Durations of all the temporal intervals.** Every temporal interval has its
   duration (`vds:hasDurationValue`, `xsd:duration`, `shape:TemporalInterval`):
   given by the mapping for those with no position, computed from the start and

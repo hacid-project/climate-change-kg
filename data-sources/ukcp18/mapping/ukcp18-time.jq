@@ -7,6 +7,13 @@ def str_to_interval:
     ($dates[1] | TIME::normalize_date(true)) as $end_datetime |
     TIME::interval($start_datetime; $end_datetime);
 
+# the IRI of the interval of the dates of a dataset as up to release 4.3.0,
+# with a wrong end for an end in December (TIME::deprecated_end_datetime)
+def str_to_interval_iri_up_to_4_3_0:
+    split("-") as $dates |
+    ($dates[1] | TIME::deprecated_end_datetime // TIME::normalize_date(true)) as $end_datetime |
+    TIME::interval($dates[0] | TIME::normalize_date(false); $end_datetime)."@id";
+
 # the duration of a time slice of UKCP18 (e.g. 20y)
 def str_to_duration:
     {
@@ -134,20 +141,37 @@ def dataset_to_series_variable($gwl):
     (grid_key($gwl) | frequency_to_grid) as $grid |
     TIME::unbounded_variable($grid; is_unpositioned($gwl) | not);
 
-# the IRIs of the interval and of the time of a dataset at a global warming
-# level up to release 4.3.0, deprecated: the mobile interval of its time slice
-# (land-prob), or the interval of its nominal dates (land-derived), and the
-# grid of its frequency on it
-def deprecated_time_iris:
-    (
-        if .date_interval then .date_interval | str_to_interval | ."@id"
-        else TIME::deprecated_mobile_interval_iri(.time_slice_type | str_to_duration)
-        end
-    ) as $interval |
-    {
-        interval: $interval,
-        variable: "\($interval)/quantized/\(.frequency | frequency_to_grid | TIME::grid_type_id)"
-    };
+# The IRIs of the interval and of the time of a dataset up to release 4.3.0,
+# when they are not those of now, deprecated, with the label of the interval
+# and the comment of the deprecated nodes; nothing for the others:
+# - at a global warming level, the mobile interval of its time slice
+#   (land-prob), or the interval of its nominal dates (land-derived), and the
+#   grid of its frequency on it;
+# - with an end in December (YYYYMM), the interval of its dates with a wrong
+#   end (December 1st of the next year for January 1st), and its grid.
+def deprecated_time_iris($gwl):
+    (.frequency | frequency_to_grid | TIME::grid_type_id) as $grid_id |
+    if is_unpositioned($gwl) then
+        {
+            interval: (
+                if .date_interval then .date_interval | str_to_interval_iri_up_to_4_3_0
+                else TIME::deprecated_mobile_interval_iri(.time_slice_type | str_to_duration)
+                end
+            ),
+            label: (if .date_interval then "Time interval of the nominal dates" else "Mobile temporal interval" end),
+            comment: "Up to release 4.3.0, the time of datasets at a global warming level, with dates that place it in the Gregorian calendar (made-up or nominal ones): deprecated, replaced by an interval with no position, of which only the duration is given."
+        }
+    elif .date_interval and (.date_interval | str_to_interval_iri_up_to_4_3_0) != (.date_interval | str_to_interval | ."@id") then
+        (.date_interval | split("-")) as $dates |
+        ($dates[1] | TIME::deprecated_end_datetime) as $end_datetime |
+        {
+            interval: (.date_interval | str_to_interval_iri_up_to_4_3_0),
+            label: "Time interval \($dates[0] | TIME::normalize_date(false)) - \($end_datetime)",
+            comment: "Up to release 4.3.0, the interval of the dates of datasets ending in December, with a wrong end (December 1st of the next year, for January 1st): deprecated, replaced by the interval with the right end."
+        }
+    else empty
+    end |
+    .variable = "\(.interval)/quantized/\($grid_id)";
 
 # def fill_in_time:
 #     .time_variable = dataset_to_variable |

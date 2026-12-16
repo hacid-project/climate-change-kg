@@ -281,42 +281,42 @@ UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
         # part of its series
         is_part_of: {"@id": $series.iri}
     },
-    # The interval of a dataset at a global warming level, its specialization
-    # and its time, as up to release 4.3.0: the mobile interval of its time
-    # slice, with made-up dates from 0000-01-01 (land-prob), or the interval of
-    # its nominal dates in the Gregorian calendar (land-derived); deprecated
-    # (kept so that their IRIs keep resolving), replaced by those of the
-    # interval with no position (to drop in the next major release)
+    # The interval of a dataset, its specialization and its time as up to
+    # release 4.3.0, when their IRIs are not those of now: at a global warming
+    # level, the mobile interval of its time slice, with made-up dates from
+    # 0000-01-01 (land-prob), or the interval of its nominal dates in the
+    # Gregorian calendar (land-derived), replaced by the interval with no
+    # position; with an end in December, the interval with a wrong end,
+    # replaced by the one with the right end. Deprecated (kept so that their
+    # IRIs keep resolving; to drop in the next major release)
     (
-        if UKCP18_TIME::is_unpositioned($gwl) then
-            UKCP18_TIME::deprecated_time_iris as $old |
-            UKCP18_TIME::dataset_to_variable($time_interval; $gwl)."@id" as $variable |
-            (if .date_interval then "Time interval of the nominal dates" else "Mobile temporal interval" end) as $old_label |
+        UKCP18_TIME::deprecated_time_iris($gwl) as $old |
+        UKCP18_TIME::dataset_to_variable($time_interval; $gwl)."@id" as $variable |
+        (
             {
                 iri: $old.interval,
-                label: $old_label,
+                label: $old.label,
                 replaced_by: $time_interval."@id"
             },
             {
                 iri: "\($old.interval)/specialization",
-                label: "Specialization on the \($old_label | ascii_downcase)",
+                label: "Specialization on the \($old.label | .[:1] | ascii_downcase)\($old.label | .[1:])",
                 replaced_by: "\($time_interval."@id")/specialization"
             },
             {
                 iri: $old.variable,
-                label: "Time on the \($old_label | ascii_downcase)",
+                label: "Time on the \($old.label | .[:1] | ascii_downcase)\($old.label | .[1:])",
                 replaced_by: $variable
-            } |
-            {
-                "@id": .iri,
-                "@type": "dul:InformationObject",
-                label: "\(.label) (deprecated)",
-                comment: "Up to release 4.3.0, the time of datasets at a global warming level, with dates that place it in the Gregorian calendar (made-up or nominal ones): deprecated, replaced by an interval with no position, of which only the duration is given.",
-                deprecated: true,
-                replaced_by: .replaced_by
             }
-        else empty
-        end
+        ) |
+        {
+            "@id": .iri,
+            "@type": "dul:InformationObject",
+            label: "\(.label) (deprecated)",
+            comment: $old.comment,
+            deprecated: true,
+            replaced_by: .replaced_by
+        }
     )
 ) |
 clean

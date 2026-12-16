@@ -41,7 +41,7 @@ def normalize_date($roundUp):
             else
                 {
                     year: $year | if $roundUp and $month == 12 then . + 1 end,
-                    month: $month | if $roundUp and $month < 12 then . + 1 end,
+                    month: $month | if $roundUp then (if . == 12 then 1 else . + 1 end) end,
                     day: 1
                 }
             end
@@ -54,6 +54,15 @@ def normalize_date($roundUp):
         end
     ) |
     datetime_string;
+
+# the end date-time (rounded up) of a year and month (YYYYMM) in December as
+# up to release 4.3.0, which kept the month: December 1st of the next year (for
+# January 1st), null for any other date
+def deprecated_end_datetime:
+    if length == 6 and .[4:6] == "12" then
+        "\(.[0:4] | tonumber + 1 | number_tostring(4))-12-01T00:00:00Z"
+    else null
+    end;
 
 def grid_type_id:
     [.grid_type, .step, .period, .in_period_step | strings] | join("/");
