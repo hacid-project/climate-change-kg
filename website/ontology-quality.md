@@ -11,8 +11,9 @@ Ontology) and [DnS Workflows](https://w3id.org/dnswf). Besides the [competency q
 answered by SPARQL queries on the knowledge graph, and the consistency checks with HermiT described in the paper, the
 modules were checked for common modelling pitfalls with [OOPS!](https://oops.linkeddata.es/), and are described here by
 structural metrics. Versions: VDS 2.4.0 (checked on 16 December 2026), CliSO
-3.1.1 (checked as 3.1.0 on 11 December 2026: 3.1.1 only drops its two SKOS mappings to SOSA, which were annotations) and
-DnS Workflows 1.0.2 (checked on 2 December 2026), those used by the knowledge graph. VDS 2.2.0, CliSO 3.0.2 and DnS
+3.1.1 (checked as 3.1.0 on 11 December 2026: 3.1.1 only drops its two SKOS mappings to SOSA, which were annotations,
+and states its provenance with `dcterms:replaces`) and DnS Workflows 1.0.3 (checked as 1.0.2 on 2 December 2026: 1.0.3
+only states its provenance with `dcterms:replaces`), those used by the knowledge graph. VDS 2.2.0, CliSO 3.0.2 and DnS
 Workflows 1.0.2 fixed the minor pitfalls that the same check found in the previous versions (VDS 2.0.1, CliSO 3.0.1, DnS
 Workflows 1.0.1); CliSO 3.1.0 adds 36 terms, which raise no pitfall.
 
@@ -22,9 +23,9 @@ Computed with the OWL API (3.4.3) on the axioms of each module, without its impo
 
 | Module | Classes | Object properties | Datatype properties | Axioms | Logical axioms | Annotation assertions | DUL terms used | DL expressivity (module) | DL expressivity (with imports) |
 |:--|--:|--:|--:|--:|--:|--:|--:|:--|:--|
-| VDS 2.4.0 | 51 | 93 | 12 | 1,126 | 459 | 499 | 20 | SRIQ(D) | SRIQ(D) |
-| CliSO 3.1.1 | 54 | 62 | 1 | 773 | 293 | 351 | 18 | ALCHI(D) | SRIQ(D) |
-| DnS Workflows 1.0.2 | 6 | 12 | 0 | 147 | 47 | 74 | 7 | ALHI | SRIQ(D) |
+| VDS 2.4.0 | 51 | 93 | 12 | 1,124 | 459 | 499 | 20 | SRIQ(D) | SRIQ(D) |
+| CliSO 3.1.1 | 54 | 62 | 1 | 771 | 293 | 351 | 18 | ALCHI(D) | SRIQ(D) |
+| DnS Workflows 1.0.3 | 6 | 12 | 0 | 147 | 47 | 74 | 7 | ALHI | SRIQ(D) |
 
 CliSO also uses seven terms of VDS (datasets, variables and data-generating processes, with their inputs and outputs).
 DUL adds 605 logical axioms to the imports closure of each module. The alignment module of VDS
