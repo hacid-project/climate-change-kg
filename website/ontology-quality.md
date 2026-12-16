@@ -10,8 +10,7 @@ The ontology network of the Climate Change Knowledge Graph has three modules, al
 Ontology) and [DnS Workflows](https://w3id.org/dnswf). Besides the [competency questions](competency-questions), each
 answered by SPARQL queries on the knowledge graph, and the consistency checks with HermiT described in the paper, the
 modules were checked for common modelling pitfalls with [OOPS!](https://oops.linkeddata.es/), and are described here by
-structural metrics. Versions: VDS 2.4.0 (checked with OOPS! as 2.2.0, on 3 December 2026: 2.4.0 adds
-`vds:TemporalInterval` and `vds:hasDurationValue`, and moves its two GeoSPARQL axioms to its alignment module), CliSO
+structural metrics. Versions: VDS 2.4.0 (checked on 16 December 2026), CliSO
 3.1.1 (checked as 3.1.0 on 11 December 2026: 3.1.1 only drops its two SKOS mappings to SOSA, which were annotations) and
 DnS Workflows 1.0.2 (checked on 2 December 2026), those used by the knowledge graph. VDS 2.2.0, CliSO 3.0.2 and DnS
 Workflows 1.0.2 fixed the minor pitfalls that the same check found in the previous versions (VDS 2.0.1, CliSO 3.0.1, DnS
@@ -51,13 +50,13 @@ the other vocabularies (GeoSPARQL, OWL-Time, PROV-O, DCAT, RDF Data Cube, QUDT, 
 ## Modelling pitfalls (OOPS!)
 
 OOPS! was run on each module with DUL imported (for CliSO, with VDS merged into the submitted file, as OOPS! does not
-load the import of VDS; for VDS, on 2.2.0: the axioms that 2.4.0 adds were not checked). It reported **no
+load the import of VDS). It reported **no
 critical pitfall**. Most of the reported pitfalls concern DUL, which is reused unchanged. Those that concern the terms of
 the modules:
 
 | Pitfall | Importance | Terms | Assessment |
 |:--|:--|:--|:--|
-| P11 Missing domain or range | Important | VDS: the six datatype properties of the values of resolutions, periods, offsets, points and regions (`vds:hasResolutionValue`, ...); DnS Workflows: `dnswf:hasExpectedType` and its inverse | Deliberate: the datatype properties take numbers or durations; an expected type is a class or a datatype |
+| P11 Missing domain or range | Important | VDS: the seven datatype properties of the values of resolutions, periods, offsets, points, regions and durations (`vds:hasResolutionValue`, ..., `vds:hasDurationValue`); DnS Workflows: `dnswf:hasExpectedType` and its inverse | Deliberate: the datatype properties take numbers or durations (`xsd:duration` is outside the OWL 2 datatype map); an expected type is a class or a datatype |
 | P24 Recursive definitions | Important | VDS: `vds:Variable`, `vds:FiniteVariable`, `vds:DeterministicVariable` | Not a recursive definition: each states that the parts of such a variable are of the same kind (a universal restriction on `dul:hasPart`) |
 | P30 Equivalent classes not declared | Important | CliSO: `cliso:Projection` (with `dul:Project`), `cliso:Aggregation` (with `dul:Collection`); DnS Workflows: `dnswf:Operation` (with `dul:Process`) | False positives due to similar names |
 | Suggestion: symmetric or transitive properties | - | VDS: `vds:hasSubDimensionalSpace`, `vds:basedOnDimensionalSpace`; CliSO: `cliso:causesPhenomenaOfType` (and their inverses) | Under consideration |

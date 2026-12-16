@@ -114,7 +114,10 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   as before (OWL API 3.4.3, on the axioms of each module), of VDS 2.4.0 (51 classes, 12 datatype properties, 1,126
   axioms, 459 logical: `vds:TemporalInterval`, `vds:hasDurationValue`, without the two GeoSPARQL axioms), of CliSO
   3.1.1 (773 axioms, 293 logical, 351 annotation assertions: without its two SKOS mappings to SOSA) and of the
-  alignment module of VDS 2.4.0, now loaded (35 axioms, 19 logical), and the response of OOPS! on CliSO 3.1.0 (`website/assets/ontology-quality/oops-cliso.xml`, from the repository of CliSO),
+  alignment module of VDS 2.4.0, now loaded (35 axioms, 19 logical); the response of OOPS! on VDS 2.4.0
+  (`website/assets/ontology-quality/oops-vds.xml`, 2026-12-16; was on 2.2.0): no critical pitfall, the same pitfalls on
+  the terms of VDS, with `vds:hasDurationValue` among the datatype properties with no range (P11, deliberate), and
+  `geo:Geometry` no longer reported (P04, P08), GeoSPARQL having left `vds.owl`; and the response of OOPS! on CliSO 3.1.0 (`website/assets/ontology-quality/oops-cliso.xml`, from the repository of CliSO),
   identical on the terms of CliSO. The named graph of SKOS in `website/data-access.md` and `website/data-model.md`.
 - **CQ14 says convection-permitting rather than local** (`website/_data/cqs.json`, `website/content.md`; comment of
   F. Fung on the paper, 2026-11-27: "local" is the name of the UKCP18 projections at 2.2 km, not a general term): the
