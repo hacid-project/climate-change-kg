@@ -114,14 +114,16 @@ else
     .gwl = $id_comp_struct.timeslice_or_gwl
 end |
 
-UKCP18_TIME::dataset_to_interval as $time_interval |
-
 .scenario |= if . == "a1b" then "sres-a1b" end |
 .id |= sub("_a1b_"; "_sres-a1b_") |
 
 # its global warming level, if any: its scenario (gwl2, gwl4) or, in a
 # scenario, in place of the time slice (.gwl)
 (first((.gwl, .scenario) | SIMULATIONS::gwl_uri | values) // null) as $gwl |
+
+# its interval: its dates or, at a global warming level, an interval with no
+# position (see DECISIONS.md, "Time")
+UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
 
 # its spatial grid: none for the global means (glb) and for the circulation
 # indices (land-indices), one value for the North Atlantic and Europe at each
@@ -218,7 +220,7 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
             # on the temporal grid of its frequency (with no interval: its
             # files have theirs) and on its spatial grid, if any
             independent_variable: [
-                UKCP18_TIME::dataset_to_series_variable,
+                UKCP18_TIME::dataset_to_series_variable($gwl),
                 $spatial_grid
             ],
             is_part_of: [{"@id": $level.output}, ($ensemble_rescaled[] | {"@id": ."@id"})],
@@ -270,7 +272,7 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         gwl: $gwl,
         single_dependent_variable: VARIABLES::variable_iri,
         independent_variable: [
-            UKCP18_TIME::dataset_to_variable($time_interval),
+            UKCP18_TIME::dataset_to_variable($time_interval; $gwl),
             $spatial_grid
         ],
         specialization_criterion: [
@@ -278,7 +280,44 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         ],
         # part of its series
         is_part_of: {"@id": $series.iri}
-    }
+    },
+    # The interval of a dataset at a global warming level, its specialization
+    # and its time, as up to release 4.3.0: the mobile interval of its time
+    # slice, with made-up dates from 0000-01-01 (land-prob), or the interval of
+    # its nominal dates in the Gregorian calendar (land-derived); deprecated
+    # (kept so that their IRIs keep resolving), replaced by those of the
+    # interval with no position (to drop in the next major release)
+    (
+        if UKCP18_TIME::is_unpositioned($gwl) then
+            UKCP18_TIME::deprecated_time_iris as $old |
+            UKCP18_TIME::dataset_to_variable($time_interval; $gwl)."@id" as $variable |
+            (if .date_interval then "Time interval of the nominal dates" else "Mobile temporal interval" end) as $old_label |
+            {
+                iri: $old.interval,
+                label: $old_label,
+                replaced_by: $time_interval."@id"
+            },
+            {
+                iri: "\($old.interval)/specialization",
+                label: "Specialization on the \($old_label | ascii_downcase)",
+                replaced_by: "\($time_interval."@id")/specialization"
+            },
+            {
+                iri: $old.variable,
+                label: "Time on the \($old_label | ascii_downcase)",
+                replaced_by: $variable
+            } |
+            {
+                "@id": .iri,
+                "@type": "dul:InformationObject",
+                label: "\(.label) (deprecated)",
+                comment: "Up to release 4.3.0, the time of datasets at a global warming level, with dates that place it in the Gregorian calendar (made-up or nominal ones): deprecated, replaced by an interval with no position, of which only the duration is given.",
+                deprecated: true,
+                replaced_by: .replaced_by
+            }
+        else empty
+        end
+    )
 ) |
 clean
 )

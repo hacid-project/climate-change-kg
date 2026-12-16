@@ -2,6 +2,7 @@ path,skip
 consolidation/mergeCollections.ru,n
 consolidation/hasSelf-inference.ru,n
 consolidation/simTimeCoverage-local.ru,n
+consolidation/temporalIntervalDuration.ru,n
 consolidation/CMIP5-comment-generation.ru,n
 consolidation/CORDEX-comment-generation.ru,n
 consolidation/CORDEX-statistical-experiments.ru,n

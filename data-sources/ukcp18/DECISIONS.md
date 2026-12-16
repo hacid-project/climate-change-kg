@@ -373,16 +373,42 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
 
 ## Time (`mapping/ukcp18-time.jq`, `mapping/time.jq`)
 
-- **Datasets at a global warming level in a scenario: not decided.** The
-  land-prob datasets of a level in a scenario (`gwl1.5` to `gwl4.0` in place
-  of the time slice, 1,520) have no dates: their metadata give only the time
-  slice, `20y`. They are all on one "mobile" interval
-  (`dimensions/time/reference-frames/gregorian/mobile-regions/P20Y`), with
-  made-up dates (from `0000-01-01T00:00:00Z` to `0020-01-01T00:00:00Z`). It
-  stays a `vds:TemporalRegion`, not a `vds:TemporalInterval` as the other
-  intervals, and the validation warns about it (`shape:TemporalRegion-interval`)
-  until its modelling is decided: the period depends on the projection in
-  which the level is reached, to identify first.
+- **Datasets at a global warming level: intervals with no position, of
+  which only the duration is given.** The time of a dataset at a level of
+  global warming is a period of the projection in which the level is reached,
+  different for each simulation or sample, and the files place it on
+  conventional dates only (year 3000 onwards), not on the period itself. Its
+  interval is in time (`dimension:time`), not in the Gregorian calendar: a
+  `vds:TemporalInterval` with no start and no end, of which only the duration
+  is given (`vds:hasDurationValue`), at `dimensions/time/regions/<duration>`;
+  the dataset, at its level and from its source, says what places it.
+  - land-prob, of a level in a scenario (`gwl1.5` to `gwl4.0` in place of the
+    time slice): `dimensions/time/regions/P20Y`, from the time slice (`20y`).
+    For each sample, the 20 years whose mean is closest to the level; the
+    files are climatologies of those years, a year of 12 months or 4 seasons
+    (dated December 3000 to November 3001, 360-day calendar). Their grid is
+    periodic, as for the climatologies with dates:
+    `dimensions/time/regions/P20Y/quantized/regular-periodic/P20Y/P1Y/P1M`
+    (`P3M` for the seasons), on `dimensions/time/quantized/regular-periodic/P20Y/P1Y/P1M`.
+  - land-derived, of a level (`gwl2`, `gwl4`): `dimensions/time/regions/P50Y`,
+    50 years as in the method of the level (Gohar et al., 2018: the mean of
+    the 25 years in which the member reaches the level, with the detrended
+    variability of 2015 to 2064), not from the file names, whose dates are
+    nominal (3001 to 3050, or 3015 to 3064 with the standard calendar).
+    Monthly grid: `dimensions/time/regions/P50Y/quantized/regular/P1M`.
+
+  Up to release 4.3.0, those datasets were on intervals of the Gregorian
+  calendar: the land-prob ones on one "mobile" interval
+  (`gregorian/mobile-regions/P20Y`, made-up dates from year 0 to year 20), the
+  land-derived ones on their nominal dates. Those intervals, their
+  specializations and their variables are kept as deprecated
+  (`owl:deprecated`, `dcterms:isReplacedBy` the new ones), as
+  `dul:InformationObject`s, not as regions.
+- **Durations of all the temporal intervals.** Every temporal interval has its
+  duration (`vds:hasDurationValue`, `xsd:duration`, `shape:TemporalInterval`):
+  given by the mapping for those with no position, computed from the start and
+  the end for the others (`consolidation/temporalIntervalDuration.ru`, in
+  years, months, days and time of day, from the Gregorian dates).
 
 ## Spatial grids (`mapping/spatial-grids.jq`)
 

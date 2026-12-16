@@ -86,7 +86,8 @@ def context:
                 "http://www.w3.org/2001/XMLSchema#duration": {
                     resolution_value: "vds:hasResolutionValue",
                     period_value: "vds:hasPeriodValue",
-                    in_period_resolution_value: "vds:hasInPeriodResolutionValue"
+                    in_period_resolution_value: "vds:hasInPeriodResolutionValue",
+                    duration_value: "vds:hasDurationValue"
                 }
             },
             "@language": {

@@ -47,16 +47,26 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   notes are in English (`shape:Resource-note`). `data-sources/mohc-cvs/DECISIONS.md`, "Notes, related types, levels
   and links".
 - **Temporal intervals** (`shapes/spacetime.ttl`, the mappings of CMIP5, CORDEX-CMIP5 and UKCP18,
-  `consolidation/simTimeCoverage.ru`): the intervals with dates are `vds:TemporalInterval`s (were
-  `vds:TemporalRegion`s; their IRIs are unchanged), the class of the next version of VDS for the temporal regions that
-  are intervals, the domain of `vds:hasStartDateTime` and `vds:hasEndDateTime`. `shape:TemporalInterval` requires
-  exactly one start and one end, the start before the end (as `shape:TemporalRegion` did); `shape:TemporalRegion`
-  requires a label, and `shape:TemporalRegion-interval` warns about a temporal region that is not an interval,
-  `vds:TemporalRegion` not being expected to be used directly. The one such region is the mobile interval of the
-  UKCP18 datasets at a global warming level, with made-up dates, whose modelling is not decided
-  (`data-sources/ukcp18/DECISIONS.md`, "Time"). VDS is pinned to a draft of its next version (branch
-  `claude/vds-owl-alignments`), which also moves the alignment to GeoSPARQL out of `vds.owl` and drops the cyclic case
-  from the comment of `vds:Interval`. **Before the release:** pin the tag of that version.
+  `consolidation/simTimeCoverage.ru`, `consolidation/temporalIntervalDuration.ru`): the intervals with dates are
+  `vds:TemporalInterval`s (were `vds:TemporalRegion`s; their IRIs are unchanged), the class of the next version of VDS
+  for the temporal regions that are intervals. Every temporal interval has its duration (`vds:hasDurationValue`,
+  `xsd:duration`), computed from the start and the end by the consolidation for the intervals with dates.
+  `shape:TemporalInterval` requires exactly one duration, and either a start and an end (one each, the start before
+  the end, as `shape:TemporalRegion` did) or neither; `shape:TemporalRegion` requires a label, and
+  `shape:TemporalRegion-interval` warns about a temporal region that is not an interval, `vds:TemporalRegion` not
+  being expected to be used directly. VDS is pinned to a draft of its next version (branch
+  `claude/vds-owl-alignments`), which also adds `vds:hasDurationValue`, moves the alignment to GeoSPARQL out of
+  `vds.owl` and drops the cyclic case from the comment of `vds:Interval`. **Before the release:** pin the tag of that
+  version.
+- **UKCP18 datasets at a global warming level** (`data-sources/ukcp18/mapping/ukcp18-time.jq`, `mapping/time.jq`,
+  `mapping/datasets.jq`): their time is an interval in time (`dimension:time`), not in the Gregorian calendar, with no
+  start and no end, of which only the duration is given: `dimensions/time/regions/P20Y` for the land-prob ones (a
+  level in a scenario), with a periodic grid of 12 months or 4 seasons in a year of the 20-year climatology
+  (`…/regions/P20Y/quantized/regular-periodic/P20Y/P1Y/P1M`, `P3M`), `dimensions/time/regions/P50Y` for the
+  land-derived ones (`gwl2`, `gwl4`), with a monthly grid. Their series' variables are on time too
+  (`dimensions/time/quantized/…`). **Deprecated** (`owl:deprecated`, `dcterms:isReplacedBy`): the mobile interval of
+  the land-prob ones (`…/gregorian/mobile-regions/P20Y`, with made-up dates), the intervals of the nominal dates of
+  the land-derived ones, and their specializations and variables. `data-sources/ukcp18/DECISIONS.md`, "Time".
 
 ### Website
 

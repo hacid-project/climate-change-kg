@@ -72,24 +72,37 @@ def quantization($grid):
         in_period_resolution_value: $grid.in_period_step
     };
 
-# the Gregorian calendar on a temporal grid, with no bounding region: the time
-# of a series, which spans the intervals of its files
-def unbounded_variable($grid):
-    {
-        "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantized/\($grid | grid_type_id)",
+# a temporal grid with no bounding region: the time of a series, which spans
+# the intervals of its files. In the Gregorian calendar, or, for the series
+# whose files are on intervals with no position (unpositioned_interval), in
+# time ($positioned false)
+def unbounded_variable($grid; $positioned):
+    if $positioned then
+        {
+            "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantized/\($grid | grid_type_id)",
+            based_on_ds: {"@id": "time:gregorian"}
+        }
+    else
+        {
+            "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/quantized/\($grid | grid_type_id)",
+            based_on_ds: {"@id": "dimension:time"}
+        }
+    end + {
         "@type": "vds:DimensionalSpace",
-        based_on_ds: {
-            "@id": "time:gregorian"
-        },
         discretization: quantization($grid)
     };
+
+def unbounded_variable($grid):
+    unbounded_variable($grid; true);
 
 def variable($interval; $grid):
     {
         "@id": "\($interval."@id")/quantized/\($grid | grid_type_id)",
         "@type": "vds:DimensionalSpace",
+        # in the Gregorian calendar if the interval has a start (and an end),
+        # in time if it has no position (unpositioned_interval)
         based_on_ds: {
-            "@id": "time:gregorian"
+            "@id": (if $interval.start_datetime then "time:gregorian" else "dimension:time" end)
         },
         discretization: quantization($grid),
         exact_bounding_region: $interval."@id"
@@ -105,27 +118,28 @@ def interval($start_datetime; $end_datetime):
         coment: "Time interval starting at date time \($start_datetime) and ending at date time \($end_datetime)."
     };
 
-# the interval of the datasets at a global warming level in a scenario
-# (land-prob), whose metadata give no dates: one for all the levels and
-# scenarios, with made-up dates (from 0000-01-01). Still a vds:TemporalRegion,
-# and flagged by the validation (shape:TemporalRegion), until their modelling
-# is decided (see DECISIONS.md)
-def mobile_interval($duration):
-    (
-        $duration |
-        capture("P((?<years>[0-9]+)Y)?((?<months>[0-9]+)M)?((?<days>[0-9]+)D)?") |
-        with_entries(.value |= if . then tonumber else 0 end) |
-        { year: .years, month: .months + 1, day: .days + 1 } |
-        datetime_string
-    ) as $end_datetime |
+# an interval of time of a duration (an xsd:duration of years, e.g. P20Y)
+# with no position: a region of time (dimension:time), not of the Gregorian
+# calendar, with its duration and no start and end. One for each duration: the
+# context that places it (e.g. a global warming level, which each sample or
+# member of an ensemble reaches at other dates) is given by the dataset whose
+# time it bounds, not by the interval
+def unpositioned_interval($duration):
+    ($duration | capture("^P(?<years>[0-9]+)Y$").years // null) as $years |
+    (if $years then "\($years) years" else $duration end) as $duration_label |
     {
-        "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/mobile-regions/\($duration)",
-        "@type": "vds:TemporalRegion",
-        start_datetime: "0000-01-01T00:00:00Z",
-        $end_datetime,
-        label: "Mobile temporal interval with duration \($duration)",
-        coment: "Time interval with no fixed starting date time and a duration of \($duration)."
+        "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/regions/\($duration)",
+        "@type": "vds:TemporalInterval",
+        duration_value: $duration,
+        label: "Time interval of \($duration_label)",
+        comment: "Time interval of \($duration_label), with no position in time (no start and end): the dataset whose time it bounds gives what places it, e.g. a global warming level."
     };
+
+# the IRI of the mobile interval of a duration up to release 4.3.0 (with
+# made-up dates from 0000-01-01), deprecated, replaced by the unpositioned
+# interval of the duration
+def deprecated_mobile_interval_iri($duration):
+    "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/mobile-regions/\($duration)";
 
 def specialization:
     {
