@@ -9,10 +9,10 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
-- **VDS 2.3.1, CliSO 3.1.1 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
+- **VDS 2.4.0, CliSO 3.1.1 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
   are those of the new versions. VDS 2.3.0 adds a separate module of alignments and leaves the axioms of `vds.owl` as
-  they were; 2.3.1 makes that module import SKOS (the module is now loaded: see below). CliSO 3.1.0 adds 36 terms (requests and risk
-  assessments, observational datasets, bias correction) and removes none; 3.1.1 imports SKOS, in place of declaring
+  they were; 2.3.1 makes that module import SKOS; 2.4.0 is described below (temporal intervals, alignment module,
+  now loaded). CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction) and removes none; 3.1.1 imports SKOS, in place of declaring
   `skos:closeMatch` and `skos:relatedMatch` as annotation properties (SKOS defines them as object properties).
   `ontologies/vocabularies-dul.ttl` (1.5) imports SKOS too, and declares its terms with the kinds SKOS gives them. SKOS
   is a new named graph, `http://www.w3.org/2004/02/skos/core`: the subset of SKOS that the W3C publishes for OWL DL,
@@ -23,9 +23,9 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   methods, and the external resources they are linked to) are SKOS concepts, and the links of `skos:exactMatch` also
   of `skos:closeMatch`; no concept scheme is linked so, which SKOS makes disjoint from concepts. DUL is unchanged.
   The ontologies of the KG with the hazard types and methods are in OWL 2 DL and consistent (OWL API 3.4.3, HermiT).
-  DnS Workflows stays at 1.0.2. **Before the release:** pin the commits of the tags `v2.3.1` of VDS and `v3.1.1` of
-  CliSO (now those of the branches `claude/vds-skos-import` and `claude/cliso-skos-import`), with the DOIs of the
-  versions.
+  DnS Workflows stays at 1.0.2. **Before the release:** pin the commits of the tags `v2.4.0` of VDS (after `v2.3.1`) and
+  `v3.1.1` of CliSO (now those of the branches `claude/vds-owl-alignments` and `claude/cliso-skos-import`), with the
+  DOIs of the versions.
 - **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
   `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
   the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
@@ -54,12 +54,11 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   `shape:TemporalInterval` requires exactly one duration, and either a start and an end (one each, the start before
   the end, as `shape:TemporalRegion` did) or neither; `shape:TemporalRegion` requires a label, and
   `shape:TemporalRegion-interval` warns about a temporal region that is not an interval, `vds:TemporalRegion` not
-  being expected to be used directly. VDS is pinned to a draft of its next version (branch
-  `claude/vds-owl-alignments`), which also adds `vds:hasDurationValue`, makes no commitment on a boundary of an
+  being expected to be used directly. VDS is pinned to 2.4.0 (branch `claude/vds-owl-alignments`, to
+  be released), which also adds `vds:hasDurationValue`, makes no commitment on a boundary of an
   interval that is not given (was: unbounded on that side), drops from the comment of `vds:UnitOfMeasure` that a unit
   has no origin (the degree Celsius is a unit), moves the alignment to GeoSPARQL out of `vds.owl` (into the alignment
-  module, now loaded: see below) and drops the cyclic case from the comment of `vds:Interval`. **Before the release:**
-  pin the tag of that version.
+  module, now loaded: see below) and drops the cyclic case from the comment of `vds:Interval`.
 - **Alignment module of VDS loaded** (`config/config.yaml`, `graph_names.csv`, `metadata/kg.ttl`, `website/data-model.md`,
   `workflow/rules/ontologies.smk`, `workflow/scripts/release.py`, `ontologies/vocabularies-dul.ttl`): the module `alignments.owl` of VDS, at the same
   commit as `vds.owl` (`vds_alignments` in the configuration), is a new named graph, `https://w3id.org/vds/alignments`.

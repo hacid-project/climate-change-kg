@@ -74,8 +74,8 @@
 #   skos:closeMatch       10 links from methods to the items of Wikidata of
 #                            the statistics or fields they are about
 # and, also since version 1.5, SKOS is imported (as by CliSO 3.1.1 and the
-# alignment module of VDS 2.3.1), in the subset that the W3C publishes for OWL
-# DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf, loaded in the KG as
+# alignment module of VDS since 2.3.1), in the subset that the W3C publishes
+# for OWL DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf, loaded in the KG as
 # the named graph http://www.w3.org/2004/02/skos/core): the kinds of the SKOS
 # terms declared here are those of SKOS, and the module adds their alignment to
 # DUL and their use in the KG.
