@@ -114,11 +114,11 @@ ontologies:
     # v2.4.0 to be released (branch claude/vds-owl-alignments, after v2.3.1 on
     # claude/vds-skos-import), for vds:TemporalInterval and the alignment
     # module: replace with the commit of the tag v2.4.0, and add its doi
-    version: 8125072117a33680e79595ccb5248e6bb4fce32d
+    version: 77bb087affdade8bc2240a6c2089507b5553723f
     path: vds.owl
   vds_alignments:
     repo: https://github.com/hacid-project/vds.git
-    version: 8125072117a33680e79595ccb5248e6bb4fce32d  # as vds
+    version: 77bb087affdade8bc2240a6c2089507b5553723f  # as vds
     path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
@@ -134,11 +134,11 @@ ontologies:
     doi: 10.5281/zenodo.24750514
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 8125072117a33680e79595ccb5248e6bb4fce32d  # as vds (DUL unchanged)
+    version: 77bb087affdade8bc2240a6c2089507b5553723f  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/vds.git
-    version: 8125072117a33680e79595ccb5248e6bb4fce32d  # as vds
+    version: 77bb087affdade8bc2240a6c2089507b5553723f  # as vds
     path: imports/skos-owl1-dl.rdf
 
 consolidate:

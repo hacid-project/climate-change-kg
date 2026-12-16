@@ -66,5 +66,17 @@ of `cliso:hasImpact`, `cliso:assertsVulnerabilityToImpactType` and `dnswf:hasOut
 which was the same as that of `dul:Region` (P32), and the ranges (domains, for the inverses) of 12 object properties of
 VDS, which they inherited from `dul:hasRegion` (P11).
 
+The alignment module of VDS 2.4.0 was checked too (16 December 2026, with VDS merged into the submitted file and
+SKOS loaded by OOPS!). OOPS! reports one critical pitfall, P31 (wrong equivalent classes), on
+`vds:UnitOfMeasure` ≡ `qudt:Unit` and `vds:TemporalInterval` ≡ `time:Interval`. It is assessed as a false positive:
+the two equivalences were stated after checking the definitions (every QUDT unit is a scale of values; an OWL-Time
+interval need not be positioned on the time line) and the axioms of the other vocabularies with HermiT, and the
+detection appears to rest on the names (`vds:Instant` ≡ `time:Instant` is not reported). Its other pitfalls concern
+the terms of the other vocabularies, which the module declares without their annotations, domains or ranges (P04,
+P08, P11, P13), and the terms of SKOS and DUL: P30 on `prov:Activity` and `dul:Action` (not equivalent: a DUL action
+has an agent executing a task) and P32 on `skos:Concept` and `dul:Concept`, `skos:Collection` and `dul:Collection`
+(their own labels).
+
 The full responses of OOPS! are available for [VDS](assets/ontology-quality/oops-vds.xml),
-[CliSO](assets/ontology-quality/oops-cliso.xml) and [DnS Workflows](assets/ontology-quality/oops-dnswf.xml).
+[its alignment module](assets/ontology-quality/oops-vds-alignments.xml), [CliSO](assets/ontology-quality/oops-cliso.xml)
+and [DnS Workflows](assets/ontology-quality/oops-dnswf.xml).
