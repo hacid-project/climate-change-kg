@@ -32,6 +32,9 @@
 #   dcat:hasVersion,       their versions (concept schemes), and the current
 #   dcat:hasCurrentVersion   one
 #   dcterms:isVersionOf    from a version to the vocabulary (and era)
+#   dcterms:hasVersion     (since 1.5) declared only as the super-property of
+#                            dcat:hasVersion, the inverse of
+#                            dcterms:isVersionOf
 #   dcat:previousVersion   the previous edition of the same era
 #   dcat:version           the version indicator (6.9.33, 95)
 #   dcterms:issued         the date of a version
@@ -229,8 +232,16 @@ project by a data node of ESGF to the data node (dcat:DataService)."""@en .
 
 dcterms:isVersionOf a owl:ObjectProperty ;
     rdfs:comment """In the KG, from a version of a vocabulary (a concept scheme: an edition of the CMOR tables, a version of
-the CF standard name table) to the vocabulary, an abstract resource (and, for an edition, to its era), the inverse of
-dcat:hasVersion, as for the releases of the KG in its metadata."""@en .
+the CF standard name table) to the vocabulary, an abstract resource (and, for an edition, to its era), as for the
+releases of the KG in its metadata. Asserted with its converse dcat:hasVersion, which DCAT 3 makes narrower than
+dcterms:hasVersion, the inverse of this property: a link of dcat:hasVersion entails the reverse link of
+dcterms:isVersionOf, not conversely (DCAT's own inverse of dcat:hasVersion is dcat:isVersionOf)."""@en .
+
+dcterms:hasVersion a owl:ObjectProperty ;
+    owl:inverseOf dcterms:isVersionOf ;
+    rdfs:comment """Dublin Core: "A related resource that is a version, edition, or adaptation of the described resource",
+the inverse of dcterms:isVersionOf. Not used directly in the KG: declared as the super-property of dcat:hasVersion, so
+that a link of dcat:hasVersion entails the reverse link of dcterms:isVersionOf."""@en .
 
 dcterms:isReplacedBy a owl:ObjectProperty ;
     rdfs:comment """In the KG, from a deprecated resource (owl:deprecated), kept so that its IRI keeps resolving, to the
@@ -258,10 +269,12 @@ the CMOR tables and their eras (CMIP5, CMIP6, CMIP6Plus), the CF standard name t
 schemes (dcterms:type)."""@en .
 
 dcat:hasVersion a owl:ObjectProperty ;
-    owl:inverseOf dcterms:isVersionOf ;
+    rdfs:subPropertyOf dcterms:hasVersion ;
     rdfs:comment """DCAT 3: "This resource has a more specific, versioned resource", a sub-property of dcterms:hasVersion
-and prov:generalizationOf. In the KG, from a vocabulary (or an era of the CMOR tables) to its versions, concept
-schemes."""@en .
+(stated here) and prov:generalizationOf, limited to the versions that result from the revisions of a resource in its
+life-cycle, whereas dcterms:hasVersion also covers editions and adaptations. In the KG, from a vocabulary (or an era of
+the CMOR tables) to its versions, concept schemes, and from the KG to its releases (in its metadata). Its reverse,
+dcterms:isVersionOf, is also asserted."""@en .
 
 dcat:hasCurrentVersion a owl:ObjectProperty ;
     rdfs:comment """DCAT 3: "This resource has a more specific, versioned resource with equivalent content". In the KG,

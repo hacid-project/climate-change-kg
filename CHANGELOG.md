@@ -107,6 +107,15 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **Comments of the UKCP18 time intervals** (`data-sources/ukcp18/mapping/time.jq`, `interval`): the key of the
   comment was misspelt (`coment`), so it was dropped; the intervals with dates have their comment, as those of CMIP5
   and CORDEX-CMIP5 ("Time interval starting at date time … and ending at date time ….").
+- **Versions: `dcat:hasVersion` no longer the inverse of `dcterms:isVersionOf`** (`ontologies/vocabularies-dul.ttl`
+  1.5, `metadata/provenance.jq`): DCAT 3 makes `dcat:hasVersion` a sub-property of `dcterms:hasVersion` limited to
+  revisions, while Dublin Core's versions also include editions and adaptations, and gives `dcat:isVersionOf` as its
+  inverse. The module stated `dcat:hasVersion owl:inverseOf dcterms:isVersionOf`, which made every
+  `dcterms:isVersionOf` link a `dcat:hasVersion`; it now states the direction that DCAT and Dublin Core give:
+  `dcat:hasVersion` ⊑ `dcterms:hasVersion` (declared), the inverse of `dcterms:isVersionOf`. With the inference of the
+  endpoint, a link of `dcat:hasVersion` still gives the reverse link of `dcterms:isVersionOf`, and also one of
+  `dcterms:hasVersion`. The data already assert both directions, except the metadata of the KG, which linked only the
+  current release with `dcat:hasVersion`: the previous release is now linked too.
 
 ### Website
 

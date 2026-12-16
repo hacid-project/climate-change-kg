@@ -128,6 +128,10 @@ def git_source($id; $repo; $ref):
         "dcat:downloadURL": {"@id": "\(.files_url)/kg.nq.gz?download=1"}
       },
       (.previous | values | {
+        "@id": $kg,
+        "dcat:hasVersion": {"@id": "kg/releases/\(.version)"}
+      }),
+      (.previous | values | {
         "@id": "kg/releases/\(.version)",
         "@type": "dcat:Dataset",
         "dcat:version": .version,
