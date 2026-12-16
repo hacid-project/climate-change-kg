@@ -12,11 +12,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **VDS 2.4.0, CliSO 3.1.1 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
   are those of the new versions. VDS 2.3.0 adds a separate module of alignments and leaves the axioms of `vds.owl` as
   they were; 2.3.1 makes that module import SKOS; 2.4.0 is described below (temporal intervals, alignment module,
-  now loaded). CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction) and removes none; 3.1.1 imports SKOS, in place of declaring
-  `skos:closeMatch` and `skos:relatedMatch` as annotation properties (SKOS defines them as object properties).
-  `ontologies/vocabularies-dul.ttl` (1.5) imports SKOS too, and declares its terms with the kinds SKOS gives them. SKOS
-  is a new named graph, `http://www.w3.org/2004/02/skos/core`: the subset of SKOS that the W3C publishes for OWL DL,
-  copied from the repository of CliSO, as DUL is from that of VDS (the full schema is not in OWL 2 DL; the subset also
+  now loaded). CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction)
+  and removes none; 3.1.1 drops its two SKOS mappings to SOSA (`skos:closeMatch` of observational datasets to
+  `sosa:ObservationCollection`, `skos:relatedMatch` of observational data productions to `sosa:Observation`, which
+  3.1.0 declared as annotation properties), so that, besides DUL and VDS, it states no alignment, and declares and
+  imports no SKOS term. `ontologies/vocabularies-dul.ttl` (1.5) imports SKOS, and declares its terms with the kinds
+  SKOS gives them. SKOS is a new named graph, `http://www.w3.org/2004/02/skos/core`: the subset of SKOS that the W3C
+  publishes for OWL DL, copied from the repository of VDS, as DUL is (the full schema is not in OWL 2 DL; the subset also
   leaves out the sub-properties of `rdfs:label` and `skos:note`, so that the endpoint keeps the alternative labels
   apart from the labels, and the definitions apart from the notes). With RDFS inference, the resources linked by
   `skos:exactMatch` and `skos:closeMatch` (units of measure, physical dimensions, CF standard names, organisations,

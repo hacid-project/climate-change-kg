@@ -124,7 +124,7 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 <http://www.w3.org/2004/02/skos/core#graph> a void:Dataset ;
     dcterms:title "SKOS: Simple Knowledge Organization System (OWL DL subset)"@en ;
-    dcterms:description "The SKOS vocabulary, imported by CliSO, by the alignment module of VDS and by the module of the SKOS and Dublin Core terms of the KG: the subset that the W3C publishes for OWL DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf), without the range of skos:memberList and the sub-properties of rdfs:label and skos:note."@en ;
+    dcterms:description "The SKOS vocabulary, imported by the alignment module of VDS and by the module of the SKOS and Dublin Core terms of the KG: the subset that the W3C publishes for OWL DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf), without the range of skos:memberList and the sub-properties of rdfs:label and skos:note."@en ;
     prov:wasDerivedFrom <sources/ontologies/skos> .
 
 <https://w3id.org/vds/alignments#graph> a void:Dataset ;
