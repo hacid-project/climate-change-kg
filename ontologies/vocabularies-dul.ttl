@@ -3,84 +3,75 @@
 # ontology of VDS, CliSO and DnS Workflows. Loaded in the KG as the named graph of its
 # IRI (graph_names.csv), and published on the website as onto/vocabularies-dul.ttl.
 #
-# Only the terms that the KG uses are covered. Each is listed under the version
-# of this module that introduced it, with what the KG uses it for. Version 1.0
-# (2026-11-30):
-#   skos:altLabel          the alternative labels of variables and methods
-#   skos:definition        the definitions of indices
+# Only the terms that the KG uses are covered, with what the KG uses them for.
+# Labels, codes and identifiers:
+#   skos:altLabel          the alternative labels of variables, methods and
+#                            hazard types
 #   skos:notation          the codes of variables, indices, institutions,
-#                            experiments, scenarios (formerly top:acronym)
-#   skos:inScheme          from variables and concepts to their schemes
-#   skos:ConceptScheme     the schemes (at first, the MOHC controlled
-#                            vocabularies)
+#                            experiments, scenarios; the unit strings of the
+#                            sources that denote a unit of measure; the name of
+#                            a variable in an edition of the CMOR tables, typed
+#                            by a datatype of the edition
 #   dcterms:identifier     the identifiers of ensemble members, local to their
-#                            ensemble (formerly top:componentIdentifier)
+#                            ensemble
 #   dcterms:title          the titles of the shared socioeconomic pathways
-# and, since version 1.1, the terms of the units of measure (data-sources/units,
-# 2026-12-03):
+# Concept schemes:
+#   skos:ConceptScheme     the vocabularies published by the sources
+#   skos:inScheme          from variables and concepts to their schemes
+# Units of measure (data-sources/units):
 #   skos:exactMatch        from the units of measure to the same units of QUDT,
 #                            and from the physical dimensions to the dimension
 #                            vectors of QUDT
 #   qudt:ucumCode          the UCUM codes of the units of measure
-#   skos:notation          (also) the unit strings of the sources that denote a
-#                            unit of measure
-# and, since version 1.2, the terms of the versions of the vocabularies (the
-# editions of the CMOR tables and the versions of the CF standard name table
-# as concept schemes, DCAT 3 versioning, 2026-12-04):
+# Versions of the vocabularies (the editions of the CMOR tables and the versions
+# of the CF standard name table as concept schemes, with DCAT 3 versioning):
 #   dcat:Resource          the vocabularies with versions (CMOR tables, CF
 #                            standard name table) and the eras of the CMOR
 #                            tables, abstract resources
 #   dcat:hasVersion,       their versions (concept schemes), and the current
 #   dcat:hasCurrentVersion   one
 #   dcterms:isVersionOf    from a version to the vocabulary (and era)
-#   dcterms:hasVersion     (since 1.5) declared only as the super-property of
+#   dcterms:hasVersion     declared only as the super-property of
 #                            dcat:hasVersion, the inverse of
 #                            dcterms:isVersionOf
 #   dcat:previousVersion   the previous edition of the same era
-#   dcat:version           the version indicator (6.9.33, 95)
+#   dcat:version           the version indicator (6.9.33, 95), and the ESGF
+#                            version of a dataset (20130331)
 #   dcterms:issued         the date of a version
-#   dcterms:source         the source of a version (the tree of its commit)
-#   dcterms:hasPart,       from the CMOR tables to their eras, and back
-#   dcterms:isPartOf
+#   dcterms:source         the source of a version (the tree of its commit),
+#                            and the sources of the definitions of hazard types
+#                            and methods (URLs)
+#   dcterms:hasPart,       from the CMOR tables to their eras, and back; from
+#   dcterms:isPartOf         the service of a project to its data node
 #   dcterms:type           the kind of the versions of a vocabulary
-#                            (skos:ConceptScheme)
+#                            (skos:ConceptScheme), and the role of a copy of a
+#                            dataset (original or replica)
 #   dcat:landingPage       the page of a vocabulary
-#   skos:notation          (also) the name of a variable in an edition of the
-#                            CMOR tables, typed by a datatype of the edition
-# and, since version 1.3, the terms of the copies of the CMIP5 and CORDEX-CMIP5
-# datasets on the data nodes of ESGF (from the ESGF metadata harvest,
-# data-sources/esgf-harvest, 2026-12-04):
-#   dcat:version           (also) the ESGF version of a dataset (20130331)
+# Copies of the CMIP5 and CORDEX-CMIP5 datasets on the data nodes of ESGF (the
+# ESGF metadata harvest, data-sources/esgf-harvest):
 #   adms:status            the status of a dataset and of its copies at the
 #                            last harvest (listed, no longer listed, retracted),
 #                            and the availability of a data node
-#   dcterms:type           (also) the role of a copy (original or replica)
 #   dcat:DataService       the data nodes, and their services of the files of
 #                            a project
 #   dcat:accessService     from a copy (a vds:DataSource) to the service of its
 #                            data node
-#   dcterms:isPartOf       (also) from the service of a project to the data node
 #   dcat:byteSize          the size of a copy in bytes
-# and, since version 1.5, the definitions of the hazard types and methods
-# (data-sources/mohc-cvs, 2026-12-14):
-#   skos:definition        (also) the definitions of hazard types and methods
-#   dcterms:source         (also) the sources of these definitions (URLs)
-#   skos:altLabel          (also) the alternative labels of hazard types
-# and the notes of the experts on them (2026-12-14):
-#   skos:note              notes on hazard types (on the indices that indicate
-#                            them)
+# Definitions and notes (data-sources/mohc-cvs):
+#   skos:definition        the definitions of indices, hazard types and methods
+#   skos:note              the notes of the experts on hazard types (on the
+#                            indices that indicate them)
 #   skos:editorialNote     notes of curation
 #   skos:scopeNote         notes on when to apply a method
 #   skos:example           examples of use of a method
 #   dcterms:references     the works cited by the notes and the examples
 #   skos:closeMatch        from methods to the items of Wikidata of the
 #                            statistics or fields they are about
-# and, also since version 1.5, SKOS is imported (as by the alignment module of
-# VDS since 2.3.1), in the subset that the W3C publishes
-# for OWL DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf, loaded in the KG as
-# the named graph http://www.w3.org/2004/02/skos/core): the kinds of the SKOS
-# terms declared here are those of SKOS, and the module adds their alignment to
-# DUL and their use in the KG.
+# SKOS is imported, as by the alignment module of VDS, in the subset that the
+# W3C publishes for OWL DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf,
+# loaded in the KG as the named graph http://www.w3.org/2004/02/skos/core): the
+# kinds of the SKOS terms declared here are those of SKOS, and the module adds
+# their alignment to DUL and their use in the KG.
 # The metadata graph of the KG uses other Dublin Core and DCAT terms, on the
 # description of the KG as a dataset: it is not described by the ontologies of
 # the KG. Dublin Core, DCAT, ADMS and QUDT are not imported (they are not OWL 2 DL):
@@ -246,7 +237,7 @@ dcterms:isReplacedBy a owl:ObjectProperty ;
     rdfs:comment """In the KG, from a deprecated resource (owl:deprecated), kept so that its IRI keeps resolving, to the
 resource that replaces it: the global grid of UKCP18 of WGS84 at 60 km, replaced by N216 (the grid of the files of the
 global projections), and the series of the UKCP18 circulation indices with the keys domain=global;grid=60km in their
-IRIs, replaced by the series without them (up to release 4.1.0)."""@en .
+IRIs, replaced by the series without them."""@en .
 
 dcterms:issued a owl:DatatypeProperty ;
     rdfs:comment """In the KG, the date of a version of a vocabulary (of the commit of an edition of the CMOR tables), an

@@ -119,8 +119,9 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **Title of the module of the vocabulary terms** (`ontologies/vocabularies-dul.ttl` 1.5, `metadata/kg.ttl`,
   `website/data-access.md`): its title, label and comment, and the title and description of its graph, name all the
   vocabularies whose terms it declares (SKOS, Dublin Core, DCAT, ADMS and QUDT), not only SKOS and Dublin Core (or
-  DCAT and QUDT). Its header comment lists the terms by the version that introduced them, with what the KG uses them
-  for, without the counts it had: they were those of the date of each version, not kept up to date.
+  DCAT and QUDT). Its header comment describes the current state only: the terms grouped by topic, with what the KG
+  uses them for, without the versions of the module that introduced them, their dates, the counts of their use at
+  those dates, nor the properties they replaced (the history is in git and in the releases).
 
 ### Website
 
