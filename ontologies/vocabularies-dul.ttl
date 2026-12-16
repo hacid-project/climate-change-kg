@@ -1,10 +1,14 @@
-# The terms of SKOS, Dublin Core and QUDT used by the Climate Change Knowledge
+# The terms of SKOS, Dublin Core, DCAT, ADMS and QUDT used by the Climate Change Knowledge
 # Graph, declared and aligned to DOLCE+DnS Ultralite (DUL), the foundational
 # ontology of VDS, CliSO and DnS Workflows. Loaded in the KG as the named graph of its
 # IRI (graph_names.csv), and published on the website as onto/vocabularies-dul.ttl.
 #
-# Only the terms that the KG uses are covered (counted on release 1.2.1
-# rewritten with the new IRIs, 2026-11-30):
+# Only the terms that the KG uses are covered. Each is listed under the version
+# of this module that introduced it, with its use at that date: the counts are
+# those of that date and are not kept up to date (skos:inScheme, for instance,
+# has many more links since the editions of the CMOR tables became concept
+# schemes). The terms of version 1.0, counted on release 1.2.1 rewritten with
+# the new IRIs (2026-11-30):
 #   skos:altLabel        651 values, on variables and methods
 #   skos:definition      193 values, on indices
 #   skos:notation      2,046 values: codes of variables, indices, institutions,
@@ -84,7 +88,7 @@
 # DUL and their use in the KG.
 # The metadata graph of the KG uses other Dublin Core and DCAT terms, on the
 # description of the KG as a dataset: it is not described by the ontologies of
-# the KG. Dublin Core, DCAT and QUDT are not imported (they are not OWL 2 DL):
+# the KG. Dublin Core, DCAT, ADMS and QUDT are not imported (they are not OWL 2 DL):
 # the terms are declared here, with the kind of entity that the KG needs. The
 # alignment module of VDS, also loaded in the KG (https://w3id.org/vds/alignments),
 # declares in the same way the DCAT and QUDT classes it aligns VDS to
@@ -103,9 +107,9 @@
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 
 <https://w3id.org/climate-change-kg/onto/vocabularies-dul> a owl:Ontology ;
-    rdfs:label "SKOS, Dublin Core, DCAT and QUDT terms of the CCKG, aligned to DOLCE+DnS Ultralite"@en ;
-    dcterms:title "SKOS, Dublin Core, DCAT and QUDT terms of the Climate Change Knowledge Graph, aligned to DOLCE+DnS Ultralite"@en ;
-    rdfs:comment """Declares the terms of SKOS (imported), Dublin Core, DCAT and QUDT used by the Climate Change Knowledge Graph, and places
+    rdfs:label "SKOS, Dublin Core, DCAT, ADMS and QUDT terms of the CCKG, aligned to DOLCE+DnS Ultralite"@en ;
+    dcterms:title "SKOS, Dublin Core, DCAT, ADMS and QUDT terms of the Climate Change Knowledge Graph, aligned to DOLCE+DnS Ultralite"@en ;
+    rdfs:comment """Declares the terms of SKOS (imported), Dublin Core, DCAT, ADMS and QUDT used by the Climate Change Knowledge Graph, and places
 them in DOLCE+DnS Ultralite (DUL), on which its other ontologies (VDS, CliSO, DnS Workflows) are based. Only the terms
 that the KG uses are covered. A concept scheme is a description, and a resource in a scheme is a concept used in that
 description (dul:Description, dul:isConceptUsedIn). The lexical properties (alternative labels, definitions) are

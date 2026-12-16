@@ -116,6 +116,11 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   endpoint, a link of `dcat:hasVersion` still gives the reverse link of `dcterms:isVersionOf`, and also one of
   `dcterms:hasVersion`. The data already assert both directions, except the metadata of the KG, which linked only the
   current release with `dcat:hasVersion`: the previous release is now linked too.
+- **Title of the module of the vocabulary terms** (`ontologies/vocabularies-dul.ttl` 1.5, `metadata/kg.ttl`,
+  `website/data-access.md`): its title, label and comment, and the title and description of its graph, name all the
+  vocabularies whose terms it declares (SKOS, Dublin Core, DCAT, ADMS and QUDT), not only SKOS and Dublin Core (or
+  DCAT and QUDT). The counts in its header comment are those of the version that introduced each term, as the comment
+  now says: they are not kept up to date.
 
 ### Website
 
