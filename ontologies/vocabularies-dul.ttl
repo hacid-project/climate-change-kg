@@ -4,34 +4,31 @@
 # IRI (graph_names.csv), and published on the website as onto/vocabularies-dul.ttl.
 #
 # Only the terms that the KG uses are covered. Each is listed under the version
-# of this module that introduced it, with its use at that date: the counts are
-# those of that date and are not kept up to date (skos:inScheme, for instance,
-# has many more links since the editions of the CMOR tables became concept
-# schemes). The terms of version 1.0, counted on release 1.2.1 rewritten with
-# the new IRIs (2026-11-30):
-#   skos:altLabel        651 values, on variables and methods
-#   skos:definition      193 values, on indices
-#   skos:notation      2,046 values: codes of variables, indices, institutions,
+# of this module that introduced it, with what the KG uses it for. Version 1.0
+# (2026-11-30):
+#   skos:altLabel          the alternative labels of variables and methods
+#   skos:definition        the definitions of indices
+#   skos:notation          the codes of variables, indices, institutions,
 #                            experiments, scenarios (formerly top:acronym)
-#   skos:inScheme        125 links, from variables and concepts to schemes
-#   skos:ConceptScheme    11 schemes (of the MOHC controlled vocabularies)
-#   dcterms:identifier   666 values: ensemble members, local to their ensemble
-#                            (formerly top:componentIdentifier)
-#   dcterms:title          5 values: the titles of the shared socioeconomic
-#                            pathways
+#   skos:inScheme          from variables and concepts to their schemes
+#   skos:ConceptScheme     the schemes (at first, the MOHC controlled
+#                            vocabularies)
+#   dcterms:identifier     the identifiers of ensemble members, local to their
+#                            ensemble (formerly top:componentIdentifier)
+#   dcterms:title          the titles of the shared socioeconomic pathways
 # and, since version 1.1, the terms of the units of measure (data-sources/units,
 # 2026-12-03):
-#   skos:exactMatch      186 links: 120 units of measure to the same units of
-#                            QUDT, 66 physical dimensions to the dimension
+#   skos:exactMatch        from the units of measure to the same units of QUDT,
+#                            and from the physical dimensions to the dimension
 #                            vectors of QUDT
-#   qudt:ucumCode        134 values: the UCUM codes of the units of measure
-#   skos:notation        (also) the unit strings of the sources that denote a
+#   qudt:ucumCode          the UCUM codes of the units of measure
+#   skos:notation          (also) the unit strings of the sources that denote a
 #                            unit of measure
 # and, since version 1.2, the terms of the versions of the vocabularies (the
 # editions of the CMOR tables and the versions of the CF standard name table
 # as concept schemes, DCAT 3 versioning, 2026-12-04):
-#   dcat:Resource          2 vocabularies with versions (CMOR tables, CF
-#                            standard name table) and 3 eras of the CMOR
+#   dcat:Resource          the vocabularies with versions (CMOR tables, CF
+#                            standard name table) and the eras of the CMOR
 #                            tables, abstract resources
 #   dcat:hasVersion,       their versions (concept schemes), and the current
 #   dcat:hasCurrentVersion   one
@@ -66,20 +63,18 @@
 #   dcat:byteSize          the size of a copy in bytes
 # and, since version 1.5, the definitions of the hazard types and methods
 # (data-sources/mohc-cvs, 2026-12-14):
-#   skos:definition      (also) 40 hazard types and 59 methods
-#   dcterms:source       (also) the sources of these definitions, 43 and 70
-#                            URLs
-#   skos:altLabel        (also) 4 hazard types
+#   skos:definition        (also) the definitions of hazard types and methods
+#   dcterms:source         (also) the sources of these definitions (URLs)
+#   skos:altLabel          (also) the alternative labels of hazard types
 # and the notes of the experts on them (2026-12-14):
-#   skos:note             12 notes on hazard types (on the indices that indicate
+#   skos:note              notes on hazard types (on the indices that indicate
 #                            them)
-#   skos:editorialNote     1 note of curation (Flash flooding)
-#   skos:scopeNote        15 notes on when to apply a method
-#   skos:example           1 example of use of a method
-#   dcterms:references     5 links to the works cited by the notes and the
-#                            example
-#   skos:closeMatch       10 links from methods to the items of Wikidata of
-#                            the statistics or fields they are about
+#   skos:editorialNote     notes of curation
+#   skos:scopeNote         notes on when to apply a method
+#   skos:example           examples of use of a method
+#   dcterms:references     the works cited by the notes and the examples
+#   skos:closeMatch        from methods to the items of Wikidata of the
+#                            statistics or fields they are about
 # and, also since version 1.5, SKOS is imported (as by the alignment module of
 # VDS since 2.3.1), in the subset that the W3C publishes
 # for OWL DL (http://www.w3.org/TR/skos-reference/skos-owl1-dl.rdf, loaded in the KG as
