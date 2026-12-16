@@ -29,6 +29,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   ontologies of the HACID network they replace), in place of `prov:wasDerivedFrom` and `prov:wasRevisionOf`, which
   PROV-O defines as object properties and they used as annotation properties (DnS Workflows 1.0.3 changes only this):
   in the KG, `prov:wasDerivedFrom` is now used only by the metadata graph, between resources, as PROV-O defines it.
+  CliSO 3.1.1 also drops the DCAT keywords and theme of its header, which it declared as annotation properties (DCAT 3
+  defines a datatype and an object property, the theme a concept).
   **Before the release:** pin the commits of the tags `v2.4.0` of VDS (after `v2.3.1`), `v3.1.1` of CliSO and `v1.0.3`
   of DnS Workflows (now those of the branches `claude/vds-owl-alignments`, `claude/cliso-skos-import` and
   `claude/dnswf-dcterms-replaces`), with the DOIs of the versions.
@@ -132,8 +134,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **Ontology quality of VDS 2.4.0, CliSO 3.1.1 and DnS Workflows 1.0.3** (`website/ontology-quality.md`): the structural metrics, computed
   as before (OWL API 3.4.3, on the axioms of each module), of VDS 2.4.0 (51 classes, 12 datatype properties, 1,124
   axioms, 459 logical: `vds:TemporalInterval`, `vds:hasDurationValue`, without the two GeoSPARQL axioms), of CliSO
-  3.1.1 (771 axioms, 293 logical, 351 annotation assertions: without its two SKOS mappings to SOSA and the declarations
-  of PROV terms), DnS Workflows 1.0.3 (the same metrics as 1.0.2) and of the
+  3.1.1 (769 axioms, 293 logical, 351 annotation assertions: without its two SKOS mappings to SOSA and the declarations
+  of PROV and DCAT terms), DnS Workflows 1.0.3 (the same metrics as 1.0.2) and of the
   alignment module of VDS 2.4.0, now loaded (35 axioms, 19 logical); the response of OOPS! on VDS 2.4.0
   (`website/assets/ontology-quality/oops-vds.xml`, 2026-12-16; was on 2.2.0): no critical pitfall, the same pitfalls on
   the terms of VDS, with `vds:hasDurationValue` among the datatype properties with no range (P11, deliberate), and

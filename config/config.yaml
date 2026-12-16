@@ -125,7 +125,7 @@ ontologies:
     # v3.1.1 to be released (branch claude/cliso-skos-import, which no longer
     # imports SKOS): replace with the commit of the tag v3.1.1, and add the doi
     # of the version
-    version: 908d25b7b508c7441e211c4a62eefa3f61f48451
+    version: 95f37ed42859de72b0e240c5719bf55f431f1728
     path: cliso.owl
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
