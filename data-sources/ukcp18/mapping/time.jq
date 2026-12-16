@@ -115,7 +115,7 @@ def interval($start_datetime; $end_datetime):
         $start_datetime,
         $end_datetime,
         label: "Time interval \($start_datetime) - \($end_datetime)",
-        coment: "Time interval starting at date time \($start_datetime) and ending at date time \($end_datetime)."
+        comment: "Time interval starting at date time \($start_datetime) and ending at date time \($end_datetime)."
     };
 
 # an interval of time of a duration (an xsd:duration of years, e.g. P20Y)

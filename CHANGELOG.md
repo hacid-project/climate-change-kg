@@ -79,6 +79,9 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   The intervals, their specializations and the grids on them take the IRIs of the right dates: the IRIs of the time
   intervals are made of their boundaries, or of their duration, and change with them (`doc/conventions.md`, "IRIs").
   No coverage of a simulation was on the 4 wrong intervals (4.3.0).
+- **Comments of the UKCP18 time intervals** (`data-sources/ukcp18/mapping/time.jq`, `interval`): the key of the
+  comment was misspelt (`coment`), so it was dropped; the intervals with dates have their comment, as those of CMIP5
+  and CORDEX-CMIP5 ("Time interval starting at date time … and ending at date time ….").
 
 ### Website
 
