@@ -110,10 +110,11 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Website
 
-- **Ontology quality of VDS 2.3.1 and CliSO 3.1.1** (`website/ontology-quality.md`): the structural metrics of CliSO
-  3.1.1 (54 classes, 62 object properties, 775 axioms, of which 2 object property assertions, its SKOS mappings;
-  computed as before, which gives again the figures of 3.0.2), the same as those of 2.2.0 for VDS 2.3.1, and the
-  response of OOPS! on CliSO 3.1.0 (`website/assets/ontology-quality/oops-cliso.xml`, from the repository of CliSO),
+- **Ontology quality of VDS 2.4.0 and CliSO 3.1.1** (`website/ontology-quality.md`): the structural metrics, computed
+  as before (OWL API 3.4.3, on the axioms of each module), of VDS 2.4.0 (51 classes, 12 datatype properties, 1,126
+  axioms, 459 logical: `vds:TemporalInterval`, `vds:hasDurationValue`, without the two GeoSPARQL axioms), of CliSO
+  3.1.1 (773 axioms, 293 logical, 351 annotation assertions: without its two SKOS mappings to SOSA) and of the
+  alignment module of VDS 2.4.0, now loaded (35 axioms, 19 logical), and the response of OOPS! on CliSO 3.1.0 (`website/assets/ontology-quality/oops-cliso.xml`, from the repository of CliSO),
   identical on the terms of CliSO. The named graph of SKOS in `website/data-access.md` and `website/data-model.md`.
 - **CQ14 says convection-permitting rather than local** (`website/_data/cqs.json`, `website/content.md`; comment of
   F. Fung on the paper, 2026-11-27: "local" is the name of the UKCP18 projections at 2.2 km, not a general term): the
