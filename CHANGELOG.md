@@ -55,7 +55,7 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   the end, as `shape:TemporalRegion` did) or neither; `shape:TemporalRegion` requires a label, and
   `shape:TemporalRegion-interval` warns about a temporal region that is not an interval, `vds:TemporalRegion` not
   being expected to be used directly. VDS is pinned to a draft of its next version (branch
-  `claude/vds-owl-alignments`), which also adds `vds:hasDurationValue`, moves the alignment to GeoSPARQL out of
+  `claude/vds-owl-alignments`), which also adds `vds:hasDurationValue`, makes no commitment on a boundary of an interval that is not given (was: unbounded on that side), moves the alignment to GeoSPARQL out of
   `vds.owl` and drops the cyclic case from the comment of `vds:Interval`. **Before the release:** pin the tag of that
   version.
 - **UKCP18 datasets at a global warming level** (`data-sources/ukcp18/mapping/ukcp18-time.jq`, `mapping/time.jq`,
