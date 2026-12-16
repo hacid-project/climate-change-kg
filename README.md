@@ -204,7 +204,8 @@ A release makes everything coherent with a new version of the KG:
 
 Versions follow semantic versioning on what queries rely on: the IRIs, the named graphs and the SHACL shapes.
 
-- **Major** (`2.0.0`): a change that breaks queries: IRIs removed or renamed (without a deprecated equivalent),
+- **Major** (`2.0.0`): a change that breaks queries: IRIs removed or renamed (without a deprecated equivalent;
+  not the IRIs made of values, as those of the time intervals, which follow their values: `doc/conventions.md`),
   named graphs changed, shapes changed so that queries break (a property removed, a range changed), an incompatible
   version of the ontologies.
 - **Minor** (`1.1.0`): new content or structure: new sources, new kinds of entities or properties, a newer snapshot of a

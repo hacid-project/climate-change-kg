@@ -176,6 +176,7 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | Reference frames | `dimensions/<dimension>/reference-frames/<frame>[/<pole>]` | `dimensions/geodetic/reference-frames/rotated-WGS84/-162.0,39.25` |
 | Points, regions | `<frame>/points/<lon>,<lat>`, `<frame>/regions/rectangle/<lon>,<lat>:<lon>,<lat>`, `dimensions/geodetic/all` | `dimensions/geodetic/reference-frames/WGS84/points/-162.0,39.25` |
 | Time intervals | `dimensions/time/reference-frames/gregorian/regions/<start>-<end>` | `.../regions/1980-12-01T00:00:00Z-2080-12-01T00:00:00Z` |
+| Time intervals with no position (only a duration) | `dimensions/time/regions/<duration>` | `dimensions/time/regions/P20Y` |
 | Quantizations of time | `.../gregorian/quantizations/<type>/<durations>` | `.../quantizations/regular/P1M` |
 | Temporal grids | `<time interval>/quantized/<type>/<durations>` | `.../regions/<start>-<end>/quantized/regular/P1M` |
 | Specializations | `<region or grid>/specialization` | `cordex/grids/EUR-11/specialization` |
@@ -188,6 +189,11 @@ described by `<kg>`, the named graph of its metadata. The local names are percen
 | Operations, their roles, methods | `wf/ops/<Name>`, `wf/ops/<Name>/associated-data`, `wf/methods/<Name>` | `wf/ops/AddCaseTitle` |
 | Schemes and their values | `wf/schemes/<Scheme>[/<value>]`, `mohc/sectors[/<name>]`, `climdex/sectors[/<name>]`, `<scheme of indices>`, `climdex/indices`, `cordex/domains` | `wf/schemes/RiskRating/high` |
 | **Named graphs** | `<source>[/<part>]`, the namespace itself for the common entities | `cmip5/datasets`, `cordex/cvs`, `ukcp18` |
+
+**IRIs made of values.** The IRIs of the time intervals are made of their boundaries (`<start>-<end>`) or, with no
+position, of their duration; those of the temporal grids and of the specializations on them extend them. They name
+the values, not resources with an identity of their own: when the values of a dataset change (e.g. a date corrected),
+its interval is another one, with another IRI, and the former IRI is not kept, nor deprecated.
 
 ### Variations and open cases
 

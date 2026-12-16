@@ -64,16 +64,21 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   level in a scenario), with a periodic grid of 12 months or 4 seasons in a year of the 20-year climatology
   (`…/regions/P20Y/quantized/regular-periodic/P20Y/P1Y/P1M`, `P3M`), `dimensions/time/regions/P50Y` for the
   land-derived ones (`gwl2`, `gwl4`), with a monthly grid. Their series' variables are on time too
-  (`dimensions/time/quantized/…`). **Deprecated** (`owl:deprecated`, `dcterms:isReplacedBy`): the mobile interval of
-  the land-prob ones (`…/gregorian/mobile-regions/P20Y`, with made-up dates), the intervals of the nominal dates of
-  the land-derived ones, and their specializations and variables. `data-sources/ukcp18/DECISIONS.md`, "Time".
-- **End of the UKCP18 datasets ending in December** (`data-sources/ukcp18/mapping/time.jq`, `normalize_date`): an end
-  of year and month in December (e.g. `189912-200512`) ended on December 1st of the next year, for January 1st (the
-  year was moved on, not the month). 3,867 datasets on 3 intervals: 225 of land-gcm (`189912-200512`,
-  `189912-200912`, now ending on 2006-01-01 and 2010-01-01) and 3,642 of land-derived at a global warming level (now
-  on `dimensions/time/regions/P50Y`). **Deprecated** (`owl:deprecated`, `dcterms:isReplacedBy`): the two land-gcm
-  intervals with the wrong end, their specializations and the variables on them (6). No coverage of a simulation
-  was on them (4.3.0).
+  (`dimensions/time/quantized/…`). The mobile interval of the land-prob ones (`…/gregorian/mobile-regions/P20Y`, with
+  made-up dates) and the intervals of the nominal dates of the land-derived ones are gone, with their specializations
+  and the grids on them.
+- **Ends of the UKCP18 dates rounded up wrongly** (`data-sources/ukcp18/mapping/time.jq`, `normalize_date`): the end
+  is the start of the next step (day, month or year), but
+  - an end of year and month in December (e.g. `189912-200512`) gave December 1st of the next year, for January 1st:
+    225 datasets of land-gcm on 2 intervals (now ending on 2006-01-01 and 2010-01-01), and the land-derived ones at a
+    global warming level, now on `dimensions/time/regions/P50Y`;
+  - in a leap year, January had 29 days and February 28 (`days_in_month`): 3,076 datasets of land-cpm on 2
+    intervals, 2,976 ending on January 30th, 2080 (now ending on 2080-01-31, was 2080-02-01) and 100 ending on
+    February 28th, 2080 (now ending on 2080-02-29, was 2080-03-01).
+
+  The intervals, their specializations and the grids on them take the IRIs of the right dates: the IRIs of the time
+  intervals are made of their boundaries, or of their duration, and change with them (`doc/conventions.md`, "IRIs").
+  No coverage of a simulation was on the 4 wrong intervals (4.3.0).
 
 ### Website
 

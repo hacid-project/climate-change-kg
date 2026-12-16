@@ -5,7 +5,7 @@ def is_leap_year:
 
 def days_in_month($year):
     [31,28,31,30,31,30,31,31,30,31,30,31] as $days_by_month |
-    if . == 1 and ($year | is_leap_year) then 29
+    if . == 2 and ($year | is_leap_year) then 29
     else $days_by_month[. - 1]
     end;
 
@@ -54,15 +54,6 @@ def normalize_date($roundUp):
         end
     ) |
     datetime_string;
-
-# the end date-time (rounded up) of a year and month (YYYYMM) in December as
-# up to release 4.3.0, which kept the month: December 1st of the next year (for
-# January 1st), null for any other date
-def deprecated_end_datetime:
-    if length == 6 and .[4:6] == "12" then
-        "\(.[0:4] | tonumber + 1 | number_tostring(4))-12-01T00:00:00Z"
-    else null
-    end;
 
 def grid_type_id:
     [.grid_type, .step, .period, .in_period_step | strings] | join("/");
@@ -143,12 +134,6 @@ def unpositioned_interval($duration):
         label: "Time interval of \($duration_label)",
         comment: "Time interval of \($duration_label), with no position in time (no start and end): the dataset whose time it bounds gives what places it, e.g. a global warming level."
     };
-
-# the IRI of the mobile interval of a duration up to release 4.3.0 (with
-# made-up dates from 0000-01-01), deprecated, replaced by the unpositioned
-# interval of the duration
-def deprecated_mobile_interval_iri($duration):
-    "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/mobile-regions/\($duration)";
 
 def specialization:
     {

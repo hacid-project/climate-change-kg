@@ -280,44 +280,7 @@ UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
         ],
         # part of its series
         is_part_of: {"@id": $series.iri}
-    },
-    # The interval of a dataset, its specialization and its time as up to
-    # release 4.3.0, when their IRIs are not those of now: at a global warming
-    # level, the mobile interval of its time slice, with made-up dates from
-    # 0000-01-01 (land-prob), or the interval of its nominal dates in the
-    # Gregorian calendar (land-derived), replaced by the interval with no
-    # position; with an end in December, the interval with a wrong end,
-    # replaced by the one with the right end. Deprecated (kept so that their
-    # IRIs keep resolving; to drop in the next major release)
-    (
-        UKCP18_TIME::deprecated_time_iris($gwl) as $old |
-        UKCP18_TIME::dataset_to_variable($time_interval; $gwl)."@id" as $variable |
-        (
-            {
-                iri: $old.interval,
-                label: $old.label,
-                replaced_by: $time_interval."@id"
-            },
-            {
-                iri: "\($old.interval)/specialization",
-                label: "Specialization on the \($old.label | .[:1] | ascii_downcase)\($old.label | .[1:])",
-                replaced_by: "\($time_interval."@id")/specialization"
-            },
-            {
-                iri: $old.variable,
-                label: "Time on the \($old.label | .[:1] | ascii_downcase)\($old.label | .[1:])",
-                replaced_by: $variable
-            }
-        ) |
-        {
-            "@id": .iri,
-            "@type": "dul:InformationObject",
-            label: "\(.label) (deprecated)",
-            comment: $old.comment,
-            deprecated: true,
-            replaced_by: .replaced_by
-        }
-    )
+    }
 ) |
 clean
 )
