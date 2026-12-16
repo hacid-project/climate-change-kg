@@ -10,8 +10,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 ### Knowledge graph
 
 - **VDS 2.3.1, CliSO 3.1.1 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
-  are those of the new versions. VDS 2.3.0 adds a separate module of alignments (not loaded) and leaves the axioms of
-  `vds.owl` as they were; 2.3.1 makes that module import SKOS. CliSO 3.1.0 adds 36 terms (requests and risk
+  are those of the new versions. VDS 2.3.0 adds a separate module of alignments and leaves the axioms of `vds.owl` as
+  they were; 2.3.1 makes that module import SKOS (the module is now loaded: see below). CliSO 3.1.0 adds 36 terms (requests and risk
   assessments, observational datasets, bias correction) and removes none; 3.1.1 imports SKOS, in place of declaring
   `skos:closeMatch` and `skos:relatedMatch` as annotation properties (SKOS defines them as object properties).
   `ontologies/vocabularies-dul.ttl` (1.5) imports SKOS too, and declares its terms with the kinds SKOS gives them. SKOS
@@ -55,9 +55,33 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   the end, as `shape:TemporalRegion` did) or neither; `shape:TemporalRegion` requires a label, and
   `shape:TemporalRegion-interval` warns about a temporal region that is not an interval, `vds:TemporalRegion` not
   being expected to be used directly. VDS is pinned to a draft of its next version (branch
-  `claude/vds-owl-alignments`), which also adds `vds:hasDurationValue`, makes no commitment on a boundary of an interval that is not given (was: unbounded on that side), drops from the comment of `vds:UnitOfMeasure` that a unit has no origin (the degree Celsius is a unit), moves the alignment to GeoSPARQL out of
-  `vds.owl` and drops the cyclic case from the comment of `vds:Interval`. **Before the release:** pin the tag of that
-  version.
+  `claude/vds-owl-alignments`), which also adds `vds:hasDurationValue`, makes no commitment on a boundary of an
+  interval that is not given (was: unbounded on that side), drops from the comment of `vds:UnitOfMeasure` that a unit
+  has no origin (the degree Celsius is a unit), moves the alignment to GeoSPARQL out of `vds.owl` (into the alignment
+  module, now loaded: see below) and drops the cyclic case from the comment of `vds:Interval`. **Before the release:**
+  pin the tag of that version.
+- **Alignment module of VDS loaded** (`config/config.yaml`, `graph_names.csv`, `metadata/kg.ttl`, `website/data-model.md`,
+  `workflow/rules/ontologies.smk`, `workflow/scripts/release.py`, `ontologies/vocabularies-dul.ttl`): the module `alignments.owl` of VDS, at the same
+  commit as `vds.owl` (`vds_alignments` in the configuration), is a new named graph, `https://w3id.org/vds/alignments`.
+  It states the OWL axioms between VDS and other vocabularies where every instance of one term falls under the other:
+  geodetic points and regions are `geo:Geometry`s (the axioms that `vds.owl` had up to 2.3.1); `vds:Instant` and
+  `vds:TemporalInterval` are equivalent to `time:Instant` and `time:Interval`, and `vds:hasDurationValue` is a
+  sub-property of `time:hasXSDDuration`; the processes that generate or use data are `prov:Activity`s, datasets are
+  `prov:Entity`s and `dcat:Dataset`s, the copies of datasets (`vds:DataSource`) `dcat:Distribution`s, and
+  `vds:hasInput`, `vds:isOutputOf` and `vds:hasOutput` sub-properties of `prov:used`, `prov:wasGeneratedBy` and
+  `prov:generated`; a `qb:DataSet` is a `vds:Dataset`, and specializes each measure of its structure (a property
+  chain, which the inference of the endpoint does not apply; the KG has no Data Cube data); `vds:UnitOfMeasure` is
+  equivalent to `qudt:Unit`. Where no axiom holds, it states SKOS mappings, between classes as individuals:
+  `vds:DependentVariable` and `vds:IndependentVariable` `skos:closeMatch` `qb:MeasureProperty` and
+  `qb:DimensionProperty`, `vds:Variable` `skos:relatedMatch` `sosa:ObservableProperty`. The terms of these
+  vocabularies are declared by the module, not imported. With the inference of the endpoint (which applies
+  `owl:equivalentClass` between named classes, as it does for `vds:Region` and `dul:Region`), the datasets are
+  `dcat:Dataset`s and `prov:Entity`s, their copies on the data nodes of ESGF `dcat:Distribution`s, the units of
+  measure `qudt:Unit`s, the temporal intervals `time:Interval`s, and the geodetic regions and points
+  `geo:Geometry`s. The comments of `ontologies/vocabularies-dul.ttl` (1.5) say so (a copy of a dataset was described
+  as not a `dcat:Distribution`). The release metadata do not cite the module apart from VDS. The ontologies of the KG
+  with the module are in OWL 2 DL and consistent, with no unsatisfiable class (ROBOT 1.9.6: OWL API profile check,
+  HermiT; 2026-12-16).
 - **UKCP18 datasets at a global warming level** (`data-sources/ukcp18/mapping/ukcp18-time.jq`, `mapping/time.jq`,
   `mapping/datasets.jq`): their time is an interval in time (`dimension:time`), not in the Gregorian calendar, with no
   start and no end, of which only the duration is given: `dimensions/time/regions/P20Y` for the land-prob ones (a

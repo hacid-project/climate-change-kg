@@ -1,6 +1,7 @@
-# The ontologies used by the KG (VDS, CliSO, DnS Workflows, DUL and SKOS), each from
-# its git repository at the commit of config.yaml (ontologies.{name}: repo,
-# version, path of the file in the repository).
+# The ontologies used by the KG (VDS, CliSO, DnS Workflows, DUL, SKOS and the
+# alignment module of VDS), each from its git repository at the commit of
+# config.yaml (ontologies.{name}: repo, version, path of the file in the
+# repository).
 
 
 rule ontologies:

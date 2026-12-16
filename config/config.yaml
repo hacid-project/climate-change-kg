@@ -101,17 +101,26 @@ ontologies:
   # graph_names.csv: VDS (variables, dimensional spaces, datasets), CliSO
   # (climate services), DnS Workflows (operations and information roles), and
   # DOLCE+DnS Ultralite 3.34, which they import (the copy kept in the
-  # repository of VDS), and SKOS, which CliSO and ontologies/vocabularies-dul.ttl
-  # import (the subset of SKOS for OWL DL published by the W3C, the copy kept in
-  # the repository of CliSO). The optional doi of each is cited by the release
-  # metadata in place of its commit (not for the copies of DUL and SKOS).
+  # repository of VDS), SKOS, which CliSO, ontologies/vocabularies-dul.ttl and
+  # the alignment module of VDS import (the subset of SKOS for OWL DL published
+  # by the W3C, the copy kept in the repository of CliSO), and the alignment
+  # module of VDS (vds_alignments: OWL axioms and SKOS mappings between VDS and
+  # GeoSPARQL, OWL-Time, PROV-O, DCAT, Data Cube, QUDT and SOSA, at the commit
+  # of VDS). The optional doi of each is cited by the release metadata in place
+  # of its commit (not for the copies of DUL and SKOS, nor for the alignment
+  # module, part of VDS).
   vds:
     repo: https://github.com/hacid-project/vds.git
     # draft of the next version (branch claude/vds-owl-alignments, on
-    # claude/vds-skos-import, v2.3.1 to be released), for vds:TemporalInterval:
-    # replace with the commit of the tag of the version, and add its doi
-    version: 3951ccab07cb7f9093cf6a080d3f17ae462cc862
+    # claude/vds-skos-import, v2.3.1 to be released), for vds:TemporalInterval
+    # and the alignment module: replace with the commit of the tag of the
+    # version, and add its doi
+    version: 6ba103a470f89c8273996ec10994bd2d99feefb9
     path: vds.owl
+  vds_alignments:
+    repo: https://github.com/hacid-project/vds.git
+    version: 6ba103a470f89c8273996ec10994bd2d99feefb9  # as vds
+    path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
     # v3.1.1 to be released (branch claude/cliso-skos-import): replace with the
@@ -125,7 +134,7 @@ ontologies:
     doi: 10.5281/zenodo.24750514
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 3951ccab07cb7f9093cf6a080d3f17ae462cc862  # as vds (DUL unchanged)
+    version: 6ba103a470f89c8273996ec10994bd2d99feefb9  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/cliso.git

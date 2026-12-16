@@ -82,7 +82,12 @@
 # The metadata graph of the KG uses other Dublin Core and DCAT terms, on the
 # description of the KG as a dataset: it is not described by the ontologies of
 # the KG. Dublin Core, DCAT and QUDT are not imported (they are not OWL 2 DL):
-# the terms are declared here, with the kind of entity that the KG needs.
+# the terms are declared here, with the kind of entity that the KG needs. The
+# alignment module of VDS, also loaded in the KG (https://w3id.org/vds/alignments),
+# declares in the same way the DCAT and QUDT classes it aligns VDS to
+# (dcat:Dataset, dcat:Distribution, qudt:Unit): the datasets of the KG are
+# dcat:Datasets, their copies on the data nodes of ESGF (vds:DataSource)
+# dcat:Distributions, and its units of measure qudt:Units.
 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -120,7 +125,7 @@ are declared here."""@en ;
     owl:versionInfo "1.5" ;
     dcterms:creator <https://orcid.org/0000-0002-5074-2112> ;
     dcterms:created "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-14"^^xsd:date ;
+    dcterms:modified "2026-12-16"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:seeAlso <https://w3id.org/climate-change-kg> , <http://www.w3.org/2004/02/skos/core> , <http://purl.org/dc/terms/> ,
         <http://www.w3.org/ns/dcat#> , <http://www.w3.org/ns/adms#> , <http://qudt.org/schema/qudt/> .
@@ -288,8 +293,8 @@ part of the data node (dcterms:isPartOf), with the availability of the files (ad
 
 dcat:accessService a owl:ObjectProperty ;
     rdfs:comment """DCAT: a data service that gives access to a distribution. In the KG, from a copy of a dataset on a data
-node of ESGF (a vds:DataSource, rather than a dcat:Distribution) to the service of the files of its project by the data
-node. Not placed in DUL."""@en .
+node of ESGF (a vds:DataSource, a dcat:Distribution by the alignment module of VDS) to the service of the files of its
+project by the data node. Not placed in DUL."""@en .
 
 dcat:byteSize a owl:DatatypeProperty ;
     rdfs:range xsd:nonNegativeInteger ;
