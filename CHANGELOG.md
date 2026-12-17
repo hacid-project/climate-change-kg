@@ -9,10 +9,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
-- **VDS 2.4.0, CliSO 3.1.1, DnS Workflows 1.0.3 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
+- **VDS 2.4.0, CliSO 3.1.1, DnS Workflows 1.1.0 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
   are those of the new versions. VDS 2.3.0 adds a separate module of alignments and leaves the axioms of `vds.owl` as
   they were; 2.3.1 makes that module import SKOS; 2.4.0 is described below (temporal intervals, alignment module,
-  now loaded). CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction)
+  now loaded), and its alignment module no longer imports SKOS: it declares the SKOS mapping properties it uses as
+  annotation properties, as is established practice for mappings between ontologies (SSSOM, OBO). In the KG, which
+  loads SKOS, they are object properties: the ontologies of the KG are checked with each property declared both ways
+  read as an object property (in OWL 2 DL and consistent, HermiT). CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction)
   and removes none; 3.1.1 drops its two SKOS mappings to SOSA (`skos:closeMatch` of observational datasets to
   `sosa:ObservationCollection`, `skos:relatedMatch` of observational data productions to `sosa:Observation`, which
   3.1.0 declared as annotation properties), so that, besides DUL and VDS, it states no alignment, and declares and
@@ -27,13 +30,14 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   The ontologies of the KG with the hazard types and methods are in OWL 2 DL and consistent (OWL API 3.4.3, HermiT).
   The three ontologies state the provenance of their terms and of themselves with `dcterms:replaces` (the terms and
   ontologies of the HACID network they replace), in place of `prov:wasDerivedFrom` and `prov:wasRevisionOf`, which
-  PROV-O defines as object properties and they used as annotation properties (DnS Workflows 1.0.3 changes only this):
+  PROV-O defines as object properties and they used as annotation properties (DnS Workflows 1.1.0 also fixes two typos
+  and adds an alignment module with P-Plan, which the KG does not load):
   in the KG, `prov:wasDerivedFrom` is now used only by the metadata graph, between resources, as PROV-O defines it.
   CliSO 3.1.1 also drops the DCAT keywords and theme of its header, which it declared as annotation properties (DCAT 3
   defines a datatype and an object property, the theme a concept).
-  **Before the release:** pin the commits of the tags `v2.4.0` of VDS (after `v2.3.1`), `v3.1.1` of CliSO and `v1.0.3`
+  **Before the release:** pin the commits of the tags `v2.4.0` of VDS (after `v2.3.1`), `v3.1.1` of CliSO and `v1.1.0`
   of DnS Workflows (now those of the branches `claude/vds-owl-alignments`, `claude/cliso-skos-import` and
-  `claude/dnswf-dcterms-replaces`), with the DOIs of the versions.
+  `claude/dnswf-alignments`), with the DOIs of the versions.
 - **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
   `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
   the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
@@ -131,12 +135,12 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Website
 
-- **Ontology quality of VDS 2.4.0, CliSO 3.1.1 and DnS Workflows 1.0.3** (`website/ontology-quality.md`): the structural metrics, computed
+- **Ontology quality of VDS 2.4.0, CliSO 3.1.1 and DnS Workflows 1.1.0** (`website/ontology-quality.md`): the structural metrics, computed
   as before (OWL API 3.4.3, on the axioms of each module), of VDS 2.4.0 (51 classes, 12 datatype properties, 1,124
   axioms, 459 logical: `vds:TemporalInterval`, `vds:hasDurationValue`, without the two GeoSPARQL axioms), of CliSO
   3.1.1 (769 axioms, 293 logical, 351 annotation assertions: without its two SKOS mappings to SOSA and the declarations
-  of PROV and DCAT terms), DnS Workflows 1.0.3 (the same metrics as 1.0.2) and of the
-  alignment module of VDS 2.4.0, now loaded (35 axioms, 19 logical); the response of OOPS! on VDS 2.4.0
+  of PROV and DCAT terms), DnS Workflows 1.1.0 (the same metrics as 1.0.2) and of the
+  alignment module of VDS 2.4.0, now loaded (37 axioms, 16 logical; its 3 SKOS mappings are annotations); the response of OOPS! on VDS 2.4.0
   (`website/assets/ontology-quality/oops-vds.xml`, 2026-12-16; was on 2.2.0): no critical pitfall, the same pitfalls on
   the terms of VDS, with `vds:hasDurationValue` among the datatype properties with no range (P11, deliberate), and
   `geo:Geometry` no longer reported (P04, P08), GeoSPARQL having left `vds.owl`; the response of OOPS! on the

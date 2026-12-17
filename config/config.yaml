@@ -101,9 +101,10 @@ ontologies:
   # graph_names.csv: VDS (variables, dimensional spaces, datasets), CliSO
   # (climate services), DnS Workflows (operations and information roles), and
   # DOLCE+DnS Ultralite 3.34, which they import (the copy kept in the
-  # repository of VDS), SKOS, which ontologies/vocabularies-dul.ttl and the
-  # alignment module of VDS import (the subset of SKOS for OWL DL published by
-  # the W3C, the copy kept in the repository of VDS), and the alignment
+  # repository of VDS), SKOS, which ontologies/vocabularies-dul.ttl imports
+  # (the subset of SKOS for OWL DL published by the W3C, the copy kept in the
+  # repository of VDS; the alignment module of VDS declares the SKOS mapping
+  # properties it uses as annotation properties), and the alignment
   # module of VDS (vds_alignments: OWL axioms and SKOS mappings between VDS and
   # GeoSPARQL, OWL-Time, PROV-O, DCAT, Data Cube, QUDT and SOSA, at the commit
   # of VDS). The optional doi of each is cited by the release metadata in place
@@ -114,11 +115,11 @@ ontologies:
     # v2.4.0 to be released (branch claude/vds-owl-alignments, after v2.3.1 on
     # claude/vds-skos-import), for vds:TemporalInterval and the alignment
     # module: replace with the commit of the tag v2.4.0, and add its doi
-    version: 85f6a641db2299dc64f35ab36084e9744f265176
+    version: 95566f86baa1941284ab3d359c0b00516674a68e
     path: vds.owl
   vds_alignments:
     repo: https://github.com/hacid-project/vds.git
-    version: 85f6a641db2299dc64f35ab36084e9744f265176  # as vds
+    version: 95566f86baa1941284ab3d359c0b00516674a68e  # as vds
     path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
@@ -129,18 +130,19 @@ ontologies:
     path: cliso.owl
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
-    # v1.0.3 to be released (branch claude/dnswf-dcterms-replaces, provenance
-    # with dcterms:replaces): replace with the commit of the tag v1.0.3, and add
-    # the doi of the version
-    version: 982435150c4ae5db43cdc6880922181d3ff09c77
+    # v1.1.0 to be released (branch claude/dnswf-alignments, provenance with
+    # dcterms:replaces and the alignment module with P-Plan, not loaded by the
+    # KG): replace with the commit of the tag v1.1.0, and add the doi of the
+    # version
+    version: 63903990712002d9411a862bcf5843adcc802fd1
     path: dnswf.owl
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 85f6a641db2299dc64f35ab36084e9744f265176  # as vds (DUL unchanged)
+    version: 95566f86baa1941284ab3d359c0b00516674a68e  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/vds.git
-    version: 85f6a641db2299dc64f35ab36084e9744f265176  # as vds
+    version: 95566f86baa1941284ab3d359c0b00516674a68e  # as vds
     path: imports/skos-owl1-dl.rdf
 
 consolidate:

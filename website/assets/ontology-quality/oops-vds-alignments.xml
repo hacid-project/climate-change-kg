@@ -63,20 +63,8 @@
 <oops:Code>P11</oops:Code><oops:Name>Missing domain or range in properties</oops:Name>
 <oops:Description>Object and/or datatype properties without domain or range (or none of them) are included in the ontology. 	</oops:Description>
 <oops:Importance>Important</oops:Importance>
-<oops:NumberAffectedElements>35</oops:NumberAffectedElements>
+<oops:NumberAffectedElements>22</oops:NumberAffectedElements>
 <oops:Affects>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#exactMatch</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#narrowerTransitive</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#narrower</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#closeMatch</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#related</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#narrowMatch</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#mappingRelation</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#inScheme</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#broaderTransitive</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#broadMatch</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#broader</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#relatedMatch</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizesSelfInformation</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesPart</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesWhole</oops:AffectedElement>
@@ -88,7 +76,6 @@
 <oops:AffectedElement>http://www.w3.org/ns/prov#used</oops:AffectedElement>
 <oops:AffectedElement>http://purl.org/linked-data/cube#measure</oops:AffectedElement>
 <oops:AffectedElement>http://www.w3.org/ns/prov#generated</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#notation</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasDataValue</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasParameterDataValue</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRegionDataValue</oops:AffectedElement>
@@ -106,7 +93,7 @@
 <oops:Code>P13</oops:Code><oops:Name>Inverse relationships not explicitly declared</oops:Name>
 <oops:Description>This pitfall appears when any relationship (except for those that are defined as symmetric properties using owl:SymmetricProperty) does not have an inverse relationship (owl:inverseOf) defined within the ontology.	</oops:Description>
 <oops:Importance>Minor</oops:Importance>
-<oops:NumberAffectedElements>15</oops:NumberAffectedElements>
+<oops:NumberAffectedElements>10</oops:NumberAffectedElements>
 <oops:Affects>
 <oops:NoInverseSuggestion>
 <oops:AffectedElement>http://www.w3.org/ns/prov#generated</oops:AffectedElement>
@@ -119,11 +106,6 @@
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasInScope</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesPart</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizesSelfInformation</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#memberList</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#inScheme</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#mappingRelation</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#member</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#semanticRelation</oops:AffectedElement>
 </oops:NoInverseSuggestion>
 </oops:Affects>
 </oops:Pitfall>
@@ -242,26 +224,10 @@
 </oops:MightNotBeEquivalentClass>
 </oops:Affects>
 </oops:Pitfall>
-<oops:Pitfall>
-<oops:Code>P32</oops:Code><oops:Name>Several classes with the same label</oops:Name>
-<oops:Description>Two or more classes have the same content for natural language annotations for naming, for example the rdfs:label annotation. This pitfall might involve lack of accuracy when defining terms.	</oops:Description>
-<oops:Importance>Minor</oops:Importance>
-<oops:NumberAffectedElements>2</oops:NumberAffectedElements>
-<oops:Affects>
-<oops:HaveSameLabel>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#Concept</oops:AffectedElement>
-<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept</oops:AffectedElement>
-</oops:HaveSameLabel>
-<oops:HaveSameLabel>
-<oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#Collection</oops:AffectedElement>
-</oops:HaveSameLabel>
-</oops:Affects>
-</oops:Pitfall>
 <oops:Suggestion>
 <oops:Name>SUGGESTION: symmetric or transitive object properties.</oops:Name>
 <oops:Description>The domain and range axioms are equal for each of the following object properties. Could they be symmetric or transitive?</oops:Description>
-<oops:NumberAffectedElements>25</oops:NumberAffectedElements>
+<oops:NumberAffectedElements>24</oops:NumberAffectedElements>
 <oops:Affects>
 <oops:AffectedElement>https://w3id.org/vds/isSubDimensionalSpaceOf</oops:AffectedElement>
 <oops:AffectedElement>https://w3id.org/vds/hasSubDimensionalSpace</oops:AffectedElement>
@@ -287,7 +253,6 @@
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isExpandedIn</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPostcondition</oops:AffectedElement>
 <oops:AffectedElement>http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasComponent</oops:AffectedElement>
-<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#semanticRelation</oops:AffectedElement>
 </oops:Affects>
 </oops:Suggestion>
 </oops:OOPSResponse>

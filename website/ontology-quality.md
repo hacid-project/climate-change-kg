@@ -12,8 +12,9 @@ answered by SPARQL queries on the knowledge graph, and the consistency checks wi
 modules were checked for common modelling pitfalls with [OOPS!](https://oops.linkeddata.es/), and are described here by
 structural metrics. Versions: VDS 2.4.0 (checked on 16 December 2026), CliSO
 3.1.1 (checked as 3.1.0 on 11 December 2026: 3.1.1 only drops its two SKOS mappings to SOSA, which were annotations,
-states its provenance with `dcterms:replaces` and drops the DCAT keywords and theme of its header) and DnS Workflows 1.0.3 (checked as 1.0.2 on 2 December 2026: 1.0.3
-only states its provenance with `dcterms:replaces`), those used by the knowledge graph. VDS 2.2.0, CliSO 3.0.2 and DnS
+states its provenance with `dcterms:replaces` and drops the DCAT keywords and theme of its header) and DnS Workflows 1.1.0 (checked as 1.0.2 on 2 December 2026: 1.1.0
+states its provenance with `dcterms:replaces`, fixes two typos, and adds an alignment module with P-Plan, not loaded by
+the knowledge graph), those used by the knowledge graph. VDS 2.2.0, CliSO 3.0.2 and DnS
 Workflows 1.0.2 fixed the minor pitfalls that the same check found in the previous versions (VDS 2.0.1, CliSO 3.0.1, DnS
 Workflows 1.0.1); CliSO 3.1.0 adds 36 terms, which raise no pitfall.
 
@@ -25,14 +26,17 @@ Computed with the OWL API (3.4.3) on the axioms of each module, without its impo
 |:--|--:|--:|--:|--:|--:|--:|--:|:--|:--|
 | VDS 2.4.0 | 51 | 93 | 12 | 1,124 | 459 | 499 | 20 | SRIQ(D) | SRIQ(D) |
 | CliSO 3.1.1 | 54 | 62 | 1 | 769 | 293 | 351 | 18 | ALCHI(D) | SRIQ(D) |
-| DnS Workflows 1.0.3 | 6 | 12 | 0 | 147 | 47 | 74 | 7 | ALHI | SRIQ(D) |
+| DnS Workflows 1.1.0 | 6 | 12 | 0 | 147 | 47 | 74 | 7 | ALHI | SRIQ(D) |
 
 CliSO also uses seven terms of VDS (datasets, variables and data-generating processes, with their inputs and outputs).
 DUL adds 605 logical axioms to the imports closure of each module. The alignment module of VDS
 ([`https://w3id.org/vds/alignments`](https://w3id.org/vds/alignments), 2.4.0), also loaded in the knowledge graph, has
-35 axioms, of which 19 logical: 8 sub-class, 3 equivalent classes, 3 object and 1 datatype sub-property, 1 property
-chain, and 3 object property assertions, its SKOS mappings on classes punned as individuals (DL expressivity ALR(D),
-SRIQ(D) with its imports: VDS, DUL and the subset of SKOS that the W3C publishes for OWL DL). It declares the terms of
+37 axioms, of which 16 logical: 8 sub-class, 3 equivalent classes, 3 object and 1 datatype sub-property, and 1
+property chain (DL expressivity ALR(D), SRIQ(D) with its imports, VDS and DUL). Its 3 SKOS mappings are annotation
+assertions: as is established practice for mappings between ontologies, it declares the SKOS mapping properties as
+annotation properties and does not import SKOS. Merged with SKOS (the subset that the W3C publishes for OWL DL), as in
+the knowledge graph, and with those properties read as the object properties SKOS defines, it stays in OWL 2 DL and
+consistent. It declares the terms of
 the other vocabularies (GeoSPARQL, OWL-Time, PROV-O, DCAT, RDF Data Cube, QUDT, SOSA) rather than importing them.
 
 | Logical axioms by type | VDS | CliSO | DnS Workflows |
@@ -67,16 +71,14 @@ of `cliso:hasImpact`, `cliso:assertsVulnerabilityToImpactType` and `dnswf:hasOut
 which was the same as that of `dul:Region` (P32), and the ranges (domains, for the inverses) of 12 object properties of
 VDS, which they inherited from `dul:hasRegion` (P11).
 
-The alignment module of VDS 2.4.0 was checked too (16 December 2026, with VDS merged into the submitted file and
-SKOS loaded by OOPS!). OOPS! reports one critical pitfall, P31 (wrong equivalent classes), on
+The alignment module of VDS 2.4.0 was checked too (17 December 2026, with VDS merged into the submitted file). OOPS! reports one critical pitfall, P31 (wrong equivalent classes), on
 `vds:UnitOfMeasure` ≡ `qudt:Unit` and `vds:TemporalInterval` ≡ `time:Interval`. It is assessed as a false positive:
 the two equivalences were stated after checking the definitions (every QUDT unit is a scale of values; an OWL-Time
 interval need not be positioned on the time line) and the axioms of the other vocabularies with HermiT, and the
 detection appears to rest on the names (`vds:Instant` ≡ `time:Instant` is not reported). Its other pitfalls concern
 the terms of the other vocabularies, which the module declares without their annotations, domains or ranges (P04,
-P08, P11, P13), and the terms of SKOS and DUL: P30 on `prov:Activity` and `dul:Action` (not equivalent: a DUL action
-has an agent executing a task) and P32 on `skos:Concept` and `dul:Concept`, `skos:Collection` and `dul:Collection`
-(their own labels).
+P08, P11, P13), and P30 on `prov:Activity` and `dul:Action` (not equivalent: a DUL action has an agent executing a
+task).
 
 The full responses of OOPS! are available for [VDS](assets/ontology-quality/oops-vds.xml),
 [its alignment module](assets/ontology-quality/oops-vds-alignments.xml), [CliSO](assets/ontology-quality/oops-cliso.xml)
