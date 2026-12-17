@@ -114,9 +114,9 @@ ontologies:
   # and PROV-O, nor for the alignment module, part of VDS).
   vds:
     repo: https://github.com/hacid-project/vds.git
-    # doi of the version: to be added once Zenodo has registered it
     version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # v2.4.0
     path: vds.owl
+    doi: 10.5281/zenodo.25320681
   vds_alignments:
     repo: https://github.com/hacid-project/vds.git
     version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
