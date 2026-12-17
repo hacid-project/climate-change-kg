@@ -97,31 +97,53 @@ cordex_cmip5_cvs:
 ontologies:
   # The ontologies loaded in the KG, each from its git repository at a ref
   # (commit), copied from {path} in the repository to
-  # data-sources/ontologies/{name}.owl, and loaded as the named graph of
+  # data-sources/ontologies/{name}.owl (converted to RDF/XML if {path} is
+  # Turtle), and loaded as the named graph of
   # graph_names.csv: VDS (variables, dimensional spaces, datasets), CliSO
   # (climate services), DnS Workflows (operations and information roles), and
   # DOLCE+DnS Ultralite 3.34, which they import (the copy kept in the
-  # repository of VDS). The optional doi of each is cited by the release
-  # metadata in place of its commit.
+  # repository of VDS), SKOS, which ontologies/vocabularies-dul.ttl imports
+  # (the subset of SKOS for OWL DL published by the W3C, the copy kept in the
+  # repository of VDS; the alignment module of VDS declares the SKOS mapping
+  # properties it uses as annotation properties), the alignment module of VDS
+  # (vds_alignments: OWL axioms and SKOS mappings between VDS and GeoSPARQL,
+  # OWL-Time, PROV-O, DCAT, Data Cube, QUDT and SOSA, at the commit of VDS), and
+  # PROV-O, which the alignment module imports (prov: the copy kept in the
+  # repository of VDS, in Turtle). The optional doi of each is cited by the
+  # release metadata in place of its commit (not for the copies of DUL, SKOS
+  # and PROV-O, nor for the alignment module, part of VDS).
   vds:
     repo: https://github.com/hacid-project/vds.git
-    version: 6899a6798eac9c3ffba2927d07115d1766591716  # v2.2.0
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # v2.4.0
     path: vds.owl
-    doi: 10.5281/zenodo.24785293
+    doi: 10.5281/zenodo.25320681
+  vds_alignments:
+    repo: https://github.com/hacid-project/vds.git
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
+    path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
-    version: bc5b9e6e1c1c2722ecf9b5c71e9da0f08ce368c2  # v3.0.2
+    version: 76a23d6f148e940c33f1397ac6df8db110fe63d3  # v3.1.1
     path: cliso.owl
-    doi: 10.5281/zenodo.24750538
+    doi: 10.5281/zenodo.25322062
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
-    version: ab6bf89d9abf2be40ab14240a8bd83aee73b031b  # v1.0.2
+    # doi of the version: to be added once Zenodo has registered it (the
+    # alignment module with P-Plan is not loaded by the KG)
+    version: 83a2629f17da81fe7328f63e7ae1b422022432e8  # v1.1.0
     path: dnswf.owl
-    doi: 10.5281/zenodo.24750514
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 6899a6798eac9c3ffba2927d07115d1766591716  # v2.2.0
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds (DUL unchanged)
     path: imports/DUL.owl
+  skos:
+    repo: https://github.com/hacid-project/vds.git
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
+    path: imports/skos-owl1-dl.rdf
+  prov:
+    repo: https://github.com/hacid-project/vds.git
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
+    path: imports/prov-o.ttl
 
 consolidate:
   # Location of the TDB2 dataset of the KG as loaded from the RDF files, before

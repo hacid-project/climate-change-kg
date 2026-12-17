@@ -101,6 +101,77 @@ methods, operations) to the KG.
   an operation, is `Quantify uncertainty` (the operation of that name;
   inferred, to confirm with the Met Office co-authors).
 
+## Definitions (`mapping/hazards.jq`, `mapping/methods.jq`)
+
+- **Definitions of the hazard types and methods** (since the release after
+  4.3.0; before, the keys were not in the JSON-LD contexts and were dropped,
+  while the definitions of the indices were mapped):
+  `Definition` is `skos:definition` (in English), as for the indices; 40 of
+  the 41 hazard types (all but `Flooding`) and 59 of the 60 methods (all but
+  `Statistical analysis`, added later; see below) have one.
+- **Sources of the definitions** (`DefinitionSource` of a hazard type, one
+  string; `DefinitionSources` of a method, a list): `dcterms:source`, to the
+  URLs they give (43 for the 40 hazard types, 70 for 56 methods). The strings of
+  the methods are often references (e.g. `Cannon et al. (2015)
+  https://doi.org/...`), may join two sources (`... + ...`) or say how the
+  definition was adapted (`(modified to remove references to raster
+  processing)`): only their URLs are kept (trailing `).,;` removed), the rest
+  of the text is not mapped. Three methods have no source.
+- **Aliases of the hazard types** (`Aliases`): `skos:altLabel` (in English),
+  as the `Alias` of the methods; 4 hazard types have them.
+
+## Notes, related types, levels and links (`mapping/hazards.jq`, `mapping/methods.jq`)
+
+Since the release after 4.3.0 (decisions of M. Ceriani, 2026-12-14); before,
+these keys were dropped as the definitions were.
+
+- **Notes of the experts on the hazard types** (`Commentary`, 12):
+  `skos:note` (in English); they say mostly which indices indicate the hazard.
+  Two referred to the order of the rows in the spreadsheet, and are reworded
+  in the data: `Flash drought` ("All indices above", that is the indices of
+  hydrological and agricultural drought, which are those of `Flash drought`)
+  and `Ecological drought` ("Could be any of the indices associated with
+  drought (as above)": "with the other types of drought"). The URLs of the
+  works they cite are also `dcterms:references` (4, of 3 hazard types); the
+  text is kept whole.
+- **Note of curation** (`Flash flooding`, "Everything related to flooding can
+  be put as associated. Flash flooding should not have direct links to
+  indices!"): a note on the curation, not on the hazard, so `skos:editorialNote`
+  (the key is `EditorialNote` in the data).
+- **Types of flooding a flash flood can be** (`RelatedTo` of `Flash flooding`,
+  "Fluvial, pluvial, coastal flooding"): a list of hazard types in the data,
+  `Fluvial flooding`, `Surface water flooding` (alias `Pluvial flooding`) and
+  `Coastal inundation` (alias `Coastal flooding`), and
+  `dul:isRelatedToConcept` to them (hazard types are DUL concepts). As
+  `cliso:hasIndicator` is a sub-property of `dul:isRelatedToConcept`, the
+  concepts related to a hazard type include its indices: they are told apart
+  by their type.
+- **`OverarchingType`** (only `Flash flooding`, of itself): that a flash flood
+  can be any of the other types of flooding. Not mapped: a flash flood is a
+  specialization of flooding, and the hazard type can be used together with
+  the other types without a specific characterization; the related types
+  above say which.
+- **Statistical analysis** (`Category` "Statistical analyses" of 9 of the 12
+  top-level methods): a missing level of the hierarchy, so a new method,
+  `methods:StatisticalAnalysis` ("Statistical analysis"), specialization of
+  the root and specialized by the nine, in the data (`Category` removed). The
+  IRIs of the nine are unchanged; the methods are 61 with the root (were 60).
+  It has no definition yet.
+- **When a method is applied** (`Usage`, 15): `skos:scopeNote` (in English).
+  The two lines of `Threshold analysis` are joined. The `Usage` of `Quantile
+  regression` is an example of use with its reference (`Example: Haugen et al.
+  (2019) https://doi.org/...`): `skos:example` (the key is `Example` in the
+  data, without the prefix "Example: "), and its URL also `dcterms:references`.
+- **Items of Wikidata** (`WikidataRefs`, 10 methods): `skos:closeMatch` to the
+  entity (`http://www.wikidata.org/entity/Q...`), an object property as SKOS
+  defines it (SKOS is imported), not `skos:exactMatch`: most
+  items are the statistic that the method computes (e.g. `Mean`, Q19033,
+  arithmetic mean; `Thresholds`, Q3754024, critical value) or, for three, the
+  field it belongs to (descriptive statistics, time series analysis,
+  uncertainty quantification), not the method itself. The pages of the items
+  are also among the sources of the definitions.
+- **Not mapped**: `OverarchingType` (above).
+
 ## Validation
 
 The Snakemake rules give byte-identical outputs to the JSON-LD previously kept

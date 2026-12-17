@@ -114,14 +114,16 @@ else
     .gwl = $id_comp_struct.timeslice_or_gwl
 end |
 
-UKCP18_TIME::dataset_to_interval as $time_interval |
-
 .scenario |= if . == "a1b" then "sres-a1b" end |
 .id |= sub("_a1b_"; "_sres-a1b_") |
 
 # its global warming level, if any: its scenario (gwl2, gwl4) or, in a
 # scenario, in place of the time slice (.gwl)
 (first((.gwl, .scenario) | SIMULATIONS::gwl_uri | values) // null) as $gwl |
+
+# its interval: its dates or, at a global warming level, an interval with no
+# position (see DECISIONS.md, "Time")
+UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
 
 # its spatial grid: none for the global means (glb) and for the circulation
 # indices (land-indices), one value for the North Atlantic and Europe at each
@@ -218,7 +220,7 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
             # on the temporal grid of its frequency (with no interval: its
             # files have theirs) and on its spatial grid, if any
             independent_variable: [
-                UKCP18_TIME::dataset_to_series_variable,
+                UKCP18_TIME::dataset_to_series_variable($gwl),
                 $spatial_grid
             ],
             is_part_of: [{"@id": $level.output}, ($ensemble_rescaled[] | {"@id": ."@id"})],
@@ -270,7 +272,7 @@ UKCP18_TIME::dataset_to_interval as $time_interval |
         gwl: $gwl,
         single_dependent_variable: VARIABLES::variable_iri,
         independent_variable: [
-            UKCP18_TIME::dataset_to_variable($time_interval),
+            UKCP18_TIME::dataset_to_variable($time_interval; $gwl),
             $spatial_grid
         ],
         specialization_criterion: [

@@ -49,7 +49,7 @@ minted by a mapping for something no mapping describes) or a malformed IRI."""@e
             }""" ;
     ] ;
     sh:property shape:Resource-type , shape:Resource-label , shape:Resource-notation , shape:Resource-comment ,
-        shape:Resource-definition , shape:Resource-altLabel .
+        shape:Resource-definition , shape:Resource-note , shape:Resource-altLabel .
 
 shape:Resource-type a sh:PropertyShape ;
     sh:path rdf:type ;
@@ -101,6 +101,12 @@ shape:Resource-definition a sh:PropertyShape ;
     sh:path skos:definition ;
     sh:languageIn ( "en" ) ;
     sh:message "The definition is not in English."@en .
+
+shape:Resource-note a sh:PropertyShape ;
+    rdfs:comment "A note (a note, an editorial or scope note, an example) is text: in English."@en ;
+    sh:path [ sh:alternativePath ( skos:note skos:editorialNote skos:scopeNote skos:example ) ] ;
+    sh:languageIn ( "en" ) ;
+    sh:message "The note is not in English."@en .
 
 shape:Resource-altLabel a sh:PropertyShape ;
     rdfs:comment "An alternative label is, as a label, a string without language (an identifier or a standard name, e.g. the alias of a CF standard name) or in English (text, e.g. another name of a method)."@en ;

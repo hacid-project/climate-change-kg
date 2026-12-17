@@ -57,8 +57,11 @@ def type_to_owl:
             "@type": "owl:Class"
         }
     elif .type == "annually-recurring-interval" then
+        # a part of the year recurring every year (e.g. the Januaries, or
+        # December to March): a region of time made of the parts at the same
+        # position in every period of a yearly periodic binning
         {
-            "@id": "vds:AnnuallyRecurringInterval",
+            "@id": "vds:PeriodicRegion",
             "@type": "owl:Class"
         }
     elif .type == "set" then

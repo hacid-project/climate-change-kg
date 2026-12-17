@@ -251,7 +251,6 @@ def convert_parameter:
     $input_as_json_extended.[] |
     {
         "@id": @uri "index:\(.shortName)",
-#        "@type": [(if (.parametric | not) then ["cliso:Index"] else [] end).[] , "cliso:ParametricIndex" ],
         "@type": "vds:DependentVariable",
         # (all the indices, also those of no sector, see by_sector.jq)
         inScheme: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"},
@@ -313,10 +312,6 @@ def convert_parameter:
         },
         suggestedQuantization: {
             "@id": "vds:hasSuggestedQuantization",
-            "@type": "@id"
-        },
-        permitsTemporalResolution: {
-            "@id": "cliso:permitsTemporalResolution",
             "@type": "@id"
         },
         basedOnVariable: {

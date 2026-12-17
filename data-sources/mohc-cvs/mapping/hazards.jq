@@ -9,6 +9,17 @@ walk((
     ."@type" = "cliso:HazardType" |
     .Label = .Name |
     ."@id" = @uri "hazards:\($hazard_id)" |
+    # The source of the definition: its URL (see DECISIONS.md, "Definitions")
+    if .DefinitionSource then .DefinitionSource |= [scan("https?://[^\\s]+") | sub("[).,;]+$"; "")] end |
+    # The works the notes of the experts cite (see DECISIONS.md, "Notes")
+    if .Commentary then
+        (.Commentary | [scan("https?://[^\\s]+") | sub("[).,;]+$"; "")]) as $references |
+        if $references != [] then .References = $references end
+    end |
+    # The types of flooding a flash flood can be (see DECISIONS.md, "Notes")
+    if .RelatedTo then .RelatedTo |= map(to_camel_case | @uri "hazards:\(.)") end |
+    # Not mapped (see DECISIONS.md, "Notes")
+    del(.OverarchingType) |
     if .AssociatedIndices then
         .AssociatedIndices |= [
             to_entries | .[] |
@@ -50,6 +61,13 @@ walk((
         Id: "@id",
         Label: {"@id": "rdfs:label", "@language": "en"},
         Description: {"@id": "rdfs:comment", "@language": "en"},
+        Definition: {"@id": "skos:definition", "@language": "en"},
+        DefinitionSource: {"@id": "dcterms:source", "@type": "@id"},
+        Aliases: {"@id": "skos:altLabel", "@language": "en"},
+        Commentary: {"@id": "skos:note", "@language": "en"},
+        EditorialNote: {"@id": "skos:editorialNote", "@language": "en"},
+        References: {"@id": "dcterms:references", "@type": "@id"},
+        RelatedTo: {"@id": "dul:isRelatedToConcept", "@type": "@id"},
         Specializations: "dul:isSpecializedBy",
         AssociatedIndices: {
             "@id": "cliso:hasIndicator",

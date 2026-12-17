@@ -18,8 +18,21 @@ walk((
     .Label = .Name |
     ."@id" = @uri "methods:\($method_id)" |
     del(.Name) |
+    # The sources of the definition: the URLs in its references, which may also
+    # name the work or say how the definition was adapted (see DECISIONS.md,
+    # "Definitions")
+    if .DefinitionSources then
+        .DefinitionSources |= [.[] | scan("https?://[^\\s]+") | sub("[).,;]+$"; "")]
+    end |
     if .ApplicableToOperations then
         .ApplicableToOperations |= map(operation_id | @uri "ops:\(.)")
+    end |
+    # The items of Wikidata close to the method (see DECISIONS.md, "Notes")
+    if .WikidataRefs then .WikidataRefs |= map("wd:\(.)") end |
+    # The works the example of use cites (see DECISIONS.md, "Notes")
+    if .Example then
+        (.Example | [scan("https?://[^\\s]+") | sub("[).,;]+$"; "")]) as $references |
+        if $references != [] then .References = $references end
     end
 ) // .) |
 
@@ -45,6 +58,7 @@ walk((
         temporalgrid: "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/",
         ops: "https://w3id.org/climate-change-kg/data/wf/ops/",
         methods: "https://w3id.org/climate-change-kg/data/wf/methods/",
+        wd: "http://www.wikidata.org/entity/",
         Id: "@id",
         Label: {
             "@id": "rdfs:label",
@@ -57,6 +71,30 @@ walk((
         Alias: {
             "@id": "skos:altLabel",
             "@language": "en"
+        },
+        Definition: {
+            "@id": "skos:definition",
+            "@language": "en"
+        },
+        DefinitionSources: {
+            "@id": "dcterms:source",
+            "@type": "@id"
+        },
+        Usage: {
+            "@id": "skos:scopeNote",
+            "@language": "en"
+        },
+        Example: {
+            "@id": "skos:example",
+            "@language": "en"
+        },
+        References: {
+            "@id": "dcterms:references",
+            "@type": "@id"
+        },
+        WikidataRefs: {
+            "@id": "skos:closeMatch",
+            "@type": "@id"
         },
         Methods: {
             "@id": "dul:isSpecializedBy",

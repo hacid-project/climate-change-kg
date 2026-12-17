@@ -7,8 +7,171 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **VDS 2.4.0, CliSO 3.1.1, DnS Workflows 1.1.0, SKOS and PROV-O** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
+  are those of the new versions. VDS 2.3.0 adds a separate module of alignments and leaves the axioms of `vds.owl` as
+  they were; 2.3.1 (prepared, not released: its changes are in 2.4.0) made that module import SKOS; 2.4.0 is described below (temporal intervals, alignment module,
+  now loaded), and its alignment module no longer imports SKOS: it declares the SKOS mapping properties it uses as
+  annotation properties, as is established practice for mappings between ontologies (SSSOM, OBO). In the KG, which
+  loads SKOS, they are object properties: the ontologies of the KG are checked with each property declared both ways
+  read as an object property (in OWL 2 DL and consistent, HermiT). The alignment module also imports PROV-O, in place
+  of declaring its terms: PROV-O is a new named graph, `http://www.w3.org/ns/prov-o`, copied from the repository of
+  VDS (in Turtle, converted to RDF/XML by `workflow/rules/ontologies.smk`). PROV-O declares `prov:wasRevisionOf` and
+  `prov:specializationOf` as both annotation and object properties: the checks read them as object properties. With
+  PROV-O, the KG has its disjointness of activities and entities (data-generating and data-consuming processes are
+  activities, datasets are entities): on the public endpoint (queried on 2026-12-17), no node is both. With RDFS inference,
+  the PROV terms of the metadata graph get the domains, ranges and super-properties PROV-O gives them. The headers of the three
+  ontologies give their DOIs (`bibo:doi`, the DOI of all versions, declared as an annotation property, as is common
+  practice, and read by the checks as the datatype property BIBO defines); the bridges of VDS and CliSO for the old IRIs (not loaded by the KG) link again each old term to its new one
+  with `dcterms:isReplacedBy`. CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction)
+  and removes none; 3.1.1 drops its two SKOS mappings to SOSA (`skos:closeMatch` of observational datasets to
+  `sosa:ObservationCollection`, `skos:relatedMatch` of observational data productions to `sosa:Observation`, which
+  3.1.0 declared as annotation properties), so that, besides DUL and VDS, it states no alignment, and declares and
+  imports no SKOS term. `ontologies/vocabularies-dul.ttl` (1.5) imports SKOS, and declares its terms with the kinds
+  SKOS gives them. SKOS is a new named graph, `http://www.w3.org/2004/02/skos/core`: the subset of SKOS that the W3C
+  publishes for OWL DL, copied from the repository of VDS, as DUL is (the full schema is not in OWL 2 DL; the subset also
+  leaves out the sub-properties of `rdfs:label` and `skos:note`, so that the endpoint keeps the alternative labels
+  apart from the labels, and the definitions apart from the notes). With RDFS inference, the resources linked by
+  `skos:exactMatch` and `skos:closeMatch` (units of measure, physical dimensions, CF standard names, organisations,
+  methods, and the external resources they are linked to) are SKOS concepts, and the links of `skos:exactMatch` also
+  of `skos:closeMatch`; no concept scheme is linked so, which SKOS makes disjoint from concepts. DUL is unchanged.
+  The ontologies of the KG with the hazard types and methods are in OWL 2 DL and consistent (OWL API 3.4.3, HermiT).
+  The three ontologies state the provenance of their terms and of themselves with `dcterms:replaces` (the terms and
+  ontologies of the HACID network they replace), in place of `prov:wasDerivedFrom` and `prov:wasRevisionOf`, which
+  PROV-O defines as object properties and they used as annotation properties (DnS Workflows 1.1.0 also fixes two typos
+  and adds an alignment module with P-Plan, which the KG does not load):
+  in the KG, `prov:wasDerivedFrom` is now used only by the metadata graph, between resources, as PROV-O defines it.
+  CliSO 3.1.1 also drops the DCAT keywords and theme of its header, which it declared as annotation properties (DCAT 3
+  defines a datatype and an object property, the theme a concept).
+  The three are pinned at their release tags (`v2.4.0`, `v3.1.1`, `v1.1.0`, released on 2026-12-17); VDS 2.4.0 and CliSO
+  3.1.1 are cited by their DOIs, [10.5281/zenodo.25320681](https://doi.org/10.5281/zenodo.25320681) and
+  [10.5281/zenodo.25322062](https://doi.org/10.5281/zenodo.25322062). **Before the release:** add the DOI of DnS
+  Workflows 1.1.0 (`doi` in `config/config.yaml`), once Zenodo has archived it.
+- **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
+  `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
+  the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
+  They now have one: 40 of the 41 hazard types (all but `Flooding`) and 59 of the 60 methods (all but the
+  new `Statistical analysis`, below). The sources of the
+  definitions are `dcterms:source`, to the URLs they give (43 for the 40 hazard types, 70 for 56 methods; the rest of
+  the text of the references of the methods is not mapped), and the aliases of the hazard types `skos:altLabel` (4
+  hazard types). `data-sources/mohc-cvs/DECISIONS.md`, "Definitions".
+- **The notes of the experts on the hazard types and methods, and a level of statistical analysis** (decisions of
+  M. Ceriani, 2026-12-14; `data-sources/mohc-cvs/mapping/hazards.jq`, `data-sources/mohc-cvs/mapping/methods.jq`, and
+  the curated files in `data-sources/mohc-cvs/data/`): the other keys that were dropped are now mapped, except
+  `OverarchingType` (of `Flash flooding`, not needed). The notes on the hazard types are `skos:note` (12; two reworded,
+  which referred to the order of the spreadsheet), with the works they cite as `dcterms:references`; the note of
+  curation of `Flash flooding` is `skos:editorialNote`; `Flash flooding` is `dul:isRelatedToConcept` to the types of
+  flooding it can be (fluvial, surface water and coastal). The methods have when they are applied as `skos:scopeNote`
+  (15), an example of use as `skos:example` (1), and `skos:closeMatch` to the items of Wikidata of the statistics or fields they are about (10). The nine methods of the category "Statistical analyses" are specializations of a new
+  method, `methods:StatisticalAnalysis`, itself a specialization of the root: 61 methods (were 60), the IRIs of the
+  others unchanged. The terms are declared in `ontologies/vocabularies-dul.ttl`, and a generic shape checks that the
+  notes are in English (`shape:Resource-note`). `data-sources/mohc-cvs/DECISIONS.md`, "Notes, related types, levels
+  and links".
+- **Temporal intervals** (`shapes/spacetime.ttl`, the mappings of CMIP5, CORDEX-CMIP5 and UKCP18,
+  `consolidation/simTimeCoverage.ru`, `consolidation/temporalIntervalDuration.ru`): the intervals with dates are
+  `vds:TemporalInterval`s (were `vds:TemporalRegion`s; their IRIs are unchanged), the class of VDS 2.4.0
+  for the temporal regions that are intervals. Every temporal interval has its duration (`vds:hasDurationValue`,
+  `xsd:duration`), computed from the start and the end by the consolidation for the intervals with dates.
+  `shape:TemporalInterval` requires exactly one duration, and either a start and an end (one each, the start before
+  the end, as `shape:TemporalRegion` did) or neither; `shape:TemporalRegion` requires a label, and
+  `shape:TemporalRegion-interval` warns about a temporal region that is not an interval, `vds:TemporalRegion` not
+  being expected to be used directly. VDS 2.4.0 (see above) also adds `vds:hasDurationValue`, makes no commitment on a boundary of an
+  interval that is not given (was: unbounded on that side), drops from the comment of `vds:UnitOfMeasure` that a unit
+  has no origin (the degree Celsius is a unit), moves the alignment to GeoSPARQL out of `vds.owl` (into the alignment
+  module, now loaded: see below) and drops the cyclic case from the comment of `vds:Interval`.
+- **Alignment module of VDS loaded** (`config/config.yaml`, `graph_names.csv`, `metadata/kg.ttl`, `website/data-model.md`,
+  `workflow/rules/ontologies.smk`, `workflow/scripts/release.py`, `ontologies/vocabularies-dul.ttl`): the module `alignments.owl` of VDS, at the same
+  commit as `vds.owl` (`vds_alignments` in the configuration), is a new named graph, `https://w3id.org/vds/alignments`.
+  It states the OWL axioms between VDS and other vocabularies where every instance of one term falls under the other:
+  geodetic points and regions are `geo:Geometry`s (the axioms that `vds.owl` had up to 2.3.0); `vds:Instant` and
+  `vds:TemporalInterval` are equivalent to `time:Instant` and `time:Interval`, and `vds:hasDurationValue` is a
+  sub-property of `time:hasXSDDuration`; the processes that generate or use data are `prov:Activity`s, datasets are
+  `prov:Entity`s and `dcat:Dataset`s, the copies of datasets (`vds:DataSource`) `dcat:Distribution`s, and
+  `vds:hasInput`, `vds:isOutputOf` and `vds:hasOutput` sub-properties of `prov:used`, `prov:wasGeneratedBy` and
+  `prov:generated`; a `qb:DataSet` is a `vds:Dataset`, and specializes each measure of its structure (a property
+  chain, which the inference of the endpoint does not apply; the KG has no Data Cube data); `vds:UnitOfMeasure` is
+  equivalent to `qudt:Unit`. Where no axiom holds, it states SKOS mappings, between classes as individuals:
+  `vds:DependentVariable` and `vds:IndependentVariable` `skos:closeMatch` `qb:MeasureProperty` and
+  `qb:DimensionProperty`, `vds:Variable` `skos:relatedMatch` `sosa:ObservableProperty`. The terms of these
+  vocabularies are declared by the module, not imported. With the inference of the endpoint (which applies
+  `owl:equivalentClass` between named classes, as it does for `vds:Region` and `dul:Region`), the datasets are
+  `dcat:Dataset`s and `prov:Entity`s, their copies on the data nodes of ESGF `dcat:Distribution`s, the units of
+  measure `qudt:Unit`s, the temporal intervals `time:Interval`s, and the geodetic regions and points
+  `geo:Geometry`s. The comments of `ontologies/vocabularies-dul.ttl` (1.5) say so (a copy of a dataset was described
+  as not a `dcat:Distribution`). The release metadata do not cite the module apart from VDS. The ontologies of the KG
+  with the module are in OWL 2 DL and consistent, with no unsatisfiable class (ROBOT 1.9.6: OWL API profile check,
+  HermiT; 2026-12-16).
+- **UKCP18 datasets at a global warming level** (`data-sources/ukcp18/mapping/ukcp18-time.jq`, `mapping/time.jq`,
+  `mapping/datasets.jq`): their time is an interval in time (`dimension:time`), not in the Gregorian calendar, with no
+  start and no end, of which only the duration is given: `dimensions/time/regions/P20Y` for the land-prob ones (a
+  level in a scenario), with a periodic grid of 12 months or 4 seasons in a year of the 20-year climatology
+  (`…/regions/P20Y/quantized/regular-periodic/P20Y/P1Y/P1M`, `P3M`), `dimensions/time/regions/P50Y` for the
+  land-derived ones (`gwl2`, `gwl4`), with a monthly grid. Their series' variables are on time too
+  (`dimensions/time/quantized/…`). The mobile interval of the land-prob ones (`…/gregorian/mobile-regions/P20Y`, with
+  made-up dates) and the intervals of the nominal dates of the land-derived ones are gone, with their specializations
+  and the grids on them.
+- **Ends of the UKCP18 dates rounded up wrongly** (`data-sources/ukcp18/mapping/time.jq`, `normalize_date`): the end
+  is the start of the next step (day, month or year), but
+  - an end of year and month in December (e.g. `189912-200512`) gave December 1st of the next year, for January 1st:
+    225 datasets of land-gcm on 2 intervals (now ending on 2006-01-01 and 2010-01-01), and the land-derived ones at a
+    global warming level, now on `dimensions/time/regions/P50Y`;
+  - in a leap year, January had 29 days and February 28 (`days_in_month`): 3,076 datasets of land-cpm on 2
+    intervals, 2,976 ending on January 30th, 2080 (now ending on 2080-01-31, was 2080-02-01) and 100 ending on
+    February 28th, 2080 (now ending on 2080-02-29, was 2080-03-01).
+
+  The intervals, their specializations and the grids on them take the IRIs of the right dates: the IRIs of the time
+  intervals are made of their boundaries, or of their duration, and change with them (`doc/conventions.md`, "IRIs").
+  No coverage of a simulation was on the 4 wrong intervals (4.3.0).
+- **Comments of the UKCP18 time intervals** (`data-sources/ukcp18/mapping/time.jq`, `interval`): the key of the
+  comment was misspelt (`coment`), so it was dropped; the intervals with dates have their comment, as those of CMIP5
+  and CORDEX-CMIP5 ("Time interval starting at date time … and ending at date time ….").
+- **Sub-annual selection: `vds:PeriodicRegion`** (`data-sources/mohc-cvs/mapping/operations.jq`): the expected type of
+  the information of the operation "Define subannual selection" (e.g. the Januaries, or December to March) was
+  `vds:AnnuallyRecurringInterval`, a class that no ontology declares (inherited as `data:AnnuallyRecurringInterval`
+  from the data module of HACID; noted in 2.0.0). It is now `vds:PeriodicRegion`, the class of VDS for the regions
+  made of the parts at the same position in every period of a periodic binning (e.g. all the Januaries).
+- **No terms that the ontologies do not declare in the workflow** (`data-sources/climdex/mapping/climdex.jq`,
+  `data-sources/cordex-cmip5/mapping/variables.jq`, `consolidation/simTimeCoverage.ru`,
+  `consolidation/simTimeCoverage-local.ru`): the references that produced no triple, listed in 2.0.0, are removed:
+  the entry of the JSON-LD context of the Climdex indices for `cliso:permitsTemporalResolution`, which no key used,
+  and a commented-out typing as `cliso:Index` and `cliso:ParametricIndex`; the fallback to `vds:relatedTo` of the
+  CORDEX-CMIP5 variables of a model, used only without a value (the relation to the variable they are a version of
+  is now added only when given, and an unknown relation is an error); and commented-out `VALUES` with
+  `vds:RollingRegularGrid` and `vds:PeriodicRegularGrid` in the consolidation of the time coverage of the
+  simulations. The Climdex indices and the variables are unchanged. All the terms of VDS, CliSO and DnS Workflows
+  that the workflow uses are declared by the pinned versions, and none is deprecated.
+- **Versions: `dcat:hasVersion` no longer the inverse of `dcterms:isVersionOf`** (`ontologies/vocabularies-dul.ttl`
+  1.5, `metadata/provenance.jq`): DCAT 3 makes `dcat:hasVersion` a sub-property of `dcterms:hasVersion` limited to
+  revisions, while Dublin Core's versions also include editions and adaptations, and gives `dcat:isVersionOf` as its
+  inverse. The module stated `dcat:hasVersion owl:inverseOf dcterms:isVersionOf`, which made every
+  `dcterms:isVersionOf` link a `dcat:hasVersion`; it now states the direction that DCAT and Dublin Core give:
+  `dcat:hasVersion` ⊑ `dcterms:hasVersion` (declared), the inverse of `dcterms:isVersionOf`. With the inference of the
+  endpoint, a link of `dcat:hasVersion` still gives the reverse link of `dcterms:isVersionOf`, and also one of
+  `dcterms:hasVersion`. The data already assert both directions, except the metadata of the KG, which linked only the
+  current release with `dcat:hasVersion`: the previous release is now linked too.
+- **Title of the module of the vocabulary terms** (`ontologies/vocabularies-dul.ttl` 1.5, `metadata/kg.ttl`,
+  `website/data-access.md`): its title, label and comment, and the title and description of its graph, name all the
+  vocabularies whose terms it declares (SKOS, Dublin Core, DCAT, ADMS and QUDT), not only SKOS and Dublin Core (or
+  DCAT and QUDT). Its header comment describes the current state only: the terms grouped by topic, with what the KG
+  uses them for, without the versions of the module that introduced them, their dates, the counts of their use at
+  those dates, nor the properties they replaced (the history is in git and in the releases).
+
 ### Website
 
+- **Ontology quality of VDS 2.4.0, CliSO 3.1.1 and DnS Workflows 1.1.0** (`website/ontology-quality.md`): the structural metrics, computed
+  as before (OWL API 3.4.3, on the axioms of each module), of VDS 2.4.0 (51 classes, 12 datatype properties, 1,124
+  axioms, 459 logical: `vds:TemporalInterval`, `vds:hasDurationValue`, without the two GeoSPARQL axioms), of CliSO
+  3.1.1 (769 axioms, 293 logical, 351 annotation assertions: without its two SKOS mappings to SOSA and the declarations
+  of PROV and DCAT terms), DnS Workflows 1.1.0 (the same metrics as 1.0.2) and of the
+  alignment module of VDS 2.4.0, now loaded (37 axioms, 16 logical; its 3 SKOS mappings are annotations); the response of OOPS! on VDS 2.4.0
+  (`website/assets/ontology-quality/oops-vds.xml`, 2026-12-16; was on 2.2.0): no critical pitfall, the same pitfalls on
+  the terms of VDS, with `vds:hasDurationValue` among the datatype properties with no range (P11, deliberate), and
+  `geo:Geometry` no longer reported (P04, P08), GeoSPARQL having left `vds.owl`; the response of OOPS! on the
+  alignment module of VDS 2.4.0 (`website/assets/ontology-quality/oops-vds-alignments.xml`), whose critical pitfall,
+  P31 on the equivalences to `qudt:Unit` and `time:Interval`, is assessed as a false positive; and the response of
+  OOPS! on CliSO 3.1.0 (`website/assets/ontology-quality/oops-cliso.xml`, from the repository of CliSO),
+  identical on the terms of CliSO. The named graph of SKOS in `website/data-access.md` and `website/data-model.md`.
 - **CQ14 says convection-permitting rather than local** (`website/_data/cqs.json`, `website/content.md`; comment of
   F. Fung on the paper, 2026-11-27: "local" is the name of the UKCP18 projections at 2.2 km, not a general term): the
   question and the description of `list-downscaling-chains` speak of convection-permitting simulations, and the

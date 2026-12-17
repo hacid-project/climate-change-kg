@@ -113,17 +113,20 @@ variables_jsonld(
         acronym: .variable,
         # the dimensions of the variable it is a version of
         dependsOnVariable: (.variable | dependencies_of_name),
-        # relation to the MIP variable
-        (
-            {linear_transformation: "vds:isLinearTransformationOf", derived: "vds:derivedFromVariable"}[.relation // ""] //
-            "vds:relatedTo"
-        ): (
-            if .relation then
-                {"@id": (if $local_names[$rule.variable] then $rule.variable | cordex_variable_iri else mip_variable_iri_of($rule.variable; ""; $entries_by_name) end)}
-            else null end
-        ),
         hasValuesOn: $unit
-    },
+    } +
+    # relation to the variable it is a version of, if given (an unknown
+    # relation is an error)
+    (
+        if .relation then
+            {
+                (
+                    {linear_transformation: "vds:isLinearTransformationOf", derived: "vds:derivedFromVariable"}[.relation] //
+                    error("unknown relation of a model variable: \(.relation)")
+                ): {"@id": (if $local_names[$rule.variable] then $rule.variable | cordex_variable_iri else mip_variable_iri_of($rule.variable; ""; $entries_by_name) end)}
+            }
+        else {} end
+    ),
     {
         "@id": model_variables_collection(.model),
         "@type": "dul:Collection",

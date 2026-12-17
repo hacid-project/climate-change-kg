@@ -14,9 +14,10 @@
 
 shape:TemporalRegion a sh:NodeShape ;
     rdfs:label "Temporal region"@en ;
-    rdfs:comment "A time interval has a label, exactly one start and one end (xsd:dateTime), and starts before it ends."@en ;
+    rdfs:comment """A temporal region has a label, and is a temporal interval (vds:TemporalInterval): vds:TemporalRegion is
+not expected to be used directly."""@en ;
     sh:targetClass vds:TemporalRegion ;
-    sh:property shape:TemporalRegion-label , shape:TemporalRegion-start , shape:TemporalRegion-end .
+    sh:property shape:TemporalRegion-label .
 
 shape:TemporalRegion-label a sh:PropertyShape ;
     sh:path rdfs:label ;
@@ -24,20 +25,46 @@ shape:TemporalRegion-label a sh:PropertyShape ;
     sh:uniqueLang true ;
     sh:message "A temporal region has a label, one per language."@en .
 
-shape:TemporalRegion-start a sh:PropertyShape ;
-    sh:path vds:hasStartDateTime ;
+shape:TemporalRegion-interval a sh:NodeShape ;
+    rdfs:label "Temporal region as an interval"@en ;
+    sh:targetClass vds:TemporalRegion ;
+    sh:class vds:TemporalInterval ;
+    sh:severity sh:Warning ;
+    sh:message "The temporal region is not a temporal interval (vds:TemporalRegion is not expected to be used directly)."@en .
+
+shape:TemporalInterval a sh:NodeShape ;
+    rdfs:label "Temporal interval"@en ;
+    rdfs:comment """A temporal interval has exactly one duration (xsd:duration). It has either a start and an end (one
+each, xsd:dateTime, the start before the end), an interval of the Gregorian calendar, or neither, an interval with no
+position (dimensions/time/regions/<duration>, e.g. the time of the datasets at a global warming level). The duration
+of an interval with a start and an end is computed from them (consolidation/temporalIntervalDuration.ru)."""@en ;
+    sh:targetClass vds:TemporalInterval ;
+    sh:property shape:TemporalInterval-duration , shape:TemporalInterval-start , shape:TemporalInterval-end ;
+    sh:or (
+        [ sh:property [ sh:path vds:hasStartDateTime ; sh:minCount 1 ] , [ sh:path vds:hasEndDateTime ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path vds:hasStartDateTime ; sh:maxCount 0 ] , [ sh:path vds:hasEndDateTime ; sh:maxCount 0 ] ]
+    ) ;
+    sh:message "The temporal interval has a start with no end, or an end with no start."@en .
+
+shape:TemporalInterval-duration a sh:PropertyShape ;
+    sh:path vds:hasDurationValue ;
     sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:duration ;
+    sh:message "A temporal interval has exactly one duration, an xsd:duration."@en .
+
+shape:TemporalInterval-start a sh:PropertyShape ;
+    sh:path vds:hasStartDateTime ;
     sh:maxCount 1 ;
     sh:datatype xsd:dateTime ;
     sh:lessThan vds:hasEndDateTime ;
-    sh:message "A temporal region has exactly one start, an xsd:dateTime before its end."@en .
+    sh:message "A temporal interval has at most one start, an xsd:dateTime before its end."@en .
 
-shape:TemporalRegion-end a sh:PropertyShape ;
+shape:TemporalInterval-end a sh:PropertyShape ;
     sh:path vds:hasEndDateTime ;
-    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:dateTime ;
-    sh:message "A temporal region has exactly one end, an xsd:dateTime."@en .
+    sh:message "A temporal interval has at most one end, an xsd:dateTime."@en .
 
 
 shape:GeodeticRegion a sh:NodeShape ;

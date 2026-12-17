@@ -102,9 +102,10 @@ The ontologies used by the KG are taken each from its repository, at the commit 
 (`ontologies.<name>`: `repo`, `version`, and the `path` of the file in the repository), through the git storage
 plugin, to `data-sources/ontologies/<name>.owl` (`snakemake --cores 4 ontologies`): VDS
 ([hacid-project/vds](https://github.com/hacid-project/vds)), CliSO ([hacid-project/cliso](https://github.com/hacid-project/cliso)),
-DnS Workflows ([hacid-project/dnswf](https://github.com/hacid-project/dnswf)), and DOLCE+DnS Ultralite 3.34, which they
-import (`dul`, the copy kept in the repository of VDS). Each is loaded in the named graph of its IRI
-(`graph_names.csv`). The terms of SKOS, Dublin Core and QUDT used by the KG are declared, and aligned to DUL, by a module written by hand in this repository
+DnS Workflows ([hacid-project/dnswf](https://github.com/hacid-project/dnswf)), DOLCE+DnS Ultralite 3.34, which they
+import (`dul`, the copy kept in the repository of VDS), the alignment module of VDS (`vds_alignments`), PROV-O, which
+it imports (`prov`), and SKOS, in its subset for OWL DL (`skos`): the copies kept in the repository of VDS (PROV-O,
+kept in Turtle, is converted to RDF/XML). Each is loaded in the named graph of its IRI (`graph_names.csv`). The terms of SKOS, Dublin Core and QUDT used by the KG are declared, and aligned to DUL, by a module written by hand in this repository
 (`ontologies/vocabularies-dul.ttl`, `https://w3id.org/climate-change-kg/onto/vocabularies-dul`) and loaded the same way. Until release 1.2.1 the KG used the HACID ontologies (`top-level`, `data`, `ccso`) of
 [hacid-project/knowledge-graph](https://github.com/hacid-project/knowledge-graph).
 

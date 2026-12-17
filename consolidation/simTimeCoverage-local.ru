@@ -19,7 +19,7 @@ INSERT {
         ?simulationTemporalSpecialization a vds:VariableSpecialization;
             vds:isSpecializationOn dimension:time;
             vds:hasSelectedRegion ?simulationTemporalRegion.
-        ?simulationTemporalRegion a vds:TemporalRegion;
+        ?simulationTemporalRegion a vds:TemporalInterval;
             rdfs:label ?simulationTemporalRegionLabel;
             rdfs:comment ?simulationTemporalRegionComment;
             vds:hasStartDateTime ?simulationStartTime;
@@ -154,9 +154,4 @@ WHERE {
             )
         ) AS ?simulationQuantization
     ).
-    # VALUES (?finestTemporalQuantizationType ?mostFineGrainedQuantizationTypeId) {
-    #     (vds:RollingRegularGrid 'rolling')
-    #     (vds:PeriodicRegularGrid 'periodic')
-    #     (vds:ConstantDimensionalSpace 'constant')
-    # }.
 }
