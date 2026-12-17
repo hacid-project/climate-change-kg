@@ -70,14 +70,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   and links".
 - **Temporal intervals** (`shapes/spacetime.ttl`, the mappings of CMIP5, CORDEX-CMIP5 and UKCP18,
   `consolidation/simTimeCoverage.ru`, `consolidation/temporalIntervalDuration.ru`): the intervals with dates are
-  `vds:TemporalInterval`s (were `vds:TemporalRegion`s; their IRIs are unchanged), the class of the next version of VDS
+  `vds:TemporalInterval`s (were `vds:TemporalRegion`s; their IRIs are unchanged), the class of VDS 2.4.0
   for the temporal regions that are intervals. Every temporal interval has its duration (`vds:hasDurationValue`,
   `xsd:duration`), computed from the start and the end by the consolidation for the intervals with dates.
   `shape:TemporalInterval` requires exactly one duration, and either a start and an end (one each, the start before
   the end, as `shape:TemporalRegion` did) or neither; `shape:TemporalRegion` requires a label, and
   `shape:TemporalRegion-interval` warns about a temporal region that is not an interval, `vds:TemporalRegion` not
-  being expected to be used directly. VDS is pinned to 2.4.0 (branch `claude/vds-owl-alignments`, to
-  be released), which also adds `vds:hasDurationValue`, makes no commitment on a boundary of an
+  being expected to be used directly. VDS 2.4.0 (see above) also adds `vds:hasDurationValue`, makes no commitment on a boundary of an
   interval that is not given (was: unbounded on that side), drops from the comment of `vds:UnitOfMeasure` that a unit
   has no origin (the degree Celsius is a unit), moves the alignment to GeoSPARQL out of `vds.owl` (into the alignment
   module, now loaded: see below) and drops the cyclic case from the comment of `vds:Interval`.
@@ -127,6 +126,21 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **Comments of the UKCP18 time intervals** (`data-sources/ukcp18/mapping/time.jq`, `interval`): the key of the
   comment was misspelt (`coment`), so it was dropped; the intervals with dates have their comment, as those of CMIP5
   and CORDEX-CMIP5 ("Time interval starting at date time … and ending at date time ….").
+- **Sub-annual selection: `vds:PeriodicRegion`** (`data-sources/mohc-cvs/mapping/operations.jq`): the expected type of
+  the information of the operation "Define subannual selection" (e.g. the Januaries, or December to March) was
+  `vds:AnnuallyRecurringInterval`, a class that no ontology declares (inherited as `data:AnnuallyRecurringInterval`
+  from the data module of HACID; noted in 2.0.0). It is now `vds:PeriodicRegion`, the class of VDS for the regions
+  made of the parts at the same position in every period of a periodic binning (e.g. all the Januaries).
+- **No terms that the ontologies do not declare in the workflow** (`data-sources/climdex/mapping/climdex.jq`,
+  `data-sources/cordex-cmip5/mapping/variables.jq`, `consolidation/simTimeCoverage.ru`,
+  `consolidation/simTimeCoverage-local.ru`): the references that produced no triple, listed in 2.0.0, are removed:
+  the entry of the JSON-LD context of the Climdex indices for `cliso:permitsTemporalResolution`, which no key used,
+  and a commented-out typing as `cliso:Index` and `cliso:ParametricIndex`; the fallback to `vds:relatedTo` of the
+  CORDEX-CMIP5 variables of a model, used only without a value (the relation to the variable they are a version of
+  is now added only when given, and an unknown relation is an error); and commented-out `VALUES` with
+  `vds:RollingRegularGrid` and `vds:PeriodicRegularGrid` in the consolidation of the time coverage of the
+  simulations. The Climdex indices and the variables are unchanged. All the terms of VDS, CliSO and DnS Workflows
+  that the workflow uses are declared by the pinned versions, and none is deprecated.
 - **Versions: `dcat:hasVersion` no longer the inverse of `dcterms:isVersionOf`** (`ontologies/vocabularies-dul.ttl`
   1.5, `metadata/provenance.jq`): DCAT 3 makes `dcat:hasVersion` a sub-property of `dcterms:hasVersion` limited to
   revisions, while Dublin Core's versions also include editions and adaptations, and gives `dcat:isVersionOf` as its

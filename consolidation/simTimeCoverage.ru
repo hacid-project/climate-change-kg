@@ -121,9 +121,4 @@ WHERE {
             )
         ) AS ?simulationQuantization
     ).
-    # VALUES (?finestTemporalQuantizationType ?mostFineGrainedQuantizationTypeId) {
-    #     (vds:RollingRegularGrid 'rolling')
-    #     (vds:PeriodicRegularGrid 'periodic')
-    #     (vds:ConstantDimensionalSpace 'constant')
-    # }.
 }
