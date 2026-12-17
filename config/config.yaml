@@ -128,10 +128,10 @@ ontologies:
     doi: 10.5281/zenodo.25322062
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
-    # doi of the version: to be added once Zenodo has registered it (the
-    # alignment module with P-Plan is not loaded by the KG)
+    # its alignment module, which imports P-Plan, is not loaded by the KG
     version: 83a2629f17da81fe7328f63e7ae1b422022432e8  # v1.1.0
     path: dnswf.owl
+    doi: 10.5281/zenodo.25353416
   dul:
     repo: https://github.com/hacid-project/vds.git
     version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds (DUL unchanged)
