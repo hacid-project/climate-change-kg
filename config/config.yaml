@@ -114,41 +114,35 @@ ontologies:
   # and PROV-O, nor for the alignment module, part of VDS).
   vds:
     repo: https://github.com/hacid-project/vds.git
-    # v2.4.0 to be released (branch claude/vds-owl-alignments, after v2.3.1 on
-    # claude/vds-skos-import), for vds:TemporalInterval and the alignment
-    # module: replace with the commit of the tag v2.4.0, and add its doi
-    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d
+    # doi of the version: to be added once Zenodo has registered it
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # v2.4.0
     path: vds.owl
   vds_alignments:
     repo: https://github.com/hacid-project/vds.git
-    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
     path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
-    # v3.1.1 to be released (branch claude/cliso-skos-import, which no longer
-    # imports SKOS): replace with the commit of the tag v3.1.1, and add the doi
-    # of the version
-    version: 23f1d5d4c4c176e521ef0a801180807e41bb2e5a
+    # doi of the version: to be added once Zenodo has registered it
+    version: 76a23d6f148e940c33f1397ac6df8db110fe63d3  # v3.1.1
     path: cliso.owl
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
-    # v1.1.0 to be released (branch claude/dnswf-alignments, provenance with
-    # dcterms:replaces and the alignment module with P-Plan, not loaded by the
-    # KG): replace with the commit of the tag v1.1.0, and add the doi of the
-    # version
-    version: 7e5b64685eea4e6df8467caca0b551a6296b8b78
+    # doi of the version: to be added once Zenodo has registered it (the
+    # alignment module with P-Plan is not loaded by the KG)
+    version: 83a2629f17da81fe7328f63e7ae1b422022432e8  # v1.1.0
     path: dnswf.owl
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds (DUL unchanged)
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/vds.git
-    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
     path: imports/skos-owl1-dl.rdf
   prov:
     repo: https://github.com/hacid-project/vds.git
-    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds
+    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
     path: imports/prov-o.ttl
 
 consolidate:

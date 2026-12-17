@@ -11,7 +11,7 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 - **VDS 2.4.0, CliSO 3.1.1, DnS Workflows 1.1.0, SKOS and PROV-O** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
   are those of the new versions. VDS 2.3.0 adds a separate module of alignments and leaves the axioms of `vds.owl` as
-  they were; 2.3.1 makes that module import SKOS; 2.4.0 is described below (temporal intervals, alignment module,
+  they were; 2.3.1 (prepared, not released: its changes are in 2.4.0) made that module import SKOS; 2.4.0 is described below (temporal intervals, alignment module,
   now loaded), and its alignment module no longer imports SKOS: it declares the SKOS mapping properties it uses as
   annotation properties, as is established practice for mappings between ontologies (SSSOM, OBO). In the KG, which
   loads SKOS, they are object properties: the ontologies of the KG are checked with each property declared both ways
@@ -44,9 +44,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   in the KG, `prov:wasDerivedFrom` is now used only by the metadata graph, between resources, as PROV-O defines it.
   CliSO 3.1.1 also drops the DCAT keywords and theme of its header, which it declared as annotation properties (DCAT 3
   defines a datatype and an object property, the theme a concept).
-  **Before the release:** pin the commits of the tags `v2.4.0` of VDS (after `v2.3.1`), `v3.1.1` of CliSO and `v1.1.0`
-  of DnS Workflows (now those of the branches `claude/vds-owl-alignments`, `claude/cliso-skos-import` and
-  `claude/dnswf-alignments`), with the DOIs of the versions.
+  The three are pinned at their release tags (`v2.4.0`, `v3.1.1`, `v1.1.0`, released on 2026-12-17). **Before the
+  release:** add the DOIs of the versions (`doi` in `config/config.yaml`), once Zenodo has registered them.
 - **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
   `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
   the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
@@ -84,7 +83,7 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   `workflow/rules/ontologies.smk`, `workflow/scripts/release.py`, `ontologies/vocabularies-dul.ttl`): the module `alignments.owl` of VDS, at the same
   commit as `vds.owl` (`vds_alignments` in the configuration), is a new named graph, `https://w3id.org/vds/alignments`.
   It states the OWL axioms between VDS and other vocabularies where every instance of one term falls under the other:
-  geodetic points and regions are `geo:Geometry`s (the axioms that `vds.owl` had up to 2.3.1); `vds:Instant` and
+  geodetic points and regions are `geo:Geometry`s (the axioms that `vds.owl` had up to 2.3.0); `vds:Instant` and
   `vds:TemporalInterval` are equivalent to `time:Instant` and `time:Interval`, and `vds:hasDurationValue` is a
   sub-property of `time:hasXSDDuration`; the processes that generate or use data are `prov:Activity`s, datasets are
   `prov:Entity`s and `dcat:Dataset`s, the copies of datasets (`vds:DataSource`) `dcat:Distribution`s, and
