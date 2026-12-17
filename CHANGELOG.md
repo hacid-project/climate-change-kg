@@ -44,9 +44,10 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   in the KG, `prov:wasDerivedFrom` is now used only by the metadata graph, between resources, as PROV-O defines it.
   CliSO 3.1.1 also drops the DCAT keywords and theme of its header, which it declared as annotation properties (DCAT 3
   defines a datatype and an object property, the theme a concept).
-  The three are pinned at their release tags (`v2.4.0`, `v3.1.1`, `v1.1.0`, released on 2026-12-17); VDS 2.4.0 is cited
-  by its DOI, [10.5281/zenodo.25320681](https://doi.org/10.5281/zenodo.25320681). **Before the release:** add the DOIs
-  of CliSO 3.1.1 and DnS Workflows 1.1.0 (`doi` in `config/config.yaml`), once Zenodo has archived them.
+  The three are pinned at their release tags (`v2.4.0`, `v3.1.1`, `v1.1.0`, released on 2026-12-17); VDS 2.4.0 and CliSO
+  3.1.1 are cited by their DOIs, [10.5281/zenodo.25320681](https://doi.org/10.5281/zenodo.25320681) and
+  [10.5281/zenodo.25322062](https://doi.org/10.5281/zenodo.25322062). **Before the release:** add the DOI of DnS
+  Workflows 1.1.0 (`doi` in `config/config.yaml`), once Zenodo has archived it.
 - **Definitions of the hazard types and methods** (`data-sources/mohc-cvs/mapping/hazards.jq`,
   `data-sources/mohc-cvs/mapping/methods.jq`): the definitions in the curated files were not in the JSON-LD contexts of
   the mappings and were dropped, so that the hazard types and methods had no `skos:definition`, unlike the indices.
