@@ -1,7 +1,8 @@
-# The ontologies used by the KG (VDS, CliSO, DnS Workflows, DUL, SKOS and the
-# alignment module of VDS), each from its git repository at the commit of
+# The ontologies used by the KG (VDS, CliSO, DnS Workflows, DUL, SKOS, PROV-O and
+# the alignment module of VDS), each from its git repository at the commit of
 # config.yaml (ontologies.{name}: repo, version, path of the file in the
-# repository).
+# repository). A file in Turtle (.ttl) is converted to RDF/XML (riot), so that
+# every data-sources/ontologies/{name}.owl is RDF/XML.
 
 
 rule ontologies:
@@ -18,5 +19,13 @@ rule ontologies_owl:
         name="|".join(config["ontologies"]),
     params:
         path=lambda wc: config["ontologies"][wc.name]["path"],
+    log:
+        "logs/ontologies/{name}.log",
     shell:
-        "cp {input.checkout:q}/{params.path:q} {output:q}"
+        """
+        if [[ {params.path:q} == *.ttl ]]; then
+            riot --syntax=turtle --output=rdfxml {input.checkout:q}/{params.path:q} > {output:q} 2> {log:q}
+        else
+            cp {input.checkout:q}/{params.path:q} {output:q} 2> {log:q}
+        fi
+        """

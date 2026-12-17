@@ -97,36 +97,38 @@ cordex_cmip5_cvs:
 ontologies:
   # The ontologies loaded in the KG, each from its git repository at a ref
   # (commit), copied from {path} in the repository to
-  # data-sources/ontologies/{name}.owl, and loaded as the named graph of
+  # data-sources/ontologies/{name}.owl (converted to RDF/XML if {path} is
+  # Turtle), and loaded as the named graph of
   # graph_names.csv: VDS (variables, dimensional spaces, datasets), CliSO
   # (climate services), DnS Workflows (operations and information roles), and
   # DOLCE+DnS Ultralite 3.34, which they import (the copy kept in the
   # repository of VDS), SKOS, which ontologies/vocabularies-dul.ttl imports
   # (the subset of SKOS for OWL DL published by the W3C, the copy kept in the
   # repository of VDS; the alignment module of VDS declares the SKOS mapping
-  # properties it uses as annotation properties), and the alignment
-  # module of VDS (vds_alignments: OWL axioms and SKOS mappings between VDS and
-  # GeoSPARQL, OWL-Time, PROV-O, DCAT, Data Cube, QUDT and SOSA, at the commit
-  # of VDS). The optional doi of each is cited by the release metadata in place
-  # of its commit (not for the copies of DUL and SKOS, nor for the alignment
-  # module, part of VDS).
+  # properties it uses as annotation properties), the alignment module of VDS
+  # (vds_alignments: OWL axioms and SKOS mappings between VDS and GeoSPARQL,
+  # OWL-Time, PROV-O, DCAT, Data Cube, QUDT and SOSA, at the commit of VDS), and
+  # PROV-O, which the alignment module imports (prov: the copy kept in the
+  # repository of VDS, in Turtle). The optional doi of each is cited by the
+  # release metadata in place of its commit (not for the copies of DUL, SKOS
+  # and PROV-O, nor for the alignment module, part of VDS).
   vds:
     repo: https://github.com/hacid-project/vds.git
     # v2.4.0 to be released (branch claude/vds-owl-alignments, after v2.3.1 on
     # claude/vds-skos-import), for vds:TemporalInterval and the alignment
     # module: replace with the commit of the tag v2.4.0, and add its doi
-    version: 95566f86baa1941284ab3d359c0b00516674a68e
+    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d
     path: vds.owl
   vds_alignments:
     repo: https://github.com/hacid-project/vds.git
-    version: 95566f86baa1941284ab3d359c0b00516674a68e  # as vds
+    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds
     path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
     # v3.1.1 to be released (branch claude/cliso-skos-import, which no longer
     # imports SKOS): replace with the commit of the tag v3.1.1, and add the doi
     # of the version
-    version: e5a0dc388013f3d76c865a1f6198ffd03f5150bb
+    version: 23f1d5d4c4c176e521ef0a801180807e41bb2e5a
     path: cliso.owl
   dnswf:
     repo: https://github.com/hacid-project/dnswf.git
@@ -134,16 +136,20 @@ ontologies:
     # dcterms:replaces and the alignment module with P-Plan, not loaded by the
     # KG): replace with the commit of the tag v1.1.0, and add the doi of the
     # version
-    version: 63903990712002d9411a862bcf5843adcc802fd1
+    version: 7e5b64685eea4e6df8467caca0b551a6296b8b78
     path: dnswf.owl
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 95566f86baa1941284ab3d359c0b00516674a68e  # as vds (DUL unchanged)
+    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/vds.git
-    version: 95566f86baa1941284ab3d359c0b00516674a68e  # as vds
+    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds
     path: imports/skos-owl1-dl.rdf
+  prov:
+    repo: https://github.com/hacid-project/vds.git
+    version: 88a913cd24893a2cb4a96a6e907774a38bd3670d  # as vds
+    path: imports/prov-o.ttl
 
 consolidate:
   # Location of the TDB2 dataset of the KG as loaded from the RDF files, before

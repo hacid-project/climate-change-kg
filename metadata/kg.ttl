@@ -71,7 +71,8 @@ Open-Ended Decision Making)."""@en ;
     void:feature <http://www.w3.org/ns/formats/N-Quads> ;
     void:uriSpace "https://w3id.org/climate-change-kg/data/" ;
     void:vocabulary <https://w3id.org/vds/> , <https://w3id.org/cliso/> , <https://w3id.org/dnswf/> ,
-        <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> , <http://www.w3.org/2004/02/skos/core#> ;
+        <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> , <http://www.w3.org/2004/02/skos/core#> ,
+        <http://www.w3.org/ns/prov#> ;
     void:exampleResource <variables/mip/tas> , <models/HadGEM2-ES> , <scenarios/RCP/RCP8.5> ,
         <simulation;project=cmip5;institution=MOHC;source=HadGEM2-ES;experiment=rcp85;variant=r1i1p1> .
 
@@ -129,8 +130,13 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 <https://w3id.org/vds/alignments#graph> a void:Dataset ;
     dcterms:title "VDS alignments"@en ;
-    dcterms:description "The alignment module of VDS: OWL axioms between VDS and GeoSPARQL, OWL-Time, PROV-O, DCAT, the RDF Data Cube vocabulary and QUDT (e.g., the datasets are DCAT datasets and PROV-O entities, the units of measure are QUDT units), and SKOS mappings where no axiom holds (Data Cube, SOSA); the terms of these vocabularies are declared, not imported."@en ;
+    dcterms:description "The alignment module of VDS: OWL axioms between VDS and GeoSPARQL, OWL-Time, PROV-O, DCAT, the RDF Data Cube vocabulary and QUDT (e.g., the datasets are DCAT datasets and PROV-O entities, the units of measure are QUDT units), and SKOS mappings where no axiom holds (Data Cube, SOSA). It imports PROV-O; the terms of the other vocabularies are declared, not imported."@en ;
     prov:wasDerivedFrom <sources/ontologies/vds_alignments> .
+
+<http://www.w3.org/ns/prov-o#graph> a void:Dataset ;
+    dcterms:title "PROV-O: the PROV Ontology"@en ;
+    dcterms:description "The PROV Ontology of the W3C (the copy kept with VDS), imported by the alignment module of VDS."@en ;
+    prov:wasDerivedFrom <sources/ontologies/prov> .
 
 <https://w3id.org/climate-change-kg/onto/vocabularies-dul#graph> a void:Dataset ;
     dcterms:title "SKOS, Dublin Core, DCAT, ADMS and QUDT terms, aligned to DOLCE+DnS Ultralite"@en ;
@@ -212,6 +218,12 @@ the named graph of the same name in the KG, and the file void.ttl of each releas
 
 <sources/ontologies/dul> a prov:Entity ;
     dcterms:title "DOLCE+DnS Ultralite 3.34 (the copy kept with VDS)"@en .
+
+<sources/ontologies/skos> a prov:Entity ;
+    dcterms:title "SKOS, the subset for OWL DL (the copy kept with VDS)"@en .
+
+<sources/ontologies/prov> a prov:Entity ;
+    dcterms:title "PROV-O (the copy kept with VDS)"@en .
 
 <sources/cf-standard-names> a prov:Entity ;
     dcterms:title "CF standard name table"@en ;

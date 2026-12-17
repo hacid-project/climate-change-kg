@@ -5,6 +5,7 @@ data-sources/ontologies/dnswf.owl,https://w3id.org/dnswf,n
 data-sources/ontologies/dul.owl,http://www.ontologydesignpatterns.org/ont/dul/DUL.owl,n
 data-sources/ontologies/skos.owl,http://www.w3.org/2004/02/skos/core,n
 data-sources/ontologies/vds_alignments.owl,https://w3id.org/vds/alignments,n
+data-sources/ontologies/prov.owl,http://www.w3.org/ns/prov-o,n
 ontologies/vocabularies-dul.ttl,https://w3id.org/climate-change-kg/onto/vocabularies-dul,n
 data-sources/collections.ttl,https://w3id.org/climate-change-kg/data,n
 data-sources/common-spacetime.ttl,https://w3id.org/climate-change-kg/data,n

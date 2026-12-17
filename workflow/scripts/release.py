@@ -412,7 +412,7 @@ def zenodo_metadata(cfg, f, reserve=False):
         for key in ("esgf_harvest_doi", "ukcp18_snapshot_doi")
     ]
     for name, ontology in cfg["ontologies"].items():
-        if name in ("dul", "skos", "vds_alignments"):  # copies kept with VDS; the module, part of VDS
+        if name in ("dul", "skos", "prov", "vds_alignments"):  # copies kept with VDS; the module, part of VDS
             continue
         if ontology.get("doi"):
             related.append({"identifier": ontology["doi"], "relation": "requires", "resource_type": "software", "scheme": "doi"})

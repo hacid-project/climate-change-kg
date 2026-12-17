@@ -9,13 +9,22 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
-- **VDS 2.4.0, CliSO 3.1.1, DnS Workflows 1.1.0 and SKOS** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
+- **VDS 2.4.0, CliSO 3.1.1, DnS Workflows 1.1.0, SKOS and PROV-O** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
   are those of the new versions. VDS 2.3.0 adds a separate module of alignments and leaves the axioms of `vds.owl` as
   they were; 2.3.1 makes that module import SKOS; 2.4.0 is described below (temporal intervals, alignment module,
   now loaded), and its alignment module no longer imports SKOS: it declares the SKOS mapping properties it uses as
   annotation properties, as is established practice for mappings between ontologies (SSSOM, OBO). In the KG, which
   loads SKOS, they are object properties: the ontologies of the KG are checked with each property declared both ways
-  read as an object property (in OWL 2 DL and consistent, HermiT). CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction)
+  read as an object property (in OWL 2 DL and consistent, HermiT). The alignment module also imports PROV-O, in place
+  of declaring its terms: PROV-O is a new named graph, `http://www.w3.org/ns/prov-o`, copied from the repository of
+  VDS (in Turtle, converted to RDF/XML by `workflow/rules/ontologies.smk`). PROV-O declares `prov:wasRevisionOf` and
+  `prov:specializationOf` as both annotation and object properties: the checks read them as object properties. With
+  PROV-O, the KG has its disjointness of activities and entities (data-generating and data-consuming processes are
+  activities, datasets are entities): on the public endpoint (queried on 2026-12-17), no node is both. With RDFS inference,
+  the PROV terms of the metadata graph get the domains, ranges and super-properties PROV-O gives them. The headers of the three
+  ontologies give their DOIs (`bibo:doi`, the DOI of all versions, declared as an annotation property, as is common
+  practice, and read by the checks as the datatype property BIBO defines); the bridges of VDS and CliSO for the old IRIs (not loaded by the KG) link again each old term to its new one
+  with `dcterms:isReplacedBy`. CliSO 3.1.0 adds 36 terms (requests and risk assessments, observational datasets, bias correction)
   and removes none; 3.1.1 drops its two SKOS mappings to SOSA (`skos:closeMatch` of observational datasets to
   `sosa:ObservationCollection`, `skos:relatedMatch` of observational data productions to `sosa:Observation`, which
   3.1.0 declared as annotation properties), so that, besides DUL and VDS, it states no alignment, and declares and
