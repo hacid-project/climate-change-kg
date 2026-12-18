@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 4.4.0 - 2026-12-18
+
 ### Knowledge graph
 
 - **VDS 2.4.0, CliSO 3.1.1, DnS Workflows 1.1.0, SKOS and PROV-O** (`config/config.yaml`, `graph_names.csv`): the named graphs of the ontologies
