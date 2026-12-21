@@ -986,7 +986,10 @@
   "EUR-11 MOHC HadREM3-GA7-05": [
    "https://esgf.ceda.ac.uk/thredds/dodsC/esg_cordex/CORDEX/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195112010000-195112312100.nc",
    "https://esgf.ceda.ac.uk/thredds/dodsC/esg_cordex/CORDEX/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195201010000-195212312100.nc",
-   "https://esgf.ceda.ac.uk/thredds/dodsC/esg_cordex/CORDEX/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195301010000-195312312100.nc"
+   "https://esgf.ceda.ac.uk/thredds/dodsC/esg_cordex/CORDEX/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195301010000-195312312100.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/cordex/data/cordex/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195112010000-195112312100.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/cordex/data/cordex/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195201010000-195212312100.nc",
+   "https://dap.ceda.ac.uk/thredds/dodsC/badc/cordex/data/cordex/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195301010000-195312312100.nc"
   ],
   "EUR-11 MPI-CSC REMO2009": [
    "https://esgf1.dkrz.de/thredds/dodsC/cordex/cordex/output/EUR-11/MPI-CSC/MPI-M-MPI-ESM-LR/historical/r1i1p1/MPI-CSC-REMO2009/v1/day/tas/v20160419/tas_EUR-11_MPI-M-MPI-ESM-LR_historical_r1i1p1_MPI-CSC-REMO2009_v1_day_19500102-19501231.nc",

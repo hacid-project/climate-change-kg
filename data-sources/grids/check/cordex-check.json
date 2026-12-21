@@ -3003,12 +3003,73 @@
  "EUR-11 MOHC HadREM3-GA7-05": {
   "domain": "EUR-11",
   "table": "domain tables",
-  "verdict": "not read",
-  "errors": [
-   "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found",
-   "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found",
-   "esgf.ceda.ac.uk: HTTPError: HTTP Error 404: Not Found"
-  ]
+  "file": "https://dap.ceda.ac.uk/thredds/dodsC/badc/cordex/data/cordex/output/EUR-11/MOHC/CNRM-CERFACS-CNRM-CM5/historical/r1i1p1/MOHC-HadREM3-GA7-05/v2/3hr/tas/v20201111/tas_EUR-11_CNRM-CERFACS-CNRM-CM5_historical_r1i1p1_MOHC-HadREM3-GA7-05_v2_3hr_195112010000-195112312100.nc",
+  "data_node": "dap.ceda.ac.uk",
+  "read": "2026-12-21",
+  "grid": {
+   "grid_mapping": {
+    "grid_mapping_name": "rotated_latitude_longitude",
+    "grid_north_pole_latitude": 39.25,
+    "grid_north_pole_longitude": -162.0,
+    "north_pole_grid_longitude": 0.0,
+    "variable": "rotated_latitude_longitude"
+   },
+   "rlat_units": "degrees",
+   "rlon_units": "degrees",
+   "x": "rlon",
+   "x_axis": {
+    "first": -28.375030517578125,
+    "last": 18.15496826171875,
+    "n": 424,
+    "step_max": 0.110016,
+    "step_median": 0.109985,
+    "step_min": 0.109985
+   },
+   "y": "rlat",
+   "y_axis": {
+    "first": -23.375,
+    "last": 21.834999084472656,
+    "n": 412,
+    "step_max": 0.110001,
+    "step_median": 0.110001,
+    "step_min": 0.109997
+   }
+  },
+  "observed": {
+   "axes": "rlon, rlat",
+   "grid_mapping": "rotated_latitude_longitude",
+   "pole": [
+    -162.0,
+    39.25
+   ],
+   "n": [
+    424,
+    412
+   ],
+   "first": [
+    -28.375,
+    -23.375
+   ],
+   "last": [
+    18.155,
+    21.835
+   ],
+   "step": [
+    0.109985,
+    0.110001
+   ]
+  },
+  "stated": {
+   "type": "rotated",
+   "nlon": "424",
+   "nlat": "412",
+   "ll_lon": "-28.375",
+   "ll_lat": "-23.375",
+   "dlon": "0.11",
+   "pollon": "-162.0",
+   "pollat": "39.25"
+  },
+  "verdict": "agrees"
  },
  "EUR-11 MPI-CSC REMO2009": {
   "domain": "EUR-11",

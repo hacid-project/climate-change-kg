@@ -15,7 +15,8 @@
 #
 # The grids of a domain are under cordex/grids/<domain>/ (the grid of the
 # domain, cordex/grids/<domain>/ds, and those of the regional models,
-# cordex/grids/<domain>/<rcm_name>/ds), each with its specialization
+# cordex/grids/<domain>/<rcm_name>/ds, or of one institute,
+# cordex/grids/<domain>/<rcm_name>/<institute>/ds), each with its specialization
 # (.../specialization).
 
 PREFIX vds: <https://w3id.org/vds/>

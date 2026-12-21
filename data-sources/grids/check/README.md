@@ -45,7 +45,8 @@ python3 report.py > report.md
 library only. Runs: 2026-12-06/07 (68 of the 137 CORDEX groups read, all the 51 CMIP5 models), the evening of
 2026-12-07 (no change), 2026-12-09 (2 more CORDEX groups, `SEA-22` RU-CORE RegCM4-3 and RegCM4-7; 67 not read, see
 `data-sources/cordex-domains/DECISIONS.md`), 2026-12-21 (the 67 nodes as before; 10 more groups of `NAM-22` and
-`NAM-44` read on the copies of the NA-CORDEX archive of NCAR, `extra-candidates.json`; 57 not read); after a run, `check_cordex.py`, `integrate_cordex.py` and `report.py`
+`NAM-44` read on the copies of the NA-CORDEX archive of NCAR, and `EUR-11` MOHC HadREM3-GA7-05 on the archive of
+CEDA, with a CEDA access token, `extra-candidates.json`; 56 not read); after a run, `check_cordex.py`, `integrate_cordex.py` and `report.py`
 are run again (`integrate_cmip5.py` only if a CMIP5 model was read).
 
 ## UKCP18 (since 2026-12-08)

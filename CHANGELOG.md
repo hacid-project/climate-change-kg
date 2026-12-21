@@ -9,16 +9,22 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
-- **Ten more CORDEX-CMIP5 grids read on the data files** (2026-12-21): the 67 groups not read were tried again; their
-  data nodes give the same answers (ICTP now serves CMIP6 only), and none has a replica on another node. NCAR keeps the
-  output of the NA-CORDEX runs in its archive (NSF NCAR GDEX, dataset d316009), on the grids of the files of ESGF (the
-  same on the four groups read in both places): 10 groups of `NAM-22` and `NAM-44` were read there (57 not read). New
-  grids (`data-sources/cordex-domains/mapping/rcm-grids.json`, 24): WRF on `NAM-22` and `NAM-44` (Lambert conformal
-  conic, 25 and 50 km), RegCM4 on `NAM-44` (oblique Mercator, 50 km) and REMO2015 on `NAM-22` (305 × 255 points on
-  the rotated coordinates of the domain). CRCM5 of UQAM on `NAM-22` is on another grid than CRCM5 of OURANOS: by the
-  rule on conflicting institutes, the grid `cordex/grids/NAM-22/CRCM5` (of OURANOS, since 4.0.0) is no longer in the
-  KG, and RegCM4 on `NAM-22` (ISU and NCAR on two Mercator grids) has none; a grid for each institute is proposed,
-  pending confirmation. `data-sources/cordex-domains/DECISIONS.md`.
+- **Eleven more CORDEX-CMIP5 grids read on the data files** (2026-12-21): the 67 groups not read were tried again;
+  their data nodes give the same answers (ICTP now serves CMIP6 only), and none has a replica on another node. Copies
+  outside ESGF were read: NCAR's archive of the NA-CORDEX runs (NSF NCAR GDEX, dataset d316009; on the grids of the
+  files of ESGF, the same on the four groups read in both places) for 10 groups of `NAM-22` and `NAM-44`, and the
+  archive of CEDA (the same files as its ESGF node) for `EUR-11` MOHC HadREM3-GA7-05, on the grid of `EUR-11`. 81 of
+  the 137 groups read, 56 not. New grids (`data-sources/cordex-domains/mapping/rcm-grids.json`, 28): WRF on `NAM-22`
+  and `NAM-44` (Lambert conformal conic, 25 and 50 km), RegCM4 on `NAM-44` (oblique Mercator, 50 km), REMO2015 on
+  `NAM-22` (305 × 255 points on the rotated coordinates of the domain), and the grids below.
+- **A grid for each institute where the institutes of a regional model disagree** (decision of M. Ceriani,
+  2026-12-21): CRCM5 of OURANOS and of UQAM on `NAM-22` are on two grids (340 × 300 and 340 × 320 points), RegCM4 of
+  ISU and of NCAR on `NAM-22` on two Mercator grids. Each institute has a grid of its own,
+  `cordex/grids/<domain>/<rcm_name>/<institute>` (`NAM-22/CRCM5/OURANOS`, `NAM-22/CRCM5/UQAM`, `NAM-22/RegCM4/ISU`,
+  `NAM-22/RegCM4/NCAR`), and its simulations and datasets refer to it (`integrate_cordex.py`, `domains.jq`,
+  `cordex_grid_iri`); the other grids keep their IRIs. The grid of OURANOS was `cordex/grids/NAM-22/CRCM5` since
+  4.0.0: its IRIs stay described, with `owl:deprecated true` and `dcterms:isReplacedBy` the new ones, to be dropped
+  in the next major release. `data-sources/cordex-domains/DECISIONS.md`, `doc/conventions.md`.
 
 ## 4.4.0 - 2026-12-18
 
