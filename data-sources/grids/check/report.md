@@ -62,7 +62,7 @@ Axes: added 33, agrees 63, approximate 4, differs 1, refined 1.
 
 ## CORDEX-CMIP5 grids (`cordex-check.json`)
 
-Groups (domain, institute, regional model): 137; agrees 49, differs 21, not read 67.
+Groups (domain, institute, regional model): 137; agrees 49, differs 31, not read 57.
 
 | Domain | Institute, model | Table | Verdict | Differences, notes or errors | Data node |
 |:--|:--|:--|:--|:--|:--|
@@ -165,20 +165,20 @@ Groups (domain, institute, regional model): 137; agrees 49, differs 21, not read
 | MNA-44 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | MNA-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | NAM-22 | CCCma CanRCM4 | domain tables | differs | first point -33.9900, -28.7100, not -33.99, -28.51 | psl.noaa.gov |
-| NAM-22 | GERICS REMO2015 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
-| NAM-22 | ISU RegCM4 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
-| NAM-22 | NCAR RegCM4 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
-| NAM-22 | NCAR WRF | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| NAM-22 | GERICS REMO2015 | domain tables | differs | 305 × 255 points, not 310 × 260; first point -33.5500, -28.0700, not -33.99, -28.51 | tds.gdex.ucar.edu |
+| NAM-22 | ISU RegCM4 | domain tables | differs | coordinates x, y (rotated_mercator), not rotated | tds.gdex.ucar.edu |
+| NAM-22 | NCAR RegCM4 | domain tables | differs | coordinates x, y (oblique_mercator), not rotated | tds.gdex.ucar.edu |
+| NAM-22 | NCAR WRF | domain tables | differs | coordinates x, y (lambert_conformal_conic), not rotated | tds.gdex.ucar.edu |
 | NAM-22 | OURANOS CRCM5 | domain tables | differs | 340 × 300 points, not 310 × 260; first point -33.9900, -30.7100, not -33.99, -28.51 | cordexesg.dmi.dk |
-| NAM-22 | UA WRF | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
-| NAM-22 | UQAM CRCM5 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| NAM-22 | UA WRF | domain tables | differs | coordinates x, y (lambert_conformal_conic), not rotated | tds.gdex.ucar.edu |
+| NAM-22 | UQAM CRCM5 | domain tables | differs | 340 × 320 points, not 310 × 260; first point -33.9900, -32.9100, not -33.99, -28.51 | tds.gdex.ucar.edu |
 | NAM-44 | CCCma CanRCM4 | domain tables | differs | first point -33.8800, -28.6000, not -33.88, -28.4 | psl.noaa.gov |
 | NAM-44 | DMI HIRHAM5 | domain tables | agrees |  | cordexesg.dmi.dk |
-| NAM-44 | ISU RegCM4 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
-| NAM-44 | NCAR RegCM4 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
-| NAM-44 | NCAR WRF | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| NAM-44 | ISU RegCM4 | domain tables | differs | coordinates x, y (oblique_mercator), not rotated | tds.gdex.ucar.edu |
+| NAM-44 | NCAR RegCM4 | domain tables | differs | coordinates x, y (oblique_mercator), not rotated | tds.gdex.ucar.edu |
+| NAM-44 | NCAR WRF | domain tables | differs | coordinates x, y (lambert_conformal_conic), not rotated | tds.gdex.ucar.edu |
 | NAM-44 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
-| NAM-44 | UA WRF | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| NAM-44 | UA WRF | domain tables | differs | coordinates x, y (lambert_conformal_conic), not rotated | tds.gdex.ucar.edu |
 | NAM-44 | UQAM CRCM5 | domain tables | differs | 172 × 160 points, not 155 × 130; first point -33.8800, -32.8000, not -33.88, -28.4 | cordexesg.dmi.dk |
 | NAM-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | SAM-20 | INPE Eta | supplementary | agrees |  | esg-dn1.nsc.liu.se |
@@ -204,13 +204,13 @@ Groups (domain, institute, regional model): 137; agrees 49, differs 21, not read
 | WAS-44i | MPI-CSC REMO2009 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | WAS-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 
-Grids of the files of regional models in the KG (`data-sources/cordex-domains/mapping/rcm-grids.json`): 21; conflicts: 0.
+Grids of the files of regional models in the KG (`data-sources/cordex-domains/mapping/rcm-grids.json`): 24; conflicts: 2.
 
 Groups not read, by the answers of their data nodes:
 
-- 33: esgf1.dkrz.de: HTTP Error 404: Not Found
-- 15: data.meteo.unican.es: HTTP Error 503: Service Unavailable
+- 32: esgf1.dkrz.de: HTTP Error 404: Not Found
 - 10: esgf-ictp.hpc.cineca.it: HTTP Error 404:
+- 6: data.meteo.unican.es: HTTP Error 503: Service Unavailable
 - 3: esg1.umr-cnrm.fr: HTTP Error 503: Service Unavailable
 - 2: vesg.ipsl.upmc.fr: HTTP Error 404: Not Found
 - 2: esg-cccr.tropmet.res.in: expired certificate

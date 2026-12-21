@@ -1,5 +1,5 @@
 {
- "_comment": "Copies of files outside ESGF, tried after the ESGF data nodes (candidates.py), for groups whose ESGF data nodes do not serve them. CanRCM4 of CCCma: on ESGF only on data.meteo.unican.es (OPeNDAP and HTTP answered 503 on 2026-12-06 and 2026-12-07); NOAA PSL serves CanRCM4 output on the same domains (THREDDS, Projects/iccdata3/CanRCM4, found 2026-12-07): for ARC-22 the same files (same names), for the other domains the files of the evaluation run (driven by ERA-Interim), on the same grid of the domain as the runs driven by CMIP5 models.",
+ "_comment": "Copies of files outside ESGF, tried after the ESGF data nodes (candidates.py), for groups whose ESGF data nodes do not serve them. CanRCM4 of CCCma: on ESGF only on data.meteo.unican.es (OPeNDAP and HTTP answered 503 on 2026-12-06 and 2026-12-07); NOAA PSL serves CanRCM4 output on the same domains (THREDDS, Projects/iccdata3/CanRCM4, found 2026-12-07): for ARC-22 the same files (same names), for the other domains the files of the evaluation run (driven by ERA-Interim), on the same grid of the domain as the runs driven by CMIP5 models. NA-CORDEX (NAM-22, NAM-44): on ESGF only on data.meteo.unican.es (503 on 2026-12-06/07/09/21) and, for GERICS REMO2015, on esgf1.dkrz.de (404); the NA-CORDEX archive of NCAR (NSF NCAR GDEX, dataset d316009, https://gdex.ucar.edu/datasets/d316009/, THREDDS files/d316009/raw, found 2026-12-21) serves the output of the same runs (same institutes, models and versions in the global attributes) on their native grids, concatenated by run and variable: the monthly tas of each run, the files of the institute of the group only. Checked on the four groups already read on ESGF or NOAA PSL (NAM-22 OURANOS CRCM5 and CCCma CanRCM4, NAM-44 UQAM CRCM5 and CCCma CanRCM4): the same axes, points, steps and pole (2026-12-21).",
  "cordex": {
   "AFR-22 CCCma CanRCM4": [
    "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/AFR-22/evaluation/hfls_AFR-22_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
@@ -16,8 +16,51 @@
   "NAM-22 CCCma CanRCM4": [
    "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/NAM-22/evaluation/hfls_NAM-22_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
   ],
+  "NAM-22 GERICS REMO2015": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/REMO2015/HadGEM2-ES/hist/tas/tas.hist.HadGEM2-ES.REMO2015.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/REMO2015/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.REMO2015.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/REMO2015/NorESM1-M/hist/tas/tas.hist.NorESM1-M.REMO2015.mon.NAM-22.raw.nc"
+  ],
+  "NAM-22 ISU RegCM4": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/RegCM4/ERA-Int/eval/tas/tas.eval.ERA-Int.RegCM4.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/RegCM4/GFDL-ESM2M/hist/tas/tas.hist.GFDL-ESM2M.RegCM4.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/RegCM4/HadGEM2-ES/hist/tas/tas.hist.HadGEM2-ES.RegCM4.mon.NAM-22.raw.nc"
+  ],
+  "NAM-22 NCAR RegCM4": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/RegCM4/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.RegCM4.mon.NAM-22.raw.nc"
+  ],
+  "NAM-22 NCAR WRF": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/WRF/GFDL-ESM2M/hist/tas/tas.hist.GFDL-ESM2M.WRF.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/WRF/HadGEM2-ES/hist/tas/tas.hist.HadGEM2-ES.WRF.mon.NAM-22.raw.nc"
+  ],
+  "NAM-22 UA WRF": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/WRF/ERA-Int/eval/tas/tas.eval.ERA-Int.WRF.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/WRF/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.WRF.mon.NAM-22.raw.nc"
+  ],
+  "NAM-22 UQAM CRCM5": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/CRCM5-UQAM/CanESM2/hist/tas/tas.hist.CanESM2.CRCM5-UQAM.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/CRCM5-UQAM/ERA-Int/eval/tas/tas.eval.ERA-Int.CRCM5-UQAM.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/CRCM5-UQAM/GEMatm-Can/hist/tas/tas.hist.GEMatm-Can.CRCM5-UQAM.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/CRCM5-UQAM/GEMatm-MPI/hist/tas/tas.hist.GEMatm-MPI.CRCM5-UQAM.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/CRCM5-UQAM/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.CRCM5-UQAM.mon.NAM-22.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/CRCM5-UQAM/MPI-ESM-MR/hist/tas/tas.hist.MPI-ESM-MR.CRCM5-UQAM.mon.NAM-22.raw.nc"
+  ],
   "NAM-44 CCCma CanRCM4": [
    "https://psl.noaa.gov/thredds/dodsC/Projects/iccdata3/CanRCM4/NAM-44/evaluation/hfls_NAM-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc"
+  ],
+  "NAM-44 ISU RegCM4": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/RegCM4/ERA-Int/eval/tas/tas.eval.ERA-Int.RegCM4.mon.NAM-44.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/RegCM4/GFDL-ESM2M/hist/tas/tas.hist.GFDL-ESM2M.RegCM4.mon.NAM-44.raw.nc"
+  ],
+  "NAM-44 NCAR RegCM4": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/RegCM4/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.RegCM4.mon.NAM-44.raw.nc"
+  ],
+  "NAM-44 NCAR WRF": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/WRF/GFDL-ESM2M/hist/tas/tas.hist.GFDL-ESM2M.WRF.mon.NAM-44.raw.nc"
+  ],
+  "NAM-44 UA WRF": [
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/WRF/ERA-Int/eval/tas/tas.eval.ERA-Int.WRF.mon.NAM-44.raw.nc",
+   "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/WRF/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.WRF.mon.NAM-44.raw.nc"
   ]
  }
 }

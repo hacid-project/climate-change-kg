@@ -3495,36 +3495,172 @@
    "read": "2026-12-07"
   },
   "NAM-22 GERICS REMO2015": {
-   "errors": [
-    "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
-    "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found",
-    "esgf1.dkrz.de: HTTPError: HTTP Error 404: Not Found"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/REMO2015/HadGEM2-ES/hist/tas/tas.hist.HadGEM2-ES.REMO2015.mon.NAM-22.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "grid_mapping_name": "rotated_latitude_longitude",
+     "grid_north_pole_latitude": 42.5,
+     "grid_north_pole_longitude": 83.0,
+     "north_pole_grid_longitude": 0.0,
+     "variable": "rotated_latitude_longitude"
+    },
+    "rlat_units": "degrees",
+    "rlon_units": "degrees",
+    "x": "rlon",
+    "x_axis": {
+     "first": -33.550000000000004,
+     "last": 33.33,
+     "n": 305,
+     "step_max": 0.22,
+     "step_median": 0.22,
+     "step_min": 0.22
+    },
+    "y": "rlat",
+    "y_axis": {
+     "first": -28.07,
+     "last": 27.81,
+     "n": 255,
+     "step_max": 0.22,
+     "step_median": 0.22,
+     "step_min": 0.22
+    }
+   },
+   "read": "2026-12-21"
   },
   "NAM-22 ISU RegCM4": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/RegCM4/GFDL-ESM2M/hist/tas/tas.hist.GFDL-ESM2M.RegCM4.mon.NAM-22.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "azimuth_of_central_line": 90.0,
+     "false_easting": 0.0,
+     "false_northing": 0.0,
+     "grid_mapping_name": "rotated_mercator",
+     "latitude_of_projection_origin": 46.5,
+     "longitude_of_projection_origin": 263.0,
+     "scale_factor_at_projection_origin": 1.0,
+     "strlen": 0.0,
+     "variable": "rotated_mercator"
+    },
+    "lat_range": [
+     9.2001,
+     76.307
+    ],
+    "lon_range": [
+     -174.7283,
+     -19.0633
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": -4150000.0,
+     "last": 4175000.0,
+     "n": 334,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": -3450000.0,
+     "last": 3475000.0,
+     "n": 278,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-22 NCAR RegCM4": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/RegCM4/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.RegCM4.mon.NAM-22.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "azimuth_of_central_line": 90.0,
+     "false_easting": 0.0,
+     "false_northing": 0.0,
+     "grid_mapping_name": "oblique_mercator",
+     "latitude_of_projection_origin": 46.0,
+     "longitude_of_projection_origin": 263.0,
+     "scale_factor_at_projection_origin": 1.0,
+     "strlen": 0.0,
+     "variable": "oblique_mercator"
+    },
+    "lat_range": [
+     8.7781,
+     75.807
+    ],
+    "lon_range": [
+     -173.9663,
+     -19.8213
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": -4150000.0,
+     "last": 4175000.0,
+     "n": 334,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": -3450000.0,
+     "last": 3475000.0,
+     "n": 278,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-22 NCAR WRF": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/WRF/GFDL-ESM2M/hist/tas/tas.hist.GFDL-ESM2M.WRF.mon.NAM-22.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "grid_mapping_name": "lambert_conformal_conic",
+     "latitude_of_projection_origin": 46.0,
+     "longitude_of_central_meridian": -97.0,
+     "standard_parallel": "35.0, 60.0",
+     "variable": "Lambert_Conformal"
+    },
+    "lat_range": [
+     9.9075,
+     76.6529
+    ],
+    "lon_range": [
+     -174.9913,
+     -19.0087
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": 0.0,
+     "last": 7400000.0,
+     "n": 297,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": 0.0,
+     "last": 7000000.0,
+     "n": 281,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-22 OURANOS CRCM5": {
    "data_node": "cordexesg.dmi.dk",
@@ -3559,20 +3695,81 @@
    "read": "2026-12-07"
   },
   "NAM-22 UA WRF": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/WRF/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.WRF.mon.NAM-22.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "grid_mapping_name": "lambert_conformal_conic",
+     "latitude_of_projection_origin": 46.0,
+     "longitude_of_central_meridian": -97.0,
+     "standard_parallel": "35.0, 60.0",
+     "variable": "Lambert_Conformal"
+    },
+    "lat_range": [
+     9.9075,
+     76.6529
+    ],
+    "lon_range": [
+     -174.9913,
+     -19.0087
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": 0.0,
+     "last": 7400000.0,
+     "n": 297,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": 0.0,
+     "last": 7000000.0,
+     "n": 281,
+     "step_max": 25000.0,
+     "step_median": 25000.0,
+     "step_min": 25000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-22 UQAM CRCM5": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-22/mon/CRCM5-UQAM/CanESM2/hist/tas/tas.hist.CanESM2.CRCM5-UQAM.mon.NAM-22.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "grid_mapping_name": "rotated_latitude_longitude",
+     "grid_north_pole_latitude": 42.5,
+     "grid_north_pole_longitude": 83.0,
+     "north_pole_grid_longitude": 0.0,
+     "strlen": 0.0,
+     "variable": "rotated_pole"
+    },
+    "rlat_units": "degrees",
+    "rlon_units": "degrees",
+    "x": "rlon",
+    "x_axis": {
+     "first": -33.99000549316406,
+     "last": 40.58998107910156,
+     "n": 340,
+     "step_max": 0.220001,
+     "step_median": 0.220001,
+     "step_min": 0.219986
+    },
+    "y": "rlat",
+    "y_axis": {
+     "first": -32.909996032714844,
+     "last": 37.27000427246094,
+     "n": 320,
+     "step_max": 0.220001,
+     "step_median": 0.22,
+     "step_min": 0.219997
+    }
+   },
+   "read": "2026-12-21"
   },
   "NAM-44 CCCma CanRCM4": {
    "data_node": "psl.noaa.gov",
@@ -3639,28 +3836,139 @@
    "read": "2026-12-07"
   },
   "NAM-44 ISU RegCM4": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/RegCM4/ERA-Int/eval/tas/tas.eval.ERA-Int.RegCM4.mon.NAM-44.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "azimuth_of_central_line": 90.0,
+     "false_easting": 0.0,
+     "false_northing": 0.0,
+     "grid_mapping_name": "oblique_mercator",
+     "latitude_of_projection_origin": 46.0,
+     "longitude_of_projection_origin": 263.0,
+     "scale_factor_at_projection_origin": 1.0,
+     "strlen": 0.0,
+     "variable": "oblique_mercator"
+    },
+    "lat_range": [
+     8.8646,
+     75.2201
+    ],
+    "lon_range": [
+     -173.0966,
+     -21.3378
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": -4175000.0,
+     "last": 4075000.0,
+     "n": 166,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": -3475000.0,
+     "last": 3375000.0,
+     "n": 138,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-44 NCAR RegCM4": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/RegCM4/MPI-ESM-LR/hist/tas/tas.hist.MPI-ESM-LR.RegCM4.mon.NAM-44.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "azimuth_of_central_line": 90.0,
+     "false_easting": 0.0,
+     "false_northing": 0.0,
+     "grid_mapping_name": "oblique_mercator",
+     "latitude_of_projection_origin": 46.0,
+     "longitude_of_projection_origin": 263.0,
+     "scale_factor_at_projection_origin": 1.0,
+     "strlen": 0.0,
+     "variable": "oblique_mercator"
+    },
+    "lat_range": [
+     8.8646,
+     75.2201
+    ],
+    "lon_range": [
+     -173.0966,
+     -21.3378
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": -4175000.0,
+     "last": 4075000.0,
+     "n": 166,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": -3475000.0,
+     "last": 3375000.0,
+     "n": 138,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-44 NCAR WRF": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/WRF/GFDL-ESM2M/hist/tas/tas.hist.GFDL-ESM2M.WRF.mon.NAM-44.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "grid_mapping_name": "lambert_conformal_conic",
+     "latitude_of_projection_origin": 46.0000038146973,
+     "longitude_of_central_meridian": -97.0,
+     "standard_parallel": "35.0, 60.0",
+     "strlen": 0.0,
+     "variable": "Lambert_Conformal"
+    },
+    "lat_range": [
+     10.1536,
+     76.4594
+    ],
+    "lon_range": [
+     -174.3817,
+     -19.6183
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": 0.0,
+     "last": 7350000.0,
+     "n": 148,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": 0.0,
+     "last": 6950000.0,
+     "n": 140,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-44 SMHI RCA4": {
    "data_node": "esg-dn1.nsc.liu.se",
@@ -3695,12 +4003,46 @@
    "read": "2026-12-07"
   },
   "NAM-44 UA WRF": {
-   "errors": [
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
-   ],
-   "read": "2026-12-09"
+   "data_node": "tds.gdex.ucar.edu",
+   "file": "https://tds.gdex.ucar.edu/thredds/dodsC/files/d316009/raw/NAM-44/mon/WRF/ERA-Int/eval/tas/tas.eval.ERA-Int.WRF.mon.NAM-44.raw.nc",
+   "grid": {
+    "grid_mapping": {
+     "grid_mapping_name": "lambert_conformal_conic",
+     "latitude_of_projection_origin": 46.0000038146973,
+     "longitude_of_central_meridian": -97.0,
+     "standard_parallel": "35.0, 60.0",
+     "variable": "Lambert_Conformal"
+    },
+    "lat_range": [
+     10.1536,
+     76.4594
+    ],
+    "lon_range": [
+     -174.3817,
+     -19.6183
+    ],
+    "x": "x",
+    "x_axis": {
+     "first": 0.0,
+     "last": 7350000.0,
+     "n": 148,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "x_units": "m",
+    "y": "y",
+    "y_axis": {
+     "first": 0.0,
+     "last": 6950000.0,
+     "n": 140,
+     "step_max": 50000.0,
+     "step_median": 50000.0,
+     "step_min": 50000.0
+    },
+    "y_units": "m"
+   },
+   "read": "2026-12-21"
   },
   "NAM-44 UQAM CRCM5": {
    "data_node": "cordexesg.dmi.dk",

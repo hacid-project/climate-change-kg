@@ -7,6 +7,19 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **Ten more CORDEX-CMIP5 grids read on the data files** (2026-12-21): the 67 groups not read were tried again; their
+  data nodes give the same answers (ICTP now serves CMIP6 only), and none has a replica on another node. NCAR keeps the
+  output of the NA-CORDEX runs in its archive (NSF NCAR GDEX, dataset d316009), on the grids of the files of ESGF (the
+  same on the four groups read in both places): 10 groups of `NAM-22` and `NAM-44` were read there (57 not read). New
+  grids (`data-sources/cordex-domains/mapping/rcm-grids.json`, 24): WRF on `NAM-22` and `NAM-44` (Lambert conformal
+  conic, 25 and 50 km), RegCM4 on `NAM-44` (oblique Mercator, 50 km) and REMO2015 on `NAM-22` (305 × 255 points on
+  the rotated coordinates of the domain). CRCM5 of UQAM on `NAM-22` is on another grid than CRCM5 of OURANOS: by the
+  rule on conflicting institutes, the grid `cordex/grids/NAM-22/CRCM5` (of OURANOS, since 4.0.0) is no longer in the
+  KG, and RegCM4 on `NAM-22` (ISU and NCAR on two Mercator grids) has none; a grid for each institute is proposed,
+  pending confirmation. `data-sources/cordex-domains/DECISIONS.md`.
+
 ## 4.4.0 - 2026-12-18
 
 ### Knowledge graph
