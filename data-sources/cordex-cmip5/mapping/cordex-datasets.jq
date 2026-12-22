@@ -133,8 +133,9 @@ def _id_or_null($iri): if $iri != null then id($iri) else null end;
 # not the driving model either: the ensembles group the runs of any institute.
 # The driving simulation is the CMIP5 simulation of the driving model,
 # experiment and ensemble member (of the institute of the model, see
-# cmip5_model_institute), but for the experiment evaluation (driven by a
-# reanalysis), which has none.
+# cmip5_model_institute), and the input of the run is its output
+# (driving_output), but for the experiment evaluation (driven by a reanalysis),
+# which has none.
 def cordex_simulation_iris:
     . as {$domain, $institute, $driving_model, $experiment, $ensemble, $rcm_name, $rcm_version, $grids} |
     if $institute == null then error("cordex: no institute for \(.)") else . end |
@@ -174,6 +175,11 @@ def cordex_simulation_iris:
         driving_simulation: (
             if $experiment != "evaluation" then
                 {model: $driving_model, $experiment, $ensemble} | cmip5_simulation_iri
+            else null end
+        ),
+        driving_output: (
+            if $experiment != "evaluation" then
+                {model: $driving_model, $experiment, $ensemble} | cmip5_simulation_output_iri
             else null end
         ),
         grid: ($domain | cordex_grid_iri($grids; $rcm_name; $institute))
@@ -318,6 +324,7 @@ def cordex_simulation_jsonld:
                 "@id": $iris.run.iri,
                 "@type": $kind.run,
                 "cliso:isDownscalingOf": _id_or_null($iris.driving_simulation),
+                "vds:hasInput": _id_or_null($iris.driving_output),
                 "vds:hasOutput": id($iris.run.output),
                 ($kind.model): $uses_model,
                 "cliso:refersToScenario": $refers_to_scenario

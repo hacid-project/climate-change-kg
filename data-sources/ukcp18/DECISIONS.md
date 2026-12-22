@@ -246,7 +246,9 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   `.../ukcp18.global.rcp85/output/ukcp18/regional-splits/region`), and the
   inputs of the derived projections and indices are the outputs of the
   simulations (`vds:hasInput` relates a process to a dataset), not the
-  simulations.
+  simulations. Likewise the input of a regional or local simulation, and of
+  their ensembles, is the output of the simulation, or ensemble, that it
+  downscales (`cliso:isDownscalingOf`; decision of M. Ceriani, 2026-12-22).
 - **Scenario based projections.** An output is a
   `cliso:ScenarioBasedProjection` if and only if it is of an emission scenario
   (`projection_types` in `mapping/simulations.jq`), to which it refers: the

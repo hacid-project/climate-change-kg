@@ -69,7 +69,9 @@ shape:ProcessInput a sh:NodeShape ;
     rdfs:label "Process with an input"@en ;
     rdfs:comment """A process that consumes data (the transformations of projections, among them the downscalings) has an
 input, or is composed of processes that have one (at any level): the inputs of an ensemble, or of an experiment, are
-those of its runs."""@en ;
+those of its runs. The input of a downscaling is the output of the simulation it downscales. Expected without input:
+the runs of the evaluation experiment (with their ensembles and experiments), driven by a reanalysis (ERA-Interim) that
+is not in the KG, and the UKCP18 probabilistic projections (land-prob) by scenario, whose inputs are not known."""@en ;
     sh:targetClass vds:DataConsumingProcess ;
     sh:property shape:DataConsumingProcess-inputRequired .
 
@@ -240,8 +242,8 @@ the KG."""@en ;
                 { ?this rdf:type cliso:SingleSimulation , cliso:DynamicalDownscaling }
                 UNION
                 { ?this rdf:type cliso:SingleProjectionProduction , cliso:StatisticalDownscaling }
-                # (the id of the simulation has its experiment)
-                FILTER (!CONTAINS(STR(?this), ".evaluation."))
+                # (the experiment is a key of the IRI)
+                FILTER (!CONTAINS(STR(?this), ";experiment=evaluation"))
             }""" ;
     ] ;
     sh:property shape:DownscalingRun-driving .

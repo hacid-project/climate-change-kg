@@ -76,7 +76,7 @@ Projections are produced by processes (`vds:hasOutput`): simulations of climate 
 ### Lineage of datasets
 
 A dataset derived from others is linked to them, and to the process that derived it:
-- `vds:hasInput` relates a process to the datasets (or outputs) it takes as input, and `vds:hasOutput` to its output;
+- `vds:hasInput` relates a process to the datasets (or outputs) it takes as input (e.g., a downscaling to the output of the simulation it downscales), and `vds:hasOutput` to its output;
 - `vds:hasRescaledVersion` relates a dataset to its versions on another grid or regional split (e.g., the UKCP18 probabilistic projections on the 25 km grid of the UK, or the regridded CMIP5 members of the UKCP18 global ensemble);
 - `vds:isLinearTransformationOf` and `vds:isEquivalentTo` relate datasets with the same values in other or the same units (e.g., the UKCP18 EuroCORDEX datasets and the CORDEX-CMIP5 datasets they come from).
 

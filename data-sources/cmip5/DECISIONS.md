@@ -44,8 +44,14 @@ each one is applied.
   `time: point` (table `3hr`) and those on the axis `time1` (tables `6hrLev`, `6hrPlev`: all their variables) are
   instantaneous. Checked on the cell methods of 48 files of the table `3hr` at CEDA, all as in the table; the files of the 6-hourly tables
   have no cell methods.
-  - A dataset has several variables: those of the table `3hr` with both kinds (455) depend on both grids, on the same
-    interval.
+  - A dataset has a single temporal grid (decision of M. Ceriani, 2026-12-22; checked by
+    `shape:Dataset-singleTemporalGrid`), but 455 of the table `3hr` have variables of both kinds. They are on the
+    binning (`quantizations/regular/PT3H`), whatever the number of variables of each kind (as the outputs of the
+    simulations, `consolidation/simTimeCoverage-local.ru`; to be confirmed): the means are the most in 56% of them, the
+    instantaneous ones in 27%, and there are as many of each in 18%, so that a choice by majority would give different
+    grids to datasets of the same table. The instantaneous
+    variables of these datasets (`tas`, `huss`, `ps`, `uas`, `vas`, `mrsos`, `tslsi`) are known as such only from the
+    CMOR table.
   - The variables that are not in the table are not considered; the grid of a dataset with only such variables (5
     datasets with only `rluscs`) states its resolution but not its kind (`quantizations/steps/PT3H`, a
     `vds:Quantization`).

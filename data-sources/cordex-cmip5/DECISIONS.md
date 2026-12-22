@@ -62,8 +62,8 @@ variables (`analysis/variables-check.json`, see the end of this document).
   dataset ids are kept), and their simulations, ensembles and experiments are
   those of `evaluation` (e.g.
   `.../simulation;project=cordex-cmip5;domain=AUS-44i;institution=CSIRO;driving_source=ECMWF-ERAINT;driving_variant=r1i1p1;source=CCAM-2008;version=v1;experiment=evaluation`),
-  without a driving CMIP5 simulation: the ontologies have no class for a
-  reanalysis, and `cliso:isDownscalingOf` is for projection productions.
+  without a driving CMIP5 simulation nor an input: the ontologies have no
+  class for a reanalysis, and `cliso:isDownscalingOf` is for projection productions.
 - **Statistical downscalings** (`mapping/data-issues.json`,
   `statistical_downscaling_models`; decided on 2026-11-26). Two of the
   models of the facet `rcm_name` are not regional climate models but
@@ -98,6 +98,10 @@ variables (`analysis/variables-check.json`, see the end of this document).
   they are genuine CORDEX-CMIP5 data and the ontologies have the class. The
   check by domain (`AUS` has no resolution) found only `BOM-SDM`; `DeepESD-EE`
   was found by reviewing the names of all the models.
+- **Input of the simulations** (decision of M. Ceriani, 2026-12-22). The input (`vds:hasInput`) of a run is the output
+  of its driving CMIP5 simulation, as a whole: which of its datasets were used is not known. The ensembles and the
+  experiments have the inputs of their runs, not stated. The runs of `evaluation` have none (warnings of
+  `shape:ProcessInput`).
 - **Driving CMIP5 simulations.** Each simulation also gives the nodes of its
   driving CMIP5 simulation (with its ensemble and experiment, without outputs,
   whose product is not known) and of the driving model (named by

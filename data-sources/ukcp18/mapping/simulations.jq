@@ -279,7 +279,8 @@ def dataset_to_gcm_simulation:
 # A regional or local simulation (input: a dataset; $collection, land-rcm or
 # land-cpm; $source, the model; $model, the IRI of the model; $driving, the
 # simulation it downscales, a result of dataset_to_*_simulation, with
-# $driving_ensemble, the IRI of its ensemble)
+# $driving_ensemble, the node of its ensemble). The input of the simulation (and
+# of the ensemble) is the output of the one it downscales
 def _downscaling_simulation($collection; $source; $model; $driving; $driving_ensemble):
     (
         _member_keys($collection) +
@@ -296,7 +297,8 @@ def _downscaling_simulation($collection; $source; $model; $driving; $driving_ens
             "@id": $e.iri,
             "@type": ["cliso:EnsembleSimulation","cliso:DynamicalDownscaling"],
             scenario: (.scenario | scenario_uri),
-            downscaling_of: $driving_ensemble,
+            downscaling_of: ($driving_ensemble | JSONLD::id),
+            input: ($driving_ensemble.has_output | JSONLD::id),
             has_output: ({
                 "@id": $e.output,
                 "@type": (.scenario | projection_types("cliso:EnsembleProjection")),
@@ -306,6 +308,7 @@ def _downscaling_simulation($collection; $source; $model; $driving; $driving_ens
             } + _output_named($e))
         } + _named($e)),
         downscaling_of: [$driving | simulation_ids],
+        input: [$driving | simulation_outputs],
         has_output: ({
             "@id": $l.output,
             "@type": (.scenario | projection_types("cliso:SingleProjection")),
@@ -322,7 +325,7 @@ def dataset_to_rcm_simulation:
     _downscaling_simulation(
         "land-rcm"; "HadREM3-GA705";
         ("HadREM3-GA705" | normalize_model_id | CORDEX::cordex_model_iri);
-        $gcm_simulation; ($gcm_simulation | simulation_ensemble | JSONLD::id)
+        $gcm_simulation; ($gcm_simulation | simulation_ensemble)
     );
 
 def dataset_to_cpm_simulation:
@@ -331,7 +334,7 @@ def dataset_to_cpm_simulation:
         "land-cpm"; "HadREM3-RA11M";
         "https://w3id.org/climate-change-kg/data/models/HadREM3-RA11M";
         $rcm_simulation;
-        ($rcm_simulation.ensemble | JSONLD::id)
+        $rcm_simulation.ensemble
     );
 
 # Variables of the EuroCORDEX datasets that UKCP18 computes from other

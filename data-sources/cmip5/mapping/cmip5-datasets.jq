@@ -305,13 +305,15 @@ def cmip5_climatology_interval:
     end;
 
 # How the variables of a dataset (input: its ESGF metadata) are sampled in time
-# at a frequency shorter than a day: "means" (aggregated over the step) and/or
+# at a frequency shorter than a day: "means" (aggregated over the step) or
 # "points" (instantaneous), from their definition in its CMOR table
 # ($entries_by_name, see cmip5_entries_by_name), whose instantaneous variables
 # have the cell methods "time: point" (table 3hr) or are on time1, the axis
-# without bounds (tables 6hrLev and 6hrPlev). The variables not in the table
-# are not considered; [null] if none is, or at the other frequencies
-def cmip5_time_samplings($entries_by_name):
+# without bounds (tables 6hrLev and 6hrPlev). A dataset has a single temporal
+# grid: one with variables of both kinds (table 3hr) is given as "means" (see
+# DECISIONS.md). The variables not in the table are not considered; null if
+# none is, or at the other frequencies
+def cmip5_time_sampling($entries_by_name):
     .cmor_table[0] as $table |
     if .time_frequency[0] | IN("1hr", "3hr", "6hr") then
         [
@@ -320,10 +322,10 @@ def cmip5_time_samplings($entries_by_name):
             elif .cell_methods // "" | test("time: *(mean|sum|maximum|minimum)") then "means"
             else empty
             end
-        ] | unique
-    else []
-    end |
-    if . == [] then [null] end;
+        ] |
+        if any(. == "means") then "means" else .[0] end
+    else null
+    end;
 
 # Nodes of a CMIP5 dataset of the ESGF search results, with its temporal grid
 # (its time interval rounded to the time frequency, see temporal_grid in
@@ -337,8 +339,8 @@ def cmip5_time_samplings($entries_by_name):
 # - institute: the institutes maintaining the models;
 # - datetime_start, datetime_stop (optional): the time interval of the
 #   dataset;
-# - time_samplings (optional): how its variables are sampled in time, at a
-#   frequency shorter than a day (cmip5_time_samplings);
+# - time_sampling (optional): how its variables are sampled in time, at a
+#   frequency shorter than a day (cmip5_time_sampling);
 # - description (optional): comments on the output of the simulation.
 # The model of the simulation is the first model (its id, cmip5_model_id).
 #
@@ -353,15 +355,12 @@ def cmip5_time_samplings($entries_by_name):
 def cmip5_dataset_jsonld($variables):
     (ns + "datasets/\(.master_id)") as $dataset |
     ([.experiment[]] | scenario_iris | map(id(.))) as $refers_to_scenario |
-    # the temporal grids, on the same interval: one, or two if the dataset has
-    # both variables aggregated over the step and instantaneous ones
     cmip5_climatology_interval |
-    [(.time_samplings // [null])[] as $sampling | temporal_grid($sampling) | values] as $times |
-    $times[0] as $time |
+    temporal_grid(.time_sampling) as $time |
     ($time | temporal_iris) as $time_iris |
     $time_iris.region as $region |
     $time_iris.specialization as $time_specialization |
-    [$times[] | temporal_iris | select(.variable != null)] as $time_grids |
+    (if $time_iris.variable != null then $time_iris else null end) as $time_grid |
     .cmor_table[0] as $table |
     {
         model: (.model[0] | cmip5_model_id),
@@ -395,7 +394,7 @@ def cmip5_dataset_jsonld($variables):
             "rdfs:label": .master_id,
             "cliso:productId": .product[0],
             "vds:holdsSpecializationOfVariable": ($variables | map(id(.iri))),
-            "vds:dependsOnVariable": [id($iris.space), ($time_grids[] | id(.variable))],
+            "vds:dependsOnVariable": [id($iris.space), ($time_grid.variable | values | id(.))],
             "vds:isSpecializedAccordingTo": [
                 ($time_specialization | values | id(.)),
                 id(ns + "dimensions/geodetic/all/specialization")
@@ -442,7 +441,7 @@ def cmip5_dataset_jsonld($variables):
                 "rdfs:comment": ("Time interval starting at date time \(.start) and ending at date time \(.end)." | en)
             },
             (
-                $time_grids[] |
+                $time_grid | values |
                 {
                     "@id": .variable,
                     "vds:hasValuesOn": id(.variable),
@@ -452,7 +451,7 @@ def cmip5_dataset_jsonld($variables):
                     "vds:hasExactBoundingRegion": id($region)
                 }
             ),
-            ($times[] | select(.grid_type_id != null) | temporal_quantization_jsonld)
+            ($time | values | select(.grid_type_id != null) | temporal_quantization_jsonld)
         )
     ) |
     _nodes;
