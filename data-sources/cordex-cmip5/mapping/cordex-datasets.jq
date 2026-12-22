@@ -515,7 +515,7 @@ def cordex_dataset_jsonld($variables; $grids):
                 {
                     "@id": $time_iris.variable,
                     "vds:hasValuesOn": id($time_iris.variable),
-                    "@type": "vds:DimensionalSpace",
+                    "@type": "vds:FiniteDimensionalSpace",
                     "vds:basedOnDimensionalSpace": [
                         id(ns + "dimensions/time/reference-frames/gregorian"),
                         id($time_iris.quantization)
@@ -526,7 +526,7 @@ def cordex_dataset_jsonld($variables; $grids):
                 {
                     "@id": $time_iris.quantization,
                     "vds:hasValuesOn": id($time_iris.quantization),
-                    "@type": "vds:\(.dimensional_space_type)",
+                    "@type": .quantization_types,
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
                     "vds:hasResolutionValue": (.step | typed("xsd:duration")),
                     "vds:hasPeriodValue": (.period | typed("xsd:duration")),

@@ -83,11 +83,14 @@ def temporal_grid:
             $start,
             $end,
             grid_type_id: (if $type != null then [$type, $step, $period, $in_period_step, $offset | values] | join("/") else null end),
-            dimensional_space_type: {
-                points: "IntervalSampling",
-                regular: "SimpleRegularBinning",
-                periodic: "SinglePeriodicBinning",
-                constant: "SingleBinBinning"
+            # the class of the quantization, and whether it is bounded: a
+            # periodic one has a finite number of bins, those of a period, and
+            # a constant one a single bin; the others go on indefinitely
+            quantization_types: {
+                points: ["vds:IntervalSampling", "vds:UnboundedDimensionalSpace"],
+                regular: ["vds:SimpleRegularBinning", "vds:UnboundedDimensionalSpace"],
+                periodic: ["vds:SinglePeriodicBinning", "vds:BoundedDimensionalSpace"],
+                constant: ["vds:SingleBinBinning", "vds:BoundedDimensionalSpace"]
             }[$type // ""],
             $step,
             $period,

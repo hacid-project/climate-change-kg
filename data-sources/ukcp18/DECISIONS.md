@@ -184,6 +184,12 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   a series depended only on its spatial grid, so the 60 series of global means of `land-prob` (`grid=glb`) depended on
   nothing (the warnings of `shape:VariableDataset-dimension`). The CORDEX-CMIP5 datasets (series) already depend on a
   temporal grid; the CMIP5 series do not (their frequency is that of their table).
+- **The temporal grids of the series are unbounded** (2026-12-22, open): the temporal grid a series depends on
+  (`dimensions/time/reference-frames/gregorian/quantized/<quantization>`, or `dimensions/time/quantized/<quantization>`)
+  is shared by the series of a frequency and has no bounding region, so it is typed `vds:DiscreteDimensionalSpace` and
+  `vds:UnboundedDimensionalSpace`. A series is a `vds:Dataset`, though, hence finite, and in VDS the variables a finite
+  variable depends on are finite. This is not inconsistent for a reasoner (VDS does not limit a variable to values on
+  one space), but the grid of a series should be the finite one of the interval that its files span.
 - **No spatial grid for the circulation indices** (since 2026-12-07, action 52 of the paper; decision of M. Ceriani
   (2026-12-08: merge of hacid-project/climate-change-kg#88, released in 4.1.0)). The datasets of `land-indices`
   (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`) have `domain` `global` and `resolution` `60km` in their

@@ -276,7 +276,7 @@ def cmip5_simulation_jsonld:
         {
             "@id": $iris.space,
             "vds:hasValuesOn": id($iris.space),
-            "@type": (if $quantizations == [] then "vds:DimensionalSpace" else "vds:DiscreteDimensionalSpace" end),
+            "@type": "vds:FiniteDimensionalSpace",
             "rdfs:comment": (
                 # (the grid stated by AR5 and that of the output files:
                 # model-grids.json, data-sources/grids/check)
@@ -408,7 +408,7 @@ def cmip5_dataset_jsonld($variables):
                 {
                     "@id": .variable,
                     "vds:hasValuesOn": id(.variable),
-                    "@type": "vds:DimensionalSpace",
+                    "@type": "vds:FiniteDimensionalSpace",
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time/reference-frames/gregorian"),
                     "vds:adoptsQuantization": id(.quantization),
                     "vds:hasExactBoundingRegion": id($region)
@@ -416,7 +416,7 @@ def cmip5_dataset_jsonld($variables):
                 {
                     "@id": .quantization,
                     "vds:hasValuesOn": id(.quantization),
-                    "@type": "vds:\($time.dimensional_space_type)",
+                    "@type": $time.quantization_types,
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
                     "vds:hasResolutionValue": ($time.step | typed("xsd:duration")),
                     "vds:hasPeriodValue": ($time.period | typed("xsd:duration")),

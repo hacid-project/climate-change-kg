@@ -34,6 +34,25 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   the time coverage of the simulations, made by `consolidation/simTimeCoverage-local.ru`, have both from it (up to
   release 4.4.0 its new grids had no values on themselves, as it ran after the inference). The new
   `shape:DimensionalSpace` (`shapes/spacetime.ttl`) checks the first.
+- **Continuous or discrete, bounded or unbounded**: every dimensional space is explicitly (or by a subclass) either
+  `vds:Continuum` or `vds:DiscreteDimensionalSpace`, and either `vds:BoundedDimensionalSpace` or
+  `vds:UnboundedDimensionalSpace`, as given by the mappings. In release 4.4.0 none of the 5,029 spaces had the second
+  type, and 4,041 (3,907 grids and the 134 units of measure) had not the first. Now:
+  - the grids with a bounding region, and the categorical spaces (area types, regions, the regional splits of UKCP18),
+    are `vds:FiniteDimensionalSpace`s, i.e. discrete and bounded;
+  - the units of measure, the physical dimensions, time, space and most vertical coordinates are unbounded continua;
+  - the geodetic dimension, its axes and reference frames, and the solar zenith angle, are bounded continua;
+  - the quantizations of the geodetic dimension and of its axes are bounded, those of time unbounded, but for the
+    months of the year (`quantizations/periodic/P1M/P1Y`), a finite number of bins;
+  - the 18 temporal grids of the UKCP18 series, which have no interval, are discrete and unbounded
+    (`data-sources/ukcp18/DECISIONS.md`).
+
+  The new `shape:DimensionalSpaceContinuity` and `shape:DimensionalSpaceBoundedness` (`shapes/spacetime.ttl`) check them.
+  `shape:VariableDependence` now also reports a variable both dependent and independent, as a violation; that a dependent
+  variable states what it depends on is checked by the new `shape:VariableDimensions` (warning).
+- **VDS 2.5.0** (in preparation): it adds `vds:UnboundedDimensionalSpace` and states these dichotomies as disjoint
+  unions. The KG loads it from a commit of its development branch: to be replaced by the release before the next release
+  of the KG.
 
 ## 4.4.0 - 2026-12-18
 

@@ -53,7 +53,8 @@ def quantization($dimension; $kind; $approximate):
     }[$dimension] as $name |
     {
         "@id": quantization_iri($dimension; $kind; $approximate),
-        "@type": "\(_vds)SimpleRegularBinning",
+        # (bounded, as the surface of the Earth is)
+        "@type": ["\(_vds)SimpleRegularBinning", "\(_vds)BoundedDimensionalSpace"],
         # (a dimensional space has values on itself)
         "\(_vds)hasValuesOn": {"@id": quantization_iri($dimension; $kind; $approximate)},
         "\(_vds)basedOnDimensionalSpace": {"@id": "\(_kg)dimensions/\($dimension)"},

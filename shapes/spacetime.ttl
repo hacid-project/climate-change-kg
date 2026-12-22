@@ -83,6 +83,30 @@ on it: it has values on itself (vds:hasValuesOn), as VDS states (owl:hasSelf).""
             }""" ;
     ] .
 
+shape:DimensionalSpaceContinuity a sh:NodeShape ;
+    rdfs:label "Continuous or discrete dimensional space"@en ;
+    rdfs:comment """A dimensional space is either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace, or a
+subclass, as the quantizations and the finite spaces), given by the mappings: DimensionalSpace is the disjoint union of
+the two in VDS."""@en ;
+    sh:targetClass vds:DimensionalSpace ;
+    sh:xone (
+        [ sh:class vds:Continuum ]
+        [ sh:class vds:DiscreteDimensionalSpace ]
+    ) ;
+    sh:message "The dimensional space is not either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace): it is neither, or both."@en .
+
+shape:DimensionalSpaceBoundedness a sh:NodeShape ;
+    rdfs:label "Bounded or unbounded dimensional space"@en ;
+    rdfs:comment """A dimensional space is either bounded (vds:BoundedDimensionalSpace, or its subclass
+vds:FiniteDimensionalSpace if it is also discrete) or unbounded (vds:UnboundedDimensionalSpace), given by the mappings:
+DimensionalSpace is the disjoint union of the two in VDS."""@en ;
+    sh:targetClass vds:DimensionalSpace ;
+    sh:xone (
+        [ sh:class vds:BoundedDimensionalSpace ]
+        [ sh:class vds:UnboundedDimensionalSpace ]
+    ) ;
+    sh:message "The dimensional space is not either bounded (vds:BoundedDimensionalSpace) or unbounded (vds:UnboundedDimensionalSpace): it is neither, or both."@en .
+
 shape:GeodeticRegion a sh:NodeShape ;
     rdfs:label "Geodetic region"@en ;
     rdfs:comment """A geographic region has a label, belongs to a dimensional space (its reference frame) and has its

@@ -74,12 +74,32 @@ and not targeted."""@en ;
                 FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
             }""" ;
     ] ;
-    sh:or (
-        [ sh:class vds:DependentVariable ; sh:property [ sh:path vds:dependsOnVariable ; sh:minCount 1 ] ]
+    sh:xone (
+        [ sh:class vds:DependentVariable ]
         [ sh:class vds:IndependentVariable ]
     ) ;
+    sh:message "The variable is not either dependent (vds:DependentVariable) or independent (vds:IndependentVariable): it is neither, or both."@en .
+
+shape:VariableDimensions a sh:NodeShape ;
+    rdfs:label "Dimensions of a dependent variable"@en ;
+    rdfs:comment """A dependent variable of a catalogue (as for shape:Variable) states the variables it depends on
+(vds:dependsOnVariable)."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this rdf:type/rdfs:subClassOf* vds:Variable .
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
+            }""" ;
+    ] ;
+    sh:or (
+        [ sh:not [ sh:class vds:DependentVariable ] ]
+        [ sh:path vds:dependsOnVariable ; sh:minCount 1 ]
+    ) ;
     sh:severity sh:Warning ;
-    sh:message "The variable is neither dependent (vds:DependentVariable, with the variables it depends on, vds:dependsOnVariable) nor independent (vds:IndependentVariable)."@en .
+    sh:message "The variable is dependent (vds:DependentVariable) but does not state the variables it depends on (vds:dependsOnVariable)."@en .
 
 shape:DependentVariable a sh:NodeShape ;
     rdfs:label "Dependent variable"@en ;

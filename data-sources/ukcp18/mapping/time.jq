@@ -70,7 +70,8 @@ def quantization($grid):
         based_on_ds: {
             "@id": "dimension:time" # xsd:duration
         },
-        "@type":  @uri "https://w3id.org/vds/\($grid.class)",
+        # (of the whole time, so unbounded)
+        "@type": [@uri "https://w3id.org/vds/\($grid.class)", "vds:UnboundedDimensionalSpace"],
         resolution_value: $grid.step,
         period_value: $grid.period,
         in_period_resolution_value: $grid.in_period_step
@@ -93,7 +94,7 @@ def unbounded_variable($grid; $positioned):
             based_on_ds: {"@id": "dimension:time"}
         }
     end + {
-        "@type": "vds:DimensionalSpace",
+        "@type": ["vds:DiscreteDimensionalSpace", "vds:UnboundedDimensionalSpace"],
         discretization: quantization($grid)
     } |
     on_itself;
@@ -104,7 +105,7 @@ def unbounded_variable($grid):
 def variable($interval; $grid):
     {
         "@id": "\($interval."@id")/quantized/\($grid | grid_type_id)",
-        "@type": "vds:DimensionalSpace",
+        "@type": "vds:FiniteDimensionalSpace",
         # in the Gregorian calendar if the interval has a start (and an end),
         # in time if it has no position (unpositioned_interval)
         based_on_ds: {

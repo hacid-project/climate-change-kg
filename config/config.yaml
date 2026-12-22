@@ -114,12 +114,13 @@ ontologies:
   # and PROV-O, nor for the alignment module, part of VDS).
   vds:
     repo: https://github.com/hacid-project/vds.git
-    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # v2.4.0
+    version: 8c7dd9e77a7685eec5050f2ec2a4c26cb691e131  # 2.5.0 in preparation
+    # (to be replaced, before a release of the KG, by the commit of the tag
+    # v2.5.0, with its doi)
     path: vds.owl
-    doi: 10.5281/zenodo.25320681
   vds_alignments:
     repo: https://github.com/hacid-project/vds.git
-    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
+    version: 8c7dd9e77a7685eec5050f2ec2a4c26cb691e131  # as vds
     path: alignments.owl
   cliso:
     repo: https://github.com/hacid-project/cliso.git
@@ -134,15 +135,15 @@ ontologies:
     doi: 10.5281/zenodo.25353416
   dul:
     repo: https://github.com/hacid-project/vds.git
-    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds (DUL unchanged)
+    version: 8c7dd9e77a7685eec5050f2ec2a4c26cb691e131  # as vds (DUL unchanged)
     path: imports/DUL.owl
   skos:
     repo: https://github.com/hacid-project/vds.git
-    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
+    version: 8c7dd9e77a7685eec5050f2ec2a4c26cb691e131  # as vds
     path: imports/skos-owl1-dl.rdf
   prov:
     repo: https://github.com/hacid-project/vds.git
-    version: 55627b076c49f25dd2a1aa14fb0bbb338b988f8b  # as vds
+    version: 8c7dd9e77a7685eec5050f2ec2a4c26cb691e131  # as vds
     path: imports/prov-o.ttl
 
 consolidate:

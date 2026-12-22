@@ -13,7 +13,7 @@ INSERT {
             vds:dependsOnVariable ?simulationTemporalGrid;
             vds:isSpecializedAccordingTo ?simulationTemporalSpecialization.
         # (a dimensional space has values on itself)
-        ?simulationTemporalGrid a vds:DimensionalSpace;
+        ?simulationTemporalGrid a vds:FiniteDimensionalSpace;
             vds:hasValuesOn ?simulationTemporalGrid;
             vds:basedOnDimensionalSpace time:gregorian;
             vds:hasExactBoundingRegion ?simulationTemporalRegion;
@@ -29,7 +29,7 @@ INSERT {
             vds:hasDurationValue ?simulationDuration.
         ?simulationQuantization
 #            a ?finestTemporalQuantizationType;
-            a vds:SimpleRegularBinning;
+            a vds:SimpleRegularBinning, vds:UnboundedDimensionalSpace;
             vds:hasValuesOn ?simulationQuantization;
             vds:hasResolutionValue ?minResolution.
 #           vds:hasPeriodValue ?minGridPeriod.

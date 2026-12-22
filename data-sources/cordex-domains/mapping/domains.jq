@@ -117,7 +117,7 @@ def grid_comment:
         # Grid
         {
             "@id": "\(grid)/ds",
-            "@type": "vds:DimensionalSpace",
+            "@type": "vds:FiniteDimensionalSpace",
             # (a dimensional space has values on itself)
             hasValuesOn: "\(grid)/ds",
             isConstituentOf: domain,
@@ -151,7 +151,7 @@ def grid_comment:
             # Rotated dimensional space
             {
                 "@id": rotated_space,
-                "@type": "vds:Continuum",
+                "@type": ["vds:Continuum", "vds:BoundedDimensionalSpace"],
                 hasValuesOn: rotated_space,
                 basedOnDimensionalSpace: wgs84,
                 hasReferencePoint: pole,

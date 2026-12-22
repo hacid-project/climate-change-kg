@@ -12,127 +12,127 @@
 @prefix geodetic_lat: <https://w3id.org/climate-change-kg/data/dimensions/geodetic-lat/reference-frames/> .
 @base <https://w3id.org/climate-change-kg/data/> .
 
-dimension:spacetime a vds:Continuum;
+dimension:spacetime a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:spacetime ;
     rdfs:label "Spacetime"@en ;
     rdfs:comment "The abstract dimensional space corresponding to the physical understanding of the spacetime continuum. It includes every spatiotemporal region, no matter how it is defined."@en ;
     vds:hasSubDimensionalSpace dimension:space, dimension:time.
 
-dimension:space a vds:Continuum;
+dimension:space a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:space ;
     rdfs:label "Space"@en ;
     rdfs:comment "The abstract dimensional space corresponding to the physical understanding of space (which is a subdimension of spacetime). It includes every spatial region, no matter how it is defined."@en ;
     vds:hasSubDimensionalSpace dimension:geodetic, dimension:elevation.
 
-dimension:geodetic a vds:Continuum;
+dimension:geodetic a vds:Continuum, vds:BoundedDimensionalSpace;
     vds:hasValuesOn dimension:geodetic ;
     rdfs:label "Geodetic"@en ;
     rdfs:comment "The abstract dimensional space corresponding to the geodetic subdimension of space, i.e. the position in space projected to the surface of the Earth. Usually used to locate points and regions placed on the Earth surface or relatively close to it. It includes every geodetic region, no matter how it is defined."@en ;
     vds:hasSubDimensionalSpace dimension:geodetic-long, dimension:geodetic-lat.
 
-dimension:geodetic-long a vds:Continuum;
+dimension:geodetic-long a vds:Continuum, vds:BoundedDimensionalSpace;
     vds:hasValuesOn dimension:geodetic-long ;
     rdfs:label "Longitude"@en ;
     rdfs:comment "The abstract dimensional space corresponding to one of the two angular coordinates of some geodetic system: the longitude."@en.
 
-dimension:geodetic-lat a vds:Continuum;
+dimension:geodetic-lat a vds:Continuum, vds:BoundedDimensionalSpace;
     vds:hasValuesOn dimension:geodetic-lat ;
     rdfs:label "Latitude"@en ;
     rdfs:comment "The abstract dimensional space corresponding to one of the two angular coordinates of some geodetic system: the latitude."@en.
 
-dimension:elevation a vds:Continuum;
+dimension:elevation a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:elevation ;
     rdfs:label "Elevation"@en ;
     rdfs:comment "The abstract dimensional space corresponding to the elevation subdimension of space, i.e. the relative distance from the surface of the Earth (considered here with a broad meaning, e.g., sea-level, atmospheric pressure, or spheroid based). Usually used to compare points and regions placed on the Earth surface or relatively close to it. It includes every elevation region, no matter how it is defined."@en.
 
-dimension:air-pressure a vds:Continuum;
+dimension:air-pressure a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:air-pressure ;
     rdfs:label "Air pressure"@en ;
     rdfs:comment "The abstract dimensional space of the air pressure, as vertical coordinate of the atmosphere (the pressure levels of the variables of climate models, e.g. 850 hPa). The level of a given pressure has an elevation that varies with place and time: it is a dimension of its own, not a reference frame of the elevation. It includes every interval of air pressure, no matter how it is defined."@en.
 
-dimension:sea-water-potential-density a vds:Continuum;
+dimension:sea-water-potential-density a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:sea-water-potential-density ;
     rdfs:label "Sea water potential density"@en ;
     rdfs:comment "The abstract dimensional space of the sea water potential density (CF standard name sea_water_potential_density), as vertical coordinate of the ocean (the density levels of the variables of climate models, axis rho of the CMOR tables). The surface of a given density has a depth that varies with place and time: it is a dimension of its own, not a reference frame of the elevation, as the air pressure in the atmosphere."@en.
 
-dimension:region a vds:DiscreteDimensionalSpace;
+dimension:region a vds:FiniteDimensionalSpace;
     vds:hasValuesOn dimension:region ;
     rdfs:label "Region"@en ;
     rdfs:comment "The abstract dimensional space of the named regions (CF standard name region), as categorical axis of the variables of climate models: the ocean basins and the transport lines of the ocean and of the sea ice (axes basin, oline and siline of the CMOR tables)."@en.
 
-dimension:area-type a vds:DiscreteDimensionalSpace;
+dimension:area-type a vds:FiniteDimensionalSpace;
     vds:hasValuesOn dimension:area-type ;
     rdfs:label "Area type"@en ;
     rdfs:comment "The abstract dimensional space of the types of surface area (CF standard name area_type), as categorical axis of the variables of climate models: the land use tiles and the vegetation types (axes landUse and vegtype of the CMOR tables)."@en.
 
-dimension:soil-pool a vds:DiscreteDimensionalSpace;
+dimension:soil-pool a vds:FiniteDimensionalSpace;
     vds:hasValuesOn dimension:soil-pool ;
     rdfs:label "Soil carbon pool"@en ;
     rdfs:comment "The abstract dimensional space of the soil carbon pools of a land model, as categorical axis of the variables of climate models (axis soilpools of the CMOR tables, which gives no standard name)."@en.
 
-dimension:atmosphere-optical-thickness-due-to-cloud a vds:Continuum;
+dimension:atmosphere-optical-thickness-due-to-cloud a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:atmosphere-optical-thickness-due-to-cloud ;
     rdfs:label "Cloud optical thickness"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name atmosphere_optical_thickness_due_to_cloud, as axis of the variables of climate models whose values are given for intervals (bins) of it: the bins of the cloud histograms of the satellite simulators (axis tau of the CMOR tables)."@en.
 
-dimension:equivalent-reflectivity-factor a vds:Continuum;
+dimension:equivalent-reflectivity-factor a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:equivalent-reflectivity-factor ;
     rdfs:label "Equivalent reflectivity factor"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name equivalent_reflectivity_factor, as axis of the variables of climate models whose values are given for intervals (bins) of it: the bins of the radar reflectivity histograms of the CloudSat simulator (axis dbze of the CMOR tables)."@en.
 
-dimension:backscattering-ratio a vds:Continuum;
+dimension:backscattering-ratio a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:backscattering-ratio ;
     rdfs:label "Backscattering ratio"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name backscattering_ratio, as axis of the variables of climate models whose values are given for intervals (bins) of it: the bins of the lidar scattering ratio histograms of the CALIPSO simulator (axis scatratio of the CMOR tables)."@en.
 
-dimension:effective-radius-of-cloud-liquid-water-particle a vds:Continuum;
+dimension:effective-radius-of-cloud-liquid-water-particle a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:effective-radius-of-cloud-liquid-water-particle ;
     rdfs:label "Effective radius of cloud liquid water particle"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name effective_radius_of_cloud_liquid_water_particle, as axis of the variables of climate models whose values are given for intervals (bins) of it: the bins of the particle size histograms of the MODIS simulator (axis effectRadLi of the CMOR tables)."@en.
 
-dimension:effective-radius-of-convective-cloud-ice-particle a vds:Continuum;
+dimension:effective-radius-of-convective-cloud-ice-particle a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:effective-radius-of-convective-cloud-ice-particle ;
     rdfs:label "Effective radius of convective cloud ice particle"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name effective_radius_of_convective_cloud_ice_particle, as axis of the variables of climate models whose values are given for intervals (bins) of it: the bins of the particle size histograms of the MODIS simulator (axis effectRadIc of the CMOR tables)."@en.
 
-dimension:solar-zenith-angle a vds:Continuum;
+dimension:solar-zenith-angle a vds:Continuum, vds:BoundedDimensionalSpace;
     vds:hasValuesOn dimension:solar-zenith-angle ;
     rdfs:label "Solar zenith angle"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name solar_zenith_angle, as axis of the variables of climate models whose values are given for intervals (bins) of it: the angles of the reflectances of the PARASOL simulator (axis sza5 of the CMOR tables)."@en.
 
-dimension:sensor-band-central-radiation-wavenumber a vds:Continuum;
+dimension:sensor-band-central-radiation-wavenumber a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:sensor-band-central-radiation-wavenumber ;
     rdfs:label "Sensor band central radiation wavenumber"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name sensor_band_central_radiation_wavenumber, as axis of the variables of climate models whose values are given for intervals (bins) of it: the spectral bands of the radiative fluxes (axis spectband of the CMOR tables)."@en.
 
-dimension:sea-ice-thickness a vds:Continuum;
+dimension:sea-ice-thickness a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:sea-ice-thickness ;
     rdfs:label "Sea ice thickness"@en ;
     rdfs:comment "The abstract dimensional space of the quantity of CF standard name sea_ice_thickness, as axis of the variables of climate models whose values are given for intervals (bins) of it: the thickness categories of the sea ice (axis iceband of the CMOR tables)."@en.
 
-dimension:time a vds:Continuum;
+dimension:time a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn dimension:time ;
     rdfs:label "Time"@en ;
     rdfs:comment "The abstract dimensional space corresponding to the physical understanding of time (which is a subdimension of spacetime). It includes every temporal region (interval), no matter how it is defined."@en .
 
-geodetic:WGS84 a vds:Continuum;
+geodetic:WGS84 a vds:Continuum, vds:BoundedDimensionalSpace;
     vds:hasValuesOn geodetic:WGS84 ;
     rdfs:label "World Geodetic System (WGS) 84"@en;
     rdfs:comment "A standard dimensional space for geodetic coordinates. It defines a reference ellipsoid for the Earth surface and represent positions as angular coordinates latitude/longitude."@en;
     vds:basedOnDimensionalSpace dimension:geodetic;
     vds:hasSubDimensionalSpace geodetic_long:WGS84, geodetic_lat:WGS84.
 
-geodetic_long:WGS84 a vds:Continuum;
+geodetic_long:WGS84 a vds:Continuum, vds:BoundedDimensionalSpace;
     vds:hasValuesOn geodetic_long:WGS84 ;
     rdfs:label "Longitude according to World Geodetic System (WGS) 84"@en;
     rdfs:comment "The longitude component of geodetic coordinates defined according to World Geodetic System (WGS) 84."@en.
 
-geodetic_lat:WGS84 a vds:Continuum;
+geodetic_lat:WGS84 a vds:Continuum, vds:BoundedDimensionalSpace;
     vds:hasValuesOn geodetic_lat:WGS84 ;
     rdfs:label "Latitude according to World Geodetic System (WGS) 84"@en;
     rdfs:comment "The latitude component of geodetic coordinates defined according to World Geodetic System (WGS) 84."@en.
 
-time:gregorian a vds:Continuum;
+time:gregorian a vds:Continuum, vds:UnboundedDimensionalSpace;
     vds:hasValuesOn time:gregorian ;
     rdfs:label "Gregorian Calendar"@en;
     rdfs:comment "Calendar used in most parts of the world. Represents time intervals using as unit of measure the second (with arbitrary decimal precision) along with some time-dependent multiples (hours, days, months, years). It has as reference (epoch) the traditionally reckoned year of the conception or birth of Jesus. Multiples of seconds (hours, days, months, years) have variable length in terms of corresponding seconds, due to the need to align those multiples to different natural phenomena (specifically Earth's rotation and revolution cycles)."@en;
