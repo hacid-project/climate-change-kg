@@ -95,6 +95,13 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   [10.5281/zenodo.25546242](https://doi.org/10.5281/zenodo.25546242)): it adds `vds:UnboundedDimensionalSpace` and
   states these dichotomies as disjoint unions; it extends the binnings to bins that overlap or leave gaps, and adds
   `vds:hasWindowLength` and `vds:hasWindowLengthValue`.
+- **Ontology quality of VDS 2.5.0** (`website/ontology-quality.md`): the structural metrics, computed as before (OWL API
+  3.4.3), of VDS 2.5.0 (52 classes, 95 object and 13 datatype properties, 1,154 axioms, 472 logical, 4 of them disjoint
+  unions) and of its alignment module (unchanged); the responses of OOPS! on both
+  (`website/assets/ontology-quality/oops-vds.xml` and `oops-vds-alignments.xml`, 2026-12-22): on the terms of VDS, the
+  same pitfalls as 2.4.0, with `vds:hasWindowLengthValue` among the datatype properties with no range (P11, deliberate).
+  The service now loads DUL 4.4 (published on 2026-12-21; the KG loads 3.34), on which it reports a critical pitfall
+  (P05, `dul:isEntityIncludedIn`), not on terms the modules use.
 
 ## 4.4.0 - 2026-12-18
 
