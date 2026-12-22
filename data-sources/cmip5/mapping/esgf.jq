@@ -63,7 +63,7 @@ def _time_frequencies:
         "6hr": ["six hours", "regular", "PT6H", null, null, null],
         "day": ["day", "regular", "P1D", null, null, null],
         "mon": ["month", "regular", "P1M", null, null, null],
-        "monClim": ["all time aggregated month of the year", "periodic", null, "P1M", "P1Y", null],
+        "monClim": ["all time aggregated month of the year", "periodic", null, "P1Y", "P1M", null],
         "sem": ["season", "regular", "P3M", null, null, "P2M"],
         "yr": ["year", "regular", "P1Y", null, null, null],
         "fx": ["all time", null, null, null, null, null]
