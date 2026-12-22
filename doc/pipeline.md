@@ -22,6 +22,11 @@ The rule `consolidate` (`workflow/rules/consolidate.smk`), run on the outputs of
    are computed too (`kg/metadata/figures.json`);
 4. `consolidate_export`: the dataset is exported as N-Quads, `kg/export/kg.nq.gz`, with `tdb2.tdbdump`.
 
+**What belongs in the updates.** An update is only for what a run of a mapping cannot give, as it needs data that the run
+does not see: of other sources, or of the same source but mapped in other runs (e.g. the CORDEX-CMIP5 datasets, mapped a
+page of records at a time). Whatever a mapping can give from its own input belongs to the mapping: the updates run before
+the validation, so an update completing what a mapping left out would hide it from the shapes.
+
 The JVM options of the tools are in `config/config.yaml` (`consolidate.jvm_args`, `-Xmx16G`: the JSON-LD parser of
 Jena reads a whole document in memory, and the UKCP18 datasets are about 1.8 GB). To inspect it, `./serve_kg.sh`
 serves the dataset read-only with Fuseki (`fuseki-server` must be on the `PATH`) at `http://localhost:3030/kg`
