@@ -65,6 +65,20 @@ shape:DataGeneratingProcess-outputRequired a sh:PropertyShape ;
     sh:severity sh:Warning ;
     sh:message "The process has no output."@en .
 
+shape:ProcessInput a sh:NodeShape ;
+    rdfs:label "Process with an input"@en ;
+    rdfs:comment """A process that consumes data (the transformations of projections, among them the downscalings) has an
+input, or is composed of processes that have one (at any level): the inputs of an ensemble, or of an experiment, are
+those of its runs."""@en ;
+    sh:targetClass vds:DataConsumingProcess ;
+    sh:property shape:DataConsumingProcess-inputRequired .
+
+shape:DataConsumingProcess-inputRequired a sh:PropertyShape ;
+    sh:path ( [ sh:zeroOrMorePath dul:hasComponent ] vds:hasInput ) ;
+    sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    sh:message "The process consumes data but has no input, nor do its components."@en .
+
 shape:DataGeneratingProcess-input a sh:PropertyShape ;
     sh:path vds:hasInput ;
     sh:class vds:Dataset ;
@@ -254,10 +268,9 @@ shape:StatisticalDownscaling-noClimateModel a sh:PropertyShape ;
 
 shape:ProjectionTransformation a sh:NodeShape ;
     rdfs:label "Projection transformation"@en ;
-    rdfs:comment """A transformation of projections (rescaling, aggregation, statistical transformation) has inputs
-and exactly one output. The downscalings, dynamical (climate simulations) or statistical, are left out: their runs are
-linked to the simulation they downscale by cliso:isDownscalingOf (the output of a driving CMIP5 simulation, which
-depends on its product, is not known)."""@en ;
+    rdfs:comment """A transformation of projections (rescaling, aggregation, statistical transformation) has at most
+one output. The downscalings, dynamical (climate simulations) or statistical, are left out. That it has inputs is
+checked by shape:ProcessInput, and that it has an output by shape:ProcessOutput."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
@@ -268,18 +281,12 @@ depends on its product, is not known)."""@en ;
                 FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* cliso:Downscaling }
             }""" ;
     ] ;
-    sh:property shape:ProjectionTransformation-input , shape:ProjectionTransformation-output .
-
-shape:ProjectionTransformation-input a sh:PropertyShape ;
-    sh:path vds:hasInput ;
-    sh:minCount 1 ;
-    sh:severity sh:Warning ;
-    sh:message "The transformation has no input."@en .
+    sh:property shape:ProjectionTransformation-output .
 
 shape:ProjectionTransformation-output a sh:PropertyShape ;
     sh:path vds:hasOutput ;
     sh:maxCount 1 ;
-    sh:message "A transformation has exactly one output."@en .
+    sh:message "A transformation has at most one output."@en .
 
 
 shape:ClimateModel a sh:NodeShape ;
