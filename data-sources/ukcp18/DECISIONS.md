@@ -472,3 +472,17 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   of `ukcp18/grids/WGS84/60km` (up to release 4.1.0), which stays described,
   deprecated (`owl:deprecated`) and replaced by N216 (`dcterms:isReplacedBy`).
   The comment of the 2.2 km grid says that it is stretched at its edges.
+- **Wind components wrong in some files** (checked on the data files at CEDA, 2026-12-22; decision of M. Ceriani: the
+  mapping does not change, the problem is documented here and reported to the publishers). The KG describes each file
+  with the variable of its metadata. For the 10 m wind components (`uas`, eastward; `vas`, northward) on the UK grids,
+  compared with the files of the same runs on the global and European domains and of the regional means:
+  - `land-gcm` rcp26 and `land-derived` (rcp26, gwl2, gwl4), 60 km: the 1,212 files named `uas_...` have the variable
+    `vas` in their metadata, and hold the northward wind. The metadata, and the KG, are right, the file names are
+    wrong. There is no eastward wind on this grid, and each series of `vas` has the files of both names.
+  - `land-gcm` rcp85, 60 km: the 793 files `vas_...` have `vas` in their metadata, but hold the eastward wind.
+  - `land-rcm` rcp85, 12 km: the same for the 300 files `vas_...` of the 12 members of HadGEM3 (01, 04 to 13, 15; version
+    v20190731). Those of the members 23, 25, 27 and 29 (v20240423) are right.
+
+  So the KG says northward wind for 1,093 files that hold the eastward one. All the members with a reference were checked
+  on the annual files (the RCM also on the monthly ones), the other frequencies on samples: the counts assume that
+  they are alike. The files on the 5 km grid show no sign of it (the two components differ as expected); those on the 2.2 km and N216 grids were not checked.
