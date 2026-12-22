@@ -38,6 +38,8 @@ def unknown_unit_node:
     {
         "@id": unit_iri,
         "@type": "https://w3id.org/vds/UnitOfMeasure",
+        # (a dimensional space has values on itself)
+        "https://w3id.org/vds/hasValuesOn": {"@id": unit_iri},
         "http://www.w3.org/2000/01/rdf-schema#label": .,
         "http://www.w3.org/2004/02/skos/core#notation": .
     };

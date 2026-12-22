@@ -23,6 +23,7 @@
 
 include "esgf";
 include "quantizations";
+include "durations";
 include "keys";
 
 # The atmospheric grids of the CMIP5 models, curated from IPCC AR5 WG1 Table
@@ -274,6 +275,7 @@ def cmip5_simulation_jsonld:
         # Spatial grid
         {
             "@id": $iris.space,
+            "vds:hasValuesOn": id($iris.space),
             "@type": (if $quantizations == [] then "vds:DimensionalSpace" else "vds:DiscreteDimensionalSpace" end),
             "rdfs:comment": (
                 # (the grid stated by AR5 and that of the output files:
@@ -397,6 +399,7 @@ def cmip5_dataset_jsonld($variables):
                 "@type": "vds:TemporalInterval",
                 "vds:hasStartDateTime": (.start | typed("xsd:dateTime")),
                 "vds:hasEndDateTime": (.end | typed("xsd:dateTime")),
+                "vds:hasDurationValue": (duration_between(.start; .end) | typed("xsd:duration")),
                 "rdfs:label": ("Time interval \(.start) - \(.end)" | en),
                 "rdfs:comment": ("Time interval starting at date time \(.start) and ending at date time \(.end)." | en)
             },
@@ -404,6 +407,7 @@ def cmip5_dataset_jsonld($variables):
                 $time_grid | values |
                 {
                     "@id": .variable,
+                    "vds:hasValuesOn": id(.variable),
                     "@type": "vds:DimensionalSpace",
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time/reference-frames/gregorian"),
                     "vds:adoptsQuantization": id(.quantization),
@@ -411,6 +415,7 @@ def cmip5_dataset_jsonld($variables):
                 },
                 {
                     "@id": .quantization,
+                    "vds:hasValuesOn": id(.quantization),
                     "@type": "vds:\($time.dimensional_space_type)",
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
                     "vds:hasResolutionValue": ($time.step | typed("xsd:duration")),

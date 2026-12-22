@@ -85,6 +85,7 @@ def grid_comment:
         asWKT: "geo:asWKT",
         inScheme: {"@id": "skos:inScheme", "@type": "@id"},
         isConstituentOf: {"@id": "dul:isConstituentOf", "@type": "@id"},
+        hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"},
         basedOnDimensionalSpace: {"@id": "vds:basedOnDimensionalSpace", "@type": "@id"},
         adoptsQuantization: {"@id": "vds:adoptsQuantization", "@type": "@id"},
         hasExactBoundingRegion: {"@id": "vds:hasExactBoundingRegion", "@type": "@id"},
@@ -117,6 +118,8 @@ def grid_comment:
         {
             "@id": "\(grid)/ds",
             "@type": "vds:DimensionalSpace",
+            # (a dimensional space has values on itself)
+            hasValuesOn: "\(grid)/ds",
             isConstituentOf: domain,
             name: "CORDEX:\(grid_key)",
             comment: grid_comment,
@@ -149,6 +152,7 @@ def grid_comment:
             {
                 "@id": rotated_space,
                 "@type": "vds:Continuum",
+                hasValuesOn: rotated_space,
                 basedOnDimensionalSpace: wgs84,
                 hasReferencePoint: pole,
                 label: "Rotated geodetic: pole \(.pollon)° \(.pollat)°",

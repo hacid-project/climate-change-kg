@@ -54,6 +54,8 @@ def quantization($dimension; $kind; $approximate):
     {
         "@id": quantization_iri($dimension; $kind; $approximate),
         "@type": "\(_vds)SimpleRegularBinning",
+        # (a dimensional space has values on itself)
+        "\(_vds)hasValuesOn": {"@id": quantization_iri($dimension; $kind; $approximate)},
         "\(_vds)basedOnDimensionalSpace": {"@id": "\(_kg)dimensions/\($dimension)"},
         "http://www.w3.org/2000/01/rdf-schema#label": {
             "@value": "Regular \($name) of \(if $approximate then "about " else "" end)\($n)\(_unit_names[$kind])",

@@ -26,6 +26,14 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   a variable, and the new `shape:VariableDeterminism` that a variable is either deterministic or random. In
   `shape:Variable`, what may be in no scheme or collection is what another variable depends on (the parameters of the
   indices), not any independent variable, which now include the CF variables.
+- **Dimensional spaces on themselves and durations, from the mappings**: that a dimensional space has values on itself
+  (`vds:hasValuesOn`) and the duration of the temporal intervals with a start and an end (`vds:hasDurationValue`) are now
+  given by the mappings, no longer by the consolidation updates `hasSelf-inference.ru` and
+  `temporalIntervalDuration.ru`, removed: a mapping has all they need (`doc/pipeline.md`, "What belongs in the updates").
+  The durations are computed by the new module `data-sources/units/mapping/durations.jq`. The spaces and intervals of
+  the time coverage of the simulations, made by `consolidation/simTimeCoverage-local.ru`, have both from it (up to
+  release 4.4.0 its new grids had no values on themselves, as it ran after the inference). The new
+  `shape:DimensionalSpace` (`shapes/spacetime.ttl`) checks the first.
 
 ## 4.4.0 - 2026-12-18
 

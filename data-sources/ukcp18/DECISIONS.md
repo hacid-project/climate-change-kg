@@ -412,9 +412,9 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   land-cpm ones ending on January 30th and February 28th, 2080).
 - **Durations of all the temporal intervals.** Every temporal interval has its
   duration (`vds:hasDurationValue`, `xsd:duration`, `shape:TemporalInterval`):
-  given by the mapping for those with no position, computed from the start and
-  the end for the others (`consolidation/temporalIntervalDuration.ru`, in
-  years, months, days and time of day, from the Gregorian dates).
+  given by the mapping, computed from the start and the end for those with a
+  position (`data-sources/units/mapping/durations.jq`, shared with CMIP5 and
+  CORDEX-CMIP5; up to release 4.4.0, by a consolidation update; in years, months, days and time of day, from the Gregorian dates).
 
 ## Spatial grids (`mapping/spatial-grids.jq`)
 

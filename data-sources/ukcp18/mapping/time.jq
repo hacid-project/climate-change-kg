@@ -1,4 +1,5 @@
 import "./mapping/utils" as UTILS;
+include "durations";
 
 def is_leap_year:
     . % 4 == 0 and (. % 100 !=0 or . % 400 == 0);
@@ -58,6 +59,9 @@ def normalize_date($roundUp):
 def grid_type_id:
     [.grid_type, .step, .period, .in_period_step | strings] | join("/");
 
+# A dimensional space, a variable with values on itself (VDS)
+def on_itself: .has_values_on = ."@id";
+
 def quantization($grid):
     ($grid | grid_type_id) as $grid_type_id |
     {
@@ -70,7 +74,8 @@ def quantization($grid):
         resolution_value: $grid.step,
         period_value: $grid.period,
         in_period_resolution_value: $grid.in_period_step
-    };
+    } |
+    on_itself;
 
 # a temporal grid with no bounding region: the time of a series, which spans
 # the intervals of its files. In the Gregorian calendar, or, for the series
@@ -90,7 +95,8 @@ def unbounded_variable($grid; $positioned):
     end + {
         "@type": "vds:DimensionalSpace",
         discretization: quantization($grid)
-    };
+    } |
+    on_itself;
 
 def unbounded_variable($grid):
     unbounded_variable($grid; true);
@@ -106,7 +112,8 @@ def variable($interval; $grid):
         },
         discretization: quantization($grid),
         exact_bounding_region: $interval."@id"
-    };
+    } |
+    on_itself;
 
 def interval($start_datetime; $end_datetime):
     {
@@ -114,6 +121,7 @@ def interval($start_datetime; $end_datetime):
         "@type": "vds:TemporalInterval",
         $start_datetime,
         $end_datetime,
+        duration_value: duration_between($start_datetime; $end_datetime),
         label: "Time interval \($start_datetime) - \($end_datetime)",
         comment: "Time interval starting at date time \($start_datetime) and ending at date time \($end_datetime)."
     };

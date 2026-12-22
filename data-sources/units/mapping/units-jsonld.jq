@@ -43,6 +43,7 @@ def dimension_label:
         notation: "skos:notation",
         ucumCode: "qudt:ucumCode",
         exactMatch: {"@id": "skos:exactMatch", "@type": "@id"},
+        hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"},
         basedOnDimensionalSpace: {"@id": "vds:basedOnDimensionalSpace", "@type": "@id"}
     },
     "@graph": [
@@ -52,6 +53,8 @@ def dimension_label:
             {
                 "@id": (.ucum | unit_iri),
                 "@type": "vds:UnitOfMeasure",
+                # (a dimensional space has values on itself)
+                hasValuesOn: (.ucum | unit_iri),
                 label: .ucum,
                 ucumCode: .ucum,
                 notation: .notations,
@@ -66,6 +69,7 @@ def dimension_label:
             {
                 "@id": dimension_iri,
                 "@type": "vds:Continuum",
+                hasValuesOn: dimension_iri,
                 label: {"@value": dimension_label, "@language": "en"},
                 exactMatch: "qkdv:\(.)"
             }

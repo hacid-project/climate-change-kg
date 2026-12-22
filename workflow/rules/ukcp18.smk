@@ -31,7 +31,7 @@ UKCP18_VARIABLES_MODULES = [
     "data-sources/ukcp18/mapping/utils.jq",
     "data-sources/cmor-tables/mapping/mip-variables.jq",
     "data-sources/cmor-tables/mapping/mip-mapping.json",
-] + UNITS_MODULE
+] + UNITS_MODULE + DURATIONS_MODULE
 
 
 # Metadata of the UKCP18 datasets (Zenodo record of config.yaml, ukcp18.snapshot),
@@ -162,6 +162,7 @@ rule ukcp18_map_datasets:
             "data-sources/cmip5/mapping/model-grids.json",
             *GRIDS_MODULE,
             *KEYS_MODULE,
+            *DURATIONS_MODULE,
             "data-sources/cmip5/mapping/esgf.jq",
             "data-sources/cordex-cmip5/mapping/cordex-datasets.jq",
         ],

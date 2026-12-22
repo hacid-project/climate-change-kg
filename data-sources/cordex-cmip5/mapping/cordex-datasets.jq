@@ -28,6 +28,7 @@
 include "esgf";
 include "cmip5-datasets";
 include "keys";
+include "durations";
 
 # Nodes without null or empty values
 def _nodes: with_entries(select(.value != null and .value != []));
@@ -505,6 +506,7 @@ def cordex_dataset_jsonld($variables; $grids):
                 "@type": "vds:TemporalInterval",
                 "vds:hasStartDateTime": (.start | typed("xsd:dateTime")),
                 "vds:hasEndDateTime": (.end | typed("xsd:dateTime")),
+                "vds:hasDurationValue": (duration_between(.start; .end) | typed("xsd:duration")),
                 "rdfs:label": ("Time interval \(.start) - \(.end)" | en),
                 "rdfs:comment": ("Time interval starting at date time \(.start) and ending at date time \(.end)." | en)
             },
@@ -512,6 +514,7 @@ def cordex_dataset_jsonld($variables; $grids):
                 select($time_iris.variable != null) |
                 {
                     "@id": $time_iris.variable,
+                    "vds:hasValuesOn": id($time_iris.variable),
                     "@type": "vds:DimensionalSpace",
                     "vds:basedOnDimensionalSpace": [
                         id(ns + "dimensions/time/reference-frames/gregorian"),
@@ -522,6 +525,7 @@ def cordex_dataset_jsonld($variables; $grids):
                 },
                 {
                     "@id": $time_iris.quantization,
+                    "vds:hasValuesOn": id($time_iris.quantization),
                     "@type": "vds:\(.dimensional_space_type)",
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
                     "vds:hasResolutionValue": (.step | typed("xsd:duration")),

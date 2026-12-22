@@ -45,6 +45,7 @@ rule cmip5_map_datasets:
             "data-sources/cmip5/mapping/model-grids.json",
             *GRIDS_MODULE,
             *KEYS_MODULE,
+            *DURATIONS_MODULE,
             "data-sources/cmor-tables/mapping/variables-jsonld.jq",
             "data-sources/cmor-tables/mapping/mip-variables.jq",
             "data-sources/cmor-tables/mapping/mip-mapping.json",

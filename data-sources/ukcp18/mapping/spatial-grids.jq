@@ -54,11 +54,14 @@ def rectangle_node: {
 # 4.1.0: their files are on N216 (checked on 2026-12-08), which they now
 # have; kept, deprecated, so that its IRI keeps resolving
 def deprecated_global_60km: "https://w3id.org/climate-change-kg/data/ukcp18/grids/WGS84/60km";
+# A dimensional space, a variable with values on itself (VDS)
+def on_itself: .has_values_on = ."@id";
 def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
 
 {
     "@type": {
         "@id": {
+            has_values_on: "vds:hasValuesOn",
             based_on_ds: "vds:basedOnDimensionalSpace",
             discretization: "vds:adoptsQuantization",
             exact_bounding_region: "vds:hasExactBoundingRegion",
@@ -212,7 +215,7 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
         georef: "https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/"
     } + 
     ($properties | JSONLD::unpack),
-    "@graph": [
+    "@graph": ([
         # OSGB
         {
             "@id": "georef:OSGB36",
@@ -248,8 +251,8 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
             deprecated: true,
             replaced_by: n216
         },
-        ($grids | map(select(."@type")) | map(del(.resolution_id) | del(.for_domain)))
-    ],
+        ($grids | map(select(."@type")) | map(del(.resolution_id) | del(.for_domain)))[]
+    ] | (.. | objects | select(."@type" | IN("vds:DiscreteDimensionalSpace", "vds:Continuum"))) |= on_itself),
     grid_map: (
         $grids | UTILS::split_by(.for_domain) |
         with_entries(

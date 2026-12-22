@@ -33,6 +33,7 @@ CORDEX_CMIP5_MODULES = [
     "data-sources/cmip5/mapping/model-grids.json",
     *GRIDS_MODULE,
     *KEYS_MODULE,
+    *DURATIONS_MODULE,
     "data-sources/cmor-tables/mapping/mip-variables.jq",
     "data-sources/cmor-tables/mapping/mip-mapping.json",
 ]

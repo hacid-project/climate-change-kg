@@ -12,7 +12,9 @@ INSERT {
         ?simulationOutput
             vds:dependsOnVariable ?simulationTemporalGrid;
             vds:isSpecializedAccordingTo ?simulationTemporalSpecialization.
+        # (a dimensional space has values on itself)
         ?simulationTemporalGrid a vds:DimensionalSpace;
+            vds:hasValuesOn ?simulationTemporalGrid;
             vds:basedOnDimensionalSpace time:gregorian;
             vds:hasExactBoundingRegion ?simulationTemporalRegion;
             vds:adoptsQuantization ?simulationQuantization.
@@ -23,10 +25,12 @@ INSERT {
             rdfs:label ?simulationTemporalRegionLabel;
             rdfs:comment ?simulationTemporalRegionComment;
             vds:hasStartDateTime ?simulationStartTime;
-            vds:hasEndDateTime ?simulationEndTime.
+            vds:hasEndDateTime ?simulationEndTime;
+            vds:hasDurationValue ?simulationDuration.
         ?simulationQuantization
 #            a ?finestTemporalQuantizationType;
             a vds:SimpleRegularBinning;
+            vds:hasValuesOn ?simulationQuantization;
             vds:hasResolutionValue ?minResolution.
 #           vds:hasPeriodValue ?minGridPeriod.
     }
@@ -154,4 +158,65 @@ WHERE {
             )
         ) AS ?simulationQuantization
     ).
+
+    # The duration of the interval: the difference between its end and its start
+    # in the Gregorian calendar, in years, months, days, hours, minutes and
+    # seconds, borrowing as in a subtraction, as the mappings give it to theirs
+    # (data-sources/units/mapping/durations.jq)
+    BIND(SECONDS(?simulationEndTime) - SECONDS(?simulationStartTime) AS ?seconds0)
+    BIND(IF(?seconds0 < 0, 1, 0) AS ?borrowMinute)
+    BIND(?seconds0 + 60 * ?borrowMinute AS ?seconds)
+
+    BIND(MINUTES(?simulationEndTime) - MINUTES(?simulationStartTime) - ?borrowMinute AS ?minutes0)
+    BIND(IF(?minutes0 < 0, 1, 0) AS ?borrowHour)
+    BIND(?minutes0 + 60 * ?borrowHour AS ?minutes)
+
+    BIND(HOURS(?simulationEndTime) - HOURS(?simulationStartTime) - ?borrowHour AS ?hours0)
+    BIND(IF(?hours0 < 0, 1, 0) AS ?borrowDay)
+    BIND(?hours0 + 24 * ?borrowDay AS ?hours)
+
+    # the days of the month before the month of the end
+    BIND(IF(MONTH(?simulationEndTime) = 1, 12, MONTH(?simulationEndTime) - 1) AS ?previousMonth)
+    BIND(IF(MONTH(?simulationEndTime) = 1, YEAR(?simulationEndTime) - 1, YEAR(?simulationEndTime)) AS ?previousMonthYear)
+    BIND(
+        FLOOR(?previousMonthYear / 4) * 4 = ?previousMonthYear &&
+        (FLOOR(?previousMonthYear / 100) * 100 != ?previousMonthYear || FLOOR(?previousMonthYear / 400) * 400 = ?previousMonthYear)
+        AS ?leapYear
+    )
+    BIND(
+        IF(?previousMonth = 2, IF(?leapYear, 29, 28), IF(?previousMonth IN (4, 6, 9, 11), 30, 31))
+        AS ?daysInPreviousMonth
+    )
+    BIND(DAY(?simulationEndTime) - DAY(?simulationStartTime) - ?borrowDay AS ?days0)
+    BIND(IF(?days0 < 0, 1, 0) AS ?borrowMonth)
+    BIND(?days0 + ?daysInPreviousMonth * ?borrowMonth AS ?days)
+
+    BIND(MONTH(?simulationEndTime) - MONTH(?simulationStartTime) - ?borrowMonth AS ?months0)
+    BIND(IF(?months0 < 0, 1, 0) AS ?borrowYear)
+    BIND(?months0 + 12 * ?borrowYear AS ?months)
+
+    BIND(YEAR(?simulationEndTime) - YEAR(?simulationStartTime) - ?borrowYear AS ?years)
+
+    BIND(
+        CONCAT(
+            "P",
+            IF(?years > 0, CONCAT(STR(?years), "Y"), ""),
+            IF(?months > 0, CONCAT(STR(?months), "M"), ""),
+            IF(?days > 0, CONCAT(STR(?days), "D"), ""),
+            IF(
+                ?hours > 0 || ?minutes > 0 || ?seconds > 0,
+                CONCAT(
+                    "T",
+                    IF(?hours > 0, CONCAT(STR(?hours), "H"), ""),
+                    IF(?minutes > 0, CONCAT(STR(?minutes), "M"), ""),
+                    IF(?seconds > 0, CONCAT(STR(?seconds), "S"), "")
+                ),
+                ""
+            )
+        )
+        AS ?lexical
+    )
+    # (none if it cannot be computed so, a negative number of days: the validation
+    # reports it, shape:TemporalInterval)
+    BIND(IF(?days >= 0, STRDT(IF(?lexical = "P", "PT0S", ?lexical), xsd:duration), ?none) AS ?simulationDuration)
 }

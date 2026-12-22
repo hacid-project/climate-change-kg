@@ -37,7 +37,8 @@ shape:TemporalInterval a sh:NodeShape ;
     rdfs:comment """A temporal interval has exactly one duration (xsd:duration). It has either a start and an end (one
 each, xsd:dateTime, the start before the end), an interval of the Gregorian calendar, or neither, an interval with no
 position (dimensions/time/regions/<duration>, e.g. the time of the datasets at a global warming level). The duration
-of an interval with a start and an end is computed from them (consolidation/temporalIntervalDuration.ru)."""@en ;
+of an interval with a start and an end is computed from them, by the mappings (data-sources/units/mapping/durations.jq)
+or by the update that makes the interval (consolidation/simTimeCoverage-local.ru)."""@en ;
     sh:targetClass vds:TemporalInterval ;
     sh:property shape:TemporalInterval-duration , shape:TemporalInterval-start , shape:TemporalInterval-end ;
     sh:or (
@@ -66,6 +67,21 @@ shape:TemporalInterval-end a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:message "A temporal interval has at most one end, an xsd:dateTime."@en .
 
+
+shape:DimensionalSpace a sh:NodeShape ;
+    rdfs:label "Dimensional space"@en ;
+    rdfs:comment """A dimensional space (units of measure, grids and quantizations included) is the most generic variable defined
+on it: it has values on itself (vds:hasValuesOn), as VDS states (owl:hasSelf)."""@en ;
+    sh:targetClass vds:DimensionalSpace ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes shape:prefixes ;
+        sh:message "The dimensional space does not have values on itself (vds:hasValuesOn)."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this vds:hasValuesOn $this }
+            }""" ;
+    ] .
 
 shape:GeodeticRegion a sh:NodeShape ;
     rdfs:label "Geodetic region"@en ;
