@@ -18,6 +18,11 @@ INSERT {
             vds:basedOnDimensionalSpace time:gregorian;
             vds:hasExactBoundingRegion ?simulationTemporalRegion;
             vds:adoptsQuantization ?simulationQuantization.
+        # (only for outputs with quantizations of different kinds, see below)
+        ?genericQuantization a vds:Quantization, vds:UnboundedDimensionalSpace;
+            vds:hasValuesOn ?genericQuantization;
+            vds:basedOnDimensionalSpace dimension:time;
+            vds:hasResolutionValue ?genericResolution.
         ?simulationTemporalSpecialization a vds:VariableSpecialization;
             vds:isSpecializationOn dimension:time;
             vds:hasSelectedRegion ?simulationTemporalRegion.
@@ -38,13 +43,15 @@ WHERE {
             # The finest quantization, that of the finest resolution: the
             # durations are not ordered in SPARQL (MIN gives an arbitrary one),
             # so the minimum is taken on a key that sorts as their approximate
-            # length in seconds and, at the same resolution, by the type of the
-            # quantization (a binning first, then the instantaneous values),
-            # followed by its IRI. A quantization without resolution (a periodic
-            # one on a single window) has the key "none", which sorts last: MIN
-            # gives no value at all if the expression is unbound for a solution
-            # of the group
+            # length in seconds, followed by the number of the type of the
+            # quantization, the resolution and the IRI. A quantization without
+            # resolution (a periodic one on a single window) has the key "none",
+            # which sorts last: MIN gives no value at all if the expression is
+            # unbound for a solution of the group
             (MIN(COALESCE(?quantizationKey, "none")) AS ?minQuantizationKey)
+            # The same with the types in the opposite order: it has the same type
+            # if the quantizations of the finest resolution are all of one type
+            (MIN(COALESCE(?reverseQuantizationKey, "none")) AS ?minReverseQuantizationKey)
         WHERE {
 	        # (the simulations, and the statistical downscalings, which are not
 	        # simulations: their runs and ensembles, see
@@ -66,13 +73,13 @@ WHERE {
                 ];
                 vds:adoptsQuantization ?quantization.
             ?quantization a ?quantizationType.
-            VALUES (?quantizationType ?quantizationTypeOrder) {
-                (vds:SimpleRegularBinning "1")
-                (vds:RegularPointSampling "2")
-                # (with a resolution, neither known to be a binning nor a point
+            VALUES (?quantizationType ?typeNumber ?reverseTypeNumber) {
+                (vds:SimpleRegularBinning "1" "4")
+                (vds:RegularPointSampling "2" "3")
+                # (with a resolution, not stated to be a binning nor a point
                 # sampling)
-                (vds:Quantization "3")
-                (vds:RegularPeriodicBinning "4")
+                (vds:Quantization "3" "2")
+                (vds:RegularPeriodicBinning "4" "1")
             }.
             OPTIONAL {
                 ?quantization vds:hasResolutionValue ?resolution.
@@ -89,7 +96,8 @@ WHERE {
                 BIND(CONCAT(SUBSTR("000000000000", STRLEN(STR(?seconds)) + 1), STR(?seconds)) AS ?resolutionKey)
             }.
             # (out of the OPTIONAL, where the type is not in scope)
-            BIND(CONCAT(?resolutionKey, " ", ?quantizationTypeOrder, " ", STR(?quantization)) AS ?quantizationKey)
+            BIND(CONCAT(?resolutionKey, " ", ?typeNumber, " ", ?duration, " ", STR(?quantization)) AS ?quantizationKey)
+            BIND(CONCAT(?resolutionKey, " ", ?reverseTypeNumber) AS ?reverseQuantizationKey)
             FILTER NOT EXISTS {
                 ?simulationOutput vds:dependsOnVariable [
                     vds:basedOnDimensionalSpace+ dimension:time;
@@ -99,8 +107,30 @@ WHERE {
         }
         GROUP BY ?simulationGraph ?simulationOutput
     }
-    # (the quantization is described by the mapping of the datasets that adopt it)
-    BIND(IF(?minQuantizationKey != "none", IRI(REPLACE(?minQuantizationKey, "^.* ", "")), ?none) AS ?simulationQuantization)
+    # The quantization of the finest resolution, described by the mapping of the
+    # datasets that adopt it. If there are more of different types at that
+    # resolution (e.g. means and instantaneous values), none of them is of the
+    # whole output, whose quantization is then a generic one (vds:Quantization)
+    # with that resolution, as the mappings give to the datasets with both kinds
+    # (temporal_grid in data-sources/cmip5/mapping/esgf.jq)
+    BIND(REPLACE(?minQuantizationKey, "^[^ ]* ([^ ]*) .*$", "$1") AS ?firstTypeNumber)
+    BIND(REPLACE(?minReverseQuantizationKey, "^[^ ]* ", "") AS ?lastReverseTypeNumber)
+    BIND(
+        ?minQuantizationKey != "none" && xsd:integer(?firstTypeNumber) + xsd:integer(?lastReverseTypeNumber) != 5
+        AS ?mixedTypes
+    )
+    BIND(IF(?mixedTypes, REPLACE(?minQuantizationKey, "^[^ ]* [^ ]* ([^ ]*) .*$", "$1"), ?none) AS ?genericDuration)
+    BIND(STRDT(?genericDuration, xsd:duration) AS ?genericResolution)
+    BIND(
+        IRI(CONCAT("https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/steps/", ?genericDuration))
+        AS ?genericQuantization
+    )
+    BIND(
+        IF(
+            ?mixedTypes, ?genericQuantization,
+            IF(?minQuantizationKey != "none", IRI(REPLACE(?minQuantizationKey, "^.* ", "")), ?none)
+        ) AS ?simulationQuantization
+    )
     BIND(CONCAT(STR(?simulationStartTime), " ", STR(?simulationEndTime)) AS ?simInterval)
     BIND("(.*) (.*)" AS ?re)
     BIND(

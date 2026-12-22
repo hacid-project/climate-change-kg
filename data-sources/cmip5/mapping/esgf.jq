@@ -75,8 +75,8 @@ def _time_frequencies:
 # interval is not known): its time interval rounded to the time frequency, and
 # the type and values of its grid. $sampling: whether the values at a frequency
 # shorter than a day are aggregated over the step (means, a binning) or
-# instantaneous (points, a point sampling), null if not known (then the grid
-# has its step but is stated to be neither); not used at the other
+# instantaneous (points, a point sampling), null if not known or if there are
+# both kinds (then the grid has its step but is stated to be neither); not used at the other
 # frequencies, whose values are all aggregated
 def temporal_grid($sampling):
     .time_frequency[0] as $frequency |

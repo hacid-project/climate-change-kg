@@ -309,10 +309,10 @@ def cmip5_climatology_interval:
 # "points" (instantaneous), from their definition in its CMOR table
 # ($entries_by_name, see cmip5_entries_by_name), whose instantaneous variables
 # have the cell methods "time: point" (table 3hr) or are on time1, the axis
-# without bounds (tables 6hrLev and 6hrPlev). A dataset has a single temporal
-# grid: one with variables of both kinds (table 3hr) is given as "means" (see
-# DECISIONS.md). The variables not in the table are not considered; null if
-# none is, or at the other frequencies
+# without bounds (tables 6hrLev and 6hrPlev). Null if the dataset has variables
+# of both kinds (table 3hr): it has a single temporal grid, which is then stated
+# to be neither (see DECISIONS.md). The variables not in the table are not
+# considered; null if none is, or at the other frequencies
 def cmip5_time_sampling($entries_by_name):
     .cmor_table[0] as $table |
     if .time_frequency[0] | IN("1hr", "3hr", "6hr") then
@@ -322,8 +322,8 @@ def cmip5_time_sampling($entries_by_name):
             elif .cell_methods // "" | test("time: *(mean|sum|maximum|minimum)") then "means"
             else empty
             end
-        ] |
-        if any(. == "means") then "means" else .[0] end
+        ] | unique |
+        if length == 1 then .[0] else null end
     else null
     end;
 

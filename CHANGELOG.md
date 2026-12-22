@@ -70,10 +70,10 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 - **Instantaneous values**: the CMIP5 and CORDEX-CMIP5 datasets shorter than a day whose values are instantaneous are on
   a `vds:RegularPointSampling` (`quantizations/points/PT6H`), no longer on a binning (`regular/PT6H`), as defined in the
   tables of the variables of each project and, for some regional models, as read in their files: 566 CMIP5 datasets
-  and 14,928 CORDEX-CMIP5 ones. 455 other CMIP5 datasets have both means and instantaneous values: a dataset has a
-  single temporal grid, and theirs is on the binning. Where it is not known, the grid adopts a `vds:Quantization` that
-  states only the resolution (`steps/PT6H`): 5 CMIP5 datasets and 61 CORDEX-CMIP5 ones. See
-  `data-sources/cmip5/DECISIONS.md` and `data-sources/cordex-cmip5/DECISIONS.md`, "Means and instantaneous values".
+  and 14,928 CORDEX-CMIP5 ones. The grid adopts a `vds:Quantization` that states only the resolution (`steps/PT3H`) for
+  the datasets with both means and instantaneous values (455 of CMIP5: a dataset has a single temporal grid), and where
+  it is not known (5 of CMIP5 and 61 of CORDEX-CMIP5). See `data-sources/cmip5/DECISIONS.md` and
+  `data-sources/cordex-cmip5/DECISIONS.md`, "Means and instantaneous values".
 - **CMIP5 monthly climatologies** (15 datasets, `monClim`): the period and the resolution in it were swapped, and the
   class was that of a periodic binning with one bin in each period. The quantization of the months of the year is now a
   `vds:RegularPeriodicBinning` with period (`vds:hasPeriodValue`) `P1Y` and in-period resolution
@@ -81,8 +81,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   Their interval is that of the climatology, 1986-2005, no longer the nominal year of the ESGF metadata.
 - **Time coverage of the simulations** (`consolidation/simTimeCoverage-local.ru`): the temporal grid of the output of a
   simulation adopts the quantization with the finest resolution among those of its datasets, as described by their
-  mapping (a binning, if there are also instantaneous values at the same resolution), rather than a regular binning
-  made by the update.
+  mapping, rather than a regular binning made by the update; if at that resolution there are quantizations of different
+  types (means and instantaneous values), a generic `vds:Quantization` with it (`steps/PT3H`).
 - **Inputs of the downscalings**: the input (`vds:hasInput`) of a downscaling (CORDEX-CMIP5, UKCP18 regional and local)
   is the output of the simulation it downscales; it was linked only to the simulation (`cliso:isDownscalingOf`). The new
   `shape:ProcessInput` (warning, `shapes/simulations.ttl`) asks that every process that consumes data

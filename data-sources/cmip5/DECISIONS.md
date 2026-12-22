@@ -37,24 +37,21 @@ each one is applied.
 - **Temporal grids.** The time interval of a dataset is rounded to its time
   frequency (the frequencies shorter than a day to days, `monClim` to months),
   as in the RML mapping (`round_datetime` in `esgf.jq`).
-- **Means and instantaneous values** (decision of M. Ceriani, 2026-12-22; `cmip5_time_samplings` in
+- **Means and instantaneous values** (decision of M. Ceriani, 2026-12-22; `cmip5_time_sampling` in
   `cmip5-datasets.jq`). The values at the frequencies `3hr` and `6hr` are either aggregated over the step, on a binning
   (`quantizations/regular/PT3H`, with window length the step), or instantaneous, on a `vds:RegularPointSampling`
   (`quantizations/points/PT3H`), as defined in the CMOR table of the dataset: the variables with cell methods
   `time: point` (table `3hr`) and those on the axis `time1` (tables `6hrLev`, `6hrPlev`: all their variables) are
-  instantaneous. Checked on the cell methods of 48 files of the table `3hr` at CEDA, all as in the table; the files of the 6-hourly tables
-  have no cell methods.
+  instantaneous. Checked on the cell methods of 48 files of the table `3hr` at CEDA, all as in the table; the files of
+  the 6-hourly tables have no cell methods.
   - A dataset has a single temporal grid (decision of M. Ceriani, 2026-12-22; checked by
-    `shape:Dataset-singleTemporalGrid`), but 455 of the table `3hr` have variables of both kinds. They are on the
-    binning (`quantizations/regular/PT3H`), whatever the number of variables of each kind (as the outputs of the
-    simulations, `consolidation/simTimeCoverage-local.ru`; to be confirmed): the means are the most in 56% of them, the
-    instantaneous ones in 27%, and there are as many of each in 18%, so that a choice by majority would give different
-    grids to datasets of the same table. The instantaneous
-    variables of these datasets (`tas`, `huss`, `ps`, `uas`, `vas`, `mrsos`, `tslsi`) are known as such only from the
-    CMOR table.
+    `shape:Dataset-singleTemporalGrid`), but 455 of the table `3hr` have variables of both kinds (from 1 and 1 to 14
+    means and 5 instantaneous). Neither kind can be derived from the other, unlike a coarser resolution from a finer
+    one, so neither is chosen: their grid states its resolution but not its kind (`quantizations/steps/PT3H`, a
+    `vds:Quantization`). The outputs of the simulations are treated likewise
+    (`consolidation/simTimeCoverage-local.ru`).
   - The variables that are not in the table are not considered; the grid of a dataset with only such variables (5
-    datasets with only `rluscs`) states its resolution but not its kind (`quantizations/steps/PT3H`, a
-    `vds:Quantization`).
+    datasets with only `rluscs`) states its resolution but not its kind either.
 - **Monthly climatologies** (`monClim`, 15 datasets of the table `Oclim`, of the historical simulations of GFDL-CM3,
   GFDL-ESM2G, GFDL-ESM2M, MPI-ESM-LR, MPI-ESM-MR and MPI-ESM-P; decision of M. Ceriani, 2026-12-22;
   `cmip5_climatology_interval` in `cmip5-datasets.jq`). Their interval is 1986-2005, the period of the climatology: it is
