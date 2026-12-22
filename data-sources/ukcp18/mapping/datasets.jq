@@ -2,11 +2,13 @@
 # value for each, as the lines of data/ceda_ukcp18_metadata.jsonl) to their
 # JSON-LD nodes (output: one node per result, without context; see frame.jq):
 # each dataset, its simulation and their links. The datasets are read and
-# mapped one at a time: the mapping of a dataset depends only on its metadata
-# and on the data and specifications of mapping/ and data/.
+# mapped one at a time: the mapping of a dataset depends only on its metadata,
+# on the time spanned by the files of its series and on the data and specifications of mapping/ and data/.
 #
 # Arguments: --slurpfile mip_index <data/mip-mapping-index.json> (index of
-# data-sources/cmor-tables/mapping/mip-mapping.json, mip_mapping_index); the
+# data-sources/cmor-tables/mapping/mip-mapping.json, mip_mapping_index),
+# --slurpfile series_spans <data/series-spans.json> (time spanned by the files
+# of each series, series-spans.jq); the
 # modules of mapping, of data-sources/cmor-tables/mapping, of
 # data-sources/cmip5/mapping and of data-sources/cordex-cmip5/mapping (the
 # CMIP5 and CORDEX-CMIP5 simulations, see simulations.jq) must be in the
@@ -114,6 +116,9 @@ else
     .gwl = $id_comp_struct.timeslice_or_gwl
 end |
 
+# the time spanned by the files of its series (null if they have none)
+$series_spans[0][.id | IDS::undated_id] as $series_span |
+
 .scenario |= if . == "a1b" then "sres-a1b" end |
 .id |= sub("_a1b_"; "_sres-a1b_") |
 
@@ -124,6 +129,9 @@ end |
 # its interval: its dates or, at a global warming level, an interval with no
 # position (see DECISIONS.md, "Time")
 UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
+
+# and the interval of its series
+UKCP18_TIME::dataset_to_series_interval($time_interval; $gwl; $series_span) as $series_interval |
 
 # its spatial grid: none for the global means (glb) and for the circulation
 # indices (land-indices), one value for the North Atlantic and Europe at each
@@ -218,10 +226,11 @@ UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
             scenario: $scenario,
             gwl: $gwl,
             single_dependent_variable: VARIABLES::variable_iri,
-            # on the temporal grid of its frequency (with no interval: its
-            # files have theirs) and on its spatial grid, if any
+            # on the temporal grid of its frequency on the interval that its
+            # files span (each file has its own), and on its spatial grid, if
+            # any
             independent_variable: [
-                UKCP18_TIME::dataset_to_series_variable($gwl),
+                UKCP18_TIME::dataset_to_variable($series_interval; $gwl),
                 $spatial_grid
             ],
             is_part_of: [{"@id": $level.output}, ($ensemble_rescaled[] | {"@id": ."@id"})],
@@ -232,6 +241,9 @@ UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
         } + ($series_properties | del(.is_rescaled_version_of))
     ),
     $ensemble_rescaled[],
+    # The interval of the series (that of the dataset is with its
+    # specialization, below)
+    ($series_interval | select(."@id" != $time_interval."@id")),
     # The series of a circulation index with the keys domain and grid of its
     # metadata, as up to release 4.1.0: deprecated (kept so that its IRI keeps
     # resolving), replaced by the series without them (action 66 of the paper;

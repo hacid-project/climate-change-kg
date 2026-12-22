@@ -78,30 +78,7 @@ def quantization($grid):
     } |
     on_itself;
 
-# a temporal grid with no bounding region: the time of a series, which spans
-# the intervals of its files. In the Gregorian calendar, or, for the series
-# whose files are on intervals with no position (unpositioned_interval), in
-# time ($positioned false)
-def unbounded_variable($grid; $positioned):
-    if $positioned then
-        {
-            "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantized/\($grid | grid_type_id)",
-            based_on_ds: {"@id": "time:gregorian"}
-        }
-    else
-        {
-            "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/quantized/\($grid | grid_type_id)",
-            based_on_ds: {"@id": "dimension:time"}
-        }
-    end + {
-        "@type": ["vds:DiscreteDimensionalSpace", "vds:UnboundedDimensionalSpace"],
-        discretization: quantization($grid)
-    } |
-    on_itself;
-
-def unbounded_variable($grid):
-    unbounded_variable($grid; true);
-
+# a temporal grid on an interval
 def variable($interval; $grid):
     {
         "@id": "\($interval."@id")/quantized/\($grid | grid_type_id)",

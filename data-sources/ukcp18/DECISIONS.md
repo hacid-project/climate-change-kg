@@ -177,19 +177,27 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   than that of the model, the series (no longer the file) is a rescaled version of the output and part of the
   rescaled output of the ensemble (`<ensemble output>/rescaled;domain=uk;grid=river`).
 - **Dimensions of the series** (since 2026-12-07, action 58 of the paper; decision of M. Ceriani (2026-12-08: merge of
-  hacid-project/climate-change-kg#88, released in 4.1.0)). A series depends (`vds:dependsOnVariable`) on the temporal
+  hacid-project/climate-change-kg#88, released in 4.1.0)). A series depends (`vds:dependsOnVariable`) on a temporal
+  grid (since 2026-12-22 a finite one, see the next point; until then, the temporal
   grid of its frequency, with no interval (`dimensions/time/reference-frames/gregorian/quantized/<grid>`, e.g.
   `.../quantized/regular/P1Y`, the Gregorian calendar with the quantization of its files: its files depend on the same
-  grid on their own interval, `.../regions/<interval>/quantized/<grid>`), and on its spatial grid, if any. Until 4.0.0
+  grid on their own interval, `.../regions/<interval>/quantized/<grid>`)), and on its spatial grid, if any. Until 4.0.0
   a series depended only on its spatial grid, so the 60 series of global means of `land-prob` (`grid=glb`) depended on
   nothing (the warnings of `shape:VariableDataset-dimension`). The CORDEX-CMIP5 datasets (series) already depend on a
   temporal grid; the CMIP5 series do not (their frequency is that of their table).
-- **The temporal grids of the series are unbounded** (2026-12-22, open): the temporal grid a series depends on
-  (`dimensions/time/reference-frames/gregorian/quantized/<quantization>`, or `dimensions/time/quantized/<quantization>`)
-  is shared by the series of a frequency and has no bounding region, so it is typed `vds:DiscreteDimensionalSpace` and
-  `vds:UnboundedDimensionalSpace`. A series is a `vds:Dataset`, though, hence finite, and in VDS the variables a finite
-  variable depends on are finite. This is not inconsistent for a reasoner (VDS does not limit a variable to values on
-  one space), but the grid of a series should be the finite one of the interval that its files span.
+- **Finite temporal grids of the series** (decision of M. Ceriani, 2026-12-22). A series depends on the temporal grid of
+  its frequency on the interval that its files span, from the start of the first to the end of the last
+  (`.../regions/<start>-<end>/quantized/<grid>`, a `vds:FiniteDimensionalSpace`); at a global warming level, on that of
+  its files, an interval with no position. Up to release 4.4.0 it was the grid of the frequency with no interval
+  (`.../gregorian/quantized/<grid>`, `dimensions/time/quantized/<grid>`; 18 grids shared by all the series, no longer in
+  the KG): an unbounded space, while a series is a `vds:Dataset`, hence finite, and in VDS what a finite variable
+  depends on is finite.
+  - The span is computed on the ids of all the files (`mapping/series-spans.jq`, `data/series-spans.json`), before their
+    mapping, done one at a time. Some series have files with dates to the month and others to the day: they are compared
+    as date-times.
+  - 27,119 of the 102,168 series with dates have a gap between their files (e.g. the 20-year means, 1980-2000 and
+    2009-2079): their grid is on the whole span, though they have no values in the gap. What each file covers is given by
+    its own grid and specialization.
 - **No spatial grid for the circulation indices** (since 2026-12-07, action 52 of the paper; decision of M. Ceriani
   (2026-12-08: merge of hacid-project/climate-change-kg#88, released in 4.1.0)). The datasets of `land-indices`
   (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`) have `domain` `global` and `resolution` `60km` in their

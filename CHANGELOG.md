@@ -43,13 +43,16 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   - the units of measure, the physical dimensions, time, space and most vertical coordinates are unbounded continua;
   - the geodetic dimension, its axes and reference frames, and the solar zenith angle, are bounded continua;
   - the quantizations of the geodetic dimension and of its axes are bounded, those of time unbounded, but for the
-    months of the year (`quantizations/periodic/P1M/P1Y`), a finite number of bins;
-  - the 18 temporal grids of the UKCP18 series, which have no interval, are discrete and unbounded
-    (`data-sources/ukcp18/DECISIONS.md`).
+    months of the year (`quantizations/periodic/P1M/P1Y`), a finite number of bins.
 
   The new `shape:DimensionalSpaceContinuity` and `shape:DimensionalSpaceBoundedness` (`shapes/spacetime.ttl`) check them.
   `shape:VariableDependence` now also reports a variable both dependent and independent, as a violation; that a dependent
   variable states what it depends on is checked by the new `shape:VariableDimensions` (warning).
+- **Finite temporal grids of the UKCP18 series**: a series depends on the temporal grid of its frequency on the interval
+  that its files span (`.../regions/<start>-<end>/quantized/<grid>`), or, at a global warming level, on that of its
+  files. The 18 temporal grids with no interval that the series shared (`.../gregorian/quantized/<grid>`,
+  `dimensions/time/quantized/<grid>`) are no longer in the KG: the frequency of a series is given by the quantization of
+  its grid (`vds:adoptsQuantization`). See `data-sources/ukcp18/DECISIONS.md`.
 - **VDS 2.5.0** (in preparation): it adds `vds:UnboundedDimensionalSpace` and states these dichotomies as disjoint
   unions. The KG loads it from a commit of its development branch: to be replaced by the release before the next release
   of the KG.

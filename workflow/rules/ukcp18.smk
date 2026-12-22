@@ -140,6 +140,28 @@ rule ukcp18_map_models:
 # rdf/datasets/datasets-NNNN.jsonld (frame.jq also writes once the nodes
 # repeated by the datasets, among the last ukcp18.unique_cache_size distinct
 # ones).
+# Time spanned by the files of each series, for the mapping of the datasets, done
+# one at a time
+rule ukcp18_series_spans:
+    input:
+        metadata="data-sources/ukcp18/data/ceda_ukcp18_metadata.jsonl",
+        mapping="data-sources/ukcp18/mapping/series-spans.jq",
+        modules=[
+            "data-sources/ukcp18/mapping/ukcp18-ids.jq",
+            "data-sources/ukcp18/mapping/missing-units.json",
+            "data-sources/ukcp18/mapping/time.jq",
+            "data-sources/ukcp18/mapping/utils.jq",
+            *DURATIONS_MODULE,
+        ],
+    output:
+        "data-sources/ukcp18/data/series-spans.json",
+    log:
+        "logs/ukcp18/series_spans.log",
+    shell:
+        "root=$PWD; cd data-sources/ukcp18 &&"
+        " jq -n -L ../units/mapping -f mapping/series-spans.jq $root/{input.metadata:q} > $root/{output:q} 2> $root/{log:q}"
+
+
 # Writing of each framed document (a line) to <dir>/datasets-<nnnn>.jsonld
 AWK_WRITE_BLOCKS = (
     '{ f = sprintf("%s/datasets-%04d.jsonld", dir, NR - 1); print > f; close(f) }'
@@ -151,6 +173,7 @@ rule ukcp18_map_datasets:
         metadata="data-sources/ukcp18/data/ceda_ukcp18_metadata.jsonl",
         mapping="data-sources/ukcp18/mapping/datasets.jq",
         frame="data-sources/ukcp18/mapping/frame.jq",
+        series_spans="data-sources/ukcp18/data/series-spans.json",
         mip_index="data-sources/cmor-tables/data/mip-mapping-index.json",
         modules=UKCP18_VARIABLES_MODULES
         + [
@@ -186,6 +209,7 @@ rule ukcp18_map_datasets:
         "root=$PWD; mkdir -p {output:q}; cd data-sources/ukcp18 &&"
         " jq -n -c -L mapping -L ../cmor-tables/mapping -L ../units/mapping -L ../cmip5/mapping -L ../cordex-cmip5/mapping -L ../grids/mapping -L ../keys/mapping -L ../cmip5-cvs/data"
         " --slurpfile mip_index $root/{input.mip_index:q}"
+        " --slurpfile series_spans $root/{input.series_spans:q}"
         " -f mapping/datasets.jq $root/{input.metadata:q} 2> $root/{log:q} |"
         " jq -n -c -L mapping -L $root/workflow/scripts --argjson block_size {params.block_size}"
         " --argjson cache_size {params.unique_cache_size} -f mapping/frame.jq |"

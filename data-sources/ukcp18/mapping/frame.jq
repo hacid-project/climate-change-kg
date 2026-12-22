@@ -2,8 +2,8 @@
 # a node per line) as JSON-LD documents of $block_size nodes (--argjson) with
 # the context of the UKCP18 datasets, a document per line.
 # The nodes of the CMIP5 and CORDEX-CMIP5 simulations, outputs and models (and
-# their membership in the UKCP18 ensembles), and of the UKCP18 series, given
-# again by each dataset referring to them, are written once (among the last $cache_size distinct
+# their membership in the UKCP18 ensembles), and of the UKCP18 series and
+# their intervals, given again by each dataset referring to them, are written once (among the last $cache_size distinct
 # ones, --argjson): the other nodes are all kept, as the nodes of a UKCP18
 # simulation, given again by each of its datasets, differ (in the variables of
 # its outputs).
@@ -23,7 +23,8 @@ import "./mapping/context" as CONTEXT;
     "https://w3id.org/climate-change-kg/data/datasets/cmip5.",
     "https://w3id.org/climate-change-kg/data/datasets/cordex.",
     "https://w3id.org/climate-change-kg/data/mips/",
-    "https://w3id.org/climate-change-kg/data/models/"
+    "https://w3id.org/climate-change-kg/data/models/",
+    "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/regions/"
 ] as $repeated_prefixes |
 
 # The key of a repeated node (the node itself, as a string), null for the others

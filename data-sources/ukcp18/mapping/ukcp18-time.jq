@@ -128,11 +128,15 @@ def dataset_to_variable($interval; $gwl):
     (grid_key($gwl) | frequency_to_grid) as $grid |
     TIME::variable($interval; $grid);
 
-# the time of a series: the temporal grid of its frequency, with no interval
-# (the series spans the intervals of its files)
-def dataset_to_series_variable($gwl):
-    (grid_key($gwl) | frequency_to_grid) as $grid |
-    TIME::unbounded_variable($grid; is_unpositioned($gwl) | not);
+# the interval of the series of a dataset: from the start of its first file to
+# the end of the last one ($span, [<start>, <end>], see series-spans.jq), or, at a
+# global warming level, that of the dataset ($interval: a duration, with no
+# position). The time of the series is its temporal grid on this interval
+# (dataset_to_variable)
+def dataset_to_series_interval($interval; $gwl; $span):
+    if is_unpositioned($gwl) then $interval
+    else $span // error("[\(.id)] - No span of its series") | TIME::interval(.[0]; .[1])
+    end;
 
 # def fill_in_time:
 #     .time_variable = dataset_to_variable |
