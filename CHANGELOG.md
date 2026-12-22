@@ -91,10 +91,10 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   the processes have an output was already checked (`shape:ProcessOutput`).
 - **One grid of each kind for each dataset** (`shapes/datasets.ttl`): the new `shape:Dataset-singleTemporalGrid` and
   `shape:Dataset-singleGeodeticGrid` check that a dataset depends on at most one temporal and one geodetic grid.
-- **VDS 2.5.0** (in preparation): it adds `vds:UnboundedDimensionalSpace` and states these dichotomies as disjoint
-  unions; it extends the binnings to bins that overlap or leave gaps, and adds `vds:hasWindowLength` and
-  `vds:hasWindowLengthValue`. The KG loads it from a commit of its development branch: to be replaced by the release
-  before the next release of the KG.
+- **VDS 2.5.0** (`config/config.yaml`, pinned at the tag `v2.5.0`, released on 2026-12-22 and cited by its DOI,
+  [10.5281/zenodo.25546242](https://doi.org/10.5281/zenodo.25546242)): it adds `vds:UnboundedDimensionalSpace` and
+  states these dichotomies as disjoint unions; it extends the binnings to bins that overlap or leave gaps, and adds
+  `vds:hasWindowLength` and `vds:hasWindowLengthValue`.
 
 ## 4.4.0 - 2026-12-18
 
