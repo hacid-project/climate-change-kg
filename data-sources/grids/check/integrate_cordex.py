@@ -21,11 +21,15 @@ domain, with the columns of the domain tables and:
   longitude and latitude that its points cover (an approximate bounding region);
 - approximate: true if the steps are not exact (unevenly spaced axes, or steps
   that are not a short decimal);
-- source: the file read, its data node and date, and the differences found.
+- source: the file read, its data node and date, and the differences found;
+- by_institute: true for a grid of one institute (below): its name is
+  <domain>/<rcm_name>/<institute>, not <domain>/<rcm_name>.
 
 A domain and model with files of several institutes that disagree (one on the
-grid of the domain, another not, or on different grids) is left on the grid of
-the domain and listed in `conflicts`.
+grid of the domain, another not, or on different grids) is listed in
+`conflicts`, and each institute whose files are not on the grid of the domain
+has a grid of its own, by_institute (decision of M. Ceriani, 2026-12-21; the
+others stay on the grid of the domain).
 
 Usage: python3 integrate_cordex.py cordex-check.json rotated.json regular.json supplementary.json > rcm-grids.json
 """
@@ -59,6 +63,47 @@ def projection(mapping):
     parameters = ", ".join(f"{k} {fmt(v) if isinstance(v, float) else v}" for k, v in mapping.items()
                            if k not in ("variable", "grid_mapping_name", "strlen") and not k.startswith("_"))
     return name.replace("_", " ") + (f" projection ({parameters})" if parameters else " projection")
+
+
+def grid_row(domain, rcm, institute, entry, institutes, names, pole, conflicts):
+    """The row of the grid of the files of a regional model on a domain, read on those of institute (entry of the
+    check), for the simulations of institutes; None (and a conflict) for a projected grid without its extent"""
+    record = entry["grid"]
+    x, y = record["x_axis"], record["y_axis"]
+    mapping = record.get("grid_mapping", {})
+    name, region = names[domain]
+    row = {"rcm_name": rcm, "institute": institute, "institutes": institutes,
+           "domain_id": domain, "region": region, "domain": name, "CORDEX_domain": domain}
+    if record["x"] == "x" and "lon_range" not in record:
+        conflicts.append({"domain": domain, "rcm_name": rcm, "incomplete": "projected grid without its extent"})
+        return None
+    if record["x"] == "x":
+        dx, dx_exact = step({**x, **{k: metres(x[k], record.get("x_units")) for k in
+                                     ("first", "last", "step_min", "step_median", "step_max")}})
+        dy, dy_exact = step({**y, **{k: metres(y[k], record.get("y_units")) for k in
+                                     ("first", "last", "step_min", "step_median", "step_max")}})
+        row.update({"type": "projected", "projection": projection(mapping), "nx": str(x["n"]),
+                    "ny": str(y["n"]), "dx": dx, "dy": dy,
+                    "ll_lon": fmt(record["lon_range"][0]), "ll_lat": fmt(record["lat_range"][0]),
+                    "ur_lon": fmt(record["lon_range"][1]), "ur_lat": fmt(record["lat_range"][1])})
+        exact = dx_exact and dy_exact
+    else:
+        dlon, lon_exact = step(x)
+        dlat, lat_exact = step(y)
+        rotated = record["x"] == "rlon"
+        pollon, pollat = (pole(mapping["grid_north_pole_longitude"], mapping["grid_north_pole_latitude"])
+                          if rotated else (None, None))
+        row.update({"type": "rotated" if rotated else "regular", "nlon": str(x["n"]), "nlat": str(y["n"]),
+                    "ll_lon": fmt(x["first"]), "ur_lon": fmt(x["last"]),
+                    "ll_lat": fmt(y["first"]), "ur_lat": fmt(y["last"]), "dlon": dlon, "dlat": dlat,
+                    "pollon": pollon, "pollat": pollat})
+        exact = lon_exact and lat_exact
+    if not exact:
+        row["approximate"] = True
+    row["source"] = (f"The output files of {institute} {rcm} on {domain}, read {entry['read']} through OPeNDAP on "
+                     f"{entry['data_node']} ({entry['file'].rsplit('/', 1)[1]}); differences from the grid of the "
+                     f"domain: {'; '.join(entry['differences'])}.")
+    return row
 
 
 def main(check_path, rotated_path, regular_path, supplementary_path):
@@ -95,46 +140,19 @@ def main(check_path, rotated_path, regular_path, supplementary_path):
             continue
         observed = {json.dumps(e["observed"], sort_keys=True) for _, e in differing}
         if len(differing) < len(entries) or len(observed) > 1:
+            # (a grid for each institute whose files differ from the grid of the domain)
             conflicts.append({"domain": domain, "rcm_name": rcm,
-                              "groups": {i: e["verdict"] for i, e in entries}})
+                              "groups": {i: e["verdict"] for i, e in entries},
+                              "grids": [f"{domain}/{rcm}/{i}" for i, _ in differing]})
+            for institute, entry in differing:
+                row = grid_row(domain, rcm, institute, entry, [institute], names, pole, conflicts)
+                if row:
+                    grids.append({**row, "by_institute": True})
             continue
         institute, entry = differing[0]
-        record = entry["grid"]
-        x, y = record["x_axis"], record["y_axis"]
-        mapping = record.get("grid_mapping", {})
-        name, region = names[domain]
-        row = {"rcm_name": rcm, "institute": institute, "institutes": sorted(i for i, _ in differing),
-               "domain_id": domain, "region": region, "domain": name, "CORDEX_domain": domain}
-        if record["x"] == "x" and "lon_range" not in record:
-            conflicts.append({"domain": domain, "rcm_name": rcm, "incomplete": "projected grid without its extent"})
-            continue
-        if record["x"] == "x":
-            dx, dx_exact = step({**x, **{k: metres(x[k], record.get("x_units")) for k in
-                                         ("first", "last", "step_min", "step_median", "step_max")}})
-            dy, dy_exact = step({**y, **{k: metres(y[k], record.get("y_units")) for k in
-                                         ("first", "last", "step_min", "step_median", "step_max")}})
-            row.update({"type": "projected", "projection": projection(mapping), "nx": str(x["n"]),
-                        "ny": str(y["n"]), "dx": dx, "dy": dy,
-                        "ll_lon": fmt(record["lon_range"][0]), "ll_lat": fmt(record["lat_range"][0]),
-                        "ur_lon": fmt(record["lon_range"][1]), "ur_lat": fmt(record["lat_range"][1])})
-            exact = dx_exact and dy_exact
-        else:
-            dlon, lon_exact = step(x)
-            dlat, lat_exact = step(y)
-            rotated = record["x"] == "rlon"
-            pollon, pollat = (pole(mapping["grid_north_pole_longitude"], mapping["grid_north_pole_latitude"])
-                              if rotated else (None, None))
-            row.update({"type": "rotated" if rotated else "regular", "nlon": str(x["n"]), "nlat": str(y["n"]),
-                        "ll_lon": fmt(x["first"]), "ur_lon": fmt(x["last"]),
-                        "ll_lat": fmt(y["first"]), "ur_lat": fmt(y["last"]), "dlon": dlon, "dlat": dlat,
-                        "pollon": pollon, "pollat": pollat})
-            exact = lon_exact and lat_exact
-        if not exact:
-            row["approximate"] = True
-        row["source"] = (f"The output files of {institute} {rcm} on {domain}, read {entry['read']} through OPeNDAP on "
-                         f"{entry['data_node']} ({entry['file'].rsplit('/', 1)[1]}); differences from the grid of the "
-                         f"domain: {'; '.join(entry['differences'])}.")
-        grids.append(row)
+        row = grid_row(domain, rcm, institute, entry, sorted(i for i, _ in differing), names, pole, conflicts)
+        if row:
+            grids.append(row)
     json.dump({
         "source": ("Grids of the output files of CORDEX-CMIP5 regional models that are not on the grid of their domain "
                    "(the CORDEX domain tables or the supplementary grids), read through OPeNDAP and checked by "

@@ -82,16 +82,22 @@ def cordex_model_jsonld:
 # of that model on that domain where it is not the grid of the domain
 # (<domain>/<rcm_name>, from the files: see
 # data-sources/cordex-domains/mapping/rcm-grids.json), for the institutes whose
-# files were read on it; otherwise (another institute, whose files were not
-# read: decision of M. Ceriani, 2026-12-09) the grid of the domain; null for a
+# files were read on it, or the grid of the files of the institute where the
+# institutes that ran the model on the domain have files on different grids
+# (<domain>/<rcm_name>/<institute>: decision of M. Ceriani, 2026-12-21);
+# otherwise (another institute, whose files were not read: decision of M.
+# Ceriani, 2026-12-09) the grid of the domain; null for a
 # domain not among the grids of the KG ($grids, {<domain>: true,
-# <domain/rcm_name>: [<institute>, ...]}: the domain tables, the supplementary
+# <domain/rcm_name>: [<institute>, ...], <domain>/<rcm_name>/<institute>:
+# [<institute>]}: the domain tables, the supplementary
 # grids, e.g. AUS, ARC-22, SAM-20, and the grids of the regional models; see
 # data-sources/cordex-domains); without $grids (null), any domain with a
 # resolution in its name (e.g. EUR-11, not AUS)
 def cordex_grid_iri($grids; $rcm_name; $institute):
     if $grids == null then
         (if test("-") then ns + "cordex/grids/\(.)" else null end)
+    elif $rcm_name != null and $institute != null and ($grids["\(.)/\($rcm_name)/\($institute)"] | type == "array")
+    then ns + "cordex/grids/\(.)/\($rcm_name)/\($institute)"
     elif $rcm_name != null and ($grids["\(.)/\($rcm_name)"] | type == "array" and index([$institute]) != null)
     then ns + "cordex/grids/\(.)/\($rcm_name)"
     elif $grids[.] then ns + "cordex/grids/\(.)"
@@ -102,8 +108,10 @@ def cordex_grid_iri($grids; $rcm_name): cordex_grid_iri($grids; $rcm_name; null)
 # The grids of the KG (input: the CORDEX-CMIP5 grids, as
 # data-sources/cordex-domains/data/CORDEX-CMIP5.json) as {<domain>: true} and
 # {<domain>/<rcm_name>: [<institute>, ...]} (the institutes whose files were
-# read on that grid), for cordex_grid_iri
-def cordex_grids: map({key: (.CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end)),
+# read on that grid; <domain>/<rcm_name>/<institute> for a grid of one
+# institute, by_institute), for cordex_grid_iri
+def cordex_grids: map({key: (.CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end)
+        + (if .by_institute then "/\(.institute)" else "" end)),
     value: (if .rcm_name then (.institutes // [.institute]) else true end)}) | from_entries;
 
 # Reference to a node (null without IRI)

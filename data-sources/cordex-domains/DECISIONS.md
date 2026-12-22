@@ -92,8 +92,8 @@ in `data-sources/grids/check/report.md`).
     from 112.0° -44.5°. Not stated by a document either (searched 2026-12-07; the National Hydrological Projections,
     GMD 17, 2755, 2024, give only "~5 km"): read on the files.
 - **Grids of the files** (`mapping/rcm-grids.json`, made by `data-sources/grids/check/integrate_cordex.py`). Of the
-  137 groups of files (domain, institute, regional model) of the ESGF records, 70 were read (68 on 2026-12-06/07, 2
-  more on 2026-12-09): 49 are on the grid of their domain, 21 are not. A domain and regional model whose files are not on the grid of the domain has its own
+  137 groups of files (domain, institute, regional model) of the ESGF records, 81 were read (68 on 2026-12-06/07, 2
+  more on 2026-12-09, 11 more on 2026-12-21): 50 are on the grid of their domain, 31 are not. A domain and regional model whose files are not on the grid of the domain has its own
   grid, `cordex/grids/<domain>/<rcm_name>` (e.g. `AUS-44/WRF360J`), part of the same domain, and the simulations and
   datasets of the institutes whose files were read refer to it (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). The differences:
   - another pole (`AUS-44` WRF360J and WRF360K, 147.63° 60.31° in place of 141.38° 60.31°; `CAM-22`, `CAM-44`
@@ -109,8 +109,36 @@ in `data-sources/grids/check/report.md`).
     resolution in metres (its step: 50,000 or 25,000) and
     an approximate bounding region, the rectangle of longitudes and latitudes that its points cover (from their
     2-D coordinates); its projection and parameters are in its comment.
-  When several institutes ran the same regional model on a domain and their files disagree, the grid of the domain
-  is kept (`conflicts`, none on 2026-12-07).
+  - read on 2026-12-21, on the copies of the NA-CORDEX archive of NCAR (below): WRF of NCAR and UA, Lambert conformal
+    conic (origin 46° N 97° W, standard parallels 35° and 60° N), 297 × 281 points 25 km apart on `NAM-22` and
+    148 × 140 points 50 km apart on `NAM-44` (the same grid for the two institutes); RegCM4 of ISU and NCAR on
+    `NAM-44`, oblique Mercator (origin 46° N 97° W), 166 × 138 points 50 km apart; REMO2015 of GERICS on `NAM-22`,
+    305 × 255 points on the rotated coordinates of the domain from -33.55° -28.07° (not 310 × 260 from
+    -33.99° -28.51°); CRCM5 of UQAM on `NAM-22`, 340 × 320 points (not 310 × 260), and RegCM4 on `NAM-22`, 334 × 278
+    points 25 km apart, of ISU on a rotated Mercator with origin 46.5° N, of NCAR on an oblique Mercator with origin
+    46° N (the same x, y; the latitudes and longitudes of the points 0.5° apart): these two are conflicts (next point).
+  When several institutes ran the same regional model on a domain and their files disagree (`conflicts`; none on
+  2026-12-07 and 2026-12-09), the grid of the domain was kept until 2026-12-21. Since 2026-12-21 two: `NAM-22` CRCM5
+  (OURANOS 340 × 300 points, UQAM 340 × 320, both from -33.99°, the second 2.2° further south) and `NAM-22` RegCM4
+  (ISU and NCAR, above). A grid named by the domain and the model only cannot serve two institutes on two grids.
+  **Decision of M. Ceriani (2026-12-21):** in a conflict, each institute whose files are not on the grid of the
+  domain has a grid of its own, `cordex/grids/<domain>/<rcm_name>/<institute>` (`by_institute` in
+  `mapping/rcm-grids.json`; e.g. `NAM-22/CRCM5/OURANOS`, `NAM-22/CRCM5/UQAM`, `NAM-22/RegCM4/ISU`,
+  `NAM-22/RegCM4/NCAR`), and its simulations and datasets refer to it; an institute on the grid of the domain stays
+  on it, and the grids without conflict keep their IRIs (`integrate_cordex.py`, `cordex_grid_iri` in
+  `data-sources/cordex-cmip5/mapping/cordex-datasets.jq`). The grid of the files of OURANOS on `NAM-22`, since 4.0.0
+  `cordex/grids/NAM-22/CRCM5`, is now `cordex/grids/NAM-22/CRCM5/OURANOS`; its old IRIs (`.../ds`,
+  `.../specialization`) stay described, with `owl:deprecated true` and `dcterms:isReplacedBy` the new ones, until the
+  next major release (`renamed_grids` in `mapping/domains.jq`), as the grid of UKCP18 replaced in 4.2.0.
+- **Copies of the NA-CORDEX archive** (2026-12-21). The ESGF records give the files of NA-CORDEX on
+  `data.meteo.unican.es` (503 on 2026-12-06/07/09/21) and, for REMO2015 of GERICS, on `esgf1.dkrz.de` (404). NCAR keeps
+  the output of the NA-CORDEX runs in its own archive (NSF NCAR GDEX, dataset d316009,
+  <https://gdex.ucar.edu/datasets/d316009/>, OPeNDAP on `tds.gdex.ucar.edu`, `files/d316009/raw`): the output of each
+  run on its native grid, concatenated by run, frequency and variable, with the global attributes of the CORDEX
+  files (institute, model, version). The monthly `tas` of the runs of the institute of each group were read there
+  (`data-sources/grids/check/extra-candidates.json`, as the copies of CanRCM4 at NOAA PSL). They are on the grids of
+  the files of ESGF: the four groups already read on ESGF or at NOAA PSL (`NAM-22` OURANOS CRCM5 and CCCma CanRCM4,
+  `NAM-44` UQAM CRCM5 and CCCma CanRCM4), read again there, have the same axes, points, steps and pole.
 - **Not differences.** A pole at latitude 90° with another longitude (0° in place of 180°: `AFR-44` RACMO22T and
   CRCM5) leaves the points where they are; a file without its grid mapping but with the rotated coordinates of
   the domain (`AFR-44`, `ARC-44`, `EAS-44` HIRHAM5) has the coordinates of the domain (not so a file with x, y in
@@ -127,11 +155,19 @@ in `data-sources/grids/check/report.md`).
   2026-12-09 for the files of each group, gives no replica, and only two groups with files on a second data node of
   their own (`EUR-11` CLMcom CCLM4-8-17 also on `esgf.dwd.de`, `NAM-22` UQAM CRCM5 also on `cordexesg.dmi.dk`), which
   do not answer either.
+  Tried again on 2026-12-21: the same answers from the same nodes, and still no replica in the index of NCI. ICTP
+  (`esgf-ictp.hpc.cineca.it`, 10 groups) now serves CMIP6 only; IPSL (`vesg.ipsl.upmc.fr`, 2 groups) redirects to
+  `esgf.ipsl.fr`, which does not have the files either (404); the THREDDS of `esgf1.dkrz.de` and `esgf3.dkrz.de` answer
+  404 at their root. 10 groups of `NAM-22` and `NAM-44` were read on the copies of the NA-CORDEX archive (above), and
+  `EUR-11` MOHC HadREM3-GA7-05 on the archive of CEDA, which has the same files as `esgf.ceda.ac.uk` (the same paths,
+  versions and names, `https://dap.ceda.ac.uk/thredds/dodsC/badc/cordex/data/cordex/output/...`, registered users
+  only: a CEDA access token, as for UKCP18; `data-sources/grids/check/extra-candidates.json`): on the grid of
+  `EUR-11`. 56 not read. The archive of CEDA has CORDEX output of MOHC only.
 - **Unread files of a model whose grid was read.** Decision of M. Ceriani (2026-12-09): the grid read on the files
   of an institute is that of its simulations only (`institutes` in `mapping/rcm-grids.json`); the simulations of
   another institute with the same model on the same domain, whose files were not read, keep the grid of the domain,
   unverified. Two cases: `NAM-22` CRCM5 of UQAM (on the grid of the files of OURANOS from 4.0.0 to 4.2.0, back on the
-  grid of `NAM-22`) and `SEA-22` RegCM4-7 of ICTP (9 runs; the grid of RU-CORE applies to RU-CORE only)
+  grid of `NAM-22`; its files, read on 2026-12-21, are on a third grid, its own since then: a conflict, above) and `SEA-22` RegCM4-7 of ICTP (9 runs; the grid of RU-CORE applies to RU-CORE only)
   (`data-sources/cordex-cmip5/mapping/cordex-datasets.jq`, `cordex_grid_iri`). 
 - **Outputs pooling runs on different grids.** Decision of M. Ceriani (2026-12-09): an output depends on one spatial
   grid only, as several would count as several spatial dimensions. An output that pools runs on different grids (of
@@ -140,4 +176,5 @@ in `data-sources/grids/check/report.md`).
   loaded, as the mapping maps each page of the search results on its own). On the build of 2026-12-09, 50 outputs:
   the 34 outputs of experiments that pooled the grids of the domain and of its regional models since 4.0.0, the 4 of
   `SEA-22` with its new grids, and 12 ensembles that pool runs of two institutes (6 of CRCM5 on `NAM-22`, 6 of
-  RegCM4-7 on `SEA-22`).
+  RegCM4-7 on `SEA-22`). Not recomputed on 2026-12-21 (no build): the new grids of `NAM-22` and `NAM-44`
+  (the ensembles of CRCM5 on `NAM-22` now pool the grids of OURANOS and UQAM) change these outputs.
