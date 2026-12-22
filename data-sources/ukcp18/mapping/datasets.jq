@@ -190,7 +190,7 @@ UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
             (.acronym | KEYS::rescaled_path($keys)) as $path |
             {
                 "@id": ($path | KEYS::keys_iri),
-                "@type": "vds:Dataset",
+                "@type": ["vds:Dataset", "vds:DependentVariable"],
                 label: (.label | KEYS::rescaled_label($keys)),
                 acronym: $path,
                 is_rescaled_version_of: JSONLD::id
@@ -203,12 +203,13 @@ UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
     (
         {
             "@id": $series.iri,
+            # (a distribution representation is a dependent variable by its class)
             "@type": [
                 if $collection == "land-prob"
                     then "cliso:ProbabilisticProjection"
                     else "cliso:SingleProjection"
                 end,
-                (VARIABLES::distribution_representation_type | values),
+                (VARIABLES::distribution_representation_type // "vds:DependentVariable"),
                 ($scenario | values | "cliso:ScenarioBasedProjection"),
                 ($gwl | values | "cliso:GlobalWarmingLevelBasedProjection")
             ],
@@ -262,7 +263,7 @@ UKCP18_TIME::dataset_to_interval($gwl) as $time_interval |
                 else "cliso:SingleProjection"
             end,
             # its kind of distribution representation, as its variable
-            (VARIABLES::distribution_representation_type | values),
+            (VARIABLES::distribution_representation_type // "vds:DependentVariable"),
             # based on a global warming level, as the output of its derivation
             # (the land-derived datasets of gwl2 and gwl4, and the land-prob
             # datasets of a level in a scenario)

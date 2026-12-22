@@ -44,10 +44,13 @@ def gwl_uri:
 # experiment (input: its id, e.g. rcp85, historical, gwl2): it is based on a
 # scenario (cliso:ScenarioBasedProjection) only if that is an emission scenario
 # (scenario_uri), so not a historical one, and on a global warming level
-# (cliso:GlobalWarmingLevelBasedProjection) if that is one (gwl_uri)
+# (cliso:GlobalWarmingLevelBasedProjection) if that is one (gwl_uri). Every
+# projection is a dependent variable: its values depend on the space and time it
+# covers (those of the outputs grouping others, as their components)
 def projection_types($kind):
     [
         $kind,
+        "vds:DependentVariable",
         (if scenario_uri != null then "cliso:ScenarioBasedProjection" else empty end),
         (if gwl_uri != null then "cliso:GlobalWarmingLevelBasedProjection" else empty end)
     ];

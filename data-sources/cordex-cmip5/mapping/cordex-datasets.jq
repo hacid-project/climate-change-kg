@@ -387,7 +387,7 @@ def cordex_simulation_jsonld:
             # Output of the experiments of the domain (of no scenario)
             {
                 "@id": $iris.domain.output,
-                "@type": "cliso:EnsembleProjection",
+                "@type": projection_types("cliso:EnsembleProjection"; []),
                 "dul:hasComponent": id($iris.experiment.output),
                 "vds:dependsOnVariable": $geodetic_variable,
                 "vds:isSpecializedAccordingTo": $geodetic_specialization

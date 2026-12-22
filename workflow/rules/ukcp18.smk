@@ -78,7 +78,7 @@ rule ukcp18_mip_variable_units:
         "logs/ukcp18/mip_variable_units.log",
     shell:
         "jq -n '[inputs | .[\"@graph\"][]] |"
-        " map(select((.[\"@type\"] | IN(\"vds:Variable\", \"vds:DeterministicVariable\")) and .hasValuesOn) | {{key: .[\"@id\"], value: .hasValuesOn}}) |"
+        " map(select(any(.[\"@type\"] | if type == \"array\" then .[] else . end; IN(\"vds:Variable\", \"vds:DeterministicVariable\")) and .hasValuesOn) | {{key: .[\"@id\"], value: .hasValuesOn}}) |"
         " from_entries' {input:q} > {output:q} 2> {log:q}"
 
 

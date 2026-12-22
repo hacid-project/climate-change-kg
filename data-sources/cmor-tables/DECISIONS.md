@@ -136,7 +136,8 @@ Decided on 2026-12-04 (plan and options in the notes of the paper,
 
 ## Variables (`mapping/variables-jsonld.jq`)
 
-- The variables are `vds:DeterministicVariable`s.
+- The variables are `vds:DeterministicVariable`s, and `vds:DependentVariable`s
+  if they have dimensions in the KG.
 - A variable in several realms (e.g. `atmos atmosChem`) is a member of each of
   them, instead of a single realm named after the whole string (as in the
   former RML mapping).

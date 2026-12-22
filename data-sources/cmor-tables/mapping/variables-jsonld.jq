@@ -216,9 +216,11 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                     $entries.[] |
                     .out_name as $out_name |
                     ((.units | present | unit_iri) // null) as $unit |
+                    [_dependencies | without_geodetic_axes | .[]] as $dependencies |
                     {
                         "@id": iri_of,
-                        "@type": "vds:DeterministicVariable",
+                        # dependent on its dimensions, if any is mapped
+                        "@type": ["vds:DeterministicVariable", (if $dependencies != [] then "vds:DependentVariable" else empty end)],
                         isMemberOf: [
                             ($collection | values),
                             (_realms | @uri "https://w3id.org/climate-change-kg/data/realms/\(.)")
@@ -231,7 +233,7 @@ def variables_jsonld(iri_of; label_of; $collection; $cf):
                             ) // null
                         ),
                         dependsOnVariable: [
-                            _dependencies | without_geodetic_axes | .[] |
+                            $dependencies[] |
                             @uri "https://w3id.org/climate-change-kg/data/dimensions/\(.)"
                         ],
                         comment: ((.comment | present) // null),

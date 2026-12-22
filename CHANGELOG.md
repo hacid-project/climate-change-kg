@@ -9,18 +9,23 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
-- **Explicit types of the variables**: what depends on a variable (`vds:dependsOnVariable`) is explicitly a
-  `vds:DependentVariable`, by the new consolidation update `consolidation/dependentVariables.ru`, run last. In release
-  4.4.0 the type followed only from the domain of the property, an inference that the endpoint does not serve: of the
-  844,002 dependent variables, 778,436 had it neither stated nor from a subclass (776,772 datasets, 1,664 MIP and
-  local variables). The 65,373 probabilistic datasets and variables have it from their classes
-  (`vds:QuantileFunction`, `vds:ProbabilityDensityFunction`, `vds:Sample`), and it is not repeated on them. The 193
-  indices (79 Climdex, 114 MOHC) and the 4 parameters of the Climdex indices, neither deterministic nor random, are
-  now `vds:DeterministicVariable`s, as the other variables (`data-sources/climdex/mapping/climdex.jq`,
-  `data-sources/mohc-cvs/mapping/indices.jq`).
-- **Shapes** (`shapes/variables.ttl`): `shape:VariableDependence` asks for the type `vds:DependentVariable`; the new
-  `shape:DependentVariable` checks it on whatever depends on a variable, datasets included, and the new
-  `shape:VariableDeterminism` that a variable is either deterministic or random.
+- **Explicit types of the variables**: every variable is explicitly (or by a subclass) dependent or independent, and
+  deterministic or random, as given by the mappings of the sources. In release 4.4.0:
+  - 778,436 of the 844,002 variables with dependences (`vds:dependsOnVariable`) were `vds:DependentVariable`s only by the
+    domain of the property, an inference that the endpoint does not serve: 776,772 datasets and 1,664 MIP and local
+    variables, now typed. The 65,373 distribution representations are dependent by their classes
+    (`vds:QuantileFunction`, `vds:ProbabilityDensityFunction`, `vds:Sample`), and it is not repeated on them.
+  - 396 datasets grouping others (the outputs of ensembles, of experiments and of the projects, and rescaled ones) state
+    no dependence: they are now `vds:DependentVariable`s too, as their components.
+  - The 5,095 CF standard names were neither: they are now `vds:IndependentVariable`s, being quantities on no given
+    dimensions.
+  - The 193 indices (79 Climdex, 114 MOHC) and the 4 parameters of the Climdex indices were neither deterministic nor
+    random: they are now `vds:DeterministicVariable`s, as the other variables.
+- **Shapes** (`shapes/variables.ttl`): `shape:VariableDependence` asks for the type `vds:DependentVariable` and no longer
+  exempts the CF variables; the new `shape:DependentVariable` checks the type on the datasets and on whatever depends on
+  a variable, and the new `shape:VariableDeterminism` that a variable is either deterministic or random. In
+  `shape:Variable`, what may be in no scheme or collection is what another variable depends on (the parameters of the
+  indices), not any independent variable, which now include the CF variables.
 
 ## 4.4.0 - 2026-12-18
 

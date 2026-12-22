@@ -56,7 +56,10 @@ applied.
   found by the validation, `shape:Resource`). A variable with this standard
   name would be linked to a CF variable that is not described: none has it.
 - **Class.** The variables are `vds:DeterministicVariable`s, as those of the
-  CMOR tables.
+  CMOR tables, and `vds:IndependentVariable`s: a standard name is a quantity,
+  not a variable on given dimensions (decision of M. Ceriani, 2026-12-22;
+  up to release 4.4.0 they were neither dependent nor independent). The MIP
+  variables specializing them are dependent, on the dimensions of their table.
 
 ## Scheme of the version (since release 3.0.0)
 

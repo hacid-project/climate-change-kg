@@ -266,9 +266,11 @@ def scenario_iris:
 # cliso:EnsembleProjection) referring to scenarios ($scenarios, e.g. from
 # scenario_iris): it is based on a scenario (cliso:ScenarioBasedProjection) only
 # if it refers to one, so not the projections of the historical and evaluation
-# experiments, nor those of several experiments
+# experiments, nor those of several experiments. Every projection is a dependent
+# variable: its values depend on the space and time it covers (those of the
+# outputs grouping others, as their components)
 def projection_types($kind; $scenarios):
-    [$kind, (if ($scenarios | length) > 0 then "cliso:ScenarioBasedProjection" else empty end)];
+    [$kind, "vds:DependentVariable", (if ($scenarios | length) > 0 then "cliso:ScenarioBasedProjection" else empty end)];
 
 # IRIs of the temporal region, of its specialization and of the temporal grid
 # (variable and quantization) of a temporal grid (input: temporal_grid)

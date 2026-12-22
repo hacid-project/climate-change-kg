@@ -64,8 +64,8 @@ Each node shape has a label and a description (`rdfs:label`, `rdfs:comment`), an
 | | `PropertyDatatype` | The literals of a datatype property have the datatype of its `rdfs:range` (one result per property). The domains and ranges of the object properties are not checked: the published KG is served with RDFS inference, which gives their types to the subjects and objects |
 | | `LabelLanguage` | The labels of the instances of a class are all without language (identifiers, standard names) or all in English (text); one result per class with both, expected where a class has both kinds of label |
 | `variables.ttl` | `Variable` | The variables of the catalogues (CF, MIP, local variables, indices): label, unit of measure, collection, links to other variables |
-| | `VariableDependence` | A variable is dependent (`vds:DependentVariable`, with `vds:dependsOnVariable`) or independent (`vds:IndependentVariable`), but for the CF variables (warning) |
-| | `DependentVariable` | What depends on a variable (`vds:dependsOnVariable`), datasets included, is typed `vds:DependentVariable` (or a subclass), and is not independent |
+| | `VariableDependence` | A variable is dependent (`vds:DependentVariable`, with `vds:dependsOnVariable`) or independent (`vds:IndependentVariable`, as the CF variables) (warning) |
+| | `DependentVariable` | The datasets, and whatever depends on a variable (`vds:dependsOnVariable`), are typed `vds:DependentVariable` (or a subclass), and are not independent |
 | | `VariableDeterminism` | A variable, CF variables included, is either deterministic (`vds:DeterministicVariable`) or random (`vds:RandomVariable`) |
 | | `MeasuredVariable` | A variable has a unit of measure, but for the CF variables (the standard names of categories and identifiers have no canonical unit) |
 | | `MIPVariable`, `Anomaly`, `DistributionRepresentation` | Acronym and CF variable of a MIP variable; variable and baseline of an anomaly; variable of a distribution representation |

@@ -27,7 +27,7 @@ local variable of a source, a climate index. It has a label (one per language), 
 space (its unit of measure, if it is measured), and it is in the concept scheme of a vocabulary (a version of the CF
 standard name table, an edition of the CMOR tables, the Climdex indices, a MOHC index group) or belongs to a collection
 (the local variables of CMIP5, CORDEX and UKCP18). Its links to other variables point to variables. The parameters of the
-indices (vds:IndependentVariable) are in no scheme or collection."""@en ;
+indices, on which these depend (vds:dependsOnVariable), are in no scheme or collection."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
@@ -52,7 +52,7 @@ indices (vds:IndependentVariable) are in no scheme or collection."""@en ;
         [ sh:path skos:inScheme ; sh:minCount 1 ]
         [ sh:path dul:isMemberOf ; sh:minCount 1 ]
         [ sh:path [ sh:inversePath dul:hasMember ] ; sh:minCount 1 ]
-        [ sh:class vds:IndependentVariable ]
+        [ sh:path [ sh:inversePath vds:dependsOnVariable ] ; sh:minCount 1 ]
     ) ;
     sh:severity sh:Warning ;
     sh:message "The variable is in no concept scheme and belongs to no collection (neither skos:inScheme nor dul:isMemberOf nor dul:hasMember)."@en .
@@ -61,9 +61,9 @@ shape:VariableDependence a sh:NodeShape ;
     rdfs:label "Dependence of a variable"@en ;
     rdfs:comment """A variable of a catalogue (as for shape:Variable) is dependent (vds:DependentVariable), depending on the dimensions (and
 parameters) it varies with (vds:dependsOnVariable, e.g. dimensions/geodetic and dimensions/time), or independent
-(vds:IndependentVariable, e.g. the parameters of the indices; the dimensional spaces are independent too, and not
-targeted). The CF standard names are exempt: a standard name is a quantity, not a variable on given dimensions
-(some are coordinates themselves, e.g. latitude, time or air_pressure)."""@en ;
+(vds:IndependentVariable): the CF standard names, quantities on no given dimensions (some are coordinates themselves,
+e.g. latitude, time or air_pressure), and the parameters of the indices; the dimensional spaces are independent too,
+and not targeted."""@en ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:prefixes shape:prefixes ;
@@ -72,7 +72,6 @@ targeted). The CF standard names are exempt: a standard name is a quantity, not 
                 ?this rdf:type/rdfs:subClassOf* vds:Variable .
                 FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
                 FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
-                FILTER NOT EXISTS { ?this skos:inScheme/dcterms:isVersionOf <https://w3id.org/climate-change-kg/data/vocabularies/cf-standard-names> }
             }""" ;
     ] ;
     sh:or (
@@ -84,13 +83,15 @@ targeted). The CF standard names are exempt: a standard name is a quantity, not 
 
 shape:DependentVariable a sh:NodeShape ;
     rdfs:label "Dependent variable"@en ;
-    rdfs:comment """What depends on a variable (vds:dependsOnVariable), datasets included, is typed as a dependent variable
-(vds:DependentVariable or a subclass, given by consolidation/dependentVariables.ru), and is not an independent one, the
-two classes being disjoint."""@en ;
+    rdfs:comment """The datasets, and whatever depends on a variable (vds:dependsOnVariable), are typed as dependent variables
+(vds:DependentVariable or a subclass) by the mappings, and not as independent ones, the two classes being disjoint. The
+datasets grouping others (e.g. the output of an ensemble or of an experiment) are dependent as their components, also
+where they do not state the variables they depend on."""@en ;
+    sh:targetClass vds:Dataset ;
     sh:targetSubjectsOf vds:dependsOnVariable ;
     sh:class vds:DependentVariable ;
     sh:not [ sh:class vds:IndependentVariable ] ;
-    sh:message "The variable depends on another one (vds:dependsOnVariable), but it is not a vds:DependentVariable, or it is also a vds:IndependentVariable."@en .
+    sh:message "The dataset, or the variable that depends on another one (vds:dependsOnVariable), is not a vds:DependentVariable, or it is also a vds:IndependentVariable."@en .
 
 shape:VariableDeterminism a sh:NodeShape ;
     rdfs:label "Deterministic or random variable"@en ;
