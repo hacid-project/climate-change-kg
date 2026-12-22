@@ -53,7 +53,8 @@
 # data-sources/cmor-tables/data/variable-iris.json, --slurpfile mip_index
 # data-sources/cmor-tables/data/mip-mapping-index.json, --slurpfile data_issues
 # mapping/data-issues.json (the known issues of the datasets, see
-# ../DECISIONS.md), --slurpfile domains
+# ../DECISIONS.md), --slurpfile time_sampling mapping/time-sampling.json (which
+# sub-daily values are instantaneous, see time_sampling), --slurpfile domains
 # data-sources/cordex-domains/data/CORDEX-CMIP5.json (the domain tables, for
 # the grids of the KG); the modules of this directory, of
 # data-sources/cmip5/mapping (esgf.jq, cmip5-datasets.jq) and of
@@ -123,6 +124,7 @@ $mip_index[0] as $mip_index |
 # tables, from the configuration
 local_variables($standard_output[0]; $level_variables[0]; $local_spec[0]; $entries_by_name; $kg) as $local_variables |
 cordex_variable_index($entries_by_name; $mip_index) as $variable_index |
+($standard_output[0] | sampling_index) as $sampling_index |
 [
     $datasets[] |
     .time_frequency[0] as $frequency |
@@ -138,6 +140,8 @@ cordex_variable_index($entries_by_name; $mip_index) as $variable_index |
             variable_iri_of(.; $frequency; $variable_index; $entries_by_name; $mip_index; $local_variables; $kg)
         )
     ] as $variables |
+    .rcm_name[0] as $model |
+    .time_sampling = (.variable[0] | time_sampling($model; $frequency; $sampling_index; $level_variables[0]; $time_sampling[0])) |
     cordex_dataset_jsonld($variables; $grids)
 ] |
 # each node once

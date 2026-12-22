@@ -55,15 +55,17 @@ def round_datetime($frequency; $up):
     _datetime_string;
 
 # Temporal grids of the time frequencies: [description, grid type, step, period,
-# step in period, offset]
+# step in period, offset]. The type of those shorter than a day depends on
+# whether the values are aggregated over the step or instantaneous (see
+# temporal_grid)
 def _time_frequencies:
     {
-        "1hr": ["one hour", "regular", "PT1H", null, null, null],
-        "3hr": ["three hours", "regular", "PT3H", null, null, null],
-        "6hr": ["six hours", "regular", "PT6H", null, null, null],
+        "1hr": ["one hour", "subdaily", "PT1H", null, null, null],
+        "3hr": ["three hours", "subdaily", "PT3H", null, null, null],
+        "6hr": ["six hours", "subdaily", "PT6H", null, null, null],
         "day": ["day", "regular", "P1D", null, null, null],
         "mon": ["month", "regular", "P1M", null, null, null],
-        "monClim": ["all time aggregated month of the year", "periodic", null, "P1Y", "P1M", null],
+        "monClim": ["all time aggregated month of the year", "regular-periodic", null, "P1Y", "P1M", null],
         "sem": ["season", "regular", "P3M", null, null, "P2M"],
         "yr": ["year", "regular", "P1Y", null, null, null],
         "fx": ["all time", null, null, null, null, null]
@@ -71,28 +73,40 @@ def _time_frequencies:
 
 # Temporal grid of a dataset (input: its ESGF metadata; null if its time
 # interval is not known): its time interval rounded to the time frequency, and
-# the type and values of its grid
-def temporal_grid:
+# the type and values of its grid. $sampling: whether the values at a frequency
+# shorter than a day are aggregated over the step (means, a binning) or
+# instantaneous (points, a point sampling), null if not known (then the grid
+# has its step but is stated to be neither); not used at the other
+# frequencies, whose values are all aggregated
+def temporal_grid($sampling):
     .time_frequency[0] as $frequency |
     if .datetime_start == null or .datetime_stop == null then null
     else
         ([.datetime_start, .datetime_stop] | min | round_datetime($frequency; false)) as $start |
         ([.datetime_start, .datetime_stop] | max | round_datetime($frequency; true)) as $end |
-        (_time_frequencies[$frequency] // error("unknown time frequency \($frequency)")) as [$description, $type, $step, $period, $in_period_step, $offset] |
+        (_time_frequencies[$frequency] // error("unknown time frequency \($frequency)")) as [$description, $frequency_type, $step, $period, $in_period_step, $offset] |
+        (
+            if $frequency_type == "subdaily" then ({means: "regular", points: "points"}[$sampling // ""] // "steps")
+            else $frequency_type
+            end
+        ) as $type |
         {
             $start,
             $end,
             grid_type_id: (if $type != null then [$type, $step, $period, $in_period_step, $offset | values] | join("/") else null end),
             # the class of the quantization, and whether it is bounded: a
-            # periodic one has a finite number of bins, those of a period, and
-            # a constant one a single bin; the others go on indefinitely
+            # periodic one has a finite number of bins, those of a period; the
+            # others go on indefinitely
             quantization_types: {
-                points: ["vds:IntervalSampling", "vds:UnboundedDimensionalSpace"],
+                points: ["vds:RegularPointSampling", "vds:UnboundedDimensionalSpace"],
                 regular: ["vds:SimpleRegularBinning", "vds:UnboundedDimensionalSpace"],
-                periodic: ["vds:SinglePeriodicBinning", "vds:BoundedDimensionalSpace"],
-                constant: ["vds:SingleBinBinning", "vds:BoundedDimensionalSpace"]
+                steps: ["vds:Quantization", "vds:UnboundedDimensionalSpace"],
+                "regular-periodic": ["vds:RegularPeriodicBinning", "vds:BoundedDimensionalSpace"]
             }[$type // ""],
             $step,
+            # each bin has the values of the whole step (the bins are a
+            # partition of time)
+            window_length: (if $type == "regular" then $step else null end),
             $period,
             $in_period_step,
             $offset
@@ -288,6 +302,22 @@ def temporal_iris:
             quantization: (if .grid_type_id != null then "\(ns)dimensions/time/reference-frames/gregorian/quantizations/\(.grid_type_id)" else null end)
         }
     end;
+
+# Node of the quantization of a temporal grid (input: temporal_grid), with its
+# IRI (temporal_iris)
+def temporal_quantization_jsonld:
+    temporal_iris.quantization as $quantization |
+    {
+        "@id": $quantization,
+        "vds:hasValuesOn": id($quantization),
+        "@type": .quantization_types,
+        "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
+        "vds:hasResolutionValue": (.step | typed("xsd:duration")),
+        "vds:hasWindowLengthValue": (.window_length | typed("xsd:duration")),
+        "vds:hasPeriodValue": (.period | typed("xsd:duration")),
+        "vds:hasInPeriodResolutionValue": (.in_period_step | typed("xsd:duration")),
+        "vds:hasOffsetValue": (.offset | typed("xsd:duration"))
+    };
 
 # --- Versions and copies of the datasets on ESGF (the key _esgf of the records
 # of the ESGF metadata harvest, see workflow/scripts/esgf_harvest_records.py and

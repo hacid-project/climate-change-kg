@@ -56,8 +56,19 @@ def normalize_date($roundUp):
     ) |
     datetime_string;
 
+# The id of a temporal grid, for the IRI of its quantization: its type, the
+# distance between the starts of its bins (step), their length if it is another
+# one (window/<window_length>: bins that overlap or leave gaps), and for the
+# periodic ones the period and the step in it
 def grid_type_id:
-    [.grid_type, .step, .period, .in_period_step | strings] | join("/");
+    [
+        .grid_type,
+        .step,
+        (if .window_length != .step then "window", .window_length else empty end),
+        .period,
+        .in_period_step |
+        strings
+    ] | join("/");
 
 # A dimensional space, a variable with values on itself (VDS)
 def on_itself: .has_values_on = ."@id";
@@ -70,9 +81,14 @@ def quantization($grid):
         based_on_ds: {
             "@id": "dimension:time" # xsd:duration
         },
-        # (of the whole time, so unbounded)
-        "@type": [@uri "https://w3id.org/vds/\($grid.class)", "vds:UnboundedDimensionalSpace"],
+        # (of the whole time, so unbounded, but the periodic one with no step,
+        # on a single window: it has only the bins of a period)
+        "@type": [
+            @uri "https://w3id.org/vds/\($grid.class)",
+            if $grid.step then "vds:UnboundedDimensionalSpace" else "vds:BoundedDimensionalSpace" end
+        ],
         resolution_value: $grid.step,
+        window_length_value: $grid.window_length,
         period_value: $grid.period,
         in_period_resolution_value: $grid.in_period_step
     } |

@@ -13,7 +13,8 @@
 # - the simulation, the ensemble, the experiment and the model, with its
 #   institute;
 # - the variables of the dataset, its spatial grid and its temporal grid (the
-#   time interval of the dataset rounded to the time frequency).
+#   time interval of the dataset rounded to the time frequency), or two at 3
+#   hours, if it has both means and instantaneous values.
 # The nodes of the simulations and models are given by functions of
 # cmip5-datasets.jq, also used by the mappings of the sources referring to the
 # CMIP5 simulations.
@@ -75,6 +76,7 @@ def series_key($variable):
         ) |
         {name: $name, iri: ., split: ($split_series[$doc | series_key($name)] // false)}
     ] as $variables |
+    .time_samplings = cmip5_time_samplings($entries_by_name) |
     cmip5_dataset_jsonld($variables)
 ] |
 # each node once

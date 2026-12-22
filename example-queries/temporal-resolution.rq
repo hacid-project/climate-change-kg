@@ -4,7 +4,7 @@ PREFIX dimension: <https://w3id.org/climate-change-kg/data/dimensions/>
 
 # Get temporal resolutions for simulations
 
-SELECT DISTINCT ?simulation ?temporalDiscretization ?temporalResolution ?temporalPeriod
+SELECT DISTINCT ?simulation ?temporalDiscretization ?temporalResolution ?temporalWindowLength ?temporalPeriod
 WHERE {
     ?simulation a cliso:ClimateSimulation;
         vds:hasOutput/vds:dependsOnVariable ?temporalVariable.
@@ -12,6 +12,8 @@ WHERE {
         vds:holdsSpecializationOfVariable* dimension:time;
         vds:adoptsQuantization ?temporalDiscretization.
     OPTIONAL {?temporalDiscretization vds:hasResolutionValue ?temporalResolution}
+    # (of each bin, for the values aggregated in time; none for the instantaneous ones)
+    OPTIONAL {?temporalDiscretization vds:hasWindowLengthValue ?temporalWindowLength}
     OPTIONAL {?temporalDiscretization vds:hasPeriodValue ?temporalPeriod}
 }
 LIMIT 100

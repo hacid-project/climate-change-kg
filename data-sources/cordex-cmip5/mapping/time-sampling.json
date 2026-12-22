@@ -1,0 +1,56 @@
+{
+    "_comment": "Whether the values of the variables of the CORDEX-CMIP5 datasets at frequencies shorter than a day are instantaneous (points) or aggregated over the step (means), where CORDEX_standard_output.json (aggregation of the sub-daily output) does not say it, or where the files of a model differ from it (models: read in the cell_methods of a file of each variable, 2026-12-22). See time_sampling in cordex-variables.jq and ../DECISIONS.md",
+    "level_bases": ["hus", "ta", "ua", "va", "zg"],
+    "means": {
+        "prhmax": "a maximum over the step",
+        "prsn": "a flux, time: mean in the CMIP5 table 3hr",
+        "sfcWindmax": "a maximum over the step"
+    },
+    "models": {
+        "WRF360J": {
+            "points": {
+                "1hr": ["alb", "emiss", "evspsbl", "hfls", "hfss", "rlds", "rlus", "rsds", "rsus", "sund"],
+                "3hr": ["alb", "clt", "emiss", "hfls", "hfss", "rlds", "rlus", "rlut", "rsds", "rsus", "sic", "snm", "sst"],
+                "6hr": ["alb", "clt", "emiss", "hfls", "hfss", "rlds", "rlus", "rsds", "rsus", "sic", "sst"]
+            },
+            "means": {
+                "3hr": ["snw"]
+            }
+        },
+        "WRF360K": {
+            "points": {
+                "1hr": ["alb", "emiss", "evspsbl", "hfls", "hfss", "rlds", "rlus", "rsds", "rsus", "sund"],
+                "3hr": ["alb", "clt", "emiss", "hfls", "hfss", "rlds", "rlus", "rlut", "rsds", "rsus", "sic", "snm", "sst"],
+                "6hr": ["alb", "clt", "emiss", "hfls", "hfss", "rlds", "rlus", "rsds", "rsus", "sic", "sst"]
+            },
+            "means": {
+                "3hr": ["snw"]
+            }
+        },
+        "WRF360L": {
+            "points": {
+                "1hr": ["alb", "evspsbl", "hfls", "hfss", "rlds", "rsds", "rsus", "sund"],
+                "3hr": ["alb", "clt", "emiss", "hfls", "hfss", "rlds", "rlus", "rlut", "rsds", "rsus", "sst"],
+                "6hr": ["alb", "clt", "emiss", "hfls", "hfss", "rlds", "rlus", "rsds", "rsus", "sst"]
+            },
+            "means": {
+                "3hr": ["snw"]
+            }
+        },
+        "RegCM4-3": {
+            "points": {
+                "6hr": ["rlut", "rsdt"]
+            }
+        },
+        "RegCM4-7": {
+            "points": {
+                "3hr": ["zo"]
+            }
+        },
+        "RegCM4.7": {
+            "points": {
+                "3hr": ["zo"]
+            }
+        }
+    }
+}

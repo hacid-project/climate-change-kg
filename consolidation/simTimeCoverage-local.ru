@@ -27,12 +27,6 @@ INSERT {
             vds:hasStartDateTime ?simulationStartTime;
             vds:hasEndDateTime ?simulationEndTime;
             vds:hasDurationValue ?simulationDuration.
-        ?simulationQuantization
-#            a ?finestTemporalQuantizationType;
-            a vds:SimpleRegularBinning, vds:UnboundedDimensionalSpace;
-            vds:hasValuesOn ?simulationQuantization;
-            vds:hasResolutionValue ?minResolution.
-#           vds:hasPeriodValue ?minGridPeriod.
     }
 }
 WHERE {
@@ -41,15 +35,16 @@ WHERE {
             ?simulationGraph ?simulationOutput
             (MIN(?startTime) AS ?simulationStartTime)
             (MAX(?endTime)AS ?simulationEndTime) 
-#            (MAX(?quantizationTypeId) AS ?mostFineGrainedQuantizationTypeId)
-            # The finest resolution: the durations are not ordered in SPARQL
-            # (MIN gives an arbitrary one), so the minimum is taken on a key
-            # that sorts as their approximate length in seconds. A quantization
-            # without resolution (e.g. a periodic one) has the key "none",
-            # which sorts last: MIN gives no value at all if the expression is
-            # unbound for a solution of the group
-            (MIN(COALESCE(?resolutionKey, "none")) AS ?minResolutionKey)
-#            (MIN(?gridPeriod) AS ?minGridPeriod)
+            # The finest quantization, that of the finest resolution: the
+            # durations are not ordered in SPARQL (MIN gives an arbitrary one),
+            # so the minimum is taken on a key that sorts as their approximate
+            # length in seconds and, at the same resolution, by the type of the
+            # quantization (a binning first, then the instantaneous values),
+            # followed by its IRI. A quantization without resolution (a periodic
+            # one on a single window) has the key "none", which sorts last: MIN
+            # gives no value at all if the expression is unbound for a solution
+            # of the group
+            (MIN(COALESCE(?quantizationKey, "none")) AS ?minQuantizationKey)
         WHERE {
 	        # (the simulations, and the statistical downscalings, which are not
 	        # simulations: their runs and ensembles, see
@@ -71,6 +66,14 @@ WHERE {
                 ];
                 vds:adoptsQuantization ?quantization.
             ?quantization a ?quantizationType.
+            VALUES (?quantizationType ?quantizationTypeOrder) {
+                (vds:SimpleRegularBinning "1")
+                (vds:RegularPointSampling "2")
+                # (with a resolution, neither known to be a binning nor a point
+                # sampling)
+                (vds:Quantization "3")
+                (vds:RegularPeriodicBinning "4")
+            }.
             OPTIONAL {
                 ?quantization vds:hasResolutionValue ?resolution.
                 BIND(STR(?resolution) AS ?duration)
@@ -83,15 +86,10 @@ WHERE {
                     COALESCE(xsd:integer(REPLACE(?duration, "^.*T([0-9]+H)?([0-9]+M)?([0-9]+)S$", "$3")), 0)
                     AS ?seconds
                 )
-                BIND(CONCAT(SUBSTR("000000000000", STRLEN(STR(?seconds)) + 1), STR(?seconds), " ", ?duration) AS ?resolutionKey)
+                BIND(CONCAT(SUBSTR("000000000000", STRLEN(STR(?seconds)) + 1), STR(?seconds)) AS ?resolutionKey)
             }.
-#                OPTIONAL {?quantization vds:hasPeriodValue ?gridPeriod}.
-            VALUES (?quantizationType ?quantizationTypeId) {
-                (vds:SimpleRegularBinning 'regular')
-                (vds:SinglePeriodicBinning 'periodic')
-                (vds:RegularPeriodicBinning 'regular-periodic')
-                (vds:SingleBinBinning 'constant')
-            }.
+            # (out of the OPTIONAL, where the type is not in scope)
+            BIND(CONCAT(?resolutionKey, " ", ?quantizationTypeOrder, " ", STR(?quantization)) AS ?quantizationKey)
             FILTER NOT EXISTS {
                 ?simulationOutput vds:dependsOnVariable [
                     vds:basedOnDimensionalSpace+ dimension:time;
@@ -101,7 +99,8 @@ WHERE {
         }
         GROUP BY ?simulationGraph ?simulationOutput
     }
-    BIND(IF(?minResolutionKey != "none", STRDT(STRAFTER(?minResolutionKey, " "), xsd:duration), ?none) AS ?minResolution)
+    # (the quantization is described by the mapping of the datasets that adopt it)
+    BIND(IF(?minQuantizationKey != "none", IRI(REPLACE(?minQuantizationKey, "^.* ", "")), ?none) AS ?simulationQuantization)
     BIND(CONCAT(STR(?simulationStartTime), " ", STR(?simulationEndTime)) AS ?simInterval)
     BIND("(.*) (.*)" AS ?re)
     BIND(
@@ -127,14 +126,7 @@ WHERE {
     # Without a resolution (no component with a regular temporal grid), the
     # output has only its temporal region and specialization: the grid and its
     # quantization are left unbound, and their triples are not inserted
-    BIND(
-        CONCAT(
-#            ?mostFineGrainedQuantizationTypeId,
-            'regular',
-            CONCAT ('/', STR(?minResolution))
-#            COALESCE(CONCAT ('/', STR(?minGridPeriod)), '')
-        ) AS ?gridTypeId
-    ).
+    BIND(STRAFTER(STR(?simulationQuantization), "/quantizations/") AS ?gridTypeId).
     # The temporal grid has the IRI given by the mappings to the grid of the
     # same region and quantization (<region>/quantized/<quantization>, see
     # temporal_iris in data-sources/cmip5/mapping/esgf.jq), so that it is the
@@ -149,14 +141,6 @@ WHERE {
                 ?gridTypeId
             )
         ) AS ?simulationTemporalGrid
-    ).
-    BIND(
-        IRI(
-            CONCAT(
-                "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantizations/",
-                ?gridTypeId
-            )
-        ) AS ?simulationQuantization
     ).
 
     # The duration of the interval: the difference between its end and its start

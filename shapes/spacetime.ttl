@@ -309,6 +309,48 @@ shape:Amount-unit a sh:PropertyShape ;
     sh:message "An amount is measured in exactly one unit of measure (vds:isMeasuredIn), a vds:UnitOfMeasure."@en .
 
 
+shape:TimeBinning a sh:NodeShape ;
+    rdfs:label "Regular binning of time"@en ;
+    rdfs:comment """A regular binning of time with a resolution (the duration between the starts of consecutive bins)
+has the length of the window of its bins (vds:hasWindowLengthValue), a duration: equal to the resolution if the bins
+follow one another, longer if they overlap (e.g. the 20-year climatologies every 10 years), shorter if they leave gaps
+(e.g. the winters). Without a resolution (a periodic binning on a single window) it has no window length: it is the
+interval of the grids that adopt it."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                VALUES ?type { vds:RegularBinning vds:SimpleRegularBinning vds:RegularPeriodicBinning }
+                ?this a ?type ; vds:basedOnDimensionalSpace+ <https://w3id.org/climate-change-kg/data/dimensions/time> .
+            }"""
+    ] ;
+    sh:property [
+        sh:path vds:hasWindowLengthValue ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:duration ;
+        sh:message "A regular binning of time has at most one window length, an xsd:duration."@en
+    ] ;
+    sh:xone (
+        [
+            sh:property [ sh:path vds:hasResolutionValue ; sh:minCount 1 ] ;
+            sh:property [ sh:path vds:hasWindowLengthValue ; sh:minCount 1 ]
+        ]
+        [
+            sh:property [ sh:path vds:hasResolutionValue ; sh:maxCount 0 ] ;
+            sh:property [ sh:path vds:hasWindowLengthValue ; sh:maxCount 0 ]
+        ]
+    ) ;
+    sh:message "A regular binning of time has both a resolution and a window length, or neither (vds:hasResolutionValue, vds:hasWindowLengthValue)."@en .
+
+shape:WindowLength a sh:NodeShape ;
+    rdfs:label "Window length"@en ;
+    rdfs:comment "Only the regular binnings have a window length: not e.g. a point sampling, whose values are instantaneous."@en ;
+    sh:targetSubjectsOf vds:hasWindowLengthValue ;
+    sh:class vds:RegularBinning ;
+    sh:message "Only a vds:RegularBinning has a window length (vds:hasWindowLengthValue)."@en .
+
+
 shape:PeriodicBinning a sh:NodeShape ;
     rdfs:label "Periodic binning"@en ;
     rdfs:comment "A periodic binning (e.g. the months of each year) has exactly one period and one resolution in it, durations."@en ;

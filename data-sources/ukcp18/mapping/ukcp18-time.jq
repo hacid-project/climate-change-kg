@@ -22,8 +22,8 @@ def str_to_duration:
 # - land-prob, at a level in a scenario: a climatology of the period of the
 #   time slice (20y) in which each sample is at the level, by month or season
 #   (one nominal year, 3000 or 3001, in the files), so the period of the time
-#   slice, on the periodic grid of the climatologies of that period (mon-20y,
-#   seas-20y);
+#   slice, on the periodic grid of the months or seasons of the year (mon-gwl,
+#   seas-gwl);
 # - land-derived, at 2 and 4 °C: 50 years (Gohar et al. 2018, "a 50 year time
 #   series for each of the global warming levels"), with nominal dates in the
 #   files (3001-3050, or 3015-3064 for the files on the standard calendar), so
@@ -52,76 +52,62 @@ def dataset_to_interval($gwl):
     end;
 
 # the key of the temporal grid of a dataset (frequency_to_grid): its
-# frequency, or, at a level in a scenario (land-prob), the climatology of its
-# time slice at that frequency (e.g. mon-20y)
+# frequency, with (see DECISIONS.md, "Time"):
+# - the time slice of the climatologies of land-prob (e.g. mon-20y), which their
+#   metadata give apart (time_slice_type), as in the frequency of the other
+#   collections;
+# - at a global warming level in a scenario (land-prob), the climatology of the
+#   single period in which each sample is at the level (e.g. mon-gwl);
+# - for the North Atlantic Oscillation index of the winter, naodjf, its season
 def grid_key($gwl):
     if is_unpositioned($gwl) and (.date_interval | not) then
+        "\(.frequency)-gwl"
+    elif .collection == "land-prob" and (.time_slice_type | IN("20y", "30y")) then
         "\(.frequency)-\(.time_slice_type)"
+    elif .variable == "naodjf" then
+        "\(.frequency)-djf"
     else
         .frequency
     end;
 
-# the temporal grid of a frequency of UKCP18 (the step, and for the
-# climatologies the period and the step in the period)
+# the temporal grid of a frequency of UKCP18: the distance between the starts
+# of its bins (step) and the length of the span each has the values of
+# (window_length), and for the climatologies by month or season the period and
+# the step in the period
 def frequency_to_grid:
-    (
-        {
-            regular: {
-                type: "RegularBinning",
-                instances: {
-                    "1hr": "PT1H",
-                    "3hr": "PT3H",
-                    day: "P1D",
-                    mon: "P1M",
-                    seas: "P3M",
-                    ann: "P1Y",
-                    "ann-20y": "P20Y",
-                    "ann-30y": "P30Y"
-                }
-            },
-            "regular-periodic": {
-                type: "RegularPeriodicBinning",
-                instances: {
-                    "mon-20y": {
-                        in_period_step: "P1M",
-                        period: "P1Y",
-                        step: "P20Y"
-                    },
-                    "mon-30y":  {
-                        in_period_step: "P1M",
-                        period: "P1Y",
-                        step: "P30Y"
-                    },
-                    "seas-20y":  {
-                        in_period_step: "P3M",
-                        period: "P1Y",
-                        step: "P20Y"
-                    },
-                    "seas-30y":  {
-                        in_period_step: "P3M",
-                        period: "P1Y",
-                        step: "P30Y"
-                    }
-                }
-            }
-        } |
-        to_entries | [
-            .[] |
-            .key as $grid_type | .value |
-            .type as $class | .instances | to_entries | .[] |
-            .value |=
-                if isempty(. | strings) | not then {
-                    step: .,
-                    period: null,
-                    in_period_step: null
-                } end + {
-                    $grid_type,
-                    $class
-                }
-        ] | from_entries
-    ) as $frequency_map |
-
-    $frequency_map[.];
+    # bins one after the other
+    def steps($step): {$step, window_length: $step};
+    # climatologies of periods of a length, one every 10 years (the ones of a
+    # file overlap: 2009-2029, 2019-2039...)
+    def climatology($window_length): {step: "P10Y", $window_length};
+    # by month or season of the year
+    def of_year($in_period_step): . + {period: "P1Y", $in_period_step};
+    {
+        "1hr": steps("PT1H"),
+        "3hr": steps("PT3H"),
+        day: steps("P1D"),
+        mon: steps("P1M"),
+        seas: steps("P3M"),
+        ann: steps("P1Y"),
+        # a winter (December to February) of each year
+        "ann-djf": {step: "P1Y", window_length: "P3M"},
+        "ann-20y": climatology("P20Y"),
+        "ann-30y": climatology("P30Y"),
+        "mon-20y": (climatology("P20Y") | of_year("P1M")),
+        "mon-30y": (climatology("P30Y") | of_year("P1M")),
+        "seas-20y": (climatology("P20Y") | of_year("P3M")),
+        "seas-30y": (climatology("P30Y") | of_year("P3M")),
+        # on a single period, the interval of the dataset
+        "mon-gwl": ({} | of_year("P1M")),
+        "seas-gwl": ({} | of_year("P3M"))
+    }[.] |
+    values |
+    {step: null, window_length: null, period: null, in_period_step: null} + . |
+    if .period then
+        .grid_type = "regular-periodic" | .class = "RegularPeriodicBinning"
+    else
+        .grid_type = "regular" | .class = "SimpleRegularBinning"
+    end;
 
 # the time of a dataset (a file): its temporal grid on its interval
 def dataset_to_variable($interval; $gwl):

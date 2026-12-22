@@ -387,6 +387,33 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
 
 ## Time (`mapping/ukcp18-time.jq`, `mapping/time.jq`)
 
+- **Resolution and window length of the temporal grids** (decision of M. Ceriani, 2026-12-22). The resolution of a grid
+  (`vds:hasResolutionValue`) is the distance between the starts of its bins, and its window length
+  (`vds:hasWindowLengthValue`, VDS 2.5.0) the length of the span whose values each bin has, always stated:
+
+  | Files | Resolution | Window length | Period | In-period resolution | Quantization |
+  |:--|:--|:--|:--|:--|:--|
+  | `1hr`, `3hr`, `day`, `mon`, `seas`, `ann` | the step | the step | - | - | `regular/P1M` |
+  | `ann-20y`, `ann-30y` | `P10Y` | `P20Y`, `P30Y` | - | - | `regular/P10Y/window/P20Y` |
+  | `mon-20y`, `mon-30y` | `P10Y` | `P20Y`, `P30Y` | `P1Y` | `P1M` | `regular-periodic/P10Y/window/P20Y/P1Y/P1M` |
+  | `seas-20y`, `seas-30y` | `P10Y` | `P20Y`, `P30Y` | `P1Y` | `P3M` | `regular-periodic/P10Y/window/P20Y/P1Y/P3M` |
+  | `naodjf` (`land-indices`, `ann`) | `P1Y` | `P3M` | - | - | `regular/P1Y/window/P3M` |
+  | `land-prob` at a global warming level | - | - | `P1Y` | `P1M`, `P3M` | `regular-periodic/P1Y/P1M` |
+
+  - **Climatologies.** Read in the time axes and time bounds of files of each case at CEDA (2026-12-22): the periods of a
+    file overlap, one every 10 years (December 2009 to November 2029, December 2019 to November 2039...: 8 periods of 20
+    years and 7 of 30 in 2009-2099, 6 and 5 in 2009-2079), each with one value, 12 or 4. Up to release 4.4.0 the length
+    of the period was given as resolution (`regular-periodic/P20Y/P1Y/P1M`). The files of a past period
+    (e.g. 198012-200011) have that period only: they are on the same quantization, whose resolution they do not show.
+    The periods of the different files are not on one lattice of 10 years (they start in 1960, 1980 and 2009): the start
+    is that of the interval of each grid, and no offset is stated.
+  - **`land-prob`.** The metadata give the time slice (`time_slice_type`: `1y`, `20y`, `30y`) apart from the frequency
+    (`ann`, `mon`, `seas`). It was not used for the files with dates: the 5,454 climatologies of 20 and 30 years were on
+    the grids of the plain series (`regular/P1Y`, `regular/P1M`, `regular/P3M`).
+  - **`naodjf`.** The frequency is `ann`, but each value is on a winter (time bounds from 1 December to 1 March): bins of
+    3 months, one each year, with gaps between them.
+  - **Hourly values.** The `1hr` and `3hr` files (`land-cpm`: `pr`, `tas`, `sfcWind`, `wsgmax10m`) have cell methods
+    `time: mean` (12 files read): they are binnings, not point samplings.
 - **Datasets at a global warming level: intervals with no position, of
   which only the duration is given.** The time of a dataset at a level of
   global warming is a period of the projection in which the level is reached,
@@ -401,9 +428,10 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
     For each sample, the 20 years whose mean is closest to the level; the
     files are climatologies of those years, a year of 12 months or 4 seasons
     (dated December 3000 to November 3001, 360-day calendar). Their grid is
-    periodic, as for the climatologies with dates:
-    `dimensions/time/regions/P20Y/quantized/regular-periodic/P20Y/P1Y/P1M`
-    (`P3M` for the seasons), on `dimensions/time/quantized/regular-periodic/P20Y/P1Y/P1M`.
+    periodic, the months (or seasons, `P3M`) of the year on that single period:
+    `dimensions/time/regions/P20Y/quantized/regular-periodic/P1Y/P1M` (up to
+    release 4.4.0 `regular-periodic/P20Y/P1Y/P1M`, with the length of the
+    period as resolution).
   - land-derived, of a level (`gwl2`, `gwl4`): `dimensions/time/regions/P50Y`,
     50 years as in the method of the level (Gohar et al., 2018: the mean of
     the 25 years in which the member reaches the level, with the detrended

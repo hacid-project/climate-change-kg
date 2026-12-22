@@ -433,6 +433,8 @@ def cordex_simulation_jsonld:
 # - statistical_model (optional): the rule of statistical_downscaling_models
 #   (mapping/data-issues.json) if the model is a statistical downscaling model
 #   (see datasets.jq);
+# - time_sampling (optional): how its variable is sampled in time, at a
+#   frequency shorter than a day (time_sampling in cordex-variables.jq);
 # - driving_model: the CMIP5 model id of the driving model (in the search
 #   results prefixed by its institution, e.g. MOHC-HadGEM2-ES, normalised by
 #   datasets.jq);
@@ -447,7 +449,7 @@ def cordex_simulation_jsonld:
 def cordex_dataset_jsonld($variables; $grids):
     (ns + "datasets/\(.master_id)") as $dataset |
     ([.experiment[]] | scenario_iris | map(id(.))) as $refers_to_scenario |
-    temporal_grid as $time |
+    temporal_grid(.time_sampling) as $time |
     ($time | temporal_iris) as $time_iris |
     (.rcm_name[0]) as $rcm_name |
     (.master_id | split(".")[3]) as $institute |
@@ -523,16 +525,7 @@ def cordex_dataset_jsonld($variables; $grids):
                     "vds:adoptsQuantization": id($time_iris.quantization),
                     "vds:hasExactBoundingRegion": id($time_iris.region)
                 },
-                {
-                    "@id": $time_iris.quantization,
-                    "vds:hasValuesOn": id($time_iris.quantization),
-                    "@type": .quantization_types,
-                    "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
-                    "vds:hasResolutionValue": (.step | typed("xsd:duration")),
-                    "vds:hasPeriodValue": (.period | typed("xsd:duration")),
-                    "vds:hasInPeriodResolutionValue": (.in_period_step | typed("xsd:duration")),
-                    "vds:hasOffsetValue": (.offset | typed("xsd:duration"))
-                }
+                temporal_quantization_jsonld
             )
         )
     ) |

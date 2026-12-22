@@ -43,7 +43,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   - the units of measure, the physical dimensions, time, space and most vertical coordinates are unbounded continua;
   - the geodetic dimension, its axes and reference frames, and the solar zenith angle, are bounded continua;
   - the quantizations of the geodetic dimension and of its axes are bounded, those of time unbounded, but for the
-    months of the year (`quantizations/periodic/P1Y/P1M`), a finite number of bins.
+    months and seasons of the year on a single period (`quantizations/regular-periodic/P1Y/P1M`), a finite number of
+    bins.
 
   The new `shape:DimensionalSpaceContinuity` and `shape:DimensionalSpaceBoundedness` (`shapes/spacetime.ttl`) check them.
   `shape:VariableDependence` now also reports a variable both dependent and independent, as a violation; that a dependent
@@ -53,13 +54,44 @@ section of the new version, and quotes them in the release notes, in the GitHub 
   files. The 18 temporal grids with no interval that the series shared (`.../gregorian/quantized/<grid>`,
   `dimensions/time/quantized/<grid>`) are no longer in the KG: the frequency of a series is given by the quantization of
   its grid (`vds:adoptsQuantization`). See `data-sources/ukcp18/DECISIONS.md`.
-- **Period of the CMIP5 monthly climatologies**: the period and the resolution in it were swapped. The quantization of
-  the months of the year has now period (`vds:hasPeriodValue`) `P1Y` and in-period resolution
-  (`vds:hasInPeriodResolutionValue`) `P1M`, and its IRI and those of the grids on it follow
-  (`.../quantizations/periodic/P1Y/P1M`, was `.../periodic/P1M/P1Y`).
+- **Resolution and window length of the temporal grids**: every binning of time now states, besides its resolution (the
+  distance between the starts of its bins), its window length (`vds:hasWindowLengthValue`, VDS 2.5.0: the length of the
+  span whose values each bin has), equal to it but for:
+  - the UKCP18 climatologies of 20 and 30 years, one every 10 years (their periods overlap): resolution `P10Y`, window
+    length `P20Y` or `P30Y`, which was given as resolution (`quantizations/regular-periodic/P10Y/window/P20Y/P1Y/P1M`,
+    was `.../regular-periodic/P20Y/P1Y/P1M`). The 5,454 ones of `land-prob` with dates were on the grids of the plain
+    series (`regular/P1M`, `regular/P3M`, `regular/P1Y`);
+  - the winter North Atlantic Oscillation index of UKCP18 (`naodjf`), 3 months of each year (`regular/P1Y/window/P3M`,
+    was `regular/P1Y`).
+
+  The climatologies on a single period (UKCP18 `land-prob` at a global warming level, CMIP5 `monClim`) have neither:
+  their period is the interval of the grid. See `data-sources/ukcp18/DECISIONS.md`, "Time". The new
+  `shape:TimeBinning` and `shape:WindowLength` (`shapes/spacetime.ttl`) check it.
+- **Instantaneous values**: the CMIP5 and CORDEX-CMIP5 datasets shorter than a day whose values are instantaneous are on
+  a `vds:RegularPointSampling` (`quantizations/points/PT6H`), no longer on a binning (`regular/PT6H`), as defined in the
+  tables of the variables of each project and, for some regional models, as read in their files: 566 CMIP5 datasets
+  and 14,928 CORDEX-CMIP5 ones. 455 other CMIP5 datasets have both means and instantaneous values, and depend on both
+  grids. Where it is not known, the grid adopts a `vds:Quantization` that states only the resolution (`steps/PT6H`): 5
+  CMIP5 datasets and 61 CORDEX-CMIP5 ones. See `data-sources/cmip5/DECISIONS.md` and
+  `data-sources/cordex-cmip5/DECISIONS.md`, "Means and instantaneous values".
+- **CMIP5 monthly climatologies** (15 datasets, `monClim`): the period and the resolution in it were swapped, and the
+  class was that of a periodic binning with one bin in each period. The quantization of the months of the year is now a
+  `vds:RegularPeriodicBinning` with period (`vds:hasPeriodValue`) `P1Y` and in-period resolution
+  (`vds:hasInPeriodResolutionValue`) `P1M` (`.../quantizations/regular-periodic/P1Y/P1M`, was `.../periodic/P1M/P1Y`).
+  Their interval is that of the climatology, 1986-2005, no longer the nominal year of the ESGF metadata.
+- **Time coverage of the simulations** (`consolidation/simTimeCoverage-local.ru`): the temporal grid of the output of a
+  simulation adopts the quantization with the finest resolution among those of its datasets, as described by their
+  mapping (a binning, if there are also instantaneous values at the same resolution), rather than a regular binning
+  made by the update.
+- **Inputs of the processes** (`shapes/simulations.ttl`): the new `shape:ProcessInput` (warning) asks that every process
+  that consumes data (`vds:DataConsumingProcess`) has an input (`vds:hasInput`), or is composed of processes that have
+  one. It replaces the check on the transformations of projections, which left out the downscalings: none of them states
+  its input, but only the simulation it downscales (`cliso:isDownscalingOf`). That the processes have an output was
+  already checked (`shape:ProcessOutput`).
 - **VDS 2.5.0** (in preparation): it adds `vds:UnboundedDimensionalSpace` and states these dichotomies as disjoint
-  unions. The KG loads it from a commit of its development branch: to be replaced by the release before the next release
-  of the KG.
+  unions; it extends the binnings to bins that overlap or leave gaps, and adds `vds:hasWindowLength` and
+  `vds:hasWindowLengthValue`. The KG loads it from a commit of its development branch: to be replaced by the release
+  before the next release of the KG.
 
 ## 4.4.0 - 2026-12-18
 
