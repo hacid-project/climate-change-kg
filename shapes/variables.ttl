@@ -59,7 +59,7 @@ indices (vds:IndependentVariable) are in no scheme or collection."""@en ;
 
 shape:VariableDependence a sh:NodeShape ;
     rdfs:label "Dependence of a variable"@en ;
-    rdfs:comment """A variable of a catalogue (as for shape:Variable) is dependent, depending on the dimensions (and
+    rdfs:comment """A variable of a catalogue (as for shape:Variable) is dependent (vds:DependentVariable), depending on the dimensions (and
 parameters) it varies with (vds:dependsOnVariable, e.g. dimensions/geodetic and dimensions/time), or independent
 (vds:IndependentVariable, e.g. the parameters of the indices; the dimensional spaces are independent too, and not
 targeted). The CF standard names are exempt: a standard name is a quantity, not a variable on given dimensions
@@ -76,11 +76,42 @@ targeted). The CF standard names are exempt: a standard name is a quantity, not 
             }""" ;
     ] ;
     sh:or (
-        [ sh:path vds:dependsOnVariable ; sh:minCount 1 ]
+        [ sh:class vds:DependentVariable ; sh:property [ sh:path vds:dependsOnVariable ; sh:minCount 1 ] ]
         [ sh:class vds:IndependentVariable ]
     ) ;
     sh:severity sh:Warning ;
-    sh:message "The variable is neither dependent (it depends on no variable, vds:dependsOnVariable) nor independent (vds:IndependentVariable)."@en .
+    sh:message "The variable is neither dependent (vds:DependentVariable, with the variables it depends on, vds:dependsOnVariable) nor independent (vds:IndependentVariable)."@en .
+
+shape:DependentVariable a sh:NodeShape ;
+    rdfs:label "Dependent variable"@en ;
+    rdfs:comment """What depends on a variable (vds:dependsOnVariable), datasets included, is typed as a dependent variable
+(vds:DependentVariable or a subclass, given by consolidation/dependentVariables.ru), and is not an independent one, the
+two classes being disjoint."""@en ;
+    sh:targetSubjectsOf vds:dependsOnVariable ;
+    sh:class vds:DependentVariable ;
+    sh:not [ sh:class vds:IndependentVariable ] ;
+    sh:message "The variable depends on another one (vds:dependsOnVariable), but it is not a vds:DependentVariable, or it is also a vds:IndependentVariable."@en .
+
+shape:VariableDeterminism a sh:NodeShape ;
+    rdfs:label "Deterministic or random variable"@en ;
+    rdfs:comment """A variable of a catalogue (as for shape:Variable, the CF standard names included) is either deterministic
+(vds:DeterministicVariable) or random (vds:RandomVariable). The datasets and the dimensional spaces, not targeted, are
+deterministic by their classes."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this rdf:type/rdfs:subClassOf* vds:Variable .
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:Dataset }
+                FILTER NOT EXISTS { ?this rdf:type/rdfs:subClassOf* vds:DimensionalSpace }
+            }""" ;
+    ] ;
+    sh:xone (
+        [ sh:class vds:DeterministicVariable ]
+        [ sh:class vds:RandomVariable ]
+    ) ;
+    sh:message "The variable is not either deterministic (vds:DeterministicVariable) or random (vds:RandomVariable): it is neither, or both."@en .
 
 shape:Variable-label a sh:PropertyShape ;
     sh:path rdfs:label ;

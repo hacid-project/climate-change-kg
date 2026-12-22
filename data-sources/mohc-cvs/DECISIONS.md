@@ -60,6 +60,8 @@ methods, operations) to the KG.
   cell, a station, a river reach, a coast) over a period (a year, a season, a
   return period); the depth of the ocean indices (dissolved oxygen, pH) is
   fixed.
+- **Class.** The indices are also `vds:DeterministicVariable`s, as the CF and
+  MIP variables: a value for each place and period.
 
 - **Labels of schemes and collections.** The schemes of the indices and their
   collections are labelled with the name of the scheme (`mapping/indices.jq`),

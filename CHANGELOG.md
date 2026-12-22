@@ -7,6 +7,21 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+### Knowledge graph
+
+- **Explicit types of the variables**: what depends on a variable (`vds:dependsOnVariable`) is explicitly a
+  `vds:DependentVariable`, by the new consolidation update `consolidation/dependentVariables.ru`, run last. In release
+  4.4.0 the type followed only from the domain of the property, an inference that the endpoint does not serve: of the
+  844,002 dependent variables, 778,436 had it neither stated nor from a subclass (776,772 datasets, 1,664 MIP and
+  local variables). The 65,373 probabilistic datasets and variables have it from their classes
+  (`vds:QuantileFunction`, `vds:ProbabilityDensityFunction`, `vds:Sample`), and it is not repeated on them. The 193
+  indices (79 Climdex, 114 MOHC) and the 4 parameters of the Climdex indices, neither deterministic nor random, are
+  now `vds:DeterministicVariable`s, as the other variables (`data-sources/climdex/mapping/climdex.jq`,
+  `data-sources/mohc-cvs/mapping/indices.jq`).
+- **Shapes** (`shapes/variables.ttl`): `shape:VariableDependence` asks for the type `vds:DependentVariable`; the new
+  `shape:DependentVariable` checks it on whatever depends on a variable, datasets included, and the new
+  `shape:VariableDeterminism` that a variable is either deterministic or random.
+
 ## 4.4.0 - 2026-12-18
 
 ### Knowledge graph
