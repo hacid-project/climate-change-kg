@@ -361,7 +361,32 @@
       "dlat": "0.22",
       "pollon": "83.0",
       "pollat": "42.5",
-      "source": "The output files of OURANOS CRCM5 on NAM-22, read 2026-12-07 through OPeNDAP on cordexesg.dmi.dk (tas_NAM-22_CCCma-CanESM2_historical_r1i1p1_OURANOS-CRCM5_v1_day_19500101-19501231.nc); differences from the grid of the domain: 340 × 300 points, not 310 × 260; first point -33.9900, -30.7100, not -33.99, -28.51."
+      "source": "The output files of OURANOS CRCM5 on NAM-22, read 2026-12-07 through OPeNDAP on cordexesg.dmi.dk (tas_NAM-22_CCCma-CanESM2_historical_r1i1p1_OURANOS-CRCM5_v1_day_19500101-19501231.nc); differences from the grid of the domain: 340 × 300 points, not 310 × 260; first point -33.9900, -30.7100, not -33.99, -28.51.",
+      "by_institute": true
+    },
+    {
+      "rcm_name": "CRCM5",
+      "institute": "UQAM",
+      "institutes": [
+        "UQAM"
+      ],
+      "domain_id": "NAM-22",
+      "region": "3",
+      "domain": "North America",
+      "CORDEX_domain": "NAM-22",
+      "type": "rotated",
+      "nlon": "340",
+      "nlat": "320",
+      "ll_lon": "-33.99",
+      "ur_lon": "40.59",
+      "ll_lat": "-32.91",
+      "ur_lat": "37.27",
+      "dlon": "0.22",
+      "dlat": "0.22",
+      "pollon": "83.0",
+      "pollat": "42.5",
+      "source": "The output files of UQAM CRCM5 on NAM-22, read 2026-12-21 through OPeNDAP on tds.gdex.ucar.edu (tas.hist.CanESM2.CRCM5-UQAM.mon.NAM-22.raw.nc); differences from the grid of the domain: 340 × 320 points, not 310 × 260; first point -33.9900, -32.9100, not -33.99, -28.51.",
+      "by_institute": true
     },
     {
       "rcm_name": "CanRCM4",
@@ -385,6 +410,98 @@
       "pollon": "83.0",
       "pollat": "42.5",
       "source": "The output files of CCCma CanRCM4 on NAM-22, read 2026-12-07 through OPeNDAP on psl.noaa.gov (hfls_NAM-22_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc); differences from the grid of the domain: first point -33.9900, -28.7100, not -33.99, -28.51."
+    },
+    {
+      "rcm_name": "REMO2015",
+      "institute": "GERICS",
+      "institutes": [
+        "GERICS"
+      ],
+      "domain_id": "NAM-22",
+      "region": "3",
+      "domain": "North America",
+      "CORDEX_domain": "NAM-22",
+      "type": "rotated",
+      "nlon": "305",
+      "nlat": "255",
+      "ll_lon": "-33.55",
+      "ur_lon": "33.33",
+      "ll_lat": "-28.07",
+      "ur_lat": "27.81",
+      "dlon": "0.22",
+      "dlat": "0.22",
+      "pollon": "83.0",
+      "pollat": "42.5",
+      "source": "The output files of GERICS REMO2015 on NAM-22, read 2026-12-21 through OPeNDAP on tds.gdex.ucar.edu (tas.hist.HadGEM2-ES.REMO2015.mon.NAM-22.raw.nc); differences from the grid of the domain: 305 × 255 points, not 310 × 260; first point -33.5500, -28.0700, not -33.99, -28.51."
+    },
+    {
+      "rcm_name": "RegCM4",
+      "institute": "ISU",
+      "institutes": [
+        "ISU"
+      ],
+      "domain_id": "NAM-22",
+      "region": "3",
+      "domain": "North America",
+      "CORDEX_domain": "NAM-22",
+      "type": "projected",
+      "projection": "rotated mercator projection (azimuth_of_central_line 90, false_easting 0.0, false_northing 0.0, latitude_of_projection_origin 46.5, longitude_of_projection_origin 263, scale_factor_at_projection_origin 1)",
+      "nx": "334",
+      "ny": "278",
+      "dx": "25000",
+      "dy": "25000",
+      "ll_lon": "-174.7283",
+      "ll_lat": "9.2001",
+      "ur_lon": "-19.0633",
+      "ur_lat": "76.307",
+      "source": "The output files of ISU RegCM4 on NAM-22, read 2026-12-21 through OPeNDAP on tds.gdex.ucar.edu (tas.hist.GFDL-ESM2M.RegCM4.mon.NAM-22.raw.nc); differences from the grid of the domain: coordinates x, y (rotated_mercator), not rotated.",
+      "by_institute": true
+    },
+    {
+      "rcm_name": "RegCM4",
+      "institute": "NCAR",
+      "institutes": [
+        "NCAR"
+      ],
+      "domain_id": "NAM-22",
+      "region": "3",
+      "domain": "North America",
+      "CORDEX_domain": "NAM-22",
+      "type": "projected",
+      "projection": "oblique mercator projection (azimuth_of_central_line 90, false_easting 0.0, false_northing 0.0, latitude_of_projection_origin 46, longitude_of_projection_origin 263, scale_factor_at_projection_origin 1)",
+      "nx": "334",
+      "ny": "278",
+      "dx": "25000",
+      "dy": "25000",
+      "ll_lon": "-173.9663",
+      "ll_lat": "8.7781",
+      "ur_lon": "-19.8213",
+      "ur_lat": "75.807",
+      "source": "The output files of NCAR RegCM4 on NAM-22, read 2026-12-21 through OPeNDAP on tds.gdex.ucar.edu (tas.hist.MPI-ESM-LR.RegCM4.mon.NAM-22.raw.nc); differences from the grid of the domain: coordinates x, y (oblique_mercator), not rotated.",
+      "by_institute": true
+    },
+    {
+      "rcm_name": "WRF",
+      "institute": "NCAR",
+      "institutes": [
+        "NCAR",
+        "UA"
+      ],
+      "domain_id": "NAM-22",
+      "region": "3",
+      "domain": "North America",
+      "CORDEX_domain": "NAM-22",
+      "type": "projected",
+      "projection": "lambert conformal conic projection (latitude_of_projection_origin 46, longitude_of_central_meridian -97, standard_parallel 35.0, 60.0)",
+      "nx": "297",
+      "ny": "281",
+      "dx": "25000",
+      "dy": "25000",
+      "ll_lon": "-174.9913",
+      "ll_lat": "9.9075",
+      "ur_lon": "-19.0087",
+      "ur_lat": "76.6529",
+      "source": "The output files of NCAR WRF on NAM-22, read 2026-12-21 through OPeNDAP on tds.gdex.ucar.edu (tas.hist.GFDL-ESM2M.WRF.mon.NAM-22.raw.nc); differences from the grid of the domain: coordinates x, y (lambert_conformal_conic), not rotated."
     },
     {
       "rcm_name": "CRCM5",
@@ -433,6 +550,52 @@
       "source": "The output files of CCCma CanRCM4 on NAM-44, read 2026-12-07 through OPeNDAP on psl.noaa.gov (hfls_NAM-44_ECMWF-ERAINT_evaluation_r1i1p1_CCCma-CanRCM4_r2_mon_198901-199012.nc); differences from the grid of the domain: first point -33.8800, -28.6000, not -33.88, -28.4."
     },
     {
+      "rcm_name": "RegCM4",
+      "institute": "ISU",
+      "institutes": [
+        "ISU",
+        "NCAR"
+      ],
+      "domain_id": "NAM-44",
+      "region": "3",
+      "domain": "North America",
+      "CORDEX_domain": "NAM-44",
+      "type": "projected",
+      "projection": "oblique mercator projection (azimuth_of_central_line 90, false_easting 0.0, false_northing 0.0, latitude_of_projection_origin 46, longitude_of_projection_origin 263, scale_factor_at_projection_origin 1)",
+      "nx": "166",
+      "ny": "138",
+      "dx": "50000",
+      "dy": "50000",
+      "ll_lon": "-173.0966",
+      "ll_lat": "8.8646",
+      "ur_lon": "-21.3378",
+      "ur_lat": "75.2201",
+      "source": "The output files of ISU RegCM4 on NAM-44, read 2026-12-21 through OPeNDAP on tds.gdex.ucar.edu (tas.eval.ERA-Int.RegCM4.mon.NAM-44.raw.nc); differences from the grid of the domain: coordinates x, y (oblique_mercator), not rotated."
+    },
+    {
+      "rcm_name": "WRF",
+      "institute": "NCAR",
+      "institutes": [
+        "NCAR",
+        "UA"
+      ],
+      "domain_id": "NAM-44",
+      "region": "3",
+      "domain": "North America",
+      "CORDEX_domain": "NAM-44",
+      "type": "projected",
+      "projection": "lambert conformal conic projection (latitude_of_projection_origin 46, longitude_of_central_meridian -97, standard_parallel 35.0, 60.0)",
+      "nx": "148",
+      "ny": "140",
+      "dx": "50000",
+      "dy": "50000",
+      "ll_lon": "-174.3817",
+      "ll_lat": "10.1536",
+      "ur_lon": "-19.6183",
+      "ur_lat": "76.4594",
+      "source": "The output files of NCAR WRF on NAM-44, read 2026-12-21 through OPeNDAP on tds.gdex.ucar.edu (tas.hist.GFDL-ESM2M.WRF.mon.NAM-44.raw.nc); differences from the grid of the domain: coordinates x, y (lambert_conformal_conic), not rotated."
+    },
+    {
       "rcm_name": "RegCM4-3",
       "institute": "RU-CORE",
       "institutes": [
@@ -477,5 +640,30 @@
       "source": "The output files of RU-CORE RegCM4-7 on SEA-22, read 2026-12-09 through OPeNDAP on esg-dn1.ru.ac.th (tas_SEA-22_ICHEC-EC-EARTH_historical_r1i1p1_ICTP-RegCM4.7_v0_3hr_1969120100-1970010100.nc); differences from the grid of the domain: coordinates x, y (mercator), not rotated."
     }
   ],
-  "conflicts": []
+  "conflicts": [
+    {
+      "domain": "NAM-22",
+      "rcm_name": "CRCM5",
+      "groups": {
+        "OURANOS": "differs",
+        "UQAM": "differs"
+      },
+      "grids": [
+        "NAM-22/CRCM5/OURANOS",
+        "NAM-22/CRCM5/UQAM"
+      ]
+    },
+    {
+      "domain": "NAM-22",
+      "rcm_name": "RegCM4",
+      "groups": {
+        "ISU": "differs",
+        "NCAR": "differs"
+      },
+      "grids": [
+        "NAM-22/RegCM4/ISU",
+        "NAM-22/RegCM4/NCAR"
+      ]
+    }
+  ]
 }

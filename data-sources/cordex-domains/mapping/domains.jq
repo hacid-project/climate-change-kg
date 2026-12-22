@@ -42,9 +42,20 @@ def cordex_quantizations:
     else {lon: .dlon, lat: .dlat, lon_approximate: $approximate, lat_approximate: $approximate} | grid_quantizations[]
     end;
 # The grid of a domain (CORDEX_domain, e.g. EUR-11), or of the files of a
-# regional model on a domain (<domain>/<rcm_name>, e.g. AUS-44/WRF360J)
-def grid_key: .CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end);
+# regional model on a domain (<domain>/<rcm_name>, e.g. AUS-44/WRF360J), or of
+# the files of one institute where the institutes that ran the model on the
+# domain have files on different grids (by_institute:
+# <domain>/<rcm_name>/<institute>, e.g. NAM-22/CRCM5/OURANOS)
+def grid_key: .CORDEX_domain + (if .rcm_name then "/\(.rcm_name)" else "" end)
+    + (if .by_institute then "/\(.institute)" else "" end);
 def grid: "\(cs)cordex/grids/\(grid_key)";
+# The grids renamed (key of the grid: its key up to release 4.4.0): the grid of
+# the files of OURANOS CRCM5 on NAM-22, cordex/grids/NAM-22/CRCM5 since 4.0.0,
+# is cordex/grids/NAM-22/CRCM5/OURANOS since the files of UQAM CRCM5 on NAM-22
+# were read on another grid (decision of M. Ceriani, 2026-12-21). The old IRIs
+# stay described, deprecated (owl:deprecated, dcterms:isReplacedBy the new),
+# so that they keep resolving, until the next major release.
+def renamed_grids: {"NAM-22/CRCM5/OURANOS": "NAM-22/CRCM5"};
 def domain: "\(cs)cordex/domains/\(.area_id)";
 def grid_comment:
     if .rcm_name then
@@ -71,6 +82,7 @@ def grid_comment:
 {
     "@context": {
         rdfs: "http://www.w3.org/2000/01/rdf-schema#",
+        owl: "http://www.w3.org/2002/07/owl#",
         xsd: "http://www.w3.org/2001/XMLSchema#",
         geo: "http://www.opengis.net/ont/geosparql#",
         dul: "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
@@ -93,7 +105,9 @@ def grid_comment:
         isSpecializationOn: {"@id": "vds:isSpecializationOn", "@type": "@id"},
         hasReferencePoint: {"@id": "vds:hasReferencePoint", "@type": "@id"},
         isPointOf: {"@id": "vds:isPointOf", "@type": "@id"},
-        isRegionOf: {"@id": "vds:isRegionOf", "@type": "@id"}
+        isRegionOf: {"@id": "vds:isRegionOf", "@type": "@id"},
+        deprecated: {"@id": "owl:deprecated", "@type": "xsd:boolean"},
+        isReplacedBy: {"@id": "dcterms:isReplacedBy", "@type": "@id"}
     },
     "@graph": ([
         # The scheme of the domains (until release 2.0.0, a collection)
@@ -132,6 +146,29 @@ def grid_comment:
             isSpecializationOn: geodetic,
             hasSelectedRegion: region
         },
+        # The same grid under its IRIs up to release 4.4.0 (renamed_grids), deprecated
+        (. as $rcm | grid_key as $grid_key | renamed_grids[$grid_key] // empty | . as $old |
+            {
+                "@id": "\(cs)cordex/grids/\($old)/ds",
+                "@type": "vds:DimensionalSpace",
+                isConstituentOf: ($rcm | domain),
+                name: "CORDEX:\($old) (deprecated)",
+                comment: "The grid CORDEX:\($grid_key) under its IRI up to release 4.4.0. Deprecated: replaced by CORDEX:\($grid_key), as the regional model \($rcm.rcm_name) has its output files on different grids for different institutes on \($rcm.CORDEX_domain).",
+                basedOnDimensionalSpace: ($rcm | if .type == "rotated" then rotated_space else wgs84 end),
+                adoptsQuantization: [$rcm | cordex_quantizations | .["@id"]],
+                ($rcm | if .type == "projected" then "hasApproximateBoundingRegion" else "hasExactBoundingRegion" end): ($rcm | region),
+                deprecated: true,
+                isReplacedBy: "\($rcm | grid)/ds"
+            },
+            {
+                "@id": "\(cs)cordex/grids/\($old)/specialization",
+                "@type": "vds:VariableSpecialization",
+                isSpecializationOn: geodetic,
+                hasSelectedRegion: ($rcm | region),
+                deprecated: true,
+                isReplacedBy: "\($rcm | grid)/specialization"
+            }
+        ),
         # Discretization: cells of dlon degrees on both axes, and approximately
         # of their size in metres (cordex_quantizations)
         cordex_quantizations,
