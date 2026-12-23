@@ -163,6 +163,11 @@ in `data-sources/grids/check/report.md`).
   versions and names, `https://dap.ceda.ac.uk/thredds/dodsC/badc/cordex/data/cordex/output/...`, registered users
   only: a CEDA access token, as for UKCP18; `data-sources/grids/check/extra-candidates.json`): on the grid of
   `EUR-11`. 56 not read. The archive of CEDA has CORDEX output of MOHC only.
+  Tried again on 2026-12-23: none of the 56 read, and the index of NCI lists the same data nodes for each. The
+  same answers as on 2026-12-21, but for `data.meteo.unican.es` (6 groups): 404 in place of 503, its THREDDS gone
+  (404 also at the root of `/thredds/`; the front page of the server, changed on 2026-12-22, answers without its
+  back end), whether retired or moved is not known. The groups of the NA-CORDEX archive, read on the copies of NCAR,
+  are not affected.
 - **Unread files of a model whose grid was read.** Decision of M. Ceriani (2026-12-09): the grid read on the files
   of an institute is that of its simulations only (`institutes` in `mapping/rcm-grids.json`); the simulations of
   another institute with the same model on the same domain, whose files were not read, keep the grid of the domain,

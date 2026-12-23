@@ -745,8 +745,8 @@
   "verdict": "not read",
   "errors": [
    "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found"
   ]
  },
  "ANT-44i CSIRO CCAM-2008": {
@@ -1305,9 +1305,9 @@
   "table": "domain tables",
   "verdict": "not read",
   "errors": [
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found"
   ]
  },
  "ARC-44i AWI HIRHAM5": {
@@ -3661,9 +3661,9 @@
   "table": "domain tables",
   "verdict": "not read",
   "errors": [
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found"
   ]
  },
  "EUR-44i HMS ALADIN52": {
@@ -3848,9 +3848,9 @@
   "table": "domain tables",
   "verdict": "not read",
   "errors": [
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found"
   ]
  },
  "MNA-22 CLMcom-CMCC CCLM4-21-2": {
@@ -4083,9 +4083,9 @@
   "table": "domain tables",
   "verdict": "not read",
   "errors": [
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found"
   ]
  },
  "MNA-44 SMHI RCA4": {
@@ -5679,9 +5679,9 @@
   "table": "domain tables",
   "verdict": "not read",
   "errors": [
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable",
-   "data.meteo.unican.es: HTTPError: HTTP Error 503: Service Unavailable"
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found",
+   "data.meteo.unican.es: HTTPError: HTTP Error 404: Not Found"
   ]
  },
  "SAM-44i SMHI RCA4": {

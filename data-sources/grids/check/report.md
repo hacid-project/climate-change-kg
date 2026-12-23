@@ -83,7 +83,7 @@ Groups (domain, institute, regional model): 137; agrees 50, differs 31, not read
 | AFR-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | ANT-44 | DMI HIRHAM5 | domain tables | agrees |  | cordexesg.dmi.dk |
 | ANT-44 | KNMI RACMO21P | domain tables | agrees |  | cordexesg.dmi.dk |
-| ANT-44 | ULg MAR311 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| ANT-44 | ULg MAR311 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable; data.meteo.unican.es: HTTP Error 404: Not Found |  |
 | ANT-44i | CSIRO CCAM-2008 | domain tables | agrees |  | esgf.nci.org.au |
 | ANT-44i | KNMI RACMO21P | domain tables | agrees |  | cordexesg.dmi.dk |
 | ARC-22 | CCCma CanRCM4 | supplementary | agrees |  | psl.noaa.gov |
@@ -93,7 +93,7 @@ Groups (domain, institute, regional model): 137; agrees 50, differs 31, not read
 | ARC-44 | MGO RRCM | domain tables | differs | coordinates x, y (polar_stereographic), not rotated | esg-dn1.nsc.liu.se |
 | ARC-44 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | ARC-44 | SMHI RCA4-SN | domain tables | agrees |  | esg-dn1.nsc.liu.se |
-| ARC-44 | UQAM CRCM5 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| ARC-44 | UQAM CRCM5 | domain tables | not read | data.meteo.unican.es: HTTP Error 404: Not Found |  |
 | ARC-44i | AWI HIRHAM5 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | ARC-44i | MGO RRCM | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | ARC-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
@@ -152,16 +152,16 @@ Groups (domain, institute, regional model): 137; agrees 50, differs 31, not read
 | EUR-44 | MPI-CSC REMO2009 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | EUR-44 | RMIB-UGent ALARO-0 | domain tables | differs | coordinates x, y (lambert_conformal_conic), not rotated | cordexesg.dmi.dk |
 | EUR-44 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
-| EUR-44 | UCAN WRF341I | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| EUR-44 | UCAN WRF341I | domain tables | not read | data.meteo.unican.es: HTTP Error 404: Not Found |  |
 | EUR-44i | HMS ALADIN52 | domain tables | agrees |  | cordexesg.dmi.dk |
 | EUR-44i | KNMI RACMO22E | domain tables | agrees |  | cordexesg.dmi.dk |
 | EUR-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
-| EUR-44i | UCAN DeepESD-EE | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| EUR-44i | UCAN DeepESD-EE | domain tables | not read | data.meteo.unican.es: HTTP Error 404: Not Found |  |
 | MNA-22 | CLMcom-CMCC CCLM4-21-2 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | MNA-22 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | MNA-22i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | MNA-44 | BOUN RegCM4-3 | domain tables | differs | coordinates x, y (rotated_mercator), not rotated | esg-dn1.nsc.liu.se |
-| MNA-44 | CYI WRF351 | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| MNA-44 | CYI WRF351 | domain tables | not read | data.meteo.unican.es: HTTP Error 404: Not Found |  |
 | MNA-44 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | MNA-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | NAM-22 | CCCma CanRCM4 | domain tables | differs | first point -33.9900, -28.7100, not -33.99, -28.51 | psl.noaa.gov |
@@ -187,7 +187,7 @@ Groups (domain, institute, regional model): 137; agrees 50, differs 31, not read
 | SAM-44 | ICTP RegCM4-3 | domain tables | not read | esgf-ictp.hpc.cineca.it: HTTP Error 404: |  |
 | SAM-44 | MPI-CSC REMO2009 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | SAM-44 | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
-| SAM-44 | UCAN WRF341I | domain tables | not read | data.meteo.unican.es: HTTP Error 503: Service Unavailable |  |
+| SAM-44 | UCAN WRF341I | domain tables | not read | data.meteo.unican.es: HTTP Error 404: Not Found |  |
 | SAM-44i | SMHI RCA4 | domain tables | agrees |  | esg-dn1.nsc.liu.se |
 | SEA-22 | GERICS REMO2015 | domain tables | not read | esgf1.dkrz.de: HTTP Error 404: Not Found |  |
 | SEA-22 | ICTP RegCM4-7 | domain tables | not read | esgf-ictp.hpc.cineca.it: HTTP Error 404: |  |
@@ -210,10 +210,11 @@ Groups not read, by the answers of their data nodes:
 
 - 32: esgf1.dkrz.de: HTTP Error 404: Not Found
 - 10: esgf-ictp.hpc.cineca.it: HTTP Error 404:
-- 6: data.meteo.unican.es: HTTP Error 503: Service Unavailable
+- 5: data.meteo.unican.es: HTTP Error 404: Not Found
 - 3: esg1.umr-cnrm.fr: HTTP Error 503: Service Unavailable
 - 2: vesg.ipsl.upmc.fr: HTTP Error 404: Not Found
 - 2: esg-cccr.tropmet.res.in: expired certificate
+- 1: data.meteo.unican.es: HTTP Error 503: Service Unavailable; data.meteo.unican.es: HTTP Error 404: Not Found
 - 1: esgf.dwd.de: expired certificate; esgf1.dkrz.de: HTTP Error 404: Not Found
 
 ## Variables: standard name and units of the files against the KG and the tables
