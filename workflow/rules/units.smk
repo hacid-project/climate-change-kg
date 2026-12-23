@@ -10,6 +10,9 @@ UNITS_MODULE = [
     "data-sources/units/mapping/unit-table.json",
 ]
 
+# Duration of the temporal intervals, in the same folder (-L) as the units
+DURATIONS_MODULE = ["data-sources/units/mapping/durations.jq"]
+
 
 rule units:
     input:

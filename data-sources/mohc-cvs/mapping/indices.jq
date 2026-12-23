@@ -155,7 +155,7 @@ def index_links:
                         (.References[]? // null) as $reference |
                         $index_body |
                         (.inScheme = @uri "cs:\($group_id)") |
-                        (."@type" = "vds:DependentVariable") |
+                        (."@type" = ["vds:DependentVariable", "vds:DeterministicVariable"]) |
                         # values at a place over a period (a year, a season, ...), as the
                         # Climdex indices (the depth of the ocean indices is fixed)
                         (.dependsOnVariable = ["dimension:geodetic", "dimension:time"]) |

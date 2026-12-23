@@ -88,7 +88,8 @@ $p07[0].concepts as $p07_concepts |
             ((.canonical_units | present | unit_iri) // null) as $unit |
             {
                 "@id": @uri "https://w3id.org/climate-change-kg/data/variables/cf/\(."@id")",
-                "@type": "vds:DeterministicVariable",
+                # a quantity, on no dimensions: independent
+                "@type": ["vds:IndependentVariable", "vds:DeterministicVariable"],
                 inScheme: $version,
                 label: ."@id",
                 comment: ((.description | present) // null),

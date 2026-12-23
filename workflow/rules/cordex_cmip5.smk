@@ -33,6 +33,7 @@ CORDEX_CMIP5_MODULES = [
     "data-sources/cmip5/mapping/model-grids.json",
     *GRIDS_MODULE,
     *KEYS_MODULE,
+    *DURATIONS_MODULE,
     "data-sources/cmor-tables/mapping/mip-variables.jq",
     "data-sources/cmor-tables/mapping/mip-mapping.json",
 ]
@@ -58,6 +59,7 @@ rule cordex_cmip5_map_datasets:
         data_issues="data-sources/cordex-cmip5/mapping/data-issues.json",
         level_variables="data-sources/cordex-cmip5/mapping/level-variables.json",
         local_spec="data-sources/cordex-cmip5/mapping/local-variables.json",
+        time_sampling="data-sources/cordex-cmip5/mapping/time-sampling.json",
         domains="data-sources/cordex-domains/data/CORDEX-CMIP5.json",
         modules=CORDEX_CMIP5_MODULES,
     output:
@@ -76,6 +78,7 @@ rule cordex_cmip5_map_datasets:
         " --slurpfile data_issues {input.data_issues:q}"
         " --slurpfile level_variables {input.level_variables:q}"
         " --slurpfile local_spec {input.local_spec:q}"
+        " --slurpfile time_sampling {input.time_sampling:q}"
         " --slurpfile domains {input.domains:q}"
         " -f {input.mapping:q} \"$page\" > {output:q}/$(basename \"$page\" .json).jsonld 2>> {log:q};"
         " done"

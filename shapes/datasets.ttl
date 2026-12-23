@@ -23,8 +23,8 @@ shape:Dataset a sh:NodeShape ;
     rdfs:label "Dataset"@en ;
     rdfs:comment """Any dataset (vds:Dataset, with the projections): its components are datasets, the variables it
 holds or specializes are variables, the dimensions it depends on are dimensional spaces (its spatial and temporal
-grids), and it is the output, the component, a part or the rescaled version of something, or has a series as part
-or overlaps one (a CMIP5 dataset, part of the output of its run, see data-sources/keys/DECISIONS.md): it is not left
+grids, at most one of each), and it is the output, the component, a part or the rescaled version of something, or has
+a series as part or overlaps one (a CMIP5 dataset, part of the output of its run, see data-sources/keys/DECISIONS.md): it is not left
 unattached."""@en ;
     sh:targetClass vds:Dataset ;
     sh:property
@@ -32,6 +32,8 @@ unattached."""@en ;
         shape:Dataset-variable ,
         shape:Dataset-heldVariable ,
         shape:Dataset-dimension ,
+        shape:Dataset-singleTemporalGrid ,
+        shape:Dataset-singleGeodeticGrid ,
         shape:Dataset-specialization ,
         shape:Dataset-rescaledVersion ;
     sh:or (
@@ -43,6 +45,26 @@ unattached."""@en ;
         [ sh:path dul:overlaps ; sh:minCount 1 ]
     ) ;
     sh:message "The dataset is unattached: neither a component, nor an output, nor a part or a rescaled version of anything, nor with a series."@en .
+
+# (a grid is a dimensional space based, directly or not, on that of time or on
+# the geodetic one)
+shape:Dataset-singleTemporalGrid a sh:PropertyShape ;
+    sh:path vds:dependsOnVariable ;
+    sh:qualifiedValueShape [
+        sh:path [ sh:zeroOrMorePath vds:basedOnDimensionalSpace ] ;
+        sh:hasValue <https://w3id.org/climate-change-kg/data/dimensions/time>
+    ] ;
+    sh:qualifiedMaxCount 1 ;
+    sh:message "A dataset depends on at most one temporal grid (a dimensional space based on time)."@en .
+
+shape:Dataset-singleGeodeticGrid a sh:PropertyShape ;
+    sh:path vds:dependsOnVariable ;
+    sh:qualifiedValueShape [
+        sh:path [ sh:zeroOrMorePath vds:basedOnDimensionalSpace ] ;
+        sh:hasValue <https://w3id.org/climate-change-kg/data/dimensions/geodetic>
+    ] ;
+    sh:qualifiedMaxCount 1 ;
+    sh:message "A dataset depends on at most one geodetic grid (a dimensional space based on the geodetic one)."@en .
 
 shape:Dataset-component a sh:PropertyShape ;
     sh:path dul:hasComponent ;

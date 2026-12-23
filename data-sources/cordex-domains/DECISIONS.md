@@ -176,5 +176,7 @@ in `data-sources/grids/check/report.md`).
   loaded, as the mapping maps each page of the search results on its own). On the build of 2026-12-09, 50 outputs:
   the 34 outputs of experiments that pooled the grids of the domain and of its regional models since 4.0.0, the 4 of
   `SEA-22` with its new grids, and 12 ensembles that pool runs of two institutes (6 of CRCM5 on `NAM-22`, 6 of
-  RegCM4-7 on `SEA-22`). Not recomputed on 2026-12-21 (no build): the new grids of `NAM-22` and `NAM-44`
-  (the ensembles of CRCM5 on `NAM-22` now pool the grids of OURANOS and UQAM) change these outputs.
+  RegCM4-7 on `SEA-22`). On the build of 2026-12-22, with the grids read on 2026-12-21, 52 outputs: the same
+  38 of experiments, those of `NAM-22` and `NAM-44` now pooling more grids, and 14 ensembles, the 12 above (those of
+  CRCM5 on `NAM-22` now pool the grids of OURANOS and of UQAM) and 2 of RegCM4 on `NAM-22` (the grids of ISU and of
+  NCAR).

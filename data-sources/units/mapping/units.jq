@@ -37,7 +37,9 @@ def unknown_unit_node:
     select(unit_code == null) |
     {
         "@id": unit_iri,
-        "@type": "https://w3id.org/vds/UnitOfMeasure",
+        "@type": ["UnitOfMeasure", "Continuum", "UnboundedDimensionalSpace" | "https://w3id.org/vds/\(.)"],
+        # (a dimensional space has values on itself)
+        "https://w3id.org/vds/hasValuesOn": {"@id": unit_iri},
         "http://www.w3.org/2000/01/rdf-schema#label": .,
         "http://www.w3.org/2004/02/skos/core#notation": .
     };

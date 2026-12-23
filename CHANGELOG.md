@@ -9,6 +9,99 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ### Knowledge graph
 
+- **Explicit types of the variables**: every variable is explicitly (or by a subclass) dependent or independent, and
+  deterministic or random, as given by the mappings of the sources. In release 4.4.0:
+  - 778,436 of the 844,002 variables with dependences (`vds:dependsOnVariable`) were `vds:DependentVariable`s only by the
+    domain of the property, an inference that the endpoint does not serve: 776,772 datasets and 1,664 MIP and local
+    variables, now typed. The 65,373 distribution representations are dependent by their classes
+    (`vds:QuantileFunction`, `vds:ProbabilityDensityFunction`, `vds:Sample`), and it is not repeated on them.
+  - 396 datasets grouping others (the outputs of ensembles, of experiments and of the projects, and rescaled ones) state
+    no dependence: they are now `vds:DependentVariable`s too, as their components.
+  - The 5,095 CF standard names were neither: they are now `vds:IndependentVariable`s, being quantities on no given
+    dimensions.
+  - The 193 indices (79 Climdex, 114 MOHC) and the 4 parameters of the Climdex indices were neither deterministic nor
+    random: they are now `vds:DeterministicVariable`s, as the other variables.
+- **Shapes** (`shapes/variables.ttl`): `shape:VariableDependence` asks for the type `vds:DependentVariable` and no longer
+  exempts the CF variables; the new `shape:DependentVariable` checks the type on the datasets and on whatever depends on
+  a variable, and the new `shape:VariableDeterminism` that a variable is either deterministic or random. In
+  `shape:Variable`, what may be in no scheme or collection is what another variable depends on (the parameters of the
+  indices), not any independent variable, which now include the CF variables.
+- **Dimensional spaces on themselves and durations, from the mappings**: that a dimensional space has values on itself
+  (`vds:hasValuesOn`) and the duration of the temporal intervals with a start and an end (`vds:hasDurationValue`) are now
+  given by the mappings, no longer by the consolidation updates `hasSelf-inference.ru` and
+  `temporalIntervalDuration.ru`, removed: a mapping has all they need (`doc/pipeline.md`, "What belongs in the updates").
+  The durations are computed by the new module `data-sources/units/mapping/durations.jq`. The spaces and intervals of
+  the time coverage of the simulations, made by `consolidation/simTimeCoverage-local.ru`, have both from it (up to
+  release 4.4.0 its new grids had no values on themselves, as it ran after the inference). The new
+  `shape:DimensionalSpace` (`shapes/spacetime.ttl`) checks the first.
+- **Continuous or discrete, bounded or unbounded**: every dimensional space is explicitly (or by a subclass) either
+  `vds:Continuum` or `vds:DiscreteDimensionalSpace`, and either `vds:BoundedDimensionalSpace` or
+  `vds:UnboundedDimensionalSpace`, as given by the mappings. In release 4.4.0 none of the 5,029 spaces had the second
+  type, and 4,041 (3,907 grids and the 134 units of measure) had not the first. Now:
+  - the grids with a bounding region, and the categorical spaces (area types, regions, the regional splits of UKCP18),
+    are `vds:FiniteDimensionalSpace`s, i.e. discrete and bounded;
+  - the units of measure, the physical dimensions, time, space and most vertical coordinates are unbounded continua;
+  - the geodetic dimension, its axes and reference frames, and the solar zenith angle, are bounded continua;
+  - the quantizations of the geodetic dimension and of its axes are bounded, those of time unbounded, but for the
+    months and seasons of the year on a single period (`quantizations/regular-periodic/P1Y/P1M`), a finite number of
+    bins.
+
+  The new `shape:DimensionalSpaceContinuity` and `shape:DimensionalSpaceBoundedness` (`shapes/spacetime.ttl`) check them.
+  `shape:VariableDependence` now also reports a variable both dependent and independent, as a violation; that a dependent
+  variable states what it depends on is checked by the new `shape:VariableDimensions` (warning).
+- **Finite temporal grids of the UKCP18 series**: a series depends on the temporal grid of its frequency on the interval
+  that its files span (`.../regions/<start>-<end>/quantized/<grid>`), or, at a global warming level, on that of its
+  files. The 18 temporal grids with no interval that the series shared (`.../gregorian/quantized/<grid>`,
+  `dimensions/time/quantized/<grid>`) are no longer in the KG: the frequency of a series is given by the quantization of
+  its grid (`vds:adoptsQuantization`). See `data-sources/ukcp18/DECISIONS.md`.
+- **Resolution and window length of the temporal grids**: every binning of time now states, besides its resolution (the
+  distance between the starts of its bins), its window length (`vds:hasWindowLengthValue`, VDS 2.5.0: the length of the
+  span whose values each bin has), equal to it but for:
+  - the UKCP18 climatologies of 20 and 30 years, one every 10 years (their periods overlap): resolution `P10Y`, window
+    length `P20Y` or `P30Y`, which was given as resolution (`quantizations/regular-periodic/P10Y/window/P20Y/P1Y/P1M`,
+    was `.../regular-periodic/P20Y/P1Y/P1M`). The 5,454 ones of `land-prob` with dates were on the grids of the plain
+    series (`regular/P1M`, `regular/P3M`, `regular/P1Y`);
+  - the winter North Atlantic Oscillation index of UKCP18 (`naodjf`), 3 months of each year (`regular/P1Y/window/P3M`,
+    was `regular/P1Y`).
+
+  The climatologies on a single period (UKCP18 `land-prob` at a global warming level, CMIP5 `monClim`) have neither:
+  their period is the interval of the grid. See `data-sources/ukcp18/DECISIONS.md`, "Time". The new
+  `shape:TimeBinning` and `shape:WindowLength` (`shapes/spacetime.ttl`) check it.
+- **Instantaneous values**: the CMIP5 and CORDEX-CMIP5 datasets shorter than a day whose values are instantaneous are on
+  a `vds:RegularPointSampling` (`quantizations/points/PT6H`), no longer on a binning (`regular/PT6H`), as defined in the
+  tables of the variables of each project and, for some regional models, as read in their files: 566 CMIP5 datasets
+  and 14,928 CORDEX-CMIP5 ones. The grid adopts a `vds:Quantization` that states only the resolution (`steps/PT3H`) for
+  the datasets with both means and instantaneous values (455 of CMIP5: a dataset has a single temporal grid), and where
+  it is not known (5 of CMIP5 and 61 of CORDEX-CMIP5). See `data-sources/cmip5/DECISIONS.md` and
+  `data-sources/cordex-cmip5/DECISIONS.md`, "Means and instantaneous values".
+- **CMIP5 monthly climatologies** (15 datasets, `monClim`): the period and the resolution in it were swapped, and the
+  class was that of a periodic binning with one bin in each period. The quantization of the months of the year is now a
+  `vds:RegularPeriodicBinning` with period (`vds:hasPeriodValue`) `P1Y` and in-period resolution
+  (`vds:hasInPeriodResolutionValue`) `P1M` (`.../quantizations/regular-periodic/P1Y/P1M`, was `.../periodic/P1M/P1Y`).
+  Their interval is that of the climatology, 1986-2005, no longer the nominal year of the ESGF metadata.
+- **Time coverage of the simulations** (`consolidation/simTimeCoverage-local.ru`): the temporal grid of the output of a
+  simulation adopts the quantization with the finest resolution among those of its datasets, as described by their
+  mapping, rather than a regular binning made by the update; if at that resolution there are quantizations of different
+  types (means and instantaneous values), a generic `vds:Quantization` with it (`steps/PT3H`).
+- **Inputs of the downscalings**: the input (`vds:hasInput`) of a downscaling (CORDEX-CMIP5, UKCP18 regional and local)
+  is the output of the simulation it downscales; it was linked only to the simulation (`cliso:isDownscalingOf`). The new
+  `shape:ProcessInput` (warning, `shapes/simulations.ttl`) asks that every process that consumes data
+  (`vds:DataConsumingProcess`) has an input, or is composed of processes that have one: 15 have none, the 10 of the
+  CORDEX `evaluation` experiments (driven by a reanalysis) and the 5 UKCP18 probabilistic projections by scenario. That
+  the processes have an output was already checked (`shape:ProcessOutput`).
+- **One grid of each kind for each dataset** (`shapes/datasets.ttl`): the new `shape:Dataset-singleTemporalGrid` and
+  `shape:Dataset-singleGeodeticGrid` check that a dataset depends on at most one temporal and one geodetic grid.
+- **VDS 2.5.0** (`config/config.yaml`, pinned at the tag `v2.5.0`, released on 2026-12-22 and cited by its DOI,
+  [10.5281/zenodo.25546242](https://doi.org/10.5281/zenodo.25546242)): it adds `vds:UnboundedDimensionalSpace` and
+  states these dichotomies as disjoint unions; it extends the binnings to bins that overlap or leave gaps, and adds
+  `vds:hasWindowLength` and `vds:hasWindowLengthValue`.
+- **Ontology quality of VDS 2.5.0** (`website/ontology-quality.md`): the structural metrics, computed as before (OWL API
+  3.4.3), of VDS 2.5.0 (52 classes, 95 object and 13 datatype properties, 1,154 axioms, 472 logical, 4 of them disjoint
+  unions) and of its alignment module (unchanged); the responses of OOPS! on both
+  (`website/assets/ontology-quality/oops-vds.xml` and `oops-vds-alignments.xml`, 2026-12-22): on the terms of VDS, the
+  same pitfalls as 2.4.0, with `vds:hasWindowLengthValue` among the datatype properties with no range (P11, deliberate).
+  The service now loads DUL 4.4 (published on 2026-12-21; the KG loads 3.34), on which it reports a critical pitfall
+  (P05, `dul:isEntityIncludedIn`), not on terms the modules use.
 - **Eleven more CORDEX-CMIP5 grids read on the data files** (2026-12-21): the 67 groups not read were tried again;
   their data nodes give the same answers (ICTP now serves CMIP6 only), and none has a replica on another node. Copies
   outside ESGF were read: NCAR's archive of the NA-CORDEX runs (NSF NCAR GDEX, dataset d316009; on the grids of the

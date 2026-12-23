@@ -37,7 +37,8 @@ shape:TemporalInterval a sh:NodeShape ;
     rdfs:comment """A temporal interval has exactly one duration (xsd:duration). It has either a start and an end (one
 each, xsd:dateTime, the start before the end), an interval of the Gregorian calendar, or neither, an interval with no
 position (dimensions/time/regions/<duration>, e.g. the time of the datasets at a global warming level). The duration
-of an interval with a start and an end is computed from them (consolidation/temporalIntervalDuration.ru)."""@en ;
+of an interval with a start and an end is computed from them, by the mappings (data-sources/units/mapping/durations.jq)
+or by the update that makes the interval (consolidation/simTimeCoverage-local.ru)."""@en ;
     sh:targetClass vds:TemporalInterval ;
     sh:property shape:TemporalInterval-duration , shape:TemporalInterval-start , shape:TemporalInterval-end ;
     sh:or (
@@ -66,6 +67,45 @@ shape:TemporalInterval-end a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:message "A temporal interval has at most one end, an xsd:dateTime."@en .
 
+
+shape:DimensionalSpace a sh:NodeShape ;
+    rdfs:label "Dimensional space"@en ;
+    rdfs:comment """A dimensional space (units of measure, grids and quantizations included) is the most generic variable defined
+on it: it has values on itself (vds:hasValuesOn), as VDS states (owl:hasSelf)."""@en ;
+    sh:targetClass vds:DimensionalSpace ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes shape:prefixes ;
+        sh:message "The dimensional space does not have values on itself (vds:hasValuesOn)."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this vds:hasValuesOn $this }
+            }""" ;
+    ] .
+
+shape:DimensionalSpaceContinuity a sh:NodeShape ;
+    rdfs:label "Continuous or discrete dimensional space"@en ;
+    rdfs:comment """A dimensional space is either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace, or a
+subclass, as the quantizations and the finite spaces), given by the mappings: DimensionalSpace is the disjoint union of
+the two in VDS."""@en ;
+    sh:targetClass vds:DimensionalSpace ;
+    sh:xone (
+        [ sh:class vds:Continuum ]
+        [ sh:class vds:DiscreteDimensionalSpace ]
+    ) ;
+    sh:message "The dimensional space is not either continuous (vds:Continuum) or discrete (vds:DiscreteDimensionalSpace): it is neither, or both."@en .
+
+shape:DimensionalSpaceBoundedness a sh:NodeShape ;
+    rdfs:label "Bounded or unbounded dimensional space"@en ;
+    rdfs:comment """A dimensional space is either bounded (vds:BoundedDimensionalSpace, or its subclass
+vds:FiniteDimensionalSpace if it is also discrete) or unbounded (vds:UnboundedDimensionalSpace), given by the mappings:
+DimensionalSpace is the disjoint union of the two in VDS."""@en ;
+    sh:targetClass vds:DimensionalSpace ;
+    sh:xone (
+        [ sh:class vds:BoundedDimensionalSpace ]
+        [ sh:class vds:UnboundedDimensionalSpace ]
+    ) ;
+    sh:message "The dimensional space is not either bounded (vds:BoundedDimensionalSpace) or unbounded (vds:UnboundedDimensionalSpace): it is neither, or both."@en .
 
 shape:GeodeticRegion a sh:NodeShape ;
     rdfs:label "Geodetic region"@en ;
@@ -267,6 +307,48 @@ shape:Amount-unit a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:class vds:UnitOfMeasure ;
     sh:message "An amount is measured in exactly one unit of measure (vds:isMeasuredIn), a vds:UnitOfMeasure."@en .
+
+
+shape:TimeBinning a sh:NodeShape ;
+    rdfs:label "Regular binning of time"@en ;
+    rdfs:comment """A regular binning of time with a resolution (the duration between the starts of consecutive bins)
+has the length of the window of its bins (vds:hasWindowLengthValue), a duration: equal to the resolution if the bins
+follow one another, longer if they overlap (e.g. the 20-year climatologies every 10 years), shorter if they leave gaps
+(e.g. the winters). Without a resolution (a periodic binning on a single window) it has no window length: it is the
+interval of the grids that adopt it."""@en ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes shape:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                VALUES ?type { vds:RegularBinning vds:SimpleRegularBinning vds:RegularPeriodicBinning }
+                ?this a ?type ; vds:basedOnDimensionalSpace+ <https://w3id.org/climate-change-kg/data/dimensions/time> .
+            }"""
+    ] ;
+    sh:property [
+        sh:path vds:hasWindowLengthValue ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:duration ;
+        sh:message "A regular binning of time has at most one window length, an xsd:duration."@en
+    ] ;
+    sh:xone (
+        [
+            sh:property [ sh:path vds:hasResolutionValue ; sh:minCount 1 ] ;
+            sh:property [ sh:path vds:hasWindowLengthValue ; sh:minCount 1 ]
+        ]
+        [
+            sh:property [ sh:path vds:hasResolutionValue ; sh:maxCount 0 ] ;
+            sh:property [ sh:path vds:hasWindowLengthValue ; sh:maxCount 0 ]
+        ]
+    ) ;
+    sh:message "A regular binning of time has both a resolution and a window length, or neither (vds:hasResolutionValue, vds:hasWindowLengthValue)."@en .
+
+shape:WindowLength a sh:NodeShape ;
+    rdfs:label "Window length"@en ;
+    rdfs:comment "Only the regular binnings have a window length: not e.g. a point sampling, whose values are instantaneous."@en ;
+    sh:targetSubjectsOf vds:hasWindowLengthValue ;
+    sh:class vds:RegularBinning ;
+    sh:message "Only a vds:RegularBinning has a window length (vds:hasWindowLengthValue)."@en .
 
 
 shape:PeriodicBinning a sh:NodeShape ;

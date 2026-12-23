@@ -97,6 +97,7 @@ def grid_comment:
         asWKT: "geo:asWKT",
         inScheme: {"@id": "skos:inScheme", "@type": "@id"},
         isConstituentOf: {"@id": "dul:isConstituentOf", "@type": "@id"},
+        hasValuesOn: {"@id": "vds:hasValuesOn", "@type": "@id"},
         basedOnDimensionalSpace: {"@id": "vds:basedOnDimensionalSpace", "@type": "@id"},
         adoptsQuantization: {"@id": "vds:adoptsQuantization", "@type": "@id"},
         hasExactBoundingRegion: {"@id": "vds:hasExactBoundingRegion", "@type": "@id"},
@@ -130,7 +131,9 @@ def grid_comment:
         # Grid
         {
             "@id": "\(grid)/ds",
-            "@type": "vds:DimensionalSpace",
+            "@type": "vds:FiniteDimensionalSpace",
+            # (a dimensional space has values on itself)
+            hasValuesOn: "\(grid)/ds",
             isConstituentOf: domain,
             name: "CORDEX:\(grid_key)",
             comment: grid_comment,
@@ -150,7 +153,8 @@ def grid_comment:
         (. as $rcm | grid_key as $grid_key | renamed_grids[$grid_key] // empty | . as $old |
             {
                 "@id": "\(cs)cordex/grids/\($old)/ds",
-                "@type": "vds:DimensionalSpace",
+                "@type": "vds:FiniteDimensionalSpace",
+                hasValuesOn: "\(cs)cordex/grids/\($old)/ds",
                 isConstituentOf: ($rcm | domain),
                 name: "CORDEX:\($old) (deprecated)",
                 comment: "The grid CORDEX:\($grid_key) under its IRI up to release 4.4.0. Deprecated: replaced by CORDEX:\($grid_key), as the regional model \($rcm.rcm_name) has its output files on different grids for different institutes on \($rcm.CORDEX_domain).",
@@ -185,7 +189,8 @@ def grid_comment:
             # Rotated dimensional space
             {
                 "@id": rotated_space,
-                "@type": "vds:Continuum",
+                "@type": ["vds:Continuum", "vds:BoundedDimensionalSpace"],
+                hasValuesOn: rotated_space,
                 basedOnDimensionalSpace: wgs84,
                 hasReferencePoint: pole,
                 label: "Rotated geodetic: pole \(.pollon)° \(.pollat)°",

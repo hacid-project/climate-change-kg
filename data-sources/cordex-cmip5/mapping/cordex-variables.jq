@@ -111,6 +111,46 @@ def cordex_variable_name($levels; $locals):
         if $name != null and $levels.aliases[$name.base] then $levels.aliases[$name.base] + $name.level else . end
     end;
 
+# Whether the values of the sub-daily output of the variables of the CORDEX
+# standard output (input: its tables) are instantaneous ("points", aggregation
+# "i") or aggregated over the step ("means", aggregation "a"):
+# {<frequency>: {<name>: <sampling>}} (their cell_methods are not used: those of
+# pr are "time: point", though it is a mean, as in the files)
+def sampling_index:
+    [
+        .[] | .Header.frequency as $frequency | select($frequency | IN("1hr", "3hr", "6hr")) |
+        {
+            key: $frequency,
+            value: (.variable_entry | map_values({i: "points", a: "means"}[.requested_output["sub-daily"].aggregation // ""] | values))
+        }
+    ] | from_entries;
+
+# How the values of a variable (input: its name) of the datasets of a model at
+# a time frequency are sampled in time, if it is shorter than a day: "points",
+# "means" or null if not known (see ../DECISIONS.md). In order:
+# - what was read in the files of the model, where it differs from the rest
+#   ($sampling.models, mapping/time-sampling.json);
+# - the CORDEX standard output ($index, sampling_index) at the frequency, or at
+#   another one;
+# - the variables of $sampling.means;
+# - points for the variables at a single level ($levels, see level_variables)
+#   of the bases of the standard output at a single level (all of them points).
+def time_sampling($model; $frequency; $index; $levels; $sampling):
+    . as $variable |
+    def of_model($kind): $sampling.models[$model][$kind][$frequency] // [] | index($variable) != null;
+    if $frequency | IN("1hr", "3hr", "6hr") | not then null
+    elif of_model("points") then "points"
+    elif of_model("means") then "means"
+    else
+        $index[$frequency][$variable] //
+        first($index[][$variable] | values) //
+        (if $sampling.means[$variable] then "means" else null end) //
+        (
+            (capture("^(?<base>[A-Za-z]+)[0-9]+m?$").base // null) as $base |
+            if $base != null and ($sampling.level_bases | index($levels.aliases[$base] // $base)) then "points" else null end
+        )
+    end;
+
 # Variables defined locally, by out_name: the variables of the CORDEX standard
 # output ($standard_output: its tables, CORDEX_standard_output.json) whose MIP
 # variable is not a variable of the KG ($kg: object with the IRIs of the

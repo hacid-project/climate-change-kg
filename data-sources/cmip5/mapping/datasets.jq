@@ -75,6 +75,7 @@ def series_key($variable):
         ) |
         {name: $name, iri: ., split: ($split_series[$doc | series_key($name)] // false)}
     ] as $variables |
+    .time_sampling = cmip5_time_sampling($entries_by_name) |
     cmip5_dataset_jsonld($variables)
 ] |
 # each node once

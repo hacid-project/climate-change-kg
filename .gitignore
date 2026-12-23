@@ -195,6 +195,7 @@ data-sources/cmor-tables/data
 data-sources/observations/data
 data-sources/ukcp18/data/ceda_ukcp18_metadata.jsonl
 data-sources/ukcp18/data/model-variants.json
+data-sources/ukcp18/data/series-spans.json
 data-sources/ukcp18/data/spatial-grid-map.json
 data-sources/ukcp18/data/mip-variable-units.json
 data-sources/ukcp18/rdf

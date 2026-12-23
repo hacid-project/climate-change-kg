@@ -46,6 +46,8 @@ kept in the repository as source, with the online sources they come from:
 - **Units of the parameters.** The parameters of the indices have their units
   (base temperature in °C, minimum length in days, minimum precipitation in
   mm), but for the method identifying the heatwaves.
+- **Class.** The indices and their parameters are `vds:DeterministicVariable`s,
+  as the CF and MIP variables, dependent the first and independent the second.
 
 ## Schemes (since release 3.0.0)
 

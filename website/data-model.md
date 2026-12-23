@@ -57,6 +57,7 @@ The variables and indices of a vocabulary published by a source are in its conce
 
 The values of the independent variables (time, space) are described by dimensional spaces, either continuous or discrete.
 A dataset depends on a quantised version of time and space (e.g., a monthly series over a period, a grid of 0.44°), whose quantisation, with its resolution (`vds:hasResolutionValue`), is given by `vds:adoptsQuantization` (`data:hasDiscretization` in the HACID data module).
+In time, a quantisation is either a binning, whose values are aggregated over bins (e.g., monthly means), or a point sampling (`vds:RegularPointSampling`), whose values are instantaneous (e.g., the 6-hourly values of CMIP5); it is only a `vds:Quantization`, with its resolution, for a dataset with values of both kinds (e.g., the 3-hourly ones of CMIP5, and the output of many simulations) or whose kind is not known. The resolution is the distance between the starts of consecutive bins, and the window length (`vds:hasWindowLengthValue`) the length of the span each bin is computed on: they are the same for a monthly series, but not for the UKCP18 climatologies, computed on overlapping periods of 20 years (`P20Y`) every 10 years (`P10Y`). A climatology by month or season also has a period (`vds:hasPeriodValue`, a year) and a resolution in it (`vds:hasInPeriodResolutionValue`).
 The spatial and temporal coverage of a dataset are given by its specialisations (`vds:isSpecializedAccordingTo`), selecting a region (`vds:hasSelectedRegion`) of a dimensional space.
 Climate indices have suggested quantisations (`vds:hasSuggestedQuantization`), e.g., yearly.
 
@@ -75,7 +76,7 @@ Projections are produced by processes (`vds:hasOutput`): simulations of climate 
 ### Lineage of datasets
 
 A dataset derived from others is linked to them, and to the process that derived it:
-- `vds:hasInput` relates a process to the datasets (or outputs) it takes as input, and `vds:hasOutput` to its output;
+- `vds:hasInput` relates a process to the datasets (or outputs) it takes as input (e.g., a downscaling to the output of the simulation it downscales), and `vds:hasOutput` to its output;
 - `vds:hasRescaledVersion` relates a dataset to its versions on another grid or regional split (e.g., the UKCP18 probabilistic projections on the 25 km grid of the UK, or the regridded CMIP5 members of the UKCP18 global ensemble);
 - `vds:isLinearTransformationOf` and `vds:isEquivalentTo` relate datasets with the same values in other or the same units (e.g., the UKCP18 EuroCORDEX datasets and the CORDEX-CMIP5 datasets they come from).
 

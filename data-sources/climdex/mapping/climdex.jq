@@ -159,7 +159,7 @@ def convert_timescales:
 def convert_parameter:
     {
         "@id": @uri "parameter:\(.propertyId)",
-        "@type": "vds:IndependentVariable",
+        "@type": ["vds:IndependentVariable", "vds:DeterministicVariable"],
         "label": .shortName,
         "acronym": .varLabel,
         # (the method of a heatwave has no units)
@@ -251,7 +251,7 @@ def convert_parameter:
     $input_as_json_extended.[] |
     {
         "@id": @uri "index:\(.shortName)",
-        "@type": "vds:DependentVariable",
+        "@type": ["vds:DependentVariable", "vds:DeterministicVariable"],
         # (all the indices, also those of no sector, see by_sector.jq)
         inScheme: {"@id": "https://w3id.org/climate-change-kg/data/climdex/indices"},
         acronym: .shortName,

@@ -28,6 +28,7 @@
 include "esgf";
 include "cmip5-datasets";
 include "keys";
+include "durations";
 
 # Nodes without null or empty values
 def _nodes: with_entries(select(.value != null and .value != []));
@@ -140,8 +141,9 @@ def _id_or_null($iri): if $iri != null then id($iri) else null end;
 # not the driving model either: the ensembles group the runs of any institute.
 # The driving simulation is the CMIP5 simulation of the driving model,
 # experiment and ensemble member (of the institute of the model, see
-# cmip5_model_institute), but for the experiment evaluation (driven by a
-# reanalysis), which has none.
+# cmip5_model_institute), and the input of the run is its output
+# (driving_output), but for the experiment evaluation (driven by a reanalysis),
+# which has none.
 def cordex_simulation_iris:
     . as {$domain, $institute, $driving_model, $experiment, $ensemble, $rcm_name, $rcm_version, $grids} |
     if $institute == null then error("cordex: no institute for \(.)") else . end |
@@ -181,6 +183,11 @@ def cordex_simulation_iris:
         driving_simulation: (
             if $experiment != "evaluation" then
                 {model: $driving_model, $experiment, $ensemble} | cmip5_simulation_iri
+            else null end
+        ),
+        driving_output: (
+            if $experiment != "evaluation" then
+                {model: $driving_model, $experiment, $ensemble} | cmip5_simulation_output_iri
             else null end
         ),
         grid: ($domain | cordex_grid_iri($grids; $rcm_name; $institute))
@@ -325,6 +332,7 @@ def cordex_simulation_jsonld:
                 "@id": $iris.run.iri,
                 "@type": $kind.run,
                 "cliso:isDownscalingOf": _id_or_null($iris.driving_simulation),
+                "vds:hasInput": _id_or_null($iris.driving_output),
                 "vds:hasOutput": id($iris.run.output),
                 ($kind.model): $uses_model,
                 "cliso:refersToScenario": $refers_to_scenario
@@ -395,7 +403,7 @@ def cordex_simulation_jsonld:
             # Output of the experiments of the domain (of no scenario)
             {
                 "@id": $iris.domain.output,
-                "@type": "cliso:EnsembleProjection",
+                "@type": projection_types("cliso:EnsembleProjection"; []),
                 "dul:hasComponent": id($iris.experiment.output),
                 "vds:dependsOnVariable": $geodetic_variable,
                 "vds:isSpecializedAccordingTo": $geodetic_specialization
@@ -440,6 +448,8 @@ def cordex_simulation_jsonld:
 # - statistical_model (optional): the rule of statistical_downscaling_models
 #   (mapping/data-issues.json) if the model is a statistical downscaling model
 #   (see datasets.jq);
+# - time_sampling (optional): how its variable is sampled in time, at a
+#   frequency shorter than a day (time_sampling in cordex-variables.jq);
 # - driving_model: the CMIP5 model id of the driving model (in the search
 #   results prefixed by its institution, e.g. MOHC-HadGEM2-ES, normalised by
 #   datasets.jq);
@@ -454,7 +464,7 @@ def cordex_simulation_jsonld:
 def cordex_dataset_jsonld($variables; $grids):
     (ns + "datasets/\(.master_id)") as $dataset |
     ([.experiment[]] | scenario_iris | map(id(.))) as $refers_to_scenario |
-    temporal_grid as $time |
+    temporal_grid(.time_sampling) as $time |
     ($time | temporal_iris) as $time_iris |
     (.rcm_name[0]) as $rcm_name |
     (.master_id | split(".")[3]) as $institute |
@@ -513,6 +523,7 @@ def cordex_dataset_jsonld($variables; $grids):
                 "@type": "vds:TemporalInterval",
                 "vds:hasStartDateTime": (.start | typed("xsd:dateTime")),
                 "vds:hasEndDateTime": (.end | typed("xsd:dateTime")),
+                "vds:hasDurationValue": (duration_between(.start; .end) | typed("xsd:duration")),
                 "rdfs:label": ("Time interval \(.start) - \(.end)" | en),
                 "rdfs:comment": ("Time interval starting at date time \(.start) and ending at date time \(.end)." | en)
             },
@@ -520,7 +531,8 @@ def cordex_dataset_jsonld($variables; $grids):
                 select($time_iris.variable != null) |
                 {
                     "@id": $time_iris.variable,
-                    "@type": "vds:DimensionalSpace",
+                    "vds:hasValuesOn": id($time_iris.variable),
+                    "@type": "vds:FiniteDimensionalSpace",
                     "vds:basedOnDimensionalSpace": [
                         id(ns + "dimensions/time/reference-frames/gregorian"),
                         id($time_iris.quantization)
@@ -528,15 +540,7 @@ def cordex_dataset_jsonld($variables; $grids):
                     "vds:adoptsQuantization": id($time_iris.quantization),
                     "vds:hasExactBoundingRegion": id($time_iris.region)
                 },
-                {
-                    "@id": $time_iris.quantization,
-                    "@type": "vds:\(.dimensional_space_type)",
-                    "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
-                    "vds:hasResolutionValue": (.step | typed("xsd:duration")),
-                    "vds:hasPeriodValue": (.period | typed("xsd:duration")),
-                    "vds:hasInPeriodResolutionValue": (.in_period_step | typed("xsd:duration")),
-                    "vds:hasOffsetValue": (.offset | typed("xsd:duration"))
-                }
+                temporal_quantization_jsonld
             )
         )
     ) |

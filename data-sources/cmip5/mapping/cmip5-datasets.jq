@@ -23,6 +23,7 @@
 
 include "esgf";
 include "quantizations";
+include "durations";
 include "keys";
 
 # The atmospheric grids of the CMIP5 models, curated from IPCC AR5 WG1 Table
@@ -274,7 +275,8 @@ def cmip5_simulation_jsonld:
         # Spatial grid
         {
             "@id": $iris.space,
-            "@type": (if $quantizations == [] then "vds:DimensionalSpace" else "vds:DiscreteDimensionalSpace" end),
+            "vds:hasValuesOn": id($iris.space),
+            "@type": "vds:FiniteDimensionalSpace",
             "rdfs:comment": (
                 # (the grid stated by AR5 and that of the output files:
                 # model-grids.json, data-sources/grids/check)
@@ -291,6 +293,40 @@ def cmip5_simulation_jsonld:
 
 # --- Datasets
 
+# A dataset (input: its ESGF metadata) with the time interval of its values: at
+# frequency monClim, those of the historical simulations (all the ones there
+# are) are the climatology of 1986-2005 (the period in the names and the
+# climatology bounds of the files, see DECISIONS.md),
+# while the ESGF metadata have the dates of the nominal year of the 12 months
+# (1986 or 1995)
+def cmip5_climatology_interval:
+    if .time_frequency[0] == "monClim" and .experiment[0] == "historical" then
+        .datetime_start = "1986-01-01T00:00:00Z" | .datetime_stop = "2006-01-01T00:00:00Z"
+    end;
+
+# How the variables of a dataset (input: its ESGF metadata) are sampled in time
+# at a frequency shorter than a day: "means" (aggregated over the step) or
+# "points" (instantaneous), from their definition in its CMOR table
+# ($entries_by_name, see cmip5_entries_by_name), whose instantaneous variables
+# have the cell methods "time: point" (table 3hr) or are on time1, the axis
+# without bounds (tables 6hrLev and 6hrPlev). Null if the dataset has variables
+# of both kinds (table 3hr): it has a single temporal grid, which is then stated
+# to be neither (see DECISIONS.md). The variables not in the table are not
+# considered; null if none is, or at the other frequencies
+def cmip5_time_sampling($entries_by_name):
+    .cmor_table[0] as $table |
+    if .time_frequency[0] | IN("1hr", "3hr", "6hr") then
+        [
+            .variable[]? | $entries_by_name[.][]? | select(.table == $table) |
+            if (.cell_methods // "" | test("time: *point")) or (.dimensions // "" | test("\\btime1\\b")) then "points"
+            elif .cell_methods // "" | test("time: *(mean|sum|maximum|minimum)") then "means"
+            else empty
+            end
+        ] | unique |
+        if length == 1 then .[0] else null end
+    else null
+    end;
+
 # Nodes of a CMIP5 dataset of the ESGF search results, with its temporal grid
 # (its time interval rounded to the time frequency, see temporal_grid in
 # esgf.jq), its simulation (cmip5_simulation_jsonld) and its models
@@ -303,6 +339,8 @@ def cmip5_simulation_jsonld:
 # - institute: the institutes maintaining the models;
 # - datetime_start, datetime_stop (optional): the time interval of the
 #   dataset;
+# - time_sampling (optional): how its variables are sampled in time, at a
+#   frequency shorter than a day (cmip5_time_sampling);
 # - description (optional): comments on the output of the simulation.
 # The model of the simulation is the first model (its id, cmip5_model_id).
 #
@@ -317,7 +355,8 @@ def cmip5_simulation_jsonld:
 def cmip5_dataset_jsonld($variables):
     (ns + "datasets/\(.master_id)") as $dataset |
     ([.experiment[]] | scenario_iris | map(id(.))) as $refers_to_scenario |
-    temporal_grid as $time |
+    cmip5_climatology_interval |
+    temporal_grid(.time_sampling) as $time |
     ($time | temporal_iris) as $time_iris |
     $time_iris.region as $region |
     $time_iris.specialization as $time_specialization |
@@ -397,6 +436,7 @@ def cmip5_dataset_jsonld($variables):
                 "@type": "vds:TemporalInterval",
                 "vds:hasStartDateTime": (.start | typed("xsd:dateTime")),
                 "vds:hasEndDateTime": (.end | typed("xsd:dateTime")),
+                "vds:hasDurationValue": (duration_between(.start; .end) | typed("xsd:duration")),
                 "rdfs:label": ("Time interval \(.start) - \(.end)" | en),
                 "rdfs:comment": ("Time interval starting at date time \(.start) and ending at date time \(.end)." | en)
             },
@@ -404,21 +444,14 @@ def cmip5_dataset_jsonld($variables):
                 $time_grid | values |
                 {
                     "@id": .variable,
-                    "@type": "vds:DimensionalSpace",
+                    "vds:hasValuesOn": id(.variable),
+                    "@type": "vds:FiniteDimensionalSpace",
                     "vds:basedOnDimensionalSpace": id(ns + "dimensions/time/reference-frames/gregorian"),
                     "vds:adoptsQuantization": id(.quantization),
                     "vds:hasExactBoundingRegion": id($region)
-                },
-                {
-                    "@id": .quantization,
-                    "@type": "vds:\($time.dimensional_space_type)",
-                    "vds:basedOnDimensionalSpace": id(ns + "dimensions/time"),
-                    "vds:hasResolutionValue": ($time.step | typed("xsd:duration")),
-                    "vds:hasPeriodValue": ($time.period | typed("xsd:duration")),
-                    "vds:hasInPeriodResolutionValue": ($time.in_period_step | typed("xsd:duration")),
-                    "vds:hasOffsetValue": ($time.offset | typed("xsd:duration"))
                 }
-            )
+            ),
+            ($time | values | select(.grid_type_id != null) | temporal_quantization_jsonld)
         )
     ) |
     _nodes;

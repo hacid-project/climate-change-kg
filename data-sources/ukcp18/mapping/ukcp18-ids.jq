@@ -61,6 +61,17 @@ def id_comp_struct:
     .id | decompose_id($collection) |
     .collection |= if in(_id_collection_map) then _id_collection_map[.] end;
 
+# The dates of an id (input: the id of a dataset, a file name): its last
+# component, <start>-<end>, or null if it has none (land-prob at a global
+# warming level)
+def id_dates:
+    .[:-3] | split("_")[-1] | if test("^[0-9]+-[0-9]+$") then . else null end;
+
+# An id without its dates: the same for the files of a series (input: an id
+# with dates)
+def undated_id:
+    .[:-3] | split("_")[:-1] | join("_");
+
 # Variables with a wrong value in the metadata of some datasets, replaced by
 # the variable in their id (e.g. ensemble_member in EuroCORDEX datasets, var__
 # for evspsblveg, air_temperature for tasAnom). The units of ensemble_member

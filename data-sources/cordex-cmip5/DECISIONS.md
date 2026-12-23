@@ -62,8 +62,8 @@ variables (`analysis/variables-check.json`, see the end of this document).
   dataset ids are kept), and their simulations, ensembles and experiments are
   those of `evaluation` (e.g.
   `.../simulation;project=cordex-cmip5;domain=AUS-44i;institution=CSIRO;driving_source=ECMWF-ERAINT;driving_variant=r1i1p1;source=CCAM-2008;version=v1;experiment=evaluation`),
-  without a driving CMIP5 simulation: the ontologies have no class for a
-  reanalysis, and `cliso:isDownscalingOf` is for projection productions.
+  without a driving CMIP5 simulation nor an input: the ontologies have no
+  class for a reanalysis, and `cliso:isDownscalingOf` is for projection productions.
 - **Statistical downscalings** (`mapping/data-issues.json`,
   `statistical_downscaling_models`; decided on 2026-11-26). Two of the
   models of the facet `rcm_name` are not regional climate models but
@@ -98,6 +98,10 @@ variables (`analysis/variables-check.json`, see the end of this document).
   they are genuine CORDEX-CMIP5 data and the ontologies have the class. The
   check by domain (`AUS` has no resolution) found only `BOM-SDM`; `DeepESD-EE`
   was found by reviewing the names of all the models.
+- **Input of the simulations** (decision of M. Ceriani, 2026-12-22). The input (`vds:hasInput`) of a run is the output
+  of its driving CMIP5 simulation, as a whole: which of its datasets were used is not known. The ensembles and the
+  experiments have the inputs of their runs, not stated. The runs of `evaluation` have none (warnings of
+  `shape:ProcessInput`).
 - **Driving CMIP5 simulations.** Each simulation also gives the nodes of its
   driving CMIP5 simulation (with its ensemble and experiment, without outputs,
   whose product is not known) and of the driving model (named by
@@ -226,6 +230,27 @@ documented with each function.
 - **Same triples.** The refactoring gave the same triples as before (the
   variables of the datasets of `variables_from_id`, added afterwards, apart).
 
+- **Means and instantaneous values** (decision of M. Ceriani, 2026-12-22; `time_sampling` in `cordex-variables.jq`). As
+  for CMIP5, the values at the frequencies `1hr`, `3hr` and `6hr` are either aggregated over the step
+  (`quantizations/regular/PT3H`, a binning with window length the step) or instantaneous (`quantizations/points/PT3H`,
+  a `vds:RegularPointSampling`). In order:
+  - for the models whose files were found to differ from the rest, what was read in their files
+    (`mapping/time-sampling.json`): `WRF360J`, `WRF360K` and `WRF360L`, whose radiation, heat fluxes and cloud cover are
+    `time: point` and whose 3-hourly `snw` is `time: mean` (a file of each variable read); `rlut` and `rsdt` at `6hr` of
+    `RegCM4-3`; `zo` of `RegCM4-7`;
+  - the CORDEX standard output (`CORDEX_standard_output.json`), at the frequency of the dataset or at another one
+    shorter than a day: the aggregation of the sub-daily output, `i` (instantaneous) or `a`. Its cell methods are not
+    used: those of `pr` are `time: point`, but it is a mean, as its aggregation and the files say;
+  - `prsn`, `prhmax` and `sfcWindmax` are aggregated (a flux, and maxima);
+  - the wind, temperature, humidity and geopotential height at any pressure level or height are instantaneous, as all
+    those of the standard output;
+  - otherwise it is not known (61 datasets: `tds` and `cape` of `COSMO-crCLIM-v1-1`, `thetapw` at four levels of
+    `ALADIN63`): the grid states its resolution but not its kind (`quantizations/steps/PT3H`, a
+    `vds:Quantization`).
+
+  Checked on the `cell_methods` of files of ESGF and CEDA (2026-12-22): all the sub-daily variables of a simulation of
+  `HadREM3-GA7-05` and a sample of 13 other models agree with the standard output, but for the models above. The other
+  models were not read (some data nodes did not answer).
 - **Scenario based projections.** As for CMIP5 (`projection_types` in
   `data-sources/cmip5/mapping/esgf.jq`), a dataset or an output is a
   `cliso:ScenarioBasedProjection` only if it refers to an emission scenario: not

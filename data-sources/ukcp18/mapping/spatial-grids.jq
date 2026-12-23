@@ -54,11 +54,14 @@ def rectangle_node: {
 # 4.1.0: their files are on N216 (checked on 2026-12-08), which they now
 # have; kept, deprecated, so that its IRI keeps resolving
 def deprecated_global_60km: "https://w3id.org/climate-change-kg/data/ukcp18/grids/WGS84/60km";
+# A dimensional space, a variable with values on itself (VDS)
+def on_itself: .has_values_on = ."@id";
 def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
 
 {
     "@type": {
         "@id": {
+            has_values_on: "vds:hasValuesOn",
             based_on_ds: "vds:basedOnDimensionalSpace",
             discretization: "vds:adoptsQuantization",
             exact_bounding_region: "vds:hasExactBoundingRegion",
@@ -95,7 +98,7 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
             resolution_id: $id,
             for_domain: "uk",
             "@id": "https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/OSGB36/grids/\($id)",
-            "@type": "vds:DiscreteDimensionalSpace",
+            "@type": "vds:FiniteDimensionalSpace",
             label: "\($id) geodetic grid based on OSGB",
             comment: "A geodetic grid of resolution \($km)km x \($km)km, based on Ordnance Survey of Great Britain (OSGB). Its points cover longitudes \($extent[0])° to \($extent[2])° and latitudes \($extent[1])° to \($extent[3])°.",
             based_on_ds: "georef:OSGB36",
@@ -112,7 +115,7 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
         resolution_id: "n216",
         for_domain: "uk",
         "@id": n216,
-        "@type": "vds:DiscreteDimensionalSpace",
+        "@type": "vds:FiniteDimensionalSpace",
         label: "N216 geodetic grid",
         comment: "A global geodetic grid of approximate resolution 60km x 60km (0.83° in longitude by 0.56° in latitude), developed by the UK Met Office: the grid of the global projections of UKCP18 (432 × 324 points) and, over a window around the UK, of its derived projections.",
         based_on_ds: "dimension:geodetic",
@@ -153,12 +156,12 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
             resolution_id: "\(.km)km",
             for_domain: "uk", #if .km == 12 then "eur" else "uk" end,
             "@id": "https://w3id.org/climate-change-kg/data/ukcp18/grids/rotated-WGS84/\(.km)km",
-            "@type": "vds:DiscreteDimensionalSpace",
+            "@type": "vds:FiniteDimensionalSpace",
             label: "UKCP18 \(.km)km grid on rotated pole coordinates",
             comment: "A geodetic grid of approximate resolution \(.km)km x \(.km)km (0.02° in the interior, stretched to about 0.036° at its edges), based on a rotated pole coordinate system.",
             based_on_ds: (.pole | {
                 "@id": "georef:rotated-WGS84/\(.long),\(.lat)",
-                "@type": "vds:Continuum",
+                "@type": ["vds:Continuum", "vds:BoundedDimensionalSpace"],
                 label: "Rotated geodetic: pole \(.long)° \(.lat)°",
                 comment: "Rotated geodetic dimensional space, with polar coordinates \(.long)° \(.lat)°, in reference to the World Geodetic System 1984 (WGS84).",
                 based_on_ds: "georef:WGS84",
@@ -187,7 +190,7 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
             resolution_id: "\(.id)",
             for_domain: "uk",
             "@id": "https://w3id.org/climate-change-kg/data/ukcp18/regional-splits/\(.id)",
-            "@type": "vds:DiscreteDimensionalSpace",
+            "@type": "vds:FiniteDimensionalSpace",
             label: "UKCP18 \(.items_label)",
             comment: "Subdivision of UK by \(.items_label) as adopted in UKCP18.",
             based_on_ds: "dimension:geodetic"
@@ -212,11 +215,11 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
         georef: "https://w3id.org/climate-change-kg/data/dimensions/geodetic/reference-frames/"
     } + 
     ($properties | JSONLD::unpack),
-    "@graph": [
+    "@graph": ([
         # OSGB
         {
             "@id": "georef:OSGB36",
-            "@type": "vds:Continuum",
+            "@type": ["vds:Continuum", "vds:BoundedDimensionalSpace"],
             label: "Ordnance Survey of Great Britain (OSGB)",
             comment: "OSGB is a coordinate reference system for Great Britain.",
             based_on_ds: "dimension:geodetic",
@@ -239,7 +242,7 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
         # The grid of the global projections up to release 4.1.0, deprecated
         {
             "@id": deprecated_global_60km,
-            "@type": "vds:DiscreteDimensionalSpace",
+            "@type": "vds:FiniteDimensionalSpace",
             label: "UKCP18 global geodetic grid (deprecated)",
             comment: "A global geodetic grid of approximate resolution 60km x 60km, based on WGS84, that the knowledge graph gave to the global projections of UKCP18 up to release 4.1.0. Deprecated: their files are on the N216 grid, which replaces it.",
             based_on_ds: "georef:WGS84",
@@ -248,8 +251,8 @@ def n216: "https://w3id.org/climate-change-kg/data/ukcp18/grids/N216";
             deprecated: true,
             replaced_by: n216
         },
-        ($grids | map(select(."@type")) | map(del(.resolution_id) | del(.for_domain)))
-    ],
+        ($grids | map(select(."@type")) | map(del(.resolution_id) | del(.for_domain)))[]
+    ] | (.. | objects | select([."@type"] | flatten | any(IN("vds:FiniteDimensionalSpace", "vds:Continuum")))) |= on_itself),
     grid_map: (
         $grids | UTILS::split_by(.for_domain) |
         with_entries(

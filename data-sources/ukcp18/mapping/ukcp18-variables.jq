@@ -277,7 +277,12 @@ def ukcp_variable_nodes:
         (.baseline | if . then UKCP18_TIME::str_to_interval else null end) as $baseline |
         {
             "@id": .iri,
-            "@type": (["vds:DeterministicVariable"] + (.types // [])),
+            # dependent on its dimensions (a distribution representation is so by
+            # its class)
+            "@type": (
+                ["vds:DeterministicVariable"] + (.types // []) +
+                if .dimensions != [] and .probabilistic_representation_of == null then ["vds:DependentVariable"] else [] end
+            ),
             is_member_of: _ukcp_variables_collection,
             label: "\(.text) (\(.tags | join(", ")))",
             acronym: .tags[0],

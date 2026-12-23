@@ -1,4 +1,5 @@
 import "./mapping/utils" as UTILS;
+include "durations";
 
 def is_leap_year:
     . % 4 == 0 and (. % 100 !=0 or . % 400 == 0);
@@ -55,8 +56,22 @@ def normalize_date($roundUp):
     ) |
     datetime_string;
 
+# The id of a temporal grid, for the IRI of its quantization: its type, the
+# distance between the starts of its bins (step), their length if it is another
+# one (window/<window_length>: bins that overlap or leave gaps), and for the
+# periodic ones the period and the step in it
 def grid_type_id:
-    [.grid_type, .step, .period, .in_period_step | strings] | join("/");
+    [
+        .grid_type,
+        .step,
+        (if .window_length != .step then "window", .window_length else empty end),
+        .period,
+        .in_period_step |
+        strings
+    ] | join("/");
+
+# A dimensional space, a variable with values on itself (VDS)
+def on_itself: .has_values_on = ."@id";
 
 def quantization($grid):
     ($grid | grid_type_id) as $grid_type_id |
@@ -66,39 +81,24 @@ def quantization($grid):
         based_on_ds: {
             "@id": "dimension:time" # xsd:duration
         },
-        "@type":  @uri "https://w3id.org/vds/\($grid.class)",
+        # (of the whole time, so unbounded, but the periodic one with no step,
+        # on a single window: it has only the bins of a period)
+        "@type": [
+            @uri "https://w3id.org/vds/\($grid.class)",
+            if $grid.step then "vds:UnboundedDimensionalSpace" else "vds:BoundedDimensionalSpace" end
+        ],
         resolution_value: $grid.step,
+        window_length_value: $grid.window_length,
         period_value: $grid.period,
         in_period_resolution_value: $grid.in_period_step
-    };
+    } |
+    on_itself;
 
-# a temporal grid with no bounding region: the time of a series, which spans
-# the intervals of its files. In the Gregorian calendar, or, for the series
-# whose files are on intervals with no position (unpositioned_interval), in
-# time ($positioned false)
-def unbounded_variable($grid; $positioned):
-    if $positioned then
-        {
-            "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/reference-frames/gregorian/quantized/\($grid | grid_type_id)",
-            based_on_ds: {"@id": "time:gregorian"}
-        }
-    else
-        {
-            "@id": "https://w3id.org/climate-change-kg/data/dimensions/time/quantized/\($grid | grid_type_id)",
-            based_on_ds: {"@id": "dimension:time"}
-        }
-    end + {
-        "@type": "vds:DimensionalSpace",
-        discretization: quantization($grid)
-    };
-
-def unbounded_variable($grid):
-    unbounded_variable($grid; true);
-
+# a temporal grid on an interval
 def variable($interval; $grid):
     {
         "@id": "\($interval."@id")/quantized/\($grid | grid_type_id)",
-        "@type": "vds:DimensionalSpace",
+        "@type": "vds:FiniteDimensionalSpace",
         # in the Gregorian calendar if the interval has a start (and an end),
         # in time if it has no position (unpositioned_interval)
         based_on_ds: {
@@ -106,7 +106,8 @@ def variable($interval; $grid):
         },
         discretization: quantization($grid),
         exact_bounding_region: $interval."@id"
-    };
+    } |
+    on_itself;
 
 def interval($start_datetime; $end_datetime):
     {
@@ -114,6 +115,7 @@ def interval($start_datetime; $end_datetime):
         "@type": "vds:TemporalInterval",
         $start_datetime,
         $end_datetime,
+        duration_value: duration_between($start_datetime; $end_datetime),
         label: "Time interval \($start_datetime) - \($end_datetime)",
         comment: "Time interval starting at date time \($start_datetime) and ending at date time \($end_datetime)."
     };

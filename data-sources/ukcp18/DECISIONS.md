@@ -177,13 +177,27 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   than that of the model, the series (no longer the file) is a rescaled version of the output and part of the
   rescaled output of the ensemble (`<ensemble output>/rescaled;domain=uk;grid=river`).
 - **Dimensions of the series** (since 2026-12-07, action 58 of the paper; decision of M. Ceriani (2026-12-08: merge of
-  hacid-project/climate-change-kg#88, released in 4.1.0)). A series depends (`vds:dependsOnVariable`) on the temporal
+  hacid-project/climate-change-kg#88, released in 4.1.0)). A series depends (`vds:dependsOnVariable`) on a temporal
+  grid (since 2026-12-22 a finite one, see the next point; until then, the temporal
   grid of its frequency, with no interval (`dimensions/time/reference-frames/gregorian/quantized/<grid>`, e.g.
   `.../quantized/regular/P1Y`, the Gregorian calendar with the quantization of its files: its files depend on the same
-  grid on their own interval, `.../regions/<interval>/quantized/<grid>`), and on its spatial grid, if any. Until 4.0.0
+  grid on their own interval, `.../regions/<interval>/quantized/<grid>`)), and on its spatial grid, if any. Until 4.0.0
   a series depended only on its spatial grid, so the 60 series of global means of `land-prob` (`grid=glb`) depended on
   nothing (the warnings of `shape:VariableDataset-dimension`). The CORDEX-CMIP5 datasets (series) already depend on a
   temporal grid; the CMIP5 series do not (their frequency is that of their table).
+- **Finite temporal grids of the series** (decision of M. Ceriani, 2026-12-22). A series depends on the temporal grid of
+  its frequency on the interval that its files span, from the start of the first to the end of the last
+  (`.../regions/<start>-<end>/quantized/<grid>`, a `vds:FiniteDimensionalSpace`); at a global warming level, on that of
+  its files, an interval with no position. Up to release 4.4.0 it was the grid of the frequency with no interval
+  (`.../gregorian/quantized/<grid>`, `dimensions/time/quantized/<grid>`; 18 grids shared by all the series, no longer in
+  the KG): an unbounded space, while a series is a `vds:Dataset`, hence finite, and in VDS what a finite variable
+  depends on is finite.
+  - The span is computed on the ids of all the files (`mapping/series-spans.jq`, `data/series-spans.json`), before their
+    mapping, done one at a time. Some series have files with dates to the month and others to the day: they are compared
+    as date-times.
+  - 27,119 of the 102,168 series with dates have a gap between their files (e.g. the 20-year means, 1980-2000 and
+    2009-2079): their grid is on the whole span, though they have no values in the gap. What each file covers is given by
+    its own grid and specialization.
 - **No spatial grid for the circulation indices** (since 2026-12-07, action 52 of the paper; decision of M. Ceriani
   (2026-12-08: merge of hacid-project/climate-change-kg#88, released in 4.1.0)). The datasets of `land-indices`
   (`jetlat`, `jetstr`, `naodjf`, `wtype8`, `wtype30`) have `domain` `global` and `resolution` `60km` in their
@@ -232,7 +246,9 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   `.../ukcp18.global.rcp85/output/ukcp18/regional-splits/region`), and the
   inputs of the derived projections and indices are the outputs of the
   simulations (`vds:hasInput` relates a process to a dataset), not the
-  simulations.
+  simulations. Likewise the input of a regional or local simulation, and of
+  their ensembles, is the output of the simulation, or ensemble, that it
+  downscales (`cliso:isDownscalingOf`; decision of M. Ceriani, 2026-12-22).
 - **Scenario based projections.** An output is a
   `cliso:ScenarioBasedProjection` if and only if it is of an emission scenario
   (`projection_types` in `mapping/simulations.jq`), to which it refers: the
@@ -373,6 +389,33 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
 
 ## Time (`mapping/ukcp18-time.jq`, `mapping/time.jq`)
 
+- **Resolution and window length of the temporal grids** (decision of M. Ceriani, 2026-12-22). The resolution of a grid
+  (`vds:hasResolutionValue`) is the distance between the starts of its bins, and its window length
+  (`vds:hasWindowLengthValue`, VDS 2.5.0) the length of the span whose values each bin has, always stated:
+
+  | Files | Resolution | Window length | Period | In-period resolution | Quantization |
+  |:--|:--|:--|:--|:--|:--|
+  | `1hr`, `3hr`, `day`, `mon`, `seas`, `ann` | the step | the step | - | - | `regular/P1M` |
+  | `ann-20y`, `ann-30y` | `P10Y` | `P20Y`, `P30Y` | - | - | `regular/P10Y/window/P20Y` |
+  | `mon-20y`, `mon-30y` | `P10Y` | `P20Y`, `P30Y` | `P1Y` | `P1M` | `regular-periodic/P10Y/window/P20Y/P1Y/P1M` |
+  | `seas-20y`, `seas-30y` | `P10Y` | `P20Y`, `P30Y` | `P1Y` | `P3M` | `regular-periodic/P10Y/window/P20Y/P1Y/P3M` |
+  | `naodjf` (`land-indices`, `ann`) | `P1Y` | `P3M` | - | - | `regular/P1Y/window/P3M` |
+  | `land-prob` at a global warming level | - | - | `P1Y` | `P1M`, `P3M` | `regular-periodic/P1Y/P1M` |
+
+  - **Climatologies.** Read in the time axes and time bounds of files of each case at CEDA (2026-12-22): the periods of a
+    file overlap, one every 10 years (December 2009 to November 2029, December 2019 to November 2039...: 8 periods of 20
+    years and 7 of 30 in 2009-2099, 6 and 5 in 2009-2079), each with one value, 12 or 4. Up to release 4.4.0 the length
+    of the period was given as resolution (`regular-periodic/P20Y/P1Y/P1M`). The files of a past period
+    (e.g. 198012-200011) have that period only: they are on the same quantization, whose resolution they do not show.
+    The periods of the different files are not on one lattice of 10 years (they start in 1960, 1980 and 2009): the start
+    is that of the interval of each grid, and no offset is stated.
+  - **`land-prob`.** The metadata give the time slice (`time_slice_type`: `1y`, `20y`, `30y`) apart from the frequency
+    (`ann`, `mon`, `seas`). It was not used for the files with dates: the 5,454 climatologies of 20 and 30 years were on
+    the grids of the plain series (`regular/P1Y`, `regular/P1M`, `regular/P3M`).
+  - **`naodjf`.** The frequency is `ann`, but each value is on a winter (time bounds from 1 December to 1 March): bins of
+    3 months, one each year, with gaps between them.
+  - **Hourly values.** The `1hr` and `3hr` files (`land-cpm`: `pr`, `tas`, `sfcWind`, `wsgmax10m`) have cell methods
+    `time: mean` (12 files read): they are binnings, not point samplings.
 - **Datasets at a global warming level: intervals with no position, of
   which only the duration is given.** The time of a dataset at a level of
   global warming is a period of the projection in which the level is reached,
@@ -387,9 +430,10 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
     For each sample, the 20 years whose mean is closest to the level; the
     files are climatologies of those years, a year of 12 months or 4 seasons
     (dated December 3000 to November 3001, 360-day calendar). Their grid is
-    periodic, as for the climatologies with dates:
-    `dimensions/time/regions/P20Y/quantized/regular-periodic/P20Y/P1Y/P1M`
-    (`P3M` for the seasons), on `dimensions/time/quantized/regular-periodic/P20Y/P1Y/P1M`.
+    periodic, the months (or seasons, `P3M`) of the year on that single period:
+    `dimensions/time/regions/P20Y/quantized/regular-periodic/P1Y/P1M` (up to
+    release 4.4.0 `regular-periodic/P20Y/P1Y/P1M`, with the length of the
+    period as resolution).
   - land-derived, of a level (`gwl2`, `gwl4`): `dimensions/time/regions/P50Y`,
     50 years as in the method of the level (Gohar et al., 2018: the mean of
     the 25 years in which the member reaches the level, with the detrended
@@ -412,9 +456,9 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   land-cpm ones ending on January 30th and February 28th, 2080).
 - **Durations of all the temporal intervals.** Every temporal interval has its
   duration (`vds:hasDurationValue`, `xsd:duration`, `shape:TemporalInterval`):
-  given by the mapping for those with no position, computed from the start and
-  the end for the others (`consolidation/temporalIntervalDuration.ru`, in
-  years, months, days and time of day, from the Gregorian dates).
+  given by the mapping, computed from the start and the end for those with a
+  position (`data-sources/units/mapping/durations.jq`, shared with CMIP5 and
+  CORDEX-CMIP5; up to release 4.4.0, by a consolidation update; in years, months, days and time of day, from the Gregorian dates).
 
 ## Spatial grids (`mapping/spatial-grids.jq`)
 
@@ -458,3 +502,17 @@ extracted for review in `analysis/unmapped-variables.json.gz` (currently none).
   of `ukcp18/grids/WGS84/60km` (up to release 4.1.0), which stays described,
   deprecated (`owl:deprecated`) and replaced by N216 (`dcterms:isReplacedBy`).
   The comment of the 2.2 km grid says that it is stretched at its edges.
+- **Wind components wrong in some files** (checked on the data files at CEDA, 2026-12-22; decision of M. Ceriani: the
+  mapping does not change, the problem is documented here and reported to the publishers). The KG describes each file
+  with the variable of its metadata. For the 10 m wind components (`uas`, eastward; `vas`, northward) on the UK grids,
+  compared with the files of the same runs on the global and European domains and of the regional means:
+  - `land-gcm` rcp26 and `land-derived` (rcp26, gwl2, gwl4), 60 km: the 1,212 files named `uas_...` have the variable
+    `vas` in their metadata, and hold the northward wind. The metadata, and the KG, are right, the file names are
+    wrong. There is no eastward wind on this grid, and each series of `vas` has the files of both names.
+  - `land-gcm` rcp85, 60 km: the 793 files `vas_...` have `vas` in their metadata, but hold the eastward wind.
+  - `land-rcm` rcp85, 12 km: the same for the 300 files `vas_...` of the 12 members of HadGEM3 (01, 04 to 13, 15; version
+    v20190731). Those of the members 23, 25, 27 and 29 (v20240423) are right.
+
+  So the KG says northward wind for 1,093 files that hold the eastward one. All the members with a reference were checked
+  on the annual files (the RCM also on the monthly ones), the other frequencies on samples: the counts assume that
+  they are alike. The files on the 5 km grid show no sign of it (the two components differ as expected); those on the 2.2 km and N216 grids were not checked.

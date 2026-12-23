@@ -107,7 +107,7 @@ variables_jsonld(
     (.units | unit_iri) as $unit |
     {
         "@id": model_variable_iri,
-        "@type": "vds:DeterministicVariable",
+        "@type": ["vds:DeterministicVariable", (if (.variable | dependencies_of_name) then "vds:DependentVariable" else empty end)],
         isMemberOf: [cordex_variables_collection, model_variables_collection(.model)],
         label: "\(.long_name) (\(.variable), \(.units), \(.model))",
         acronym: .variable,

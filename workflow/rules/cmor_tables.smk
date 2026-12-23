@@ -113,7 +113,7 @@ rule cmor_tables_variable_iris:
         "logs/cmor_tables/variable_iris.log",
     shell:
         "jq -n '[inputs | .[\"@graph\"][] |"
-        " select(.[\"@type\"] | IN(\"vds:Variable\", \"vds:DeterministicVariable\")) | .[\"@id\"]] | unique'"
+        " select(any(.[\"@type\"] | if type == \"array\" then .[] else . end; IN(\"vds:Variable\", \"vds:DeterministicVariable\"))) | .[\"@id\"]] | unique'"
         " {input:q} > {output:q} 2> {log:q}"
 
 
