@@ -7,6 +7,8 @@ section of the new version, and quotes them in the release notes, in the GitHub 
 
 ## Unreleased
 
+## 4.5.0 - 2026-12-23
+
 ### Knowledge graph
 
 - **Explicit types of the variables**: every variable is explicitly (or by a subclass) dependent or independent, and
